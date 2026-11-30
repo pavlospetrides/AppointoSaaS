@@ -1,36 +1,37 @@
 # Appointo — Cyprus appointment marketplace & business SaaS
 
-**Working name. Product specification (Step 1). No application code yet.**
+**Working name. Product and technical planning complete. Implementation not started.**
 
-Appointo lets customers discover participating appointment-based businesses, compare services, prices, reviews and live availability, and book appointments without calling. Businesses get a public profile, shareable booking page, staff management and calendar. An AI assistant searches the actual marketplace using natural Greek, Greeklish or English requests (e.g. haircut in Limassol on 15 April up to €15). No fabricated slots or autonomous bookings.
+Appointo lets customers discover participating appointment-based businesses, compare services, prices, reviews and real availability, then book appointments without calling. Businesses get a public profile, shareable booking page, services, staff and a unified calendar. AI understands Greek, Greeklish and English and searches the same live booking inventory. It cannot invent slots or book autonomously.
 
-Start with barbers, hair salons and beauty/nail studios in Limassol. Expand after validating supply and customer demand. Healthcare, payments and advanced integrations are gated, not MVP promises.
+Initial pilot: Limassol barbers, hair salons and beauty/nail studios. Expand only after validation. Healthcare, payments and advanced integrations are gated.
 
-## Read first
-- **[Complete product specification](docs/PRODUCT.md)** — product vision, customer mobile app, marketplace, AI assistant, business portal, admin, booking rules, roles, prioritization and acceptance scenarios.
-- **[AGENTS.md](AGENTS.md)** — persistent instructions for Codex, security and workflow.
+## Start here (read in order)
+- [AGENTS.md](AGENTS.md): permanent Codex rules.
+- [Product specification](docs/PRODUCT.md): roles, screens and behavior.
+- [Architecture](docs/ARCHITECTURE.md): stack, repository shape, deployment and contracts.
+- [Database and booking](docs/DATABASE.md): schema, RLS, scheduling, atomic mutations.
+- [AI assistant](docs/AI.md): strict read-only tool contract.
+- [Security and release](docs/SECURITY.md): privacy, tests and gates.
+- [Research and decisions](docs/RESEARCH.md): sources, assumptions and unresolved choices.
+- [Roadmap](docs/ROADMAP.md): 21 ordered stages, 0.0–2.0.
+- [Prompts](prompts/PROMPTS.md): ready-to-execute instructions and acceptance criteria.
+- [Status](docs/STATUS.md): source of truth for stage progress and evidence.
 
-The product spec is the authoritative proposed baseline. Any scope changes should be recorded and agreed with the founder.
+## Technology baseline
+Expo / React Native / Expo Router / TypeScript (iOS + Android); Next.js App Router (business/admin web and public booking pages); Supabase Postgres/Auth/Storage/Edge Functions; OpenAI Responses API; npm workspaces; Zod and TanStack Query; Vercel web hosting; EAS native builds and submission; GitHub Actions. Pay at venue initially. No separate Python or custom server. Pin compatible versions during 0.0.
 
-## Product surfaces
-| Surface | Purpose |
-| --- | --- |
-| Customer mobile app | Discover, filter, ask AI, book and manage appointments |
-| Business web portal | Public profile, services, staff, availability, unified calendar and reports |
-| Public booking pages | Shareable links to the same live booking inventory |
-| Platform admin | Onboarding, moderation, support and audit |
+## Start Codex
+Clone or pull the repository, open its root in VS Code, and send:
+> Read AGENTS.md, README.md, docs/STATUS.md and all linked technical specifications. Execute only stage 0.0 from prompts/PROMPTS.md. Verify prerequisites and acceptance checks, update STATUS with evidence, report and stop. Do not start another stage.
 
-## Proposed technology direction
-Expo / React Native / Expo Router / TypeScript (iOS + Android); Next.js App Router (business/admin web and public booking links); Supabase Postgres/Auth/Storage/Edge Functions; OpenAI API tool calling; npm workspaces; Vercel web hosting; EAS cloud mobile builds; GitHub Actions. Pay at venue initially. No separate Python or custom server. Pin compatible versions during implementation planning.
+Repeat with the next eligible stage only after review. Do not skip incomplete gates or automatically deploy. Review changes and commit/push yourself or explicitly authorize Codex.
 
-## Development status
-- Step 1: Product definition — documented in docs/PRODUCT.md.
-- Step 2: Technical architecture, database specification, AI API contract, security/release plan and detailed roadmap with 21 executable prompts (0.0–2.0) — not yet authored.
-- Implementation: not started.
+## Milestones
+- 0.0–0.9: foundation, GUI, database, auth and real operational booking.
+- 1.0–1.5: discovery, reviews, AI, notifications, admin and insights.
+- 1.6–2.0: privacy, QA, staging, controlled pilot and release readiness.
 
-Do not start development merely because the product specification exists.
+Stage 2.0 is a go/no-go gate, not store publication. Paid accounts, remote changes and production releases require founder authorization.
 
-## Codex handoff for Step 1
-> Read AGENTS.md, README.md and docs/PRODUCT.md in full. Understand the entire Appointo product: customer app, marketplace, AI assistant, business portal, admin, roles, booking lifecycle, constraints and MVP boundaries. Summarize your understanding and identify contradictions or open decisions. Do not write application code or begin implementation until instructed.
-
-This repository is public. Never commit secrets, real customer information, production dumps or credentials. Consider changing visibility to private before proprietary implementation.
+Public repository: never commit secrets, real customer data, credentials or production dumps. Consider changing visibility to private before proprietary implementation.
