@@ -1,10 +1,13 @@
 # Appointo — permanent agent instructions
 
 ## Source of truth
-Read README.md, docs/PRODUCT.md, docs/ARCHITECTURE.md, docs/DATABASE.md, docs/AI.md, docs/SECURITY.md, docs/RESEARCH.md, docs/ROADMAP.md, docs/STATUS.md and prompts/PROMPTS.md before any implementation task. The product specification defines the intended user experience, roles, constraints, MVP and deferred enhancements. Treat it as a proposed founder baseline. Do not silently change product scope, stack or business model; record significant proposals and obtain founder approval for scope changes.
+Read docs/STATUS.md, the authorized stage in prompts/PROMPTS.md, and docs/SKILLS.md routing first. In a fresh session establish the README and architecture baseline; consult the relevant product, database, AI, security and research sections needed for the stage. Do not repeatedly load unchanged full files. The product specification defines the intended user experience, roles, constraints, MVP and deferred enhancements. Treat it as a proposed founder baseline. Do not silently change product scope, stack or business model; record significant proposals and obtain founder approval for scope changes.
 
 ## Current phase
 Product definition and technical planning are complete. Read docs/STATUS.md for the current phase and next eligible stage. Do not implement until the founder explicitly authorizes a numbered stage. Follow prompts/PROMPTS.md exactly; docs/STATUS.md is the progress ledger. A product specification is not evidence that a feature exists. Never start the next stage automatically or bypass an incomplete prerequisite. Do not auto-push; founder reviews and commits/pushes or explicitly authorizes it.
+
+## Skill and context budget
+Follow docs/SKILLS.md. Default to no skill for routine work; select the smallest relevant skill set for the current subtask, normally one, two only if justified. Read only necessary references. Do not install all skills or duplicate plugins. Record the skills actually used and why in the final report; never sacrifice security or tests for token savings.
 
 ## Rules for subsequent implementation
 - Read the current roadmap, task prompt and status; execute exactly one authorized stage, respect dependencies, stop at its gate.
