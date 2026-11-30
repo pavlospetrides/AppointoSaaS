@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; }
+h1 { margin: 0 0 1rem; font-size: 2rem; }
+p { margin: 0 0 1rem; }

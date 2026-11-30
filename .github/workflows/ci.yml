@@ -1,0 +1,41 @@
+name: Foundation checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+      - name: Smoke Next.js and Expo web
+        shell: bash
+        run: |
+          npm run start:web > "$RUNNER_TEMP/next.log" 2>&1 &
+          next_pid=$!
+          npm run dev:mobile:web > "$RUNNER_TEMP/expo.log" 2>&1 &
+          expo_pid=$!
+          trap 'kill "$next_pid" "$expo_pid" 2>/dev/null || true' EXIT
+          curl --retry 30 --retry-delay 2 --retry-connrefused --fail http://localhost:3000/ > "$RUNNER_TEMP/next.html"
+          grep -q 'Appointo foundation' "$RUNNER_TEMP/next.html"
+          curl --retry 30 --retry-delay 2 --retry-connrefused --fail http://localhost:8081/ > "$RUNNER_TEMP/expo.html"
+          grep -q 'Appointo foundation' "$RUNNER_TEMP/expo.html"
+      - name: Show server logs on failure
+        if: failure()
+        shell: bash
+        run: tail -n 80 "$RUNNER_TEMP/next.log" "$RUNNER_TEMP/expo.log" 2>/dev/null || true

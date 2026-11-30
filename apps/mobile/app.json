@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Appointo Foundation",
+    "slug": "appointo-foundation",
+    "version": "0.0.0",
+    "scheme": "appointo-dev",
+    "orientation": "portrait",
+    "plugins": ["expo-router"],
+    "web": { "bundler": "metro", "output": "static" }
+  }
+}
