@@ -4,7 +4,7 @@
 Read README.md, docs/PRODUCT.md, docs/ARCHITECTURE.md, docs/DATABASE.md, docs/AI.md, docs/SECURITY.md, docs/RESEARCH.md, docs/ROADMAP.md, docs/STATUS.md and prompts/PROMPTS.md before any implementation task. The product specification defines the intended user experience, roles, constraints, MVP and deferred enhancements. Treat it as a proposed founder baseline. Do not silently change product scope, stack or business model; record significant proposals and obtain founder approval for scope changes.
 
 ## Current phase
-Product definition and technical planning are complete. No application code exists yet. The next eligible stage is 0.0. Do not implement until the founder explicitly authorizes a numbered stage. Follow prompts/PROMPTS.md exactly; docs/STATUS.md is the progress ledger. A product specification is not evidence that a feature exists. Never start the next stage automatically or bypass an incomplete prerequisite. Do not auto-push; founder reviews and commits/pushes or explicitly authorizes it.
+Product definition and technical planning are complete. Read docs/STATUS.md for the current phase and next eligible stage. Do not implement until the founder explicitly authorizes a numbered stage. Follow prompts/PROMPTS.md exactly; docs/STATUS.md is the progress ledger. A product specification is not evidence that a feature exists. Never start the next stage automatically or bypass an incomplete prerequisite. Do not auto-push; founder reviews and commits/pushes or explicitly authorizes it.
 
 ## Rules for subsequent implementation
 - Read the current roadmap, task prompt and status; execute exactly one authorized stage, respect dependencies, stop at its gate.
@@ -16,7 +16,7 @@ Product definition and technical planning are complete. No application code exis
 - Use EUR cents for prices, UTC instants and Europe/Nicosia local scheduling, Greek/English strings, accessible responsive UI.
 - Verify current official docs and compatible versions before selecting dependencies; pin versions and commit lockfile.
 - Add relevant tests, run typecheck/lint/tests for affected code, document commands and actual outcomes. If blocked, record why; do not mark complete or skip silently.
-- Update docs/STATUS.md and docs/RESEARCH.md decision record as appropriate. Report changed files, behavior, checks, known issues and next eligible stage. Do not start it automatically.
+- After every stage status change, update docs/STATUS.md with evidence AND synchronize docs/ROADMAP.md: change [ ] to [x] only for verified COMPLETE stages, update the progress count and next incomplete stage. Keep partial or blocked stages unchecked. Include both files with the implementation commit; push after founder authorization and confirm the remote checklist reflects the update. Update docs/RESEARCH.md decision record as appropriate. Report changed files, behavior, checks, known issues and next eligible stage. Do not start it automatically.
 - Never push secrets or production customer data. No production mutation, paid services, release, destructive actions or changes to repository visibility without authorization.
 
 The founder can authorize future stages explicitly. Routine implementation choices within an authorized stage are allowed without repeated questions.
