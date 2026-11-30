@@ -1,4 +1,4 @@
-# Appointo — Codex skills routing and token budget
+# Rantelio — Codex skills routing and token budget
 
 Reviewed 2026-11-30. This is a project-specific routing policy, not a requirement to install or invoke all skills. Skills teach Codex development workflows; they are not app dependencies or runtime AI tools. The project's PRODUCT, ARCHITECTURE, DATABASE and SECURITY specs take precedence over generic recommendations. Do not silently add technologies because a skill suggests them.
 

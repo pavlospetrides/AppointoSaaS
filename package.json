@@ -1,32 +1,42 @@
 {
-  "name": "appointo",
-  "version": "0.0.0",
-  "private": true,
-  "type": "module",
-  "packageManager": "npm@11.19.1",
-  "engines": { "node": "24.22.3", "npm": "11.19.1" },
-  "workspaces": ["apps/*", "packages/*"],
-  "scripts": {
-    "dev:web": "npm run dev --workspace=@appointo/web",
-    "dev:mobile": "npm run dev --workspace=@appointo/mobile",
-    "dev:mobile:web": "npm run dev:web --workspace=@appointo/mobile",
-    "start:web": "npm run start --workspace=@appointo/web",
-    "lint": "eslint eslint.config.mjs vitest.config.ts --max-warnings=0 && npm run lint --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "vitest run",
-    "build:web": "npm run build --workspace=@appointo/web",
-    "build:mobile": "npm run export --workspace=@appointo/mobile",
-    "build": "npm run build:web && npm run build:mobile",
-    "doctor:mobile": "npm run doctor --workspace=@appointo/mobile",
-    "check:mobile": "npm run check --workspace=@appointo/mobile",
-    "verify": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:mobile && npm run doctor:mobile"
-  },
-  "devDependencies": {
-    "@eslint/js": "9.39.5",
-    "@types/node": "24.19.4",
-    "eslint": "9.39.5",
-    "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0",
-    "vitest": "5.1.2"
-  }
+    "name":  "rantelio",
+    "version":  "0.0.0",
+    "private":  true,
+    "type":  "module",
+    "packageManager":  "npm@11.19.1",
+    "engines":  {
+                    "node":  "24.22.3",
+                    "npm":  "11.19.1"
+                },
+    "workspaces":  [
+                       "apps/*",
+                       "packages/*"
+                   ],
+    "scripts":  {
+                    "dev:web":  "npm run dev --workspace=@rantelio/web",
+                    "dev:mobile":  "npm run dev --workspace=@rantelio/mobile",
+                    "dev:mobile:web":  "npm run dev:web --workspace=@rantelio/mobile",
+                    "start:web":  "npm run start --workspace=@rantelio/web",
+                    "lint":  "eslint eslint.config.mjs vitest.config.ts playwright.config.ts tests --max-warnings=0 \u0026\u0026 npm run lint --workspaces --if-present",
+                    "typecheck":  "tsc -p tsconfig.tools.json && npm run typecheck --workspaces --if-present",
+                    "test":  "vitest run",
+                    "build:web":  "npm run build --workspace=@rantelio/web",
+                    "build:mobile":  "npm run export --workspace=@rantelio/mobile",
+                    "build":  "npm run build:web \u0026\u0026 npm run build:mobile",
+                    "doctor:mobile":  "npm run doctor --workspace=@rantelio/mobile",
+                    "check:mobile":  "npm run check --workspace=@rantelio/mobile",
+                    "verify":  "npm run lint \u0026\u0026 npm run typecheck \u0026\u0026 npm test \u0026\u0026 npm run test:mobile \u0026\u0026 npm run build \u0026\u0026 npm run check:mobile \u0026\u0026 npm run doctor:mobile",
+                    "test:mobile":  "npm test --workspace=@rantelio/mobile",
+                    "test:e2e":  "playwright test"
+                },
+    "devDependencies":  {
+                            "@eslint/js":  "9.39.5",
+                            "@types/node":  "24.19.4",
+                            "eslint":  "9.39.5",
+                            "typescript":  "6.0.3",
+                            "typescript-eslint":  "8.74.0",
+                            "vitest":  "5.1.2",
+                            "@playwright/test":  "1.65.1",
+                            "@axe-core/playwright":  "4.14.1"
+                        }
 }

@@ -1,0 +1,114 @@
+import { expect,test } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+import AxeBuilder from '@axe-core/playwright';
+
+test('mobile search cards display and sort matching prices, then restore provider starting prices',async ({ page }) => {
+  await page.goto('/explore');
+  const businessLinks = page.getByRole('link',{ name:/^View business:/ });
+  const forma = page.getByRole('link',{ name:'View business: Forma Studio',exact:true });
+  await expect(forma).toContainText('€15');
+  await page.getByRole('textbox',{ name:'Search',exact:true }).fill('colour');
+  await expect(businessLinks).toHaveCount(1);
+  await expect(forma).toContainText('€65');
+  await expect(forma).not.toContainText('€15');
+  await page.getByRole('textbox',{ name:'Search',exact:true }).fill('co');
+  await page.getByRole('button',{ name:'Recommended',exact:true }).click();
+  await expect(businessLinks).toHaveText([/Paws & Company/, /Luma Learning/, /Forma Studio/]);
+  await expect(forma).toContainText('€65');
+  await page.getByRole('textbox',{ name:'Search',exact:true }).fill('');
+  await expect(businessLinks).toHaveText([/Paws & Company/, /Forma Studio/, /Motion House/, /Luma Learning/]);
+  await expect(forma).toContainText('€15');
+});
+
+test('mobile routes connect discovery to an uncommitted review and back',async ({ page }) => {
+  await page.goto('/business/forma');
+  await page.getByRole('link',{ name:'Choose a service',exact:true }).click();
+  await expect(page.getByRole('button',{ name:'Continue',exact:true })).toBeDisabled();
+  await page.getByRole('radio',{ name:/Haircut/ }).click();
+  await page.getByRole('link',{ name:'Continue',exact:true }).click();
+  await page.getByRole('radio',{ name:/Any qualified professional/ }).click();
+  await page.getByRole('link',{ name:'Continue',exact:true }).click();
+  await page.getByRole('button',{ name:'2 Dec',exact:true }).click();
+  await page.getByRole('button',{ name:'10:00',exact:true }).click();
+  await page.getByRole('link',{ name:'Review selection' }).click();
+  await expect(page.getByRole('button',{ name:'Booking is unavailable in this demo' })).toBeDisabled();
+  await page.goBack();
+  await expect(page.getByRole('link',{ name:'Review selection' })).toBeVisible();
+});
+
+test('mobile favorites, tabs, demo appointments and AI preview behave honestly',async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link',{ name:'View business: Forma Studio',exact:true }).click();
+  await page.getByRole('button',{ name:'Save business',exact:true }).click();
+  await page.goBack();
+  await page.getByRole('link',{ name:'Favorites',exact:true }).click();
+  await expect(page.getByRole('link',{ name:'View business: Forma Studio',exact:true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Your favourites start here')).toBeVisible();
+  await page.goto('/');
+  await page.getByRole('tab',{ name:/Appointments/ }).click();
+  await page.getByRole('button',{ name:'Past',exact:true }).click();
+  await expect(page.getByText('Completed · sample')).toBeVisible();
+  await page.getByRole('tab',{ name:/Assistant/ }).click();
+  await page.getByRole('textbox',{ name:'Assistant',exact:true }).fill('Kourema Lemeso mexri 15 euro');
+  await page.getByRole('button',{ name:'Preview suggestions' }).click();
+  await expect(page.getByText('Here is an illustrative suggestion. Explore and edit its service, staff and sample time before review.')).toBeVisible();
+  await page.getByRole('tab',{ name:/Profile/ }).click();
+  await page.getByRole('link',{ name:'Settings',exact:true }).click();
+  await page.getByRole('button',{ name:'Error',exact:true }).click();
+  await page.getByRole('link',{ name:'Explore services',exact:true }).click();
+  await expect(page.getByRole('alert')).toContainText('A small interruption');
+  await page.getByRole('button',{ name:'Try again',exact:true }).click();
+  await expect(page.getByRole('link',{ name:'View business: Forma Studio' })).toBeVisible();
+});
+
+for (const width of [320,390,430,768]) {
+  test(`mobile preview fits ${width}px, Greek/English, light/dark`,async ({ page }) => {
+    await page.setViewportSize({ width,height:900 });
+    await mkdir('.artifacts/stage-0.1',{ recursive:true });
+    const errors:string[] = []; page.on('pageerror',error => errors.push(error.message));
+    await page.goto('/');
+    await expect(page.getByText('Make time for you')).toBeVisible();
+    for (const locale of ['en','el']) {
+      if (locale === 'el') await page.getByRole('button',{ name:'Language',exact:true }).click();
+      for (const theme of ['light','dark']) {
+        if (theme === 'dark') await page.getByRole('button',{ name:locale === 'en' ? 'Dark' : 'Σκοτεινή',exact:true }).click();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)).toBe(false);
+        await page.screenshot({ path:`.artifacts/stage-0.1/mobile-${width}-${locale}-${theme}.png` });
+        if (theme === 'dark') await page.getByRole('button',{ name:locale === 'en' ? 'Light' : 'Φωτεινή',exact:true }).click();
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+test('direct review links never fabricate a completed selection',async ({ page }) => {
+  await page.goto('/booking/forma/review');
+  await expect(page.getByText('Choose a service, professional, date and time first.')).toBeVisible();
+  await page.goto('/business/unknown');
+  await expect(page.getByText('The link does not match a demo business. Return to Explore to choose one.')).toBeVisible();
+});
+
+test('mobile decimal filters and Home respect the chosen city',async ({ page }) => {
+  await page.goto('/explore');
+  await page.getByRole('button',{ name:'Filters',exact:true }).click();
+  await page.getByRole('textbox',{ name:'Maximum price (€)',exact:true }).fill('18,90');
+  await expect(page.getByRole('link',{ name:/View business:/ })).toHaveCount(2);
+  await page.getByRole('button',{ name:'Nicosia',exact:true }).click();
+  await expect(page.getByText('No matches just yet')).toBeVisible();
+  await page.getByRole('tab',{ name:'Home',exact:true }).click();
+  await expect(page.getByText('No matches just yet')).toBeVisible();
+  await expect(page.getByRole('link',{ name:/View business:/ })).toHaveCount(0);
+});
+
+test('mobile browser semantics and contrast are accessible in both themes',async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link',{ name:'Explore services',exact:true })).toBeVisible();
+  const color = await page.getByRole('link',{ name:'Explore services',exact:true }).evaluate(element => getComputedStyle(element).backgroundColor);
+  expect(color).not.toBe('rgba(0, 0, 0, 0)');
+  for (const dark of [false,true]) {
+    if (dark) { await page.getByRole('button',{ name:'Language',exact:true }).click(); await page.getByRole('button',{ name:'Σκοτεινή',exact:true }).click(); }
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+    expect(results.violations,JSON.stringify(results.violations.map(v => ({ id:v.id,nodes:v.nodes.map(n => n.target) })))).toEqual([]);
+  }
+});

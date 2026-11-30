@@ -1,4 +1,6 @@
-# Appointo — permanent agent instructions
+# Rantelio — permanent agent instructions
+
+Rantelio is the founder-selected product name. Use Rantelio and `@rantelio/*` in active branding and code. Preserve historical records and the existing repository identity unless the founder separately authorizes a repository rename.
 
 ## Source of truth
 Read docs/STATUS.md, the authorized stage in prompts/PROMPTS.md, and docs/SKILLS.md routing first. In a fresh session establish the README and architecture baseline; consult the relevant product, database, AI, security and research sections needed for the stage. Do not repeatedly load unchanged full files. The product specification defines the intended user experience, roles, constraints, MVP and deferred enhancements. Treat it as a proposed founder baseline. Do not silently change product scope, stack or business model; record significant proposals and obtain founder approval for scope changes.

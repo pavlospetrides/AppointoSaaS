@@ -37,6 +37,8 @@ Prerequisite: 0.0.
 
 Build accessible mobile navigation Home/Explore/AI/Appointments/Profile, auth, provider detail and booking review prototypes. Web public landing/book page and business/admin dashboard shells, responsive layout, design tokens, Greek/English dictionaries and theme. Use isolated synthetic preview fixture adapter clearly marked DEMO; loading/empty/error states; no fake successful production actions. Design polished original brand, do not copy competitors. No DB yet.
 
+Founder addendum (2026-11-30): the official product name is Rantelio. Rebrand active packages/configuration/imports/metadata/docs while preserving historical evidence and Git/repository identity. Include favorites, settings, service/staff/date/time selection, upcoming/past appointments and account forms; web shells include calendar, services, staff, customers, profile/settings, analytics and admin. Provide original preliminary wordmark/icon, Greek/English dictionaries and light/dark themes. No database, real auth/booking, deployment, domain/trademark registration or publication.
+
 **Acceptance gate:**
 
 Route navigation and back/deep-link smoke, small/large phone & desktop, both locales, accessibility/touch targets, mock component tests; disabled or clearly demo-only actions.

@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { tokens } from '@appointo/design-tokens';
+import { PreviewProvider } from '../src/components/preview-context';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Appointo — local foundation',
+  title: { default: 'Rantelio — Make time for you', template: '%s | Rantelio' },
+  description: 'Discover local services in Cyprus. Rantelio marketplace interface preview, in Greek and English. No real bookings in this demo.',
   robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body style={{ backgroundColor: tokens.color.background, color: tokens.color.text }}>
-        {children}
-      </body>
+      <body><PreviewProvider>{children}</PreviewProvider></body>
     </html>
   );
 }

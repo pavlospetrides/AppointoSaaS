@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@appointo/contracts', '@appointo/domain', '@appointo/design-tokens', '@appointo/api-client'],
+  transpilePackages: ['@rantelio/contracts', '@rantelio/domain', '@rantelio/design-tokens', '@rantelio/api-client', '@rantelio/i18n', '@rantelio/preview'],
 };
 
 export default nextConfig;
