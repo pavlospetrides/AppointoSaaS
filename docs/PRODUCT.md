@@ -1,6 +1,6 @@
-# Appointo — product specification (Step 1)
+# Rantelio — product specification (Step 1)
 
-Status: proposed product baseline for founder review; no application functionality exists yet. Appointo is a working brand, not a confirmed trademark. This is the canonical product scope, not an instruction to implement all features at once.
+Status: canonical product baseline. The founder selected Rantelio as the official product name on 2026-11-30; no trademark, domain or publication claim is made. Stage 0.1 is a synthetic GUI preview; operational functionality is implemented only through later authorized stages. This specification is not an instruction to implement all features at once.
 
 ## 1. Vision and value proposition
 

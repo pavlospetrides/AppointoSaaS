@@ -1,0 +1,15 @@
+'use client';
+import { useState } from 'react';
+import { findProviders, providers, parseEuroCents } from '@rantelio/preview';
+import type { Category } from '@rantelio/preview';
+import { usePreview } from '../components/preview-context';
+import { Header, DemoNotice, Footer, DataState, ProviderCard, PreviewControls, Icon } from '../components/ui';
+
+export function Explore({ savedOnly = false }: { savedOnly?: boolean }) {
+  const { t, favorites } = usePreview();
+  const [query,setQuery] = useState(''); const [category,setCategory] = useState<Category | 'all'>('all'); const [city,setCity] = useState('limassol'); const [budget,setBudget] = useState(''); const [sort,setSort] = useState('recommended');
+  const reset = () => { setQuery(''); setCategory('all'); setCity('limassol'); setBudget(''); };
+  const results = savedOnly ? providers.filter(p => favorites.includes(p.id)) : findProviders({ query, category, city, ...(budget ? { maxPriceCents: parseEuroCents(budget) ?? -1 } : {}) });
+  const sorted = sort === 'price' ? [...results].sort((a,b) => Math.min(...a.services.map(s => s.priceCents)) - Math.min(...b.services.map(s => s.priceCents))) : results;
+  return <><Header /><DemoNotice /><main id="main" className="page-container"><div className="page-heading"><div><p className="muted">{savedOnly ? t.favoritesBody : city === 'limassol' ? t.nearby : t.nicosia}</p><h1>{savedOnly ? t.favoritesTitle : t.results}</h1></div><PreviewControls /></div>{!savedOnly && <><div className="search-form"><label><span>{t.search}</span><div className="input-with-icon"><Icon name="search" /><input type="search" value={query} placeholder={t.searchPlaceholder} onChange={e => setQuery(e.target.value)} /></div></label><label>{t.city}<select value={city} onChange={e => setCity(e.target.value)}><option value="limassol">{t.limassol}</option><option value="nicosia">{t.nicosia}</option></select></label><label>{t.budget}<input type="number" min="0" step="0.01" placeholder={t.anyPrice} value={budget} onChange={e => setBudget(e.target.value)} /></label><label>{t.sort}<select value={sort} onChange={e => setSort(e.target.value)}><option value="recommended">{t.recommended}</option><option value="price">{t.lowestPrice}</option></select></label></div><div className="category-tabs" aria-label={t.categories}>{(['all','hair','fitness','learning','pets'] as const).map(value => <button className={category === value ? 'selected' : ''} aria-pressed={category === value} key={value} onClick={() => setCategory(value)}>{value !== 'all' && <Icon name={value} size={20} />}{t[value]}</button>)}</div></>}<DataState>{sorted.length ? <div className="provider-grid">{sorted.map(provider => <ProviderCard key={provider.id} provider={provider} />)}</div> : <section className="state-panel"><Icon name={savedOnly ? 'heart' : 'search'} size={38} /><h2>{savedOnly ? t.noFavorites : t.noResults}</h2><p>{savedOnly ? t.noFavoritesBody : t.noResultsBody}</p>{!savedOnly && <button className="button" onClick={reset}>{t.reset}</button>}</section>}</DataState></main><Footer /></>;
+}

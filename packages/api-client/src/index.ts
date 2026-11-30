@@ -1,4 +1,4 @@
-import type { ApiErrorCode } from '@appointo/contracts';
+import type { ApiErrorCode } from '@rantelio/contracts';
 
 // No transport, credentials, backend instance or fabricated responses at this stage.
 export type ApiResult<T> =

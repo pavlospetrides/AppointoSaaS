@@ -1,13 +1,13 @@
 # Development status
 
-Stage 0.0 local foundation complete. No product booking functionality, database or deployments. Next eligible stage: 0.1, only after explicit founder authorization. Stage 0.1 has not started.
+Stage 0.1 COMPLETE: Rantelio rebrand and navigable bilingual, themed GUI verified locally. No operational booking/authentication, database or deployment. Next eligible stage: 0.2, NOT_STARTED and awaiting explicit founder authorization.
 
 Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after required checks pass; if a live/device gate is unavailable, mark blocked rather than claiming success. Never skip prerequisites. Record current branch/commit and actual evidence. Do not change next eligible stage until preceding gate is satisfied. On every status change, synchronize the checklist, completion count and next incomplete stage in docs/ROADMAP.md. Only COMPLETE with verified acceptance evidence earns a checked box; keep blocked/in-progress tasks unchecked. Include both files in the implementation commit and push only with founder authorization.
 
 | Stage | Status | Evidence / blocker |
 |---|---|---|
 | 0.0 | COMPLETE | Clean npm ci; full root verify exit 0 (lint, six-workspace typecheck, 10 unit tests, Next build, Android/iOS/web export, Expo compatibility and doctor 20/20); browser/HTTP startup smoke passed. See evidence below for limitations. |
-| 0.1 | NOT_STARTED | — |
+| 0.1 | COMPLETE | Clean npm ci; full verify exit 0; 24 shared unit + 6 native component/router + 20 production-web/mobile-preview browser tests passed; Next production build, Android/iOS/web exports and Expo doctor 20/20. Detailed evidence and device limits below. |
 | 0.2 | NOT_STARTED | — |
 | 0.3 | NOT_STARTED | — |
 | 0.4 | NOT_STARTED | — |
@@ -39,7 +39,44 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after requi
 - Gate status / next eligible stage:
 
 ## Open founder decisions
-Brand/domain, pilot consent and business participants, exact provider plans, pricing, privacy/legal review, app store accounts/IDs. See RESEARCH.md. Do not block local foundation for unrelated later decisions.
+Domain, pilot consent and business participants, exact provider plans, pricing, privacy/legal review, app store accounts/IDs. Product name Rantelio is officially selected (RESEARCH D15). Do not block local foundation for unrelated later decisions.
+
+## Stage 0.1 evidence — 2026-11-30
+
+- Authorization: Stage 0.1 GUI plus official Rantelio rebranding, resumed from the existing implementation without regeneration. Branch `main`, base commit `49991d41b5d14470bd947887b5d39dfbebb66578`; implementation remains uncommitted in the local working tree. No commit, push, repository rename or visibility change performed for this stage.
+- Environment: Windows/PowerShell, pinned Node **24.22.3** and npm **11.19.1**, portable Node prepended to PATH. Final browser run used installed Chrome (`PLAYWRIGHT_CHANNEL=chrome`) and `CI=1` to test the production Next server. Telemetry disabled.
+
+### Scope and changed files
+
+- Root manifests/lockfile, eight workspace manifests/imports, Expo identity/config/icon, Next metadata/icon, environment examples, CI, AGENTS, README and active specifications/prompts now use Rantelio. Original SVG wordmarks/icon live in `assets/brand`; visual rules in [BRAND.md](BRAND.md), naming decision and image sources in [RESEARCH.md](RESEARCH.md), D15–D19. Historical Stage 0.0 records and Git history preserved.
+- `packages/design-tokens`, `packages/i18n` and `packages/preview`: accessible ivory/ink/cobalt light and dark palettes, shared icon paths and spacing, centralized Greek/English strings, EUR/Europe/Nicosia formatting, explicitly synthetic cross-category providers and pure preview filtering/selection contracts.
+- `apps/mobile/app` and `apps/mobile/src`: Home, Explore/search/categories/filters, business profiles, service/staff/date/time/review flow, AI interface, upcoming/past appointment details, favorites, profile/settings, login/register/recovery, support/privacy and safe missing-route screens. Functional Expo Router navigation and back behavior; shared platform components and session-only preview preferences.
+- `apps/web/app` and `apps/web/src`: public landing/discovery/favorites/business booking/auth foundations; business overview, day/week calendar, service/staff/customer management shells, profile/settings/analytics and platform admin. Responsive reusable UI, bilingual metadata and state previews. Management/auth/booking actions never claim a real success; no database or later-stage business logic.
+- Tooling/tests: Playwright configuration and `tests/e2e`, native component/router tests, shared preview/locale/contrast tests, strict tooling TS configuration and expanded verification/CI scripts. Unrelated `.agents/skills/**` and `skills-lock.json` preserved untouched.
+
+### Commands and actual results
+
+| Command / check | Verified result |
+|---|---|
+| `npm ci --no-fund` | Exit 0; final clean lockfile installation, 1,414 installed / 1,429 audited. |
+| `npm run verify` | Final exit 0 after the last Greek tab-caption correction: ESLint zero warnings; strict tooling/eight-workspace TypeScript; all tests, builds, SDK compatibility and doctor below. |
+| `npm test` / native Jest (within verify) | **24/24** shared unit tests and **6/6** native component/router tests pass. Includes original monetary tests, decimal-comma filters, locale parity, contrast, selection invalidation, disabled/error/loading/empty states, actual route progression/back and incomplete direct review. |
+| `npm run build:web` (within verify) | Production Next build passes; **24** generated/static routes. |
+| `npm run build:mobile` (within verify) | Android and iOS Hermes exports pass (about **2.7 MB** each); Expo web export passes, **51** static routes / **24** web bundles. No signed APK/IPA claimed. |
+| `npm run check:mobile`, `npm run doctor:mobile` (within verify) | SDK dependencies up to date; **20/20** Expo checks pass. |
+| `npm run test:e2e` | Final exit 0, **20/20** production-web/mobile-browser-preview tests, 53.2 seconds. Routes/back/direct URLs, filters, uncommitted review, session favorites, disabled auth/management, recovery states, Greek/English, light/dark and automated accessibility checks pass. Web widths 320/390/430/768/1440; mobile preview 320/390/430/768. |
+| Branding / whitespace | Active application/package/config/prompt branding scan: **zero** Appointo matches. Only intentional historical mentions remain in this ledger and RESEARCH. `git diff --check` passes. |
+
+Final verification logs are local ignored `.tools/stage-0.1-verify.log` and `.tools/stage-0.1-e2e-final.log`; browser screenshots/traces are ignored local artifacts. CI now runs verification and browser tests, but no hosted CI result is claimed.
+
+### Review, limitations and gate
+
+- Independent review corrections verified: decimal price handling, city-consistent discovery, narrow-header login access, control-border contrast, review address, seven-day calendar, touch targets and Greek small-screen tab caption. Earlier export hydration and button-background regressions were fixed and covered by final browser checks. Landing design lint passed; restrained static imagery and ivory palette are documented design choices.
+- Skills applied where relevant: Expo Router and Native UI, design-taste-frontend, focused test/review/verification workflows; no unrelated skill reload on resume.
+- Dependency audit: **22 moderate, zero high/critical** findings; audit is not represented as passing. Remaining upstream development/build chains and ESLint 9 deprecation require a compatible future upgrade rather than forced SDK downgrade/major overrides. Optional watcher install-script warning did not prevent verification or exports.
+- Physical Android/iPhone, OS custom-scheme launch, native screen-reader and signed distribution checks were unavailable and are **not claimed**. This stage's local GUI gate uses actual native component/Router rendering plus browser direct-route/back/accessibility and responsive checks. These do not replace later physical-device, hosted CI or distribution gates.
+- All data and appointments are synthetic; favorites/preferences are session-only. No real authentication, bookings, AI API calls, database changes, deployment, application publication or remote resource creation.
+- Gate: **Stage 0.1 COMPLETE**, required local GUI acceptance verified; Stage 0.0 checks preserved. ROADMAP synchronized to **2/21**. Next eligible: **0.2, NOT_STARTED, not authorized**. Stop here.
 
 ## Stage 0.0 evidence — 2026-11-30
 

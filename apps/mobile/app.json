@@ -1,11 +1,13 @@
 {
   "expo": {
-    "name": "Appointo Foundation",
-    "slug": "appointo-foundation",
+    "name": "Rantelio",
+    "slug": "rantelio",
     "version": "0.0.0",
-    "scheme": "appointo-dev",
+    "scheme": "rantelio-dev",
     "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
     "plugins": ["expo-router"],
-    "web": { "bundler": "metro", "output": "static" }
+    "web": { "bundler": "metro", "output": "static", "favicon": "./assets/icon.png" }
   }
 }

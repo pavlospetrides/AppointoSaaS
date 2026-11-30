@@ -11,6 +11,9 @@ coverage/
 .tools/
 .artifacts/
 .superpowers/
+.taste-skill/
+test-results/
+playwright-report/
 .DS_Store
 Thumbs.db
 *.log

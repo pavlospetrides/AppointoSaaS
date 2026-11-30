@@ -4,12 +4,12 @@
 
 ## Implementation checklist
 
-**Progress: 1/21 completed.** Next incomplete stage: 0.1 (requires explicit founder authorization).
+**Progress: 2/21 completed.** Next incomplete stage: 0.2 (NOT_STARTED; explicit founder authorization required).
 
 This checklist must match docs/STATUS.md, the evidence ledger. Check a box only when the stage is COMPLETE and its required acceptance tests have passed. IN_PROGRESS or BLOCKED remains unchecked. Update the count and next stage in the same change; never advance past a blocked prerequisite. Commit these documentation updates together with the verified implementation, then push after founder authorization so GitHub displays the current progress.
 
 - [x] **0.0 — Foundation & tooling** — verified local acceptance; see docs/STATUS.md for evidence and device/CI limitations.
-- [ ] **0.1 — Design system & navigable GUI**
+- [x] **0.1 — Design system & navigable GUI**
 - [ ] **0.2 — Local database & schema baseline**
 - [ ] **0.3 — Auth, sessions & tenant roles**
 - [ ] **0.4 — Business onboarding & public profile**

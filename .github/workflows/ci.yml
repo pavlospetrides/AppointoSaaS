@@ -1,4 +1,4 @@
-name: Foundation checks
+name: Rantelio checks
 
 on:
   push:
@@ -23,19 +23,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify
-      - name: Smoke Next.js and Expo web
-        shell: bash
-        run: |
-          npm run start:web > "$RUNNER_TEMP/next.log" 2>&1 &
-          next_pid=$!
-          npm run dev:mobile:web > "$RUNNER_TEMP/expo.log" 2>&1 &
-          expo_pid=$!
-          trap 'kill "$next_pid" "$expo_pid" 2>/dev/null || true' EXIT
-          curl --retry 30 --retry-delay 2 --retry-connrefused --fail http://localhost:3000/ > "$RUNNER_TEMP/next.html"
-          grep -q 'Appointo foundation' "$RUNNER_TEMP/next.html"
-          curl --retry 30 --retry-delay 2 --retry-connrefused --fail http://localhost:8081/ > "$RUNNER_TEMP/expo.html"
-          grep -q 'Appointo foundation' "$RUNNER_TEMP/expo.html"
-      - name: Show server logs on failure
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7.0.2
         if: failure()
-        shell: bash
-        run: tail -n 80 "$RUNNER_TEMP/next.log" "$RUNNER_TEMP/expo.log" 2>/dev/null || true
+        with:
+          name: browser-failure-evidence
+          path: |
+            test-results/
+            playwright-report/
