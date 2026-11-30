@@ -2,6 +2,23 @@ import { expect,test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdir } from 'node:fs/promises';
 
+test('search cards display and sort matching prices, then restore provider starting prices',async ({ page }) => {
+  await page.goto('/explore');
+  const cards = page.locator('.provider-card');
+  const forma = cards.filter({ has:page.getByRole('heading',{ name:'Forma Studio' }) });
+  await expect(forma.locator('strong')).toHaveText('€15');
+  await page.getByRole('searchbox').fill('colour');
+  await expect(cards).toHaveCount(1);
+  await expect(forma.locator('strong')).toHaveText('€65');
+  await page.getByRole('searchbox').fill('co');
+  await page.getByLabel('Sort by').selectOption('price');
+  await expect(cards.locator('h3')).toHaveText(['Paws & Company','Luma Learning','Forma Studio']);
+  await expect(cards.locator('strong')).toHaveText(['€12','€25','€65']);
+  await page.getByRole('searchbox').fill('');
+  await expect(cards.locator('h3')).toHaveText(['Paws & Company','Forma Studio','Motion House','Luma Learning']);
+  await expect(forma.locator('strong')).toHaveText('€15');
+});
+
 test('discovery respects Greek search, price, category and explicit widening',async ({ page }) => {
   await page.goto('/explore');
   await page.getByRole('searchbox').fill('κουρεμα');

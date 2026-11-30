@@ -12,17 +12,20 @@ export const parseEuroCents = (value:string):number | null => {
   return Number.isSafeInteger(cents) ? cents : null;
 };
 const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('el').trim();
-export const findProviders = (filters: Filters = {}): Provider[] => {
+export type ProviderResult = { provider: Provider; startingPriceCents: number };
+export const findProviderResults = (filters: Filters = {}): ProviderResult[] => {
   const query = normalize(filters.query ?? '');
-  return providers.filter(provider => {
-    if (filters.city && filters.city !== provider.city) return false;
-    if (filters.category && filters.category !== 'all' && provider.category !== filters.category) return false;
-    return provider.services.some(service => {
+  return providers.flatMap(provider => {
+    if (filters.city && filters.city !== provider.city) return [];
+    if (filters.category && filters.category !== 'all' && provider.category !== filters.category) return [];
+    const matchingServices = provider.services.filter(service => {
       const matches = normalize(`${provider.name} ${service.name.en} ${service.name.el}`).includes(query);
       return matches && (filters.maxPriceCents === undefined || (Number.isSafeInteger(filters.maxPriceCents) && filters.maxPriceCents >= 0 && service.priceCents <= filters.maxPriceCents));
     });
+    return matchingServices.length ? [{ provider, startingPriceCents: Math.min(...matchingServices.map(service => service.priceCents)) }] : [];
   });
 };
+export const findProviders = (filters: Filters = {}): Provider[] => findProviderResults(filters).map(result => result.provider);
 export const setService = (draft: Draft, serviceId: string): Draft => ({ ...draft, serviceId, staffId: '', time: '' });
 export const setStaff = (draft: Draft, staffId: string): Draft => ({ ...draft, staffId, time: '' });
 export const canReview = (draft: Draft): boolean => {

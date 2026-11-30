@@ -2,6 +2,24 @@ import { expect,test } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 
+test('mobile search cards display and sort matching prices, then restore provider starting prices',async ({ page }) => {
+  await page.goto('/explore');
+  const businessLinks = page.getByRole('link',{ name:/^View business:/ });
+  const forma = page.getByRole('link',{ name:'View business: Forma Studio',exact:true });
+  await expect(forma).toContainText('€15');
+  await page.getByRole('textbox',{ name:'Search',exact:true }).fill('colour');
+  await expect(businessLinks).toHaveCount(1);
+  await expect(forma).toContainText('€65');
+  await expect(forma).not.toContainText('€15');
+  await page.getByRole('textbox',{ name:'Search',exact:true }).fill('co');
+  await page.getByRole('button',{ name:'Recommended',exact:true }).click();
+  await expect(businessLinks).toHaveText([/Paws & Company/, /Luma Learning/, /Forma Studio/]);
+  await expect(forma).toContainText('€65');
+  await page.getByRole('textbox',{ name:'Search',exact:true }).fill('');
+  await expect(businessLinks).toHaveText([/Paws & Company/, /Forma Studio/, /Motion House/, /Luma Learning/]);
+  await expect(forma).toContainText('€15');
+});
+
 test('mobile routes connect discovery to an uncommitted review and back',async ({ page }) => {
   await page.goto('/business/forma');
   await page.getByRole('link',{ name:'Choose a service',exact:true }).click();

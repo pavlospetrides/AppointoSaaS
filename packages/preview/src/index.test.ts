@@ -1,7 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { findProviders, providers, setService, setStaff, canReview, createDraft, toReview, parseEuroCents } from './index';
+import { findProviders, findProviderResults, providers, setService, setStaff, canReview, createDraft, toReview, parseEuroCents } from './index';
 
 describe('isolated synthetic discovery', () => {
+  it('quotes the cheapest matching service and excludes unrelated cheaper services', () => {
+    expect(findProviderResults({ query: 'colour' }).map(r => [r.provider.id, r.startingPriceCents])).toEqual([['forma', 6500]]);
+    expect(findProviderResults({ query: 'colour', maxPriceCents: 6400 })).toEqual([]);
+    expect(findProviderResults({ query: 'colour', maxPriceCents: 6500 })[0]?.startingPriceCents).toBe(6500);
+    expect(findProviderResults({ query: 'βαφη' })[0]?.startingPriceCents).toBe(6500);
+  });
+  it('preserves provider-level starting prices without a service query', () => {
+    for (const filters of [{}, { query: '   ' }, { category: 'hair' as const }, { city: 'limassol' }, { query: 'Forma Studio' }, { maxPriceCents: 1500 }]) {
+      for (const result of findProviderResults(filters)) {
+        expect(result.startingPriceCents).toBe(Math.min(...result.provider.services.map(s => s.priceCents)));
+      }
+    }
+  });
+  it('sorts matching prices differently from unrelated provider minimums without mutating inventory', () => {
+    const results = findProviderResults({ query: 'co' });
+    expect(results.sort((a,b) => a.startingPriceCents - b.startingPriceCents).map(r => [r.provider.id, r.startingPriceCents])).toEqual([['paws', 1200], ['luma', 2500], ['forma', 6500]]);
+    expect(providers[0]?.services).toHaveLength(2);
+    expect(findProviders()[0]).toBe(providers[0]);
+  });
   it('parses exact decimal budgets including Greek comma notation', () => {
     expect(parseEuroCents('18.90')).toBe(1890);
     expect(parseEuroCents('18,9')).toBe(1890);
