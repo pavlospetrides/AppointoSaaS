@@ -4,7 +4,7 @@ Send the reusable command below with the selected stage ID. Every stage includes
 
 ## Reusable command
 ```
-Read AGENTS.md, README.md, docs/STATUS.md, docs/PRODUCT.md, docs/ARCHITECTURE.md, docs/DATABASE.md, docs/AI.md, docs/SECURITY.md, docs/RESEARCH.md and docs/ROADMAP.md. Execute stage <ID> from prompts/PROMPTS.md only. Check prerequisites, inspect current code/git state, plan briefly, implement, run the acceptance checks, fix failures, update docs/STATUS.md with evidence and report changes and blockers. Stop; do not start the next stage or deploy/publish.
+Read AGENTS.md, README.md, docs/STATUS.md, docs/PRODUCT.md, docs/ARCHITECTURE.md, docs/DATABASE.md, docs/AI.md, docs/SECURITY.md, docs/RESEARCH.md and docs/ROADMAP.md. Execute stage <ID> from prompts/PROMPTS.md only. Check prerequisites, inspect current code/git state, plan briefly, implement, run the acceptance checks, fix failures, update docs/STATUS.md with evidence, synchronize the completion checklist and count in docs/ROADMAP.md and report changes and blockers. Stop; do not start the next stage or deploy/publish.
 ```
 
 ## Shared execution rules (apply to every prompt)
@@ -12,7 +12,7 @@ Read AGENTS.md, README.md, docs/STATUS.md, docs/PRODUCT.md, docs/ARCHITECTURE.md
 - Keep changes scoped, preserve existing work, use established stack and naming. Verify current official docs for dependencies/APIs; update design decisions with rationale if needed. No silent scope changes.
 - Test security, authorization and edge cases for changed behavior. Run relevant lint/typecheck/tests/build, record exact commands/results and skipped checks. Fix regressions or mark blocked. Use synthetic data only in local/test unless authorized.
 - No secrets committed, no remote DB mutation, paid services, release, or destructive operation without explicit founder authorization. Do not auto-push; founder reviews and commits/pushes (or explicitly authorizes Codex).
-- Update STATUS entry and evidence, list changed files, migration/config implications, exact run commands, known issues and next eligible ID. Stop after report.
+- Update STATUS entry and evidence, and synchronize ROADMAP checklist, completed count and next incomplete stage. Tick [x] only when verified COMPLETE; leave blocked/in-progress unchecked. Include both docs in the implementation commit and push with founder authorization. List changed files, migration/config implications, exact run commands, known issues and next eligible ID. Stop after report.
 
 ## Stage 0.0 — Foundation & tooling
 
