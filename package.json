@@ -1,42 +1,58 @@
 {
-    "name":  "rantelio",
-    "version":  "0.0.0",
-    "private":  true,
-    "type":  "module",
-    "packageManager":  "npm@11.19.1",
-    "engines":  {
-                    "node":  "24.22.3",
-                    "npm":  "11.19.1"
-                },
-    "workspaces":  [
-                       "apps/*",
-                       "packages/*"
-                   ],
-    "scripts":  {
-                    "dev:web":  "npm run dev --workspace=@rantelio/web",
-                    "dev:mobile":  "npm run dev --workspace=@rantelio/mobile",
-                    "dev:mobile:web":  "npm run dev:web --workspace=@rantelio/mobile",
-                    "start:web":  "npm run start --workspace=@rantelio/web",
-                    "lint":  "eslint eslint.config.mjs vitest.config.ts playwright.config.ts tests --max-warnings=0 \u0026\u0026 npm run lint --workspaces --if-present",
-                    "typecheck":  "tsc -p tsconfig.tools.json && npm run typecheck --workspaces --if-present",
-                    "test":  "vitest run",
-                    "build:web":  "npm run build --workspace=@rantelio/web",
-                    "build:mobile":  "npm run export --workspace=@rantelio/mobile",
-                    "build":  "npm run build:web \u0026\u0026 npm run build:mobile",
-                    "doctor:mobile":  "npm run doctor --workspace=@rantelio/mobile",
-                    "check:mobile":  "npm run check --workspace=@rantelio/mobile",
-                    "verify":  "npm run lint \u0026\u0026 npm run typecheck \u0026\u0026 npm test \u0026\u0026 npm run test:mobile \u0026\u0026 npm run build \u0026\u0026 npm run check:mobile \u0026\u0026 npm run doctor:mobile",
-                    "test:mobile":  "npm test --workspace=@rantelio/mobile",
-                    "test:e2e":  "playwright test"
-                },
-    "devDependencies":  {
-                            "@eslint/js":  "9.39.5",
-                            "@types/node":  "24.19.4",
-                            "eslint":  "9.39.5",
-                            "typescript":  "6.0.3",
-                            "typescript-eslint":  "8.74.0",
-                            "vitest":  "5.1.2",
-                            "@playwright/test":  "1.65.1",
-                            "@axe-core/playwright":  "4.14.1"
-                        }
+  "name": "rantelio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.19.1",
+  "engines": {
+    "node": "24.22.3",
+    "npm": "11.19.1"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@rantelio/web",
+    "dev:mobile": "npm run dev --workspace=@rantelio/mobile",
+    "dev:mobile:web": "npm run dev:web --workspace=@rantelio/mobile",
+    "start:web": "npm run start --workspace=@rantelio/web",
+    "lint": "eslint eslint.config.mjs vitest.config.ts playwright.config.ts tests scripts --max-warnings=0 && npm run lint --workspaces --if-present",
+    "typecheck": "tsc -p tsconfig.tools.json && npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "build:web": "npm run build --workspace=@rantelio/web",
+    "build:mobile": "npm run export --workspace=@rantelio/mobile",
+    "build": "npm run build:web && npm run build:mobile",
+    "doctor:mobile": "npm run doctor --workspace=@rantelio/mobile",
+    "check:mobile": "npm run check --workspace=@rantelio/mobile",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run test:mobile && npm run build && npm run check:mobile && npm run doctor:mobile",
+    "test:mobile": "npm test --workspace=@rantelio/mobile",
+    "test:e2e": "playwright test",
+    "db:migration:new": "node scripts/db-cloud.ts new",
+    "db:inspect": "node scripts/db-cloud.ts inspect",
+    "db:history": "node scripts/db-cloud.ts history",
+    "db:preview": "node scripts/db-cloud.ts preview",
+    "db:replay": "node scripts/db-cloud.ts replay",
+    "db:apply": "node scripts/db-cloud.ts apply",
+    "db:seed": "node scripts/db-cloud.ts seed",
+    "db:types": "node scripts/db-cloud.ts types",
+    "db:types:check": "node scripts/db-cloud.ts types-check",
+    "test:db": "node scripts/db-cloud.ts test",
+    "db:advisors": "node scripts/db-cloud.ts advisors",
+    "db:verify": "node scripts/db-cloud.ts verify"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.65.1",
+    "@supabase/supabase-js": "2.120.0",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "eslint": "9.39.5",
+    "pg": "8.23.1",
+    "supabase": "3.4.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
 }

@@ -2,6 +2,10 @@
 
 Rantelio is the founder-selected product name. Use Rantelio and `@rantelio/*` in active branding and code. Preserve historical records and the existing repository identity unless the founder separately authorizes a repository rename.
 
+## Founder database architecture decision (Stage 0.2)
+
+Development uses Supabase Cloud only: the founder-designated **CPU Clinic / rantelio** project, ref `pdraombytacqqseueuvf` (logical purpose: Rantelio development). This supersedes former local database/Docker requirements. No Docker, WSL, local Postgres, self-hosted Supabase, `supabase start` or separate backend server. Pin and validate the explicit development endpoint before any query/mutation; inspect existing state and never reset a hosted database. Never select another project automatically. Production infrastructure, paid resources and application deployment remain separately gated. Stage 0.2 authorizes reviewed migrations, supported Auth synthetic seeding, tests and advisors on this development project only. Credentials remain ignored and server-only. Preserve historical evidence; current setup is in docs/CLOUD_DATABASE.md. The intermittent Stage 0.1 CI issue is founder-deferred; retain tests and avoid unrelated GUI changes.
+
 ## Source of truth
 Read docs/STATUS.md, the authorized stage in prompts/PROMPTS.md, and docs/SKILLS.md routing first. In a fresh session establish the README and architecture baseline; consult the relevant product, database, AI, security and research sections needed for the stage. Do not repeatedly load unchanged full files. The product specification defines the intended user experience, roles, constraints, MVP and deferred enhancements. Treat it as a proposed founder baseline. Do not silently change product scope, stack or business model; record significant proposals and obtain founder approval for scope changes.
 
