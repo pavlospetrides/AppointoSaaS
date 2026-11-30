@@ -1,0 +1,37 @@
+# Roadmap — 0.0 to 2.0
+
+21 ordered stages; numbers are identifiers, not dates or semantic versions. Each depends on its predecessor being complete. 0.0–0.9 core product, 1.0–1.5 marketplace/AI/operations, 1.6–2.0 hardening and launch gate. Do not skip a failed gate. No production authorization implicit. See prompts/PROMPTS.md for full instructions.
+
+| Stage | Title | Prerequisite | Exit gate |
+|---|---|---|---|
+| 0.0 | Foundation & tooling | None | Clean npm ci; lint/typecheck/unit; Next build; Expo doctor and export/smoke; record versions and actual commands; root instructions reproduce both apps. |
+| 0.1 | Design system & navigable GUI | 0.0 | Route navigation and back/deep-link smoke, small/large phone & desktop, both locales, accessibility/touch targets, mock component tests; disabled or clearly demo-only actions. |
+| 0.2 | Local database & schema baseline | 0.1 | Fresh local reset/replay, seed integrity, generated types, constraint tests, anon cannot read private rows or mutate; report if Docker unavailable as blocked. |
+| 0.3 | Auth, sessions & tenant roles | 0.2 | End-to-end signup/login/logout/recovery, refresh/expired session, invite single-use and wrong recipient, forged role and two-tenant RLS/route tests. No secret in bundles. |
+| 0.4 | Business onboarding & public profile | 0.3 | Owner creates draft, upload checks, other tenant denied, anon draft hidden, published projection exposes safe fields only, inactive provider excluded; mobile and web read actual data. |
+| 0.5 | Services, staff & schedule management | 0.4 | Owner configures service and schedule; invalid ranges/foreign tenant links denied; manager/staff permission tests; edits atomic, local date conversion tests; no direct unsafe writes. |
+| 0.6 | Authoritative availability engine | 0.5 | Fixture tests for open/closed, breaks, buffer boundaries, DST gap/fold, max EUR 15, any staff, inactive listings, pagination, invalid filters and tenant/privacy; query plan measured on synthetic data. |
+| 0.7 | Atomic booking engine | 0.6 | Real concurrent connections same-slot race/overlapping buffer/any staff/idempotency and schedule edit race; adjacent slots pass; unauthorized access denied; cancellation/reschedule failure preserves original; snapshot/outbox atomicity; test migration replay. |
+| 0.8 | Customer booking vertical slice | 0.7 | Customer books on mobile and public web; same committed records; second user loses overlap; retry idempotency; price-change reconfirm; cancellation/reschedule, network failures and expired auth; integration and mobile/web smoke. |
+| 0.9 | Business calendar & operational MVP | 0.8 | Customer books -> owner sees/manages -> customer sees accurate state; phone booking blocks app availability; staff own scope; calendar conflict and offline error; two-tenant E2E; milestone core booking demo. |
+| 1.0 | Marketplace discovery & profile polish | 0.9 | Search results match selected service price and real slots; bilingual aliases, permission-denied/manual location, filters and pagination, empty/error, direct booking from result; unpublished profiles hidden. |
+| 1.1 | Favorites, reviews & customer settings | 1.0 | Customer-only access, duplicate/ineligible review denied, moderation hides content and updates aggregates, owner cannot edit customer review, favorites persistence and preference localization. |
+| 1.2 | AI search backend | 1.1 | Mock-model deterministic contract tests: Greek/Greeklish/English, date ambiguity, price, follow-up filters, malicious content, timeout/rate limit, no results and exact result fidelity; assert no mutation tool; optional real API test only with approved key/budget. |
+| 1.3 | AI assistant mobile experience | 1.2 | End-to-end AI request -> matching cards -> explicit confirm, stale result conflict; multi-turn, Greeklish, no results, denied/missing key/rate limit, no fabricated cards; no secret in bundle. |
+| 1.4 | Notifications & reliable delivery | 1.3 | Booking event creates one logical notification, retry safe, cancel/reschedule suppress stale reminder, no other user's inbox/tokens, permission denied graceful, failure not rollback booking; live-device/provider tests recorded separately. |
+| 1.5 | Platform administration & business insights | 1.4 | Admin actions audit and permissions, unpublished no new bookings but existing visible to parties, tenant analytics correct on seed, unauthorized access denied, private data excluded; test actual admin MFA before pilot. |
+| 1.6 | Privacy, security & abuse hardening | 1.5 | Two-tenant negative suite incl direct API/SQL functions, upload spoofing, privilege downgrade, XSS/redirect and session expiry, privacy export/deletion synthetic test, dependency/secret scan; document any residual risk and block pilot on critical issues. |
+| 1.7 | Full system QA & performance | 1.6 | Clean install/reset/build, automated CI all required green, concurrency evidence, no critical defects, report actual mobile platform checks and skipped gates; define baseline and measured p95; unresolved device gate blocks production. |
+| 1.8 | Staging & distribution setup | 1.7 | Staging smoke with synthetic users (if authorized), environment separation, web preview and signed native preview build/test, migration/restore rehearsal, logs redacted; any missing accounts/credentials marked blocked. |
+| 1.9 | Controlled business pilot | 1.8 | Verified pilot outcomes and critical defects resolved; actual device tests, privacy/legal review and support/rollback ready; explicitly list unmet pilot requirements; do not publish. |
+| 2.0 | Release readiness & handoff | 1.9 | All required gates evidenced; no critical/high unresolved security or booking defects; actual Android/iOS device checks; founder legal/brand/pilot approvals; production backup and rollback plan; clear go/no-go with blockers. Stop before publishing. |
+
+## Milestones
+- 0.1: navigable bilingual GUI, demo only.
+- 0.7: safe transactional backend.
+- 0.9: working customer-to-business booking lifecycle.
+- 1.3: AI real-slot discovery.
+- 1.5: complete target product surface.
+- 1.7: verified local release candidate.
+- 1.9: controlled pilot, if authorized.
+- 2.0: launch readiness decision, not automatic publication.
