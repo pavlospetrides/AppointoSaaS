@@ -4,10 +4,11 @@ Send the reusable command below with the selected stage ID. Every stage includes
 
 ## Reusable command
 ```
-Read AGENTS.md, README.md, docs/STATUS.md, docs/PRODUCT.md, docs/ARCHITECTURE.md, docs/DATABASE.md, docs/AI.md, docs/SECURITY.md, docs/RESEARCH.md and docs/ROADMAP.md. Execute stage <ID> from prompts/PROMPTS.md only. Check prerequisites, inspect current code/git state, plan briefly, implement, run the acceptance checks, fix failures, update docs/STATUS.md with evidence, synchronize the completion checklist and count in docs/ROADMAP.md and report changes and blockers. Stop; do not start the next stage or deploy/publish.
+Read AGENTS.md, docs/STATUS.md and docs/SKILLS.md. Consult the current stage and relevant sections of linked technical specifications; establish architecture baseline once per fresh session. Execute stage <ID> from prompts/PROMPTS.md only. Check prerequisites, inspect current code/git state, plan briefly, implement, run the acceptance checks, fix failures, update docs/STATUS.md with evidence, synchronize the completion checklist and count in docs/ROADMAP.md and report changes and blockers. Stop; do not start the next stage or deploy/publish.
 ```
 
 ## Shared execution rules (apply to every prompt)
+- Follow docs/SKILLS.md: select only skills necessary for the focused subtask; use zero for routine changes, normally one, and justify additional skills. Load only relevant references. Report skills actually used, or None. Do not bulk-install or load catalogs.
 - No implementation before explicit stage authorization; if predecessor not complete, report blocker and stop. Do not mark COMPLETE without actual evidence. Never fabricate data or success states.
 - Keep changes scoped, preserve existing work, use established stack and naming. Verify current official docs for dependencies/APIs; update design decisions with rationale if needed. No silent scope changes.
 - Test security, authorization and edge cases for changed behavior. Run relevant lint/typecheck/tests/build, record exact commands/results and skipped checks. Fix regressions or mark blocked. Use synthetic data only in local/test unless authorized.
