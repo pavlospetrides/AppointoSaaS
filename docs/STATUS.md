@@ -1,6 +1,6 @@
 # Development status
 
-Stage 0.1 COMPLETE: Rantelio rebrand and navigable bilingual, themed GUI verified locally. No operational booking/authentication, database or deployment. Next eligible stage: 0.2, NOT_STARTED and awaiting explicit founder authorization.
+Stage 0.2 COMPLETE on the founder-pinned CPU Clinic / rantelio Cloud development project (pdraombytacqqseueuvf). Cloud architecture supersedes local/Docker preparation. Migration/history, idempotent supported seed, 125 SQL assertions, actual generated types, database advisors and full application/browser verification passed. Next incomplete stage: 0.3, NOT_STARTED and not authorized. Prepare/review the dedicated Stage 0.2 PR; no automatic merge.
 
 Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after required checks pass; if a live/device gate is unavailable, mark blocked rather than claiming success. Never skip prerequisites. Record current branch/commit and actual evidence. Do not change next eligible stage until preceding gate is satisfied. On every status change, synchronize the checklist, completion count and next incomplete stage in docs/ROADMAP.md. Only COMPLETE with verified acceptance evidence earns a checked box; keep blocked/in-progress tasks unchecked. Include both files in the implementation commit and push only with founder authorization.
 
@@ -8,7 +8,7 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after requi
 |---|---|---|
 | 0.0 | COMPLETE | Clean npm ci; full root verify exit 0 (lint, six-workspace typecheck, 10 unit tests, Next build, Android/iOS/web export, Expo compatibility and doctor 20/20); browser/HTTP startup smoke passed. See evidence below for limitations. |
 | 0.1 | COMPLETE | Clean npm ci; full verify exit 0; latest pre-merge: 27 shared unit + 6 native component/router + 22 production-web/mobile-preview browser tests passed; Next production build, Android/iOS/web exports and Expo doctor 20/20. Detailed evidence and device limits below. |
-| 0.2 | NOT_STARTED | — |
+| 0.2 | COMPLETE | Hosted migration 20261130193509/history matched; empty-baseline rollback replay; idempotent seed; 125 SQL assertions; actual generated types/drift; database advisors; 33 unit + 6 native + 22 browser checks and production builds passed. No Docker/reset criterion. |
 | 0.3 | NOT_STARTED | — |
 | 0.4 | NOT_STARTED | — |
 | 0.5 | NOT_STARTED | — |
@@ -41,9 +41,84 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after requi
 ## Open founder decisions
 Domain, pilot consent and business participants, exact provider plans, pricing, privacy/legal review, app store accounts/IDs. Product name Rantelio is officially selected (RESEARCH D15). Do not block local foundation for unrelated later decisions.
 
+## Stage 0.2 Cloud development evidence — 2026-11-30
+
+- Founder architecture decision supersedes all former local/Docker requirements. Latest target clarification is **CPU Clinic / rantelio**, ref **pdraombytacqqseueuvf**, logical development purpose. No project rename/creation. Stage 0.1 prerequisite verified merged in main at `3d0d0e2e101cf147997e4ae9c41f6d8dbc82ae7f`. Work is on dedicated `feat/stage-0.2-cloud-database`, based on that merge. This evidence accompanies the Stage 0.2 implementation commit/PR for founder review; no automatic merge or Stage 0.3.
+- Initial MCP discovery exposed unrelated TrustPay projects; none was selected for schema access or mutation. MCP tools subsequently returned **Unknown tool**; CLI account discovery lacked management login. The founder corrected the ignored environment to the designated endpoint. API hostname and session-pooler username matched the exact reference; organization/name binding is founder-confirmed, not misrepresented as independently retrieved API metadata. Official CLI hosted SQL commands and node-postgres were used instead. No TrustPay, production or unrelated schema/data was queried or changed.
+- TLS initially rejected the provider's self-signed CA chain. Downloaded the public Supabase root certificate over verified HTTPS, checked its CA identity/expiry and recorded SHA256 `700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7`. Versioned public trust material, kept full chain/hostname verification, and did not modify global trust or bypass TLS. No credentials were printed, committed, copied into frontend variables or passed as CLI password arguments.
+- Read-only baseline proof: Postgres **17.12**, no application tables/migration history, **0 Auth users, 0 Storage buckets, 0 objects**. Rollback-only replay created exactly **16** public tables and returned to **0** after rollback; repeated before actual apply. No destructive remote reset/drop or existing-data deletion occurred.
+
+### Applied schema, seed and security
+
+- Official CLI applied **20261130193509_foundation**. Hosted/local version and name match; `db:verify` explicitly asserts the full migration history, not just CLI success. The 16 tables cover profiles/categories/businesses/memberships, locations/services/staff, three tenant-safe assignment tables, location/staff hours, closures/time off, booking settings and business media. UUID PKs, composite tenant FKs, FK indexes, checks, timestamps, immutable tenant/identity triggers, interval exclusions and deferred active-owner integrity are in the applied SQL.
+- All application tables enable/force RLS and explicitly revoke client/service-role table grants. No permissive app policies; private helpers are invoker functions with empty search paths and no client execution. Public/private data and direct schedule mutations remain denied. Private `business-media` bucket has 5 MiB/JPEG/PNG/WebP foundations and restrictive client-deny object/bucket policies. No uploaded files. Membership/profile permissions, uploads, auth workflows, publication, availability and bookings remain later stages.
+- Supported **Auth Admin createUser** created six fixed-ID, marked fictional accounts with reserved `.invalid` emails and email identities. Auth service owns its internal hashes/timestamps; no shared fixture password was supplied or committed. No direct auth.users inserts. Application seed has fixed IDs/timestamps, two unrelated draft businesses/separate owners, two customers, four staff, four services, separate locations/assignments/schedules/settings and UTC exceptions. Seed run **twice** without duplicate records or overwrite. Existing GUI preview adapter is untouched.
+- Actual hosted public-schema types generated by the official CLI into `packages/contracts/src/database.types.ts`, re-exported as types. Repeated generation/drift check passes. No manually invented generated types or frontend database integration.
+
+### Actual commands / verification
+
+| Command/check | Result |
+|---|---|
+| Pinned dependencies | CLI **3.4.0**, pg / types **8.23.1**, Supabase JS **2.120.0**, Node **24.22.3**, npm **11.19.1**. Cloud tooling install exit 0; 28 packages added / 1,465 audited. Existing **22 moderate**, zero high/critical; no forced audit fixes. |
+| `db:inspect`, `db:history`, `db:preview`, initial rollback DDL replay, `db:apply` | Exit 0; explicit pinned target, empty baseline preserved by dry run/replay, then one reviewed migration applied with matching history. No Docker/local stack. |
+| `db:seed` twice | Exit 0; supported Auth and idempotent SQL fixture creation, exact expected counts retained. |
+| `test:db`, final `db:verify` | **125/125** actual pgTAP assertions passed using admin/anon/authenticated SQL roles, rollback-only grants/policies/fixtures. Covers seeds, tenant FKs, role forgery, unauthorized reads/writes, schedule/price/duration/owner constraints and Storage. |
+| Initial SQL test correction | First run: **123 passed / 2 failed**. Removed an invalid assumption about server-managed Auth password hashes and isolated the FK fixture from an earlier exclusion violation. Final suite passes; no schema constraints relaxed or migration rewritten after apply. |
+| `db:types`, `db:types:check` | Exit 0, actual hosted generation and consistency verified. |
+| `db:advisors` / final `db:verify` | Official CLI **SQL security/performance** advisors: **No issues found** at warning/error threshold, `--fail-on warn`. Management-level organization/Auth-settings advisories are not claimed with unavailable MCP/account access. |
+| `npm run verify` | Exit 0: ESLint, strict tooling/eight-workspace TypeScript, **33/33** unit/tooling tests, **6/6** native tests, production Next build (**24** routes), Android/iOS exports (~**2.7 MB** each), Expo web (**51** routes), SDK compatibility and doctor **20/20**. |
+| Final tooling/history/cache-guard checks | ESLint scripts, tooling TypeScript, **34/34** unit tests and final hosted db:verify pass. The added guard rejects stale cached migrations removed from the review tree. |
+| `npm run test:e2e` | Exit 0, **22/22** unchanged production-web/mobile-preview browser checks, 1.0 minute. Branding/navigation/translations/themes and tests preserved. |
+| Hosted PR CI on `52c7497` | [Run 46507160519](https://github.com/pavlospetrides/AppointoSaaS/actions/runs/46507160519): clean install and full `npm run verify` **passed**; browser suite **21 passed / 1 failed**. Existing mobile favorites test (`tests/e2e/mobile.spec.ts:47`) did not find `Your favourites start here` within 5 seconds after reload. [Failure artifacts](https://github.com/pavlospetrides/AppointoSaaS/actions/runs/46507160519/artifacts/15420673635) retained. This is recorded within the founder-deferred Stage 0.1 GUI/CI scope, without claiming a root cause or green CI; no GUI/test/workflow change or manual rerun. |
+| Scope/credential/whitespace checks | No application GUI/design-token/i18n/preview changes, ignored secret files retained, no privileged credentials in source; `git diff --check` passes. |
+
+### Files, risks and gate
+
+- Canonical AGENTS/README/ARCHITECTURE/DATABASE/SECURITY/RESEARCH/ROADMAP/STATUS/prompts reflect the Cloud decision. [CLOUD_DATABASE.md](CLOUD_DATABASE.md) documents exact schema/permissions, Windows/secure setup and root management commands. `scripts/db-cloud.ts` / tests replace local/reset tooling; `supabase/development.json` pins the founder-confirmed reference; CLI config contains migration settings only. Public CA and provenance are under `supabase/certs`. Previous local preparation remains in this historical ledger and `docs/history/2026-11-30-local-database-draft.md`.
+- The known intermittent Stage 0.1 CI/browser issue is **founder-deferred**, with no root cause invented and no test disabled/retried/masked or unrelated GUI repair. The passing current browser run does not claim that intermittent issue fixed. Existing 22 moderate dependency findings, future auth/tenant-access integration, full management-level security settings, device/distribution and production gates remain explicit limitations.
+- Hosted browser failure above is unresolved/deferred; Stage 0.2 completion is based on verified Cloud/database acceptance and application checks under the founder's explicit GUI-issue deferral. It is not a claim that all GitHub checks are green. Any subsequent documentation push starts normal CI automatically; its result must not be inferred or used to erase this failure record.
+- No destructive hosted reset, Docker, WSL, local Postgres/server, paid resource creation, production infrastructure, application deployment or Stage 0.3 implementation. Only the authorized development project's migration/synthetic seed/test operations were applied.
+- Skills: Supabase for hosted CLI/Auth/Storage/security and Supabase Postgres Best Practices for relational constraints/FK indexes/RLS. Reused the focused references; no frontend/design/unrelated skill loaded.
+- Logs: ignored `.tools/stage-0.2-cloud-{preflight.json,apply.log,seed.log,test.log,types.log,verify.log,advisors.log,app-verify.log,e2e.log}`. Hosted SQL checks were performed from this session; public application CI contains no hosted credentials or implicit DB mutation. PR/check results are visible on the dedicated review PR after push, not inferred from local results.
+- Gate: **Stage 0.2 COMPLETE** under the founder-authorized Cloud specification. ROADMAP synchronized to **3/21**. Next incomplete: **0.3 NOT_STARTED, not authorized**. Stop after the Stage 0.2 PR/report; do not merge.
+
+## Historical Stage 0.2 local preparation — superseded by Cloud decision
+
+- Authorization: founder requested Stage 0.2 only and later explicitly instructed **skip Docker**. PR #1 is merged (`merged: true`, merge `3d0d0e2e101cf147997e4ae9c41f6d8dbc82ae7f`); local `main` and `origin/main` matched at that commit before creating `feat/stage-0.2-local-database`. Current changes are uncommitted on that dedicated branch; no push, new PR, merge or remote database action performed.
+- Known intermittent Stage 0.1 CI/browser failure is **deferred by the founder**. No exact failure signature/run was supplied for this deferral. No GUI redesign, test suppression, retry masking or unrelated GUI repair was attempted. Existing Rantelio app/preview/design-token/localization files and browser/native tests are unchanged.
+- Local environment: Windows/PowerShell, pinned Node 24.22.3/npm 11.19.1. `docker` was not on PATH, the standard Docker Desktop executable was absent, and WSL listed no distribution. Docker installation/start and further Docker checks were skipped after founder steering. Official Supabase native-runtime requirements exclude Windows; no experimental runtime or alternative system dependency was installed. This is a real database-acceptance blocker, not a passing database test.
+- Skills used: Supabase for local CLI/configuration/security; Supabase Postgres Best Practices with focused RLS, foreign-key-index and constraint references. No frontend/design or unrelated skill loaded.
+- The supplied root `.env.local` contains a non-local database/API endpoint. Inspected variable names and local/non-local classification only; values were not printed. File remains ignored and untouched. Direct CLI initialization revealed automatic dotenv parsing; local commands now run in a separate temporary workspace with inherited credentials removed. No hosted account/project/schema was queried or changed.
+
+### Prepared scope / files
+
+- `package.json`/lockfile: exact dev-only Supabase CLI **3.4.0**, local start/stop/reset/new-migration/type-generation/type-check/SQL-test/full-database-verification/config-check commands. `scripts/db-local.ts` rejects forwarded remote flags, isolates configuration/SQL from credentials, refuses stale cached SQL, suppresses privileged connection dumps and preserves types on failed generation. Four new unit tests verify this boundary. Root Vitest/tooling TS/lint include these scripts.
+- `supabase/config.jsonc`: `rantelio-local`, Postgres 17 target, public API schema only, automatic object grants disabled, local ports, migrations/seed enabled, private Storage enabled, local email capture and disabled signup/providers. No remotes or secrets.
+- CLI-created draft `supabase/migrations/20261130193509_foundation.sql`: **16** foundational tables, UUID/FK/composite tenant relationships, FK indexes, immutable identities and timestamps, integer EUR cents/duration/buffer checks, recurring-hour exclusions, UTC exceptions, booking-setting bounds, deferred active-owner integrity, deny-by-default RLS/grants and private image bucket/policies. No appointments, availability/booking RPCs, auth/onboarding flows or later-stage tables.
+- `supabase/seed.sql`: fixed fictional UUIDs/timestamps; two unrelated draft businesses with separate owners, two customers, four staff, four services, separate assignments/schedules/settings and UTC exceptions. Six reserved-email Auth/profile records have no login password/identity. No GUI adapter integration or production fallback.
+- `supabase/tests/foundation.test.sql`: rollback-only pgTAP seed/schema, FK, tenant, price/duration/schedule/owner, privileges/RLS, forged-role and Storage-negative tests. **Authored but not run.** Deliberately widened test grants/policies are transaction-local and roll back.
+- `.env.example`, README and [historical local draft](history/2026-11-30-local-database-draft.md): Windows/runtime limitations, schema/security design, local commands and generation/replay gates. RESEARCH D20–D23 records CLI/config/security and founder runtime decisions. ROADMAP remains unchecked at **2/21** complete.
+
+### Actual verification
+
+| Check | Result |
+|---|---|
+| `npm install --save-dev --save-exact supabase@3.4.0 --no-fund` | Exit 0; 8 packages added / 1,437 audited. Existing **22 moderate**, zero high/critical; no forced audit changes. |
+| CLI `--version`, relevant `--help`, `npm run db:migration:new -- foundation` | CLI 3.4.0 confirmed; local reset/test/advisors/gen-type options discovered; timestamped draft migration created successfully without a database. |
+| `npm run db:config:check` | Exit 0, including final `api.auto_expose_new_tables: false`; no runtime or remote connection used. |
+| `npm run verify` | Exit 0: lint, tooling/eight-workspace TypeScript, **31/31** shared/tooling unit tests, **6/6** native tests, production Next build (**24** routes), Android/iOS exports (~**2.7 MB** each), Expo web export (**51** routes), dependency compatibility and doctor **20/20**. |
+| Final targeted tooling checks | ESLint scripts, tooling TypeScript and **31/31** unit tests pass after the local runner's advisor fail-on-warning change. |
+| `npm run test:e2e` | Exit 0; all **22/22** existing production-web/mobile-preview browser checks pass (1.2 minutes). No test changes or flaky-GUI fixes. This passing run does not resolve the founder-deferred intermittent CI issue. |
+| `git diff --check`; GUI scope/secret-file checks | Pass; no app/GUI/shared-preview/design-token/i18n changes; `.env.local` is ignored. Unrelated `.agents/**` and `skills-lock.json` preserved. |
+| Clean database start/reset/replay, seed integrity, actual constraints/RLS/grants/Storage tests, local advisors, generated TS types/drift | **NOT RUN / BLOCKED**: no available supported local runtime; Docker skipped as instructed. No generated database type file was fabricated. Application typechecking does not verify database types or SQL behavior. |
+
+Logs: ignored `.tools/stage-0.2-install.log`, `stage-0.2-verify.log`, `stage-0.2-e2e.log`. Draft PR description prepared in ignored `.tools/stage-0.2-pr.md`; implementation remains local for review. No new hosted CI run is claimed for these unpushed changes; existing workflow/tests are retained, and database CI is not represented as configured/green before local acceptance.
+
+Gate: **Stage 0.2 BLOCKED, not COMPLETE**. Supply an authorized supported local runtime, run clean replay/SQL tests/advisors, generate and check real database types, fix any discovered schema/security issues and record the results before completion. ROADMAP stays **2/21**; next incomplete stage **0.2**. Do not start Stage 0.3. No deployment, publication, production or hosted Supabase changes.
+
 ## Stage 0.1 evidence — 2026-11-30
 
-- Authorization: Stage 0.1 GUI plus official Rantelio rebranding, resumed from the existing implementation without regeneration. Implementation was committed as `c24b154b9bff63df9ba946b99d9bb63c34dc8253` on `feat/rantelio-stage-0.1`, based on `49991d41b5d14470bd947887b5d39dfbebb66578`, and pushed with founder authorization in [PR #1](https://github.com/pavlospetrides/AppointoSaaS/pull/1). Repository name and visibility unchanged; PR remains unmerged.
+- Authorization: Stage 0.1 GUI plus official Rantelio rebranding, resumed from the existing implementation without regeneration. Implementation was committed as `c24b154b9bff63df9ba946b99d9bb63c34dc8253` on `feat/rantelio-stage-0.1`, based on `49991d41b5d14470bd947887b5d39dfbebb66578`, and pushed with founder authorization in [PR #1](https://github.com/pavlospetrides/AppointoSaaS/pull/1). Repository name and visibility unchanged. PR #1 was subsequently merged into main as `3d0d0e2e101cf147997e4ae9c41f6d8dbc82ae7f` before Stage 0.2 began.
 - Environment: Windows/PowerShell, pinned Node **24.22.3** and npm **11.19.1**, portable Node prepended to PATH. Final browser run used installed Chrome (`PLAYWRIGHT_CHANNEL=chrome`) and `CI=1` to test the production Next server. Telemetry disabled.
 
 ### Scope and changed files

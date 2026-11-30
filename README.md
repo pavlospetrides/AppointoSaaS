@@ -105,6 +105,12 @@ The runner starts missing local servers and reuses existing ones outside CI. Aft
 
 GitHub Actions runs clean install, verification and browser tests against production Next and the Expo preview on Ubuntu. Windows local evidence and unrun device checks are recorded in [STATUS](docs/STATUS.md). CI execution is only confirmed when an actual Actions run is recorded; adding a workflow is not evidence it ran.
 
+## Supabase Cloud development (Stage 0.2)
+
+The founder rejected Docker/local Supabase hosting. Development uses only **CPU Clinic / rantelio**, ref `pdraombytacqqseueuvf` (logical development environment), with synthetic data. No Docker, WSL, local Postgres, `supabase start`, self-hosting or separate backend server is required. Production is a later stage. GUI previews remain unchanged and do not use live authentication or booking.
+
+See [CLOUD_DATABASE](docs/CLOUD_DATABASE.md) for schema/security, Windows setup, credential handling, migration history/preview/application, supported Auth seeding, generated types and rollback-only database tests. Root commands: `db:inspect`, `db:history`, `db:preview`, `db:replay` (empty baseline only), `db:apply`, `db:seed`, `db:types`, `db:types:check`, `test:db`, `db:advisors`, `db:verify`. No hosted reset command exists. Credentials remain in ignored configuration; privileged keys are never frontend variables. The intermittent Stage 0.1 CI issue is founder-deferred and all existing tests are retained.
+
 ## Start Codex
 Check [STATUS](docs/STATUS.md), open the repository root in VS Code and authorize exactly one eligible stage. The original foundation command is:
 > Read AGENTS.md, docs/STATUS.md, docs/SKILLS.md and the relevant specifications. Execute only stage 0.0 from prompts/PROMPTS.md. Verify prerequisites and acceptance checks, update STATUS with evidence, report and stop. Do not start another stage.

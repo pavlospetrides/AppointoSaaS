@@ -4,13 +4,13 @@
 
 ## Implementation checklist
 
-**Progress: 2/21 completed.** Next incomplete stage: 0.2 (NOT_STARTED; explicit founder authorization required).
+**Progress: 3/21 completed.** Next incomplete stage: 0.3 (NOT_STARTED; explicit founder authorization required).
 
 This checklist must match docs/STATUS.md, the evidence ledger. Check a box only when the stage is COMPLETE and its required acceptance tests have passed. IN_PROGRESS or BLOCKED remains unchecked. Update the count and next stage in the same change; never advance past a blocked prerequisite. Commit these documentation updates together with the verified implementation, then push after founder authorization so GitHub displays the current progress.
 
 - [x] **0.0 — Foundation & tooling** — verified local acceptance; see docs/STATUS.md for evidence and device/CI limitations.
 - [x] **0.1 — Design system & navigable GUI**
-- [ ] **0.2 — Local database & schema baseline**
+- [x] **0.2 — Cloud development & database schema baseline**
 - [ ] **0.3 — Auth, sessions & tenant roles**
 - [ ] **0.4 — Business onboarding & public profile**
 - [ ] **0.5 — Services, staff & schedule management**
@@ -36,7 +36,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 |---|---|---|---|
 | 0.0 | Foundation & tooling | None | Clean npm ci; lint/typecheck/unit; Next build; Expo doctor and export/smoke; record versions and actual commands; root instructions reproduce both apps. |
 | 0.1 | Design system & navigable GUI | 0.0 | Route navigation and back/deep-link smoke, small/large phone & desktop, both locales, accessibility/touch targets, mock component tests; disabled or clearly demo-only actions. |
-| 0.2 | Local database & schema baseline | 0.1 | Fresh local reset/replay, seed integrity, generated types, constraint tests, anon cannot read private rows or mutate; report if Docker unavailable as blocked. |
+| 0.2 | Local database & schema baseline | 0.1 | Verified dedicated Cloud development target, empty-baseline rollback replay, migration history, idempotent seed, real generated types, tenant/constraint/RLS/grant/Storage tests and available advisors; no Docker or hosted reset. |
 | 0.3 | Auth, sessions & tenant roles | 0.2 | End-to-end signup/login/logout/recovery, refresh/expired session, invite single-use and wrong recipient, forged role and two-tenant RLS/route tests. No secret in bundles. |
 | 0.4 | Business onboarding & public profile | 0.3 | Owner creates draft, upload checks, other tenant denied, anon draft hidden, published projection exposes safe fields only, inactive provider excluded; mobile and web read actual data. |
 | 0.5 | Services, staff & schedule management | 0.4 | Owner configures service and schedule; invalid ranges/foreign tenant links denied; manager/staff permission tests; edits atomic, local date conversion tests; no direct unsafe writes. |
@@ -51,7 +51,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 | 1.4 | Notifications & reliable delivery | 1.3 | Booking event creates one logical notification, retry safe, cancel/reschedule suppress stale reminder, no other user's inbox/tokens, permission denied graceful, failure not rollback booking; live-device/provider tests recorded separately. |
 | 1.5 | Platform administration & business insights | 1.4 | Admin actions audit and permissions, unpublished no new bookings but existing visible to parties, tenant analytics correct on seed, unauthorized access denied, private data excluded; test actual admin MFA before pilot. |
 | 1.6 | Privacy, security & abuse hardening | 1.5 | Two-tenant negative suite incl direct API/SQL functions, upload spoofing, privilege downgrade, XSS/redirect and session expiry, privacy export/deletion synthetic test, dependency/secret scan; document any residual risk and block pilot on critical issues. |
-| 1.7 | Full system QA & performance | 1.6 | Clean install/reset/build, automated CI all required green, concurrency evidence, no critical defects, report actual mobile platform checks and skipped gates; define baseline and measured p95; unresolved device gate blocks production. |
+| 1.7 | Full system QA & performance | 1.6 | Clean install/build and non-destructive development DB verification, automated CI all required green, concurrency evidence, no critical defects, report actual mobile platform checks and skipped gates; define baseline and measured p95; unresolved device gate blocks production. |
 | 1.8 | Staging & distribution setup | 1.7 | Staging smoke with synthetic users (if authorized), environment separation, web preview and signed native preview build/test, migration/restore rehearsal, logs redacted; any missing accounts/credentials marked blocked. |
 | 1.9 | Controlled business pilot | 1.8 | Verified pilot outcomes and critical defects resolved; actual device tests, privacy/legal review and support/rollback ready; explicitly list unmet pilot requirements; do not publish. |
 | 2.0 | Release readiness & handoff | 1.9 | All required gates evidenced; no critical/high unresolved security or booking defects; actual Android/iOS device checks; founder legal/brand/pilot approvals; production backup and rollback plan; clear go/no-go with blockers. Stop before publishing. |

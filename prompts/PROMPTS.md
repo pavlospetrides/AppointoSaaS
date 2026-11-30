@@ -45,17 +45,17 @@ Route navigation and back/deep-link smoke, small/large phone & desktop, both loc
 
 **Stop:** Apply shared execution rules. Update STATUS with concrete evidence; do not start another stage.
 
-## Stage 0.2 — Local database & schema baseline
+## Stage 0.2 — Supabase Cloud development & database schema baseline
 
 Prerequisite: 0.1.
 
 **Implementation prompt:**
 
-Set up local Supabase CLI/Docker, migration conventions and generated database TS types. Implement core entities, composite FKs, price/time checks, RLS/grants deny by default, safe seed (at least two distinct businesses, customers/staff), storage bucket design; implement no remote migrations. Document local reset and connection setup; schema from DATABASE.md, do not build future billing/health tables.
+Use only the founder-designated CPU Clinic / rantelio Supabase Cloud development project (`pdraombytacqqseueuvf`); this supersedes the former Docker/local-hosting baseline. No Docker, WSL, local Postgres, self-hosted Supabase, supabase start or separate backend. Verify Stage 0.1 is merged into main, exact target identity/reference and an empty/synthetic-only state before mutation. Prefer available Supabase MCP inspection/migrations/advisors; otherwise use current official CLI hosted flags and a Docker-free SQL client. Keep version-controlled migrations, idempotent synthetic seed, SQL tests and actual generated shared types. Implement only profiles, businesses, business_members, categories, locations, services, staff, staff_services, staff_locations, service_locations, location_hours, staff_hours, closures, staff_time_off, booking_settings and business_media, with UUIDs/composite tenant FKs/indexes/timestamps/status and integer EUR cents/time constraints. Enable RLS, explicit deny-by-default grants, no unsafe client schedule mutation, restricted invoker helpers and private Storage foundations. Create synthetic Auth users via supported Admin APIs, never direct Auth inserts. Root commands create/inspect/preview/apply migrations, generate/check types, seed and run actual database tests without Docker. Never reset/delete the hosted database or create paid/production resources; inspect non-empty state instead. Preserve GUI/preview adapter and tests; record the intermittent Stage 0.1 CI issue as founder-deferred. No appointment engine, auth workflows, notifications, payments, AI logic or frontend integration.
 
 **Acceptance gate:**
 
-Fresh local reset/replay, seed integrity, generated types, constraint tests, anon cannot read private rows or mutate; report if Docker unavailable as blocked.
+Confirmed empty development baseline and rollback-only migration replay; applied hosted migration/history match, idempotent seed integrity, real generated type consistency, FK/cross-tenant and price/duration/hour constraints, anonymous/authenticated permissions and forged-role/mutation rejection, private Storage checks, available security/performance advisors and existing application verification. Use actual SQL role permissions, not exclusively administrative queries. No destructive remote reset; Docker is not a criterion. Missing essential hosted access or unverified mandatory database checks means BLOCKED. Synchronize STATUS/ROADMAP and prepare the dedicated Stage 0.2 PR for founder review; no automatic merge, Stage 0.3 or deployment.
 
 **Stop:** Apply shared execution rules. Update STATUS with concrete evidence; do not start another stage.
 
@@ -65,7 +65,7 @@ Prerequisite: 0.2.
 
 **Implementation prompt:**
 
-Implement verified email signup/signin/recovery/logout, mobile secure storage and app-state refresh, web SSR sessions, role membership and route protections. Separate customer vs business owner onboarding, owner/manager/staff membership and platform admin provisioning, invitation redemption with hash/expiry; no self-selected admin. Use local mail capture and synthetic accounts.
+Implement verified email signup/signin/recovery/logout, mobile secure storage and app-state refresh, web SSR sessions, role membership and route protections. Separate customer vs business owner onboarding, owner/manager/staff membership and platform admin provisioning, invitation redemption with hash/expiry; no self-selected admin. Use the authorized Cloud development project, synthetic accounts and a founder-approved development email flow; no local mail-server requirement.
 
 **Acceptance gate:**
 
@@ -265,7 +265,7 @@ Expand unit/integration/pgTAP/concurrent tests, Playwright and Maestro core flow
 
 **Acceptance gate:**
 
-Clean install/reset/build, automated CI all required green, concurrency evidence, no critical defects, report actual mobile platform checks and skipped gates; define baseline and measured p95; unresolved device gate blocks production.
+Clean install/build and non-destructive development DB verification, automated CI all required green, concurrency evidence, no critical defects, report actual mobile platform checks and skipped gates; define baseline and measured p95; unresolved device gate blocks production.
 
 **Stop:** Apply shared execution rules. Update STATUS with concrete evidence; do not start another stage.
 
