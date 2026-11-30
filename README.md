@@ -17,13 +17,14 @@ Initial pilot: Limassol barbers, hair salons and beauty/nail studios. Expand onl
 - [Roadmap](docs/ROADMAP.md): 21 ordered stages, 0.0–2.0.
 - [Prompts](prompts/PROMPTS.md): ready-to-execute instructions and acceptance criteria.
 - [Status](docs/STATUS.md): source of truth for stage progress and evidence.
+- [Skill routing](docs/SKILLS.md): selective installation, stage-specific usage and token budget.
 
 ## Technology baseline
 Expo / React Native / Expo Router / TypeScript (iOS + Android); Next.js App Router (business/admin web and public booking pages); Supabase Postgres/Auth/Storage/Edge Functions; OpenAI Responses API; npm workspaces; Zod and TanStack Query; Vercel web hosting; EAS native builds and submission; GitHub Actions. Pay at venue initially. No separate Python or custom server. Pin compatible versions during 0.0.
 
 ## Start Codex
 Clone or pull the repository, open its root in VS Code, and send:
-> Read AGENTS.md, README.md, docs/STATUS.md and all linked technical specifications. Execute only stage 0.0 from prompts/PROMPTS.md. Verify prerequisites and acceptance checks, update STATUS with evidence, report and stop. Do not start another stage.
+> Read AGENTS.md, docs/STATUS.md, docs/SKILLS.md and the relevant specifications. Execute only stage 0.0 from prompts/PROMPTS.md. Verify prerequisites and acceptance checks, update STATUS with evidence, report and stop. Do not start another stage.
 
 Repeat with the next eligible stage only after review. Do not skip incomplete gates or automatically deploy. Review changes and commit/push yourself or explicitly authorize Codex.
 
