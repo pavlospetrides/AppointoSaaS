@@ -2,6 +2,36 @@
 
 21 ordered stages; numbers are identifiers, not dates or semantic versions. Each depends on its predecessor being complete. 0.0–0.9 core product, 1.0–1.5 marketplace/AI/operations, 1.6–2.0 hardening and launch gate. Do not skip a failed gate. No production authorization implicit. See prompts/PROMPTS.md for full instructions.
 
+## Implementation checklist
+
+**Progress: 0/21 completed.** Next incomplete stage: 0.0.
+
+This checklist must match docs/STATUS.md, the evidence ledger. Check a box only when the stage is COMPLETE and its required acceptance tests have passed. IN_PROGRESS or BLOCKED remains unchecked. Update the count and next stage in the same change; never advance past a blocked prerequisite. Commit these documentation updates together with the verified implementation, then push after founder authorization so GitHub displays the current progress.
+
+- [ ] **0.0 — Foundation & tooling**
+- [ ] **0.1 — Design system & navigable GUI**
+- [ ] **0.2 — Local database & schema baseline**
+- [ ] **0.3 — Auth, sessions & tenant roles**
+- [ ] **0.4 — Business onboarding & public profile**
+- [ ] **0.5 — Services, staff & schedule management**
+- [ ] **0.6 — Authoritative availability engine**
+- [ ] **0.7 — Atomic booking engine**
+- [ ] **0.8 — Customer booking vertical slice**
+- [ ] **0.9 — Business calendar & operational MVP**
+- [ ] **1.0 — Marketplace discovery & profile polish**
+- [ ] **1.1 — Favorites, reviews & customer settings**
+- [ ] **1.2 — AI search backend**
+- [ ] **1.3 — AI assistant mobile experience**
+- [ ] **1.4 — Notifications & reliable delivery**
+- [ ] **1.5 — Platform administration & business insights**
+- [ ] **1.6 — Privacy, security & abuse hardening**
+- [ ] **1.7 — Full system QA & performance**
+- [ ] **1.8 — Staging & distribution setup**
+- [ ] **1.9 — Controlled business pilot**
+- [ ] **2.0 — Release readiness & handoff**
+
+## Stage requirements
+
 | Stage | Title | Prerequisite | Exit gate |
 |---|---|---|---|
 | 0.0 | Foundation & tooling | None | Clean npm ci; lint/typecheck/unit; Next build; Expo doctor and export/smoke; record versions and actual commands; root instructions reproduce both apps. |
