@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { acceptGeneratedTypes, assertProject, cloudCommand, rejectStaleMigrations, replaySql, requirePinnedTarget, validateDatabaseUrl } from './db-cloud';
+import { acceptGeneratedTypes, assertProject, cloudCommand, isManagedAuthFixture, rejectStaleMigrations, replaySql, requirePinnedTarget, validateDatabaseUrl } from './db-cloud';
 import type { DevelopmentTarget } from './db-cloud';
 
 const ref = 'aaaaaaaaaaaaaaaaaaaa';
@@ -7,6 +7,11 @@ const target:DevelopmentTarget = { purpose:'development-synthetic-only',projectN
 const project = { id:ref,name:'rantelio',organization_id:'fixture-org',status:'ACTIVE_HEALTHY' };
 const organization = { id:'fixture-org',name:'CPU Clinic' };
 describe('hosted development target boundary', () => {
+  it('only permits explicitly server-marked, reserved-domain Stage 0.3 test identities', () => {
+    expect(isManagedAuthFixture({ id:'fixture',email:'stage03-example@rantelio.invalid',metadata:{ rantelio_stage_0_3_synthetic:true } })).toBe(true);
+    expect(isManagedAuthFixture({ id:'fixture',email:'real@example.com',metadata:{ rantelio_stage_0_3_synthetic:true } })).toBe(false);
+    expect(isManagedAuthFixture({ id:'fixture',email:'stage03-example@rantelio.invalid',metadata:{ user_metadata:{ rantelio_stage_0_3_synthetic:true } } })).toBe(false);
+  });
   it('cannot apply or resurrect a cached migration removed from the review tree', () => {
     expect(() => rejectStaleMigrations(['foundation.sql'],['foundation.sql','deleted.sql'])).toThrow();
     expect(() => rejectStaleMigrations(['foundation.sql'],['foundation.sql'])).not.toThrow();
@@ -25,11 +30,13 @@ describe('hosted development target boundary', () => {
     expect(() => assertProject(target,{ ...project,status:'INACTIVE' },organization)).toThrow();
   });
   it('accepts only matching direct/session-pooler URLs and cannot weaken TLS via URL options', () => {
-    expect(validateDatabaseUrl(`postgresql://postgres:fixture-password@db.${ref}.supabase.co:5432/postgres?sslmode=no-verify`,ref)).not.toContain('sslmode');
+    expect(validateDatabaseUrl(`postgresql://postgres:fixture-password@db.${ref}.supabase.co:5432/postgres?sslmode=require`,ref)).not.toContain('sslmode');
     expect(validateDatabaseUrl(`postgresql://postgres.${ref}:fixture-password@aws-0-eu-west-1.pooler.supabase.com:5432/postgres`,ref)).toContain(ref);
     expect(() => validateDatabaseUrl('postgresql://postgres:fixture-password@db.bbbbbbbbbbbbbbbbbbbb.supabase.co/postgres',ref)).toThrow();
     expect(() => validateDatabaseUrl(`postgresql://postgres.${ref}:fixture-password@aws-0-eu-west-1.pooler.supabase.com:6543/postgres`,ref)).toThrow();
     expect(() => validateDatabaseUrl('postgresql://postgres:fixture-password@localhost/postgres',ref)).toThrow();
+    for (const suffix of ['host=evil.example','user=other','password=other','port=5433','database=other','options=-c%20role=postgres','sslmode=no-verify','sslmode=require&sslmode=verify-full','sslrootcert=unreviewed']) expect(() => validateDatabaseUrl(`postgresql://postgres:fixture-password@db.${ref}.supabase.co:5432/postgres?${suffix}`,ref)).toThrow();
+    expect(() => validateDatabaseUrl(`postgresql://postgres:fixture-password@db.${ref}.supabase.co:9999/postgres`,ref)).toThrow();
   });
   it('pins every hosted CLI operation and never permits reset, start, deployment or caller flags', () => {
     for (const action of ['history','preview','apply','types','types-check','advisors']) expect(cloudCommand(action,ref)).toContain(`--remote=${ref}`);

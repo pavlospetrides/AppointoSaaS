@@ -15,6 +15,19 @@ export type DevelopmentTarget = { purpose:string; projectName:string; organizati
 type Credentials = Record<string,string | undefined>;
 const root = resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const fixtureIds = Array.from({ length:6 },(_,i) => `10000000-0000-4000-8000-${String(i+1).padStart(12,'0')}`);
+export function developmentCredentials():Credentials {
+  const target = JSON.parse(readFileSync(join(root,'supabase/development.json'),'utf8')) as DevelopmentTarget;
+  requirePinnedTarget(target);
+  const path = join(root,'.env.rantelio-dev.local');
+  if (existsSync(path)) return parseEnv(readFileSync(path,'utf8'));
+  const supplied = parseEnv(readFileSync(join(root,'.env.local'),'utf8'));
+  if (supplied.SUPABASE_URL !== `https://${target.projectRef}.supabase.co`) throw new Error('Supplied environment does not match the pinned development endpoint.');
+  return { SUPABASE_DEV_URL:supplied.SUPABASE_URL,SUPABASE_DEV_DATABASE_URL:supplied.DATABASE_URL,SUPABASE_DEV_SECRET_KEY:supplied.SUPABASE_SECRET_KEY,SUPABASE_DEV_PUBLISHABLE_KEY:supplied.SUPABASE_PUBLISHABLE_KEY };
+}
+export function isManagedAuthFixture(user:{ id:string; email:string; metadata:Record<string,unknown> }):boolean {
+  return (fixtureIds.includes(user.id) && user.email === `fictional-${fixtureIds.indexOf(user.id)+1}@rantelio.invalid` && user.metadata.rantelio_stage_0_2_synthetic === true)
+    || (/^stage03-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_3_synthetic === true);
+}
 
 export function requirePinnedTarget(target: DevelopmentTarget): asserts target is DevelopmentTarget & { projectRef:string } {
   if (target.purpose !== 'development-synthetic-only' || target.projectName !== 'rantelio' || target.organizationName !== 'CPU Clinic' || !target.projectRef || !/^[a-z]{20}$/.test(target.projectRef) || (!target.organizationId && target.identitySource !== 'founder-confirmed-endpoint')) throw new Error('CPU Clinic / rantelio development identity must be explicitly confirmed and pinned before any network operation.');
@@ -25,11 +38,14 @@ export function assertProject(target: DevelopmentTarget, project: { id?:string; 
 }
 export function validateDatabaseUrl(raw: string, ref: string): string {
   const url = new URL(raw);
-  const direct = url.hostname === `db.${ref}.supabase.co` && decodeURIComponent(url.username) === 'postgres';
+  const direct = url.hostname === `db.${ref}.supabase.co` && decodeURIComponent(url.username) === 'postgres' && (!url.port || url.port === '5432');
   const pooler = /^[a-z0-9.-]+\.pooler\.supabase\.com$/.test(url.hostname) && decodeURIComponent(url.username) === `postgres.${ref}` && (url.port === '5432' || !url.port);
   if (!['postgres:','postgresql:'].includes(url.protocol) || (!direct && !pooler) || url.pathname !== '/postgres' || !url.password) throw new Error('Use only the pinned development direct/session-pooler database URL.');
-  // Connection-string SSL options must not override certificate verification.
-  for (const key of [...url.searchParams.keys()]) if (key.startsWith('ssl')) url.searchParams.delete(key);
+  // node-postgres parses query parameters into effective connection settings.
+  // Reject overrides (including duplicate keys), not merely the visible URL host.
+  const keys = [...url.searchParams.keys()];
+  if (new Set(keys).size !== keys.length || keys.some(key => key !== 'sslmode') || (url.searchParams.has('sslmode') && !['require','verify-ca','verify-full'].includes(url.searchParams.get('sslmode')!)) || url.hash) throw new Error('Connection query/fragment overrides are not permitted.');
+  url.searchParams.delete('sslmode'); // Caller enforces pinned CA and verify-full.
   return url.toString();
 }
 export function cloudCommand(action: string, ref: string): string[] {
@@ -90,16 +106,17 @@ async function management(path:string, token:string) {
   if (!response.ok) throw new Error(`Development identity verification unavailable (HTTP ${response.status}).`);
   return response.json();
 }
-async function assertSyntheticDatabase(client:pg.Client):Promise<number> {
+export async function assertSyntheticDatabase(client:pg.Client):Promise<number> {
   const tables = await client.query<{ tablename:string }>("select tablename from pg_tables where schemaname = 'public'");
-  const expected = new Set(['profiles','categories','businesses','business_members','locations','services','staff','staff_services','staff_locations','service_locations','location_hours','staff_hours','closures','staff_time_off','booking_settings','business_media']);
+  const baseline = ['profiles','categories','businesses','business_members','locations','services','staff','staff_services','staff_locations','service_locations','location_hours','staff_hours','closures','staff_time_off','booking_settings','business_media'];
+  const expected = new Set([...baseline,'invitations']);
   if (tables.rows.some(row => !expected.has(row.tablename))) throw new Error('Unexpected public tables; inspect non-empty development project before proceeding.');
-  const users = await client.query<{ id:string; email:string; synthetic:boolean }>("select id,email,coalesce((raw_app_meta_data->>'rantelio_stage_0_2_synthetic')::boolean,false) as synthetic from auth.users");
-  if (users.rows.some(row => !fixtureIds.includes(row.id) || row.email !== `fictional-${fixtureIds.indexOf(row.id)+1}@rantelio.invalid` || !row.synthetic)) throw new Error('Project contains non-fixture Auth users; no mutation permitted.');
+  const users = await client.query<{ id:string; email:string; metadata:Record<string,unknown> }>('select id,email,raw_app_meta_data as metadata from auth.users');
+  if (users.rows.some(row => !isManagedAuthFixture(row))) throw new Error('Project contains non-fixture Auth users; no mutation permitted.');
   if (tables.rows.length) {
-    if (tables.rows.length !== expected.size) throw new Error('Partially populated schema requires review; never reset it.');
-    const businesses = await client.query<{ id:string; slug:string }>('select id,slug from public.businesses');
-    if (businesses.rows.some(row => !['fictional-cedar-studio','fictional-orbit-coaching'].includes(row.slug) || !['30000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000002'].includes(row.id))) throw new Error('Non-fixture business data found; no mutation permitted.');
+    if (baseline.some(name => !tables.rows.some(row => row.tablename === name))) throw new Error('Partially populated schema requires review; never reset it.');
+    const businesses = await client.query<{ id:string; slug:string; name:string; status:string; created_by:string }>('select id,slug,name,status,created_by from public.businesses');
+    if (businesses.rows.some(row => !(['fictional-cedar-studio','fictional-orbit-coaching'].includes(row.slug) && ['30000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000002'].includes(row.id)) && !(row.slug === `pending-${row.id}` && row.status === 'draft' && row.name.startsWith('Fictional ') && users.rows.some(user => user.id === row.created_by && user.metadata.rantelio_stage_0_3_synthetic === true)))) throw new Error('Non-fixture business data found; no mutation permitted.');
   } else if (users.rows.length) throw new Error('Fresh baseline requires an empty development project.');
   const media = await client.query<{ count:string }>('select count(*) from storage.objects');
   if (media.rows[0]?.count !== '0') throw new Error('Stored objects require explicit inspection; no mutation permitted.');
@@ -112,13 +129,13 @@ async function replay(client:pg.Client) {
   try {
     for (const file of migrations) await client.query(replaySql(readFileSync(join(root,'supabase/migrations',file),'utf8')));
     const count = await client.query<{ count:string }>("select count(*) from pg_tables where schemaname = 'public'");
-    if (count.rows[0]?.count !== '16') throw new Error('Baseline replay did not create exactly 16 tables.');
+    if (count.rows[0]?.count !== '17') throw new Error('Baseline replay did not create exactly 17 tables.');
   } finally { await client.query('rollback'); }
   if (await assertSyntheticDatabase(client) !== 0) throw new Error('Replay rollback did not preserve the empty baseline.');
   console.log('Fresh empty-baseline DDL replay and rollback passed.');
 }
 async function seed(client:pg.Client, target:DevelopmentTarget, credentials:Credentials) {
-  if (await assertSyntheticDatabase(client) !== 16) throw new Error('Apply the verified foundation before seeding.');
+  if (await assertSyntheticDatabase(client) < 16) throw new Error('Apply the verified foundation before seeding.');
   if (credentials.SUPABASE_DEV_URL !== `https://${target.projectRef}.supabase.co` || !credentials.SUPABASE_DEV_SECRET_KEY) throw new Error('Matching development API URL and server-only secret key required for supported Auth Admin seeding.');
   const admin = createClient(credentials.SUPABASE_DEV_URL,credentials.SUPABASE_DEV_SECRET_KEY,{ auth:{ persistSession:false,autoRefreshToken:false,detectSessionInUrl:false } });
   for (const [i,id] of fixtureIds.entries()) {
@@ -135,14 +152,16 @@ async function seed(client:pg.Client, target:DevelopmentTarget, credentials:Cred
   console.log('Supported Auth Admin fixtures and idempotent synthetic SQL seed applied.');
 }
 async function testDatabase(client:pg.Client) {
-  if (await assertSyntheticDatabase(client) !== 16) throw new Error('Seeded development baseline required.');
-  const results = await client.query(readFileSync(join(root,'supabase/tests/foundation.test.sql'),'utf8')) as unknown as pg.QueryResult[];
+  if (await assertSyntheticDatabase(client) < 16) throw new Error('Seeded development baseline required.');
+  for (const file of readdirSync(join(root,'supabase/tests')).filter(name => name.endsWith('.test.sql')).sort()) {
+  const results = await client.query(readFileSync(join(root,'supabase/tests',file),'utf8')) as unknown as pg.QueryResult[];
   const lines = results.flatMap(result => result.rows.flatMap(row => Object.values(row).filter((value):value is string => typeof value === 'string')));
   const failures = lines.filter(line => /^not ok\b|^Bail out!/m.test(line));
   const passed = lines.filter(line => /^ok\s+\d+\b/.test(line)).length;
   if (failures.length) console.error([...failures,...lines.filter(line => /^#/.test(line))].join('\n'));
   if (failures.length || !passed || !lines.some(line => /^1\.\.\d+$/.test(line))) throw new Error(`Database TAP suite failed (${failures.length} failure lines; ${passed} passes).`);
-  console.log(`Database pgTAP: ${passed} assertions passed under administrator/anon/authenticated roles; fixtures rolled back.`);
+  console.log(`Database pgTAP ${file}: ${passed} assertions passed under administrator/anon/authenticated roles; fixtures rolled back.`);
+  }
 }
 async function checkMigrationHistory(client:pg.Client) {
   const expected = readdirSync(join(root,'supabase/migrations')).filter(file => /^\d{14}_.+\.sql$/.test(file)).sort().map(file => ({ version:file.slice(0,14),name:file.slice(15,-4) }));
@@ -160,13 +179,7 @@ async function main() {
   if (name || !['inspect','replay','seed','test','verify','history','preview','apply','types','types-check','advisors'].includes(action)) throw new Error('Unknown development command; local hosting/reset/deployment are prohibited.');
   const target = JSON.parse(readFileSync(join(root,'supabase/development.json'),'utf8')) as DevelopmentTarget;
   requirePinnedTarget(target);
-  const path = join(root,'.env.rantelio-dev.local');
-  const credentials:Credentials = existsSync(path) ? parseEnv(readFileSync(path,'utf8')) : {};
-  if (!existsSync(path) && existsSync(join(root,'.env.local'))) {
-    const supplied = parseEnv(readFileSync(join(root,'.env.local'),'utf8'));
-    if (supplied.SUPABASE_URL !== `https://${target.projectRef}.supabase.co`) throw new Error('Supplied environment does not match the pinned development endpoint.');
-    Object.assign(credentials,{ SUPABASE_DEV_URL:supplied.SUPABASE_URL,SUPABASE_DEV_DATABASE_URL:supplied.DATABASE_URL,SUPABASE_DEV_SECRET_KEY:supplied.SUPABASE_SECRET_KEY,SUPABASE_DEV_PUBLISHABLE_KEY:supplied.SUPABASE_PUBLISHABLE_KEY });
-  }
+  const credentials = developmentCredentials();
   if (credentials.SUPABASE_DEV_ACCESS_TOKEN) {
     const project = await management(`projects/${target.projectRef}`,credentials.SUPABASE_DEV_ACCESS_TOKEN);
     const organization = await management(`organizations/${project.organization_id}`,credentials.SUPABASE_DEV_ACCESS_TOKEN);

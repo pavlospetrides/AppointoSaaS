@@ -63,3 +63,13 @@ Open founder decisions: final name/domain/trademark, pilot participants, pricing
 - No change to product scope, business model or backend architecture. These choices apply to local tooling only; real device, provider and release gates remain separate.
 - Dependency audit: `npm audit --json` reports three moderate findings in the `expo -> @expo/fingerprint -> minimatch` chain for [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), zero high/critical. This concerns local build glob processing; no user-supplied globs or remote service are present in Stage 0.0. npm proposes an incompatible downgrade to Expo 52 rather than a compatible patch. Do not run forced audit fix or override the transitive major blindly; recheck upstream remediation before future distribution.
 - GitHub Actions uses checked official stable release tags `actions/checkout@v7.0.1` and `actions/setup-node@v7.1.0` ([checkout release](https://github.com/actions/checkout/releases/tag/v7.0.1), [setup-node release](https://github.com/actions/setup-node/releases/tag/v7.1.0)). Workflow is CI only, with read-only repository permissions, no secrets or deployment.
+
+
+## Stage 0.3 authentication decisions — 2026-12-01
+
+- Use official Supabase JS 2.120.0 and SSR 0.12.7. Next handlers own HttpOnly session cookies; proxy refresh is supplementary to page/RPC validation. No browser token storage or separate backend.
+- Expo SecureStore 58.0.3 and Crypto 58.0.9 match SDK 58. Native sessions use encrypted manifest-last chunk storage and app-state refresh. Supabase 2.120 coordinates refresh internally; omit its deprecated custom lock option.
+- Invitation tokens are random 256-bit values, hash-only in SQL, delivered once for manual fragment-link sharing. No SMTP invitation-delivery claim. Roles come from live membership rows; owner onboarding creates only the caller’s private draft.
+- Preserve immutable applied migrations. Real HTTP testing caught the deferred constraint trigger executing after its definer RPC returned; a separate forward migration gives only that non-callable trigger definer authority. No client table-write grant was widened.
+- Public synthetic administration preview moves to `/preview/admin`; `/admin` and real UUID tenant routes are server protected. Existing GUI inventory remains synthetic until its authorized integration stage.
+- Hosted email confirmation is enabled. Founder approval of synthetic generated verification/recovery links is pending; SMTP/redirect configuration was not changed and email acceptance is not claimed.

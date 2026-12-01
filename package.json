@@ -39,7 +39,10 @@
     "db:types:check": "node scripts/db-cloud.ts types-check",
     "test:db": "node scripts/db-cloud.ts test",
     "db:advisors": "node scripts/db-cloud.ts advisors",
-    "db:verify": "node scripts/db-cloud.ts verify"
+    "db:verify": "node scripts/db-cloud.ts verify",
+    "test:auth:cloud": "node scripts/auth-cloud.ts",
+    "test:auth:web": "node scripts/auth-web.ts",
+    "test:auth:exposure": "node scripts/check-auth-exposure.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

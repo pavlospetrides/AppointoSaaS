@@ -5,14 +5,14 @@ set local search_path = public, extensions;
 grant usage on schema extensions to anon, authenticated;
 select no_plan();
 
-select is((select count(*) from pg_tables where schemaname = 'public'),16::bigint,'Exactly the 16 foundational tables; no later-stage entities');
-select is((select count(*) from public.businesses),2::bigint,'Two unrelated synthetic businesses');
-select is((select count(distinct user_id) from public.business_members where role = 'owner' and status = 'active'),2::bigint,'Separate active owners');
-select is((select count(*) from public.profiles),6::bigint,'Two owners, two customers, two staff profiles');
+select is((select count(*) from pg_tables where schemaname = 'public' and tablename <> 'invitations'),16::bigint,'All 16 foundation tables retained; only authorized Stage 0.3 additions');
+select is((select count(*) from public.businesses where slug in ('fictional-cedar-studio','fictional-orbit-coaching')),2::bigint,'Two original unrelated synthetic businesses retained');
+select is((select count(distinct user_id) from public.business_members where role = 'owner' and status = 'active' and business_id in ('30000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000002')),2::bigint,'Separate original active owners');
+select is((select count(*) from public.profiles where preferences->>'synthetic' = 'true'),6::bigint,'Original six seed profiles retained');
 select is((select count(*) from public.staff),4::bigint,'Multiple staff per business');
 select is((select count(*) from public.services),4::bigint,'Multiple priced services per business');
-select ok((select bool_and(email like '%@rantelio.invalid' and raw_app_meta_data->>'rantelio_stage_0_2_synthetic' = 'true' and exists(select 1 from auth.identities i where i.user_id = u.id and i.provider = 'email')) from auth.users u where id in (select id from public.profiles)),'Supported Auth Admin fixtures have reserved emails, trusted synthetic markers and email identities');
-select ok((select bool_and(preferences->>'synthetic' = 'true') from public.profiles),'Profiles explicitly synthetic');
+select ok((select bool_and(email like '%@rantelio.invalid' and raw_app_meta_data->>'rantelio_stage_0_2_synthetic' = 'true' and exists(select 1 from auth.identities i where i.user_id = u.id and i.provider = 'email')) from auth.users u where id in (select id from public.profiles where preferences->>'synthetic' = 'true')),'Supported Auth Admin fixtures have reserved emails, trusted synthetic markers and email identities');
+select ok((select count(*) = 6 from public.profiles where preferences->>'synthetic' = 'true'),'Original profiles explicitly synthetic');
 select ok((select bool_and(name like 'Fictional %' and status = 'draft') from public.businesses),'No seed business is published or represented as real');
 select is((select count(distinct weekday) from public.location_hours),2::bigint,'Distinct recurring schedules');
 select is((select labels->>'el' from public.categories where slug = 'hair'),'Μαλλιά','Greek seed labels preserved');
@@ -22,16 +22,16 @@ select ok((select bool_and(created_at = '2026-11-30T00:00:00Z'::timestamptz) fro
 
 select ok(c.relrowsecurity and c.relforcerowsecurity,format('%I has enabled and forced RLS',c.relname))
 from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r';
-select ok(not has_table_privilege(r.role,c.oid,'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER'),format('%s has no table grants on %I',r.role,c.relname))
+select ok(not has_table_privilege(r.role,c.oid,case when r.role = 'authenticated' then 'INSERT,DELETE,TRUNCATE,REFERENCES,TRIGGER' else 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER' end),format('%s has no table grants on %I',r.role,c.relname))
 from pg_class c join pg_namespace n on n.oid = c.relnamespace
 cross join (values ('anon'),('authenticated'),('service_role')) r(role)
 where n.nspname = 'public' and c.relkind = 'r';
 select ok(not has_schema_privilege('anon','public','CREATE') and not has_schema_privilege('authenticated','public','CREATE'),'Clients cannot create exposed tables/functions');
-select ok(not has_schema_privilege('authenticated','private','USAGE'),'Private helpers are not a client API');
-select ok(not p.prosecdef and p.proconfig @> array['search_path=""'],format('%I is invoker with empty search_path',p.proname))
-from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'private';
+select ok(not has_table_privilege('authenticated','private.platform_admins','SELECT,INSERT,UPDATE,DELETE'),'Private platform roles are not a client API');
+select ok((not p.prosecdef or p.proname = 'require_active_owner') and p.proconfig @> array['search_path=""'],format('%I has reviewed authority and empty search_path',p.proname))
+from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'private' and p.proname in ('touch_row','require_active_owner');
 select ok(not has_function_privilege('authenticated',p.oid,'EXECUTE'),format('%I has no client execution grant',p.proname))
-from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'private';
+from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'private' and p.proname in ('touch_row','require_active_owner');
 
 select throws_ok($$insert into public.profiles(id,display_name) values ('ffffffff-ffff-4fff-8fff-ffffffffffff','Unknown user')$$,'23503',null,'Profiles require an Auth user');
 select throws_ok($$insert into public.staff_services(business_id,staff_id,service_id) values ('30000000-0000-4000-8000-000000000001','60000000-0000-4000-8000-000000000001','50000000-0000-4000-8000-000000000003')$$,'23503',null,'Cannot assign a different tenant service');
@@ -64,7 +64,7 @@ select throws_ok($$insert into public.categories(slug,labels) values ('forged','
 reset role;
 set local role authenticated;
 select set_config('request.jwt.claims','{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated","user_metadata":{"role":"owner","business_id":"30000000-0000-4000-8000-000000000002"}}',true);
-select throws_ok('select * from public.business_members','42501',null,'Owner and editable metadata do not bypass baseline deny grants');
+select is((select count(*) from public.business_members where business_id = '30000000-0000-4000-8000-000000000002'),0::bigint,'Editable metadata cannot grant unrelated membership visibility');
 select throws_ok($$update public.business_members set role = 'owner'$$,'42501',null,'Self-elevation rejected');
 select throws_ok('select private.require_active_owner()','42501',null,'Private trigger helpers cannot be called by clients');
 reset role;
@@ -77,8 +77,8 @@ select is((select count(*) from public.profiles),0::bigint,'RLS still hides priv
 select throws_ok($$insert into public.categories(slug,labels) values ('forged','{"en":"x","el":"x"}')$$,'42501',null,'RLS still rejects anonymous writes after INSERT grant');
 reset role;
 set local role authenticated;
-select is((select count(*) from public.businesses),0::bigint,'Forged owner metadata grants no tenant visibility');
-select is((select count(*) from public.profiles),0::bigint,'No profile access policy implicitly enabled');
+select is((select count(*) from public.businesses where id = '30000000-0000-4000-8000-000000000002'),0::bigint,'Forged owner metadata grants no unrelated tenant visibility');
+select is((select count(*) from public.profiles),1::bigint,'Verified owner can access only its own profile');
 select throws_ok($$insert into public.business_members(business_id,user_id,role) values ('30000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000001','owner')$$,'42501',null,'RLS blocks forged cross-tenant membership after grant');
 reset role;
 

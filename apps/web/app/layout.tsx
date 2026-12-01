@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { PreviewProvider } from '../src/components/preview-context';
 import './globals.css';
+import { AuthProvider } from '../src/auth/client';
 
 export const metadata: Metadata = {
   title: { default: 'Rantelio — Make time for you', template: '%s | Rantelio' },
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body><PreviewProvider>{children}</PreviewProvider></body>
+      <body><PreviewProvider><AuthProvider>{children}</AuthProvider></PreviewProvider></body>
     </html>
   );
 }
