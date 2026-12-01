@@ -115,6 +115,7 @@ try{
 finally{
  await browser.close();
  try{
+ await db.query('rollback');
  for(const business of businesses){const result=await db.query('select created_by,name from public.businesses where id=$1',[business]);assert.ok(result.rows.length===1&&users.some(u=>u.id===result.rows[0].created_by)&&result.rows[0].name.startsWith('Fictional Stage05 '));await db.query('delete from public.businesses where id=$1 and created_by=any($2::uuid[])',[business,users.map(u=>u.id)]);}
  for(const user of users){await user.client.auth.signOut({scope:'local'});const record=await admin.auth.admin.getUserById(user.id);assert.ok(record.data.user?.app_metadata.rantelio_stage_0_5_synthetic===true&&record.data.user.email===user.email);assert.ok(!(await admin.auth.admin.deleteUser(user.id)).error);}
  console.log(`Cleaned ${users.length} invocation-owned Stage 0.5 accounts and ${businesses.length} businesses.`);
