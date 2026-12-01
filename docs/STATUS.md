@@ -11,7 +11,7 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after requi
 | 0.2 | COMPLETE | Hosted migration 20261130193509/history matched; empty-baseline rollback replay; idempotent seed; 125 SQL assertions; actual generated types/drift; database advisors; 33 unit + 6 native + 22 browser checks and production builds passed. No Docker/reset criterion. |
 | 0.3 | COMPLETE | Approved generated-link flow28/28 across Next and Expo; 41 shared +11 native tests, lint/TypeScript and rebuilt Android/iOS/web exports pass; credential scan173 artifacts passes. Prior hosted SQL163, SDK28 and UI15 checks retained. Physical-device gate remains unverified; Favorites regression is founder-deferred. |
 | 0.4 | COMPLETE | Applied forward migration; 203 SQL, 54 hosted API/Storage/application, 53 shared/tool, 15 native and 28 browser checks passed. Production builds, advisors, history, type drift and credential scans passed. |
-| 0.5 | COMPLETE | 282 hosted SQL; 52 operational SDK/dashboard/public-profile/concurrency, 54 profile/Storage, 28 SDK Auth +15 application Auth checks passed; 62 shared/tool +16 native tests, builds/exports/Doctor20/20 passed. Final clean browser28/29; sole failure is unchanged founder-deferred Favorites. Three forward migrations, eight-entry history, advisors/type drift and credential scans passed. |
+| 0.5 | COMPLETE | Latest permission correction: 292 hosted SQL, including10 two-location RPC/RLS consistency assertions; nine-entry history, advisors/type drift passed. Prior52 operational,54 profile/Storage,43 Auth,62 shared/tool +16 native tests and builds/exports/Doctor20/20 evidence retained. Browser28/29 retains only deferred Favorites. Four forward Stage0.5 migrations applied. |
 | 0.6 | NOT_STARTED | — |
 | 0.7 | NOT_STARTED | — |
 | 0.8 | NOT_STARTED | — |
@@ -27,6 +27,14 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after requi
 | 1.8 | NOT_STARTED | — |
 | 1.9 | NOT_STARTED | — |
 | 2.0 | NOT_STARTED | — |
+
+## Stage 0.5 permission consistency correction — 2026-12-01
+
+- Focused founder-requested correction to [PR #5](https://github.com/pavlospetrides/AppointoSaaS/pull/5), on `feat/stage-0.5-services-staff-schedules`, following completion commit `8e5776e`. `get_operational_workspace.serviceLocations` now uses exactly the direct RLS policy's `operational_location_read AND operational_service_read` predicates. Staff must be assigned both the service and location; owner/manager tenant scope and all other workspace fields remain unchanged.
+- Added rollback-only `supabase/tests/operations_permissions.test.sql` with two locations in one business, a qualified and an unqualified service, owner/manager positive checks, staff allowed/denied pairs, and exact RPC/direct-RLS result comparison before and after assigning the second location. Before the fix, hosted execution failed3/10 assertions: the RPC exposed an extra pair at an unassigned location while direct RLS returned one pair. Afterward all10 passed. Fixtures and membership changes were rolled back.
+- Applied only new forward migration `20261201132723_staff_workspace_location_scope` to pinned CPU Clinic / rantelio `pdraombytacqqseueuvf`. No previously applied migration, grant, RPC signature or public contract was modified. Generated types required no file change; actual hosted drift verification passed.
+- Executed `npm run db:preview`, `npm run db:apply` and `npm run db:verify`: **292 SQL assertions passed** (Auth34, profiles40, foundation129, operations79, permission consistency10), **nine** matching migration history entries, advisors **No issues found**, generated-type drift clean. Logs: `.tools/stage-0.5-permission-{red,preview,verify}.log`. Application/browser builds were not rerun for this SQL-only correction; the earlier evidence and unchanged Favorites deferral remain intact. Stage0.5 status/count remain COMPLETE/6 of21; no merge or Stage0.6 work.
+- Skills for this correction: receiving-code-review (verify the reported inconsistency), Supabase Postgres Best Practices (tenant-safe read predicates), test-driven-development and verification-before-completion (observed hosted failure, then successful affected verification).
 
 ## Stage 0.5 evidence — 2026-12-01
 

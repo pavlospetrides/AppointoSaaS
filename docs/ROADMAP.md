@@ -13,7 +13,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 - [x] **0.2 — Cloud development & database schema baseline**
 - [x] **0.3 — Auth, sessions & tenant roles** — corrected platform-origin generated-link acceptance28/28; evidence and carried-forward device gate in STATUS.
 - [x] **0.4 — Business onboarding & public profile** — 203 SQL, 54 hosted acceptance and 28 browser checks; full application verification passed.
-- [x] **0.5 — Services, staff & schedule management** — 282 hosted SQL, 52 operational, 54 profile/Storage and 43 Auth checks; full application verification passed; browser28/29 with only deferred Favorites; see STATUS.
+- [x] **0.5 — Services, staff & schedule management** — latest292 hosted SQL including10 two-location permission consistency checks; prior52 operational,54 profile/Storage and43 Auth checks retained; full application verification passed; browser28/29 with only deferred Favorites; see STATUS.
 - [ ] **0.6 — Authoritative availability engine**
 - [ ] **0.7 — Atomic booking engine**
 - [ ] **0.8 — Customer booking vertical slice**

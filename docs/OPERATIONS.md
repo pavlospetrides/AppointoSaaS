@@ -21,6 +21,8 @@ A provider is a staff record, independently of account membership. Unlinked prov
 
 All public operational RPCs are authenticated-only, with fixed empty search paths and qualified references. Private helpers have no public execution grant. No direct operational INSERT/UPDATE/DELETE grants are added. Existing RLS staff/assignment/service/location reads are narrowed to authorized records.
 
+The workspace's `serviceLocations` projection applies the same service-read **and** location-read predicates as the direct RLS policy. A staff qualification alone does not expose that service at another location in the same business; the staff member must also be assigned to that location. Owners and managers retain their tenant-wide operational read scope.
+
 | RPC | Arguments | Result |
 |---|---|---|
 | `get_operational_workspace` | `business uuid` | Role-filtered JSON, parsed by `operationalWorkspaceSchema` |
