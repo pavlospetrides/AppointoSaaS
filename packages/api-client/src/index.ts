@@ -7,3 +7,4 @@ export { authNextPath, authFailure, parseAuthCallback, publicAuthConfig, develop
 export type ApiResult<T> =
   | { ok: true; data: T }
   | { ok: false; error: { code: ApiErrorCode; requestId: string } };
+export { searchAvailableAppointments } from './availability';

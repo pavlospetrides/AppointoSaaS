@@ -1,6 +1,6 @@
 # Services, staff and operational schedules
 
-Stage 0.5 uses the existing CPU Clinic / rantelio synthetic development project. Booking and availability engines remain unimplemented. Public prices/durations describe configured services; they do not represent appointment availability.
+Stage 0.5 uses the existing CPU Clinic / rantelio synthetic development project. The booking engine remains unimplemented. Stage 0.6 provides the separate [authoritative availability RPC](AVAILABILITY.md); public catalogue prices/durations alone do not represent availability.
 
 ## Permission matrix
 

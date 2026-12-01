@@ -24,3 +24,4 @@ export type ApiErrorCode =
   | 'POLICY_VIOLATION'
   | 'RATE_LIMITED'
   | 'TEMPORARY_FAILURE';
+export * from './availability';
