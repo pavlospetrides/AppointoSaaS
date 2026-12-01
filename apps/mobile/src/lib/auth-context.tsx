@@ -20,14 +20,24 @@ export function AuthProvider({ children }:{ children:ReactNode }) {
   },[]);
   useEffect(()=>{
     if (!authClient) return;
+    let active = true;
+    let pending:ReturnType<typeof setTimeout> | undefined;
     const { data:{ subscription } } = authClient.auth.onAuthStateChange((event)=>{
+      clearTimeout(pending);
       if (event === 'SIGNED_OUT') { ++generation.current;setAccess(null);setRecovery(false);setLoading(false); }
-      else { setLoading(true);if (event === 'PASSWORD_RECOVERY') setRecovery(true);setTimeout(()=>void refresh(),0); }
+      else {
+        const expected = ++generation.current;
+        setLoading(true);
+        if (event === 'PASSWORD_RECOVERY') setRecovery(true);
+        else if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') setRecovery(false);
+        // A later logout/sign-in or explicit validation invalidates this queued event.
+        pending = setTimeout(()=>{if (active && generation.current === expected) void refresh();},0);
+      }
     });
     const update = (state:string | null | undefined) => { if (state === 'active') { authClient!.auth.startAutoRefresh();void refresh(); } else authClient!.auth.stopAutoRefresh(); };
-    queueMicrotask(()=>update(AppState.currentState));const listener = AppState.addEventListener('change',update);
+    queueMicrotask(()=>{if (active) update(AppState.currentState);});const listener = AppState.addEventListener('change',update);
     const invalidate = ()=>{ ++generation.current; };
-    return ()=>{ invalidate();subscription.unsubscribe();listener.remove();authClient!.auth.stopAutoRefresh(); };
+    return ()=>{ active = false;clearTimeout(pending);invalidate();subscription.unsubscribe();listener.remove();authClient!.auth.stopAutoRefresh(); };
   },[refresh]);
   return <Context value={{ access,loading,recovery,setRecovery,refresh,networkError }}>{children}</Context>;
 }
