@@ -1,5 +1,7 @@
 # PostgreSQL data model and booking engine
 
+Stage 0.5 operational RPCs, permission matrix, recurring schedule rules and Cyprus/DST conversion are documented in [OPERATIONS.md](OPERATIONS.md). Availability and booking algorithms below remain future stage contracts.
+
 Canonical design; implement incrementally through migrations. Names below describe the target; CLOUD_DATABASE.md identifies the verified implemented subset, while later entities remain future contracts. Use UUID PKs, created_at/updated_at, FK indexes, not-null and check constraints. All tenant-scoped children carry business_id and composite FKs where needed to prevent cross-tenant references. Store UTC timestamptz, local weekday/time for recurring schedules, EUR integer cents; no floating prices.
 
 Founder-authorized development backend: Supabase Cloud, CPU Clinic / rantelio (`pdraombytacqqseueuvf`), synthetic data only. No local database/Docker/WSL/self-hosting requirement. Inspect and pin the hosted target before mutation, use versioned migrations and supported Auth Admin APIs for fixtures, verify empty-baseline DDL with rollback before initial application, and never reset the hosted database. See CLOUD_DATABASE.md for the implemented Stage 0.2 subset and verified commands; later entities/engines below remain future contracts.

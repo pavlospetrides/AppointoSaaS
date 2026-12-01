@@ -4,7 +4,7 @@ import type { PublicBusiness } from '@rantelio/contracts';
 const fictional:PublicBusiness={
   id:'30000000-0000-4000-8000-000000000099',slug:'fictional-mobile-browser',name:'Fictional Mobile Browser Studio',description:'An explicitly fictional browser test fixture.',
   categoryId:'20000000-0000-4000-8000-000000000001',categorySlug:'hair',categoryName:{en:'Hair & beauty',el:'Μαλλιά και ομορφιά'},
-  publicContact:{phone:'+357 22000000',email:'',website:''},verificationState:'unverified',status:'published',media:[],
+  publicContact:{phone:'+357 22000000',email:'',website:''},verificationState:'unverified',status:'published',media:[],services:[],staff:[],
   location:{id:'40000000-0000-4000-8000-000000000099',address:'1 Fictional Road',city:'Limassol',district:'Limassol',latitude:null,longitude:null,timezone:'Europe/Nicosia'},
 };
 const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization, apikey, x-client-info, content-type','access-control-allow-methods':'POST, OPTIONS'};

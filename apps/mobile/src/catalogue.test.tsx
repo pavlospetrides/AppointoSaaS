@@ -7,7 +7,7 @@ import { listPublicBusinesses,getPublicBusiness,listPublicCategories } from '@ra
 
 jest.mock('./lib/auth-client',()=>({authClient:{}}));
 jest.mock('@rantelio/api-client',()=>({listPublicBusinesses:jest.fn(),getPublicBusiness:jest.fn(),listPublicCategories:jest.fn()}));
-const listing={id:'30000000-0000-4000-8000-000000000001',slug:'fictional-live',name:'Fictional hosted studio',description:'An explicitly fictional demonstration listing.',categoryId:'20000000-0000-4000-8000-000000000001',categorySlug:'hair',categoryName:{en:'Hair',el:'Μαλλιά'},status:'published' as const,verificationState:'unverified' as const,publicContact:{phone:'+357 22000000',email:'',website:''},location:{id:'40000000-0000-4000-8000-000000000001',address:'Fictional Street 1',city:'Limassol',district:'Limassol',latitude:null,longitude:null,timezone:'Europe/Nicosia' as const},media:[]};
+const listing={id:'30000000-0000-4000-8000-000000000001',slug:'fictional-live',name:'Fictional hosted studio',description:'An explicitly fictional demonstration listing.',categoryId:'20000000-0000-4000-8000-000000000001',categorySlug:'hair',categoryName:{en:'Hair',el:'Μαλλιά'},status:'published' as const,verificationState:'unverified' as const,publicContact:{phone:'+357 22000000',email:'',website:''},location:{id:'40000000-0000-4000-8000-000000000001',address:'Fictional Street 1',city:'Limassol',district:'Limassol',latitude:null,longitude:null,timezone:'Europe/Nicosia' as const},media:[],services:[],staff:[]};
 beforeEach(()=>{jest.clearAllMocks();jest.mocked(listPublicCategories).mockResolvedValue([]);});
 async function render(element:ReactElement){return renderRouter({index:()=>element},{initialUrl:'/'});}
 describe('hosted customer catalogue',()=>{
@@ -43,5 +43,13 @@ describe('hosted customer catalogue',()=>{
     await render(<PreviewProvider><LiveBusiness slug="forma" /></PreviewProvider>);
     expect(await screen.findByText('This published business could not be found.')).toBeOnTheScreen();
     expect(screen.queryByText('Forma Studio')).toBeNull();
+  });
+  it('displays real service cents, duration and eligible staff while booking stays disabled',async()=>{
+    jest.mocked(getPublicBusiness).mockResolvedValue({...listing,services:[{id:'50000000-0000-4000-8000-000000000001',name:'Fictional actual service',description:'Actual contract inventory',categoryId:listing.categoryId,priceCents:1999,durationMinutes:45,locationIds:[listing.location.id],staffIds:['60000000-0000-4000-8000-000000000001']}],staff:[{id:'60000000-0000-4000-8000-000000000001',name:'Fictional eligible provider',locationIds:[listing.location.id],serviceIds:['50000000-0000-4000-8000-000000000001']}]});
+    await render(<PreviewProvider><LiveBusiness slug={listing.slug}/></PreviewProvider>);
+    expect(await screen.findByText('Fictional actual service')).toBeOnTheScreen();
+    expect(screen.getByText('Fictional eligible provider')).toBeOnTheScreen();
+    expect(screen.getByText(/19\.99.*45 minutes/)).toBeOnTheScreen();
+    expect(screen.getByRole('button',{name:'Appointments are not available yet'})).toBeDisabled();
   });
 });

@@ -215,3 +215,14 @@ input,select,textarea { border-color: var(--controlBorder); }
 .business-logo { object-fit:contain; border:1px solid var(--controlBorder); }
 .business-description { white-space:pre-wrap; overflow-wrap:anywhere; }
 .business-public-profile a { overflow-wrap:anywhere; }
+.operations-content { max-width:860px; margin:24px 0; }
+.operations-content .settings-form,.operations-content fieldset { display:grid; gap:16px; min-width:0; }
+.operations-content fieldset { border:1px solid var(--controlBorder); padding:16px; }
+.operations-content legend { padding:0 6px; }
+.operations-content label { display:grid; gap:6px; min-width:0; }
+.operations-content label:has(input[type=checkbox]) { display:flex; align-items:center; gap:10px; }
+.operations-content input[type=checkbox] { width:20px; min-width:20px; height:20px; }
+.operations-content input,.operations-content select,.operations-content textarea { max-width:100%; min-width:0; }
+.operations-content .row > label { flex:1 1 180px; }
+.operations-content li { overflow-wrap:anywhere; margin:12px 0; }
+.operations-content button { white-space:normal; overflow-wrap:anywhere; }
