@@ -121,6 +121,11 @@ test('auth forms require configuration and valid input; invalid provider links f
   await expect(page.getByLabel('Your name',{ exact:true })).toBeVisible();
   await expect(page.locator('form input[name=password]')).toHaveAttribute('minlength','8');
   await page.goto('/book/not-a-provider');
+  await expect(page.getByRole('main').getByRole('alert')).toContainText('Business information could not be loaded');
+  await expect(page.getByRole('heading',{ name:'This place is not here' })).toHaveCount(0);
+  await page.goto('/book/not-a-provider?preview=synthetic');
+  await expect(page.getByRole('heading',{ name:'This place is not here' })).toBeVisible();
+  await page.goto('/book/INVALID');
   await expect(page.getByRole('heading',{ name:'This place is not here' })).toBeVisible();
 });
 

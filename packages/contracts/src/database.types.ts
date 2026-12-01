@@ -411,6 +411,9 @@ isOneToOne: false
 "get_my_access":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"get_operational_workspace":
+{ Args: { "business": string }; Returns: Json
+                           },
 "get_owner_business":
 { Args: { "business": string }; Returns: Json
                            },
@@ -432,6 +435,12 @@ isOneToOne: false
 "remove_business_media":
 { Args: { "actor": string,"actor_session": string,"business": string,"media": string }; Returns: Json
                            },
+"remove_operational_exception":
+{ Args: { "business": string,"exception": string,"kind": string }; Returns: undefined
+                           },
+"replace_weekly_hours":
+{ Args: { "business": string,"intervals": Json,"location": string,"staff_member": string }; Returns: undefined
+                           },
 "request_business_publication":
 { Args: { "business": string }; Returns: undefined
                            },
@@ -441,8 +450,20 @@ isOneToOne: false
 "revoke_business_member":
 { Args: { "business": string,"member": string }; Returns: undefined
                            },
+"save_booking_settings":
+{ Args: { "business": string,"settings": Json }; Returns: number
+                           },
 "save_business_profile":
 { Args: { "business": string,"profile": Json }; Returns: Json
+                           },
+"save_operational_exception":
+{ Args: { "business": string,"definition": Json,"exception": string }; Returns: string
+                           },
+"save_operational_service":
+{ Args: { "business": string,"definition": Json,"service": string }; Returns: string
+                           },
+"save_operational_staff":
+{ Args: { "business": string,"definition": Json,"staff_member": string }; Returns: string
                            },
 "unpublish_business":
 { Args: { "business": string }; Returns: undefined

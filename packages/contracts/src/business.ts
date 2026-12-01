@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { publicServiceSchema,publicStaffSchema } from './operations.ts';
 
 export const businessSlugSchema=z.string().min(3).max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const contactPhone=z.string().trim().max(40).refine(v=>v==='' || /^\+?[0-9 ()-]{6,40}$/.test(v));
@@ -19,6 +20,7 @@ const businessShape={
   categoryName:z.object({en:z.string(),el:z.string()}),publicContact:z.object({phone:z.string(),email:z.string(),website:z.string()}).strict(),
   verificationState:z.enum(['unverified','pending','verified','rejected']),
   location:businessLocationSchema.and(z.object({id:z.uuid()})).nullable(),media:z.array(businessMediaSchema),
+  services:z.array(publicServiceSchema).default([]),staff:z.array(publicStaffSchema).default([]),
 };
 export const publicBusinessSchema=z.object({...businessShape,status:z.literal('published')}).strict();
 export const ownerBusinessSchema=z.object({...businessShape,status:z.enum(['draft','pending','published','suspended'])}).strict();

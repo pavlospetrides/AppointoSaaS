@@ -1,0 +1,21 @@
+'use client';
+import {useState} from 'react';
+import {cyprusLocalToUtc} from '@rantelio/domain';
+import type {OperationalWorkspace} from '@rantelio/contracts';
+import type {OperationCopy} from './copy';
+import type {SaveOperation} from './forms';
+const local=(instant:string)=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Nicosia',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(instant)).replace(' ','T');
+const utcOffset=(instant:string)=>(Date.parse(`${local(instant)}:00Z`)-Date.parse(instant))/60000;
+export function ExceptionsEditor({data,c,busy,save}:{data:OperationalWorkspace;c:OperationCopy;busy:boolean;save:SaveOperation}){
+ const [editing,setEditing]=useState<string|null>(null);
+ const rows=[...data.closures.map(row=>({...row,kind:'location' as const,target:row.location_id})),...data.timeOff.map(row=>({...row,kind:'staff' as const,target:row.staff_id}))];
+ const record=rows.find(row=>`${row.kind}:${row.id}`===editing);
+ return <section className="workspace-panel"><h2>{c.exceptions}</h2><p>{c.exceptionHint}</p>{rows.length===0&&<p>{c.empty}</p>}
+ <ul>{rows.map(row=><li key={`${row.kind}:${row.id}`}><span>{row.kind==='location'?data.locations.find(l=>l.id===row.target)?.address:data.staff.find(s=>s.id===row.target)?.public_name}: {local(row.starts_at)} — {local(row.ends_at)} {row.reason}</span><div className="row wrap"><button className="button secondary" disabled={busy||data.role==='staff'} onClick={()=>setEditing(`${row.kind}:${row.id}`)}>{c.edit}</button><button className="button secondary" disabled={busy||data.role==='staff'} onClick={()=>{if(window.confirm(c.confirmRemove))void save(()=>({action:'removeException',id:row.id,kind:row.kind}));}}>{c.remove}</button></div></li>)}</ul>
+ <button type="button" className="button secondary" onClick={()=>setEditing(null)} disabled={busy||data.role==='staff'}>{c.add}</button>
+ <form className="settings-form" key={editing??'new'} onSubmit={event=>{event.preventDefault();const form=new FormData(event.currentTarget);void save(()=>{const target=String(form.get('target')).split(':');const startOffset=Number(form.get('startOffset'))||null,endOffset=Number(form.get('endOffset'))||null;const startsLocal=String(form.get('starts')),endsLocal=String(form.get('ends'));const starts=cyprusLocalToUtc(startsLocal,startOffset??undefined),ends=cyprusLocalToUtc(endsLocal,endOffset??undefined);if(starts>=ends)throw Error('VALIDATION');return {action:'exception',id:record?.id??null,definition:{kind:target[0]==='staff'?'staff':'location',targetId:target[1]!,startsLocal,endsLocal,startOffset:startOffset as 120|180|null,endOffset:endOffset as 120|180|null,reason:String(form.get('reason')??'')}};});}}><fieldset disabled={busy||data.role==='staff'}><legend>{c.exceptions}</legend>
+ <label>{c.location} / {c.staff}<select name="target" required defaultValue={record?`${record.kind}:${record.target}`:undefined}>{data.locations.filter(l=>l.active&&(!record||record.kind==='location'&&record.target===l.id)).map(l=><option key={l.id} value={`location:${l.id}`}>{c.location}: {l.address}</option>)}{data.staff.filter(s=>s.active&&(!record||record.kind==='staff'&&record.target===s.id)).map(s=><option key={s.id} value={`staff:${s.id}`}>{c.staff}: {s.public_name}</option>)}</select></label>
+ <label>{c.starts}<input name="starts" type="datetime-local" step={60} required defaultValue={record?local(record.starts_at):undefined}/></label><label>{c.ends}<input name="ends" type="datetime-local" step={60} required defaultValue={record?local(record.ends_at):undefined}/></label>
+ {(['startOffset','endOffset'] as const).map((field,index)=><label key={field}>{index===0?c.starts:c.ends} {c.offset}<select aria-label={`${index===0?c.starts:c.ends} ${c.offset}`} name={field} defaultValue={record?utcOffset(index===0?record.starts_at:record.ends_at):''}><option value="">{c.automatic}</option><option value="180">{c.summer}</option><option value="120">{c.winter}</option></select></label>)}
+ <label>{c.reason}<textarea name="reason" maxLength={1000} defaultValue={record?.reason}/></label><button className="button">{busy?c.saving:c.save}</button></fieldset></form></section>;
+}

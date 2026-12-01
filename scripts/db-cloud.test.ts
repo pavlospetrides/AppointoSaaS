@@ -7,6 +7,11 @@ const target:DevelopmentTarget = { purpose:'development-synthetic-only',projectN
 const project = { id:ref,name:'rantelio',organization_id:'fixture-org',status:'ACTIVE_HEALTHY' };
 const organization = { id:'fixture-org',name:'CPU Clinic' };
 describe('hosted development target boundary', () => {
+  it('only accepts explicitly server-marked Stage 0.5 fixtures on the reserved domain',()=>{
+    expect(isManagedAuthFixture({id:'fixture',email:'stage05-example@rantelio.invalid',metadata:{rantelio_stage_0_5_synthetic:true}})).toBe(true);
+    expect(isManagedAuthFixture({id:'fixture',email:'stage05-example@real.example',metadata:{rantelio_stage_0_5_synthetic:true}})).toBe(false);
+    expect(isManagedAuthFixture({id:'fixture',email:'stage05-example@rantelio.invalid',metadata:{rantelio_stage_0_4_synthetic:true}})).toBe(false);
+  });
   it('only accepts explicitly server-marked Stage 0.4 fixtures on the reserved domain',()=>{
     expect(isManagedAuthFixture({id:'fixture',email:'stage04-example@rantelio.invalid',metadata:{rantelio_stage_0_4_synthetic:true}})).toBe(true);
     expect(isManagedAuthFixture({id:'fixture',email:'stage04-example@real.example',metadata:{rantelio_stage_0_4_synthetic:true}})).toBe(false);

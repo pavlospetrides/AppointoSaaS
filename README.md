@@ -1,6 +1,8 @@
 # Rantelio — Cyprus appointment marketplace & business SaaS
 
-**Rantelio connects authentication, owner onboarding and public business discovery to its development project. The project contains fictional listings. Appointment booking is unavailable.** See [business profiles](docs/BUSINESS_PROFILES.md) and [verification status](docs/STATUS.md).
+**Rantelio connects authentication, onboarding, public discovery and business services/staff/schedule management to its development project. The project contains fictional listings. Appointment booking is unavailable.** See [operational management](docs/OPERATIONS.md), [business profiles](docs/BUSINESS_PROFILES.md) and [verification status](docs/STATUS.md).
+
+Stage 0.5 is COMPLETE on its [review branch / PR #5](https://github.com/pavlospetrides/AppointoSaaS/pull/5). Services, staff, assignments, weekly hours, closures/time off and owner booking settings use protected transactional RPCs. Public web and Expo profiles show matching eligible services/staff. All four Stage 0.4 prerequisite regressions passed clean credential-free verification; the unchanged founder-deferred Favorites assertion remains the sole final browser failure (28/29 passed). See [actual acceptance evidence](docs/STATUS.md#stage-05-evidence--2026-12-01). Availability and booking engines remain unimplemented; Stage 0.6 is not authorized by this completion.
 
 Rantelio lets customers discover participating appointment-based businesses, compare services, prices, reviews and real availability, then book appointments without calling. Businesses get a public profile, shareable booking page, services, staff and a unified calendar. AI understands Greek, Greeklish and English and searches the same live booking inventory. It cannot invent slots or book autonomously.
 

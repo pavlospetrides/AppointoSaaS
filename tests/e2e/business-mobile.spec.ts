@@ -4,10 +4,15 @@ import type { PublicBusiness } from '@rantelio/contracts';
 const fictional:PublicBusiness={
   id:'30000000-0000-4000-8000-000000000099',slug:'fictional-mobile-browser',name:'Fictional Mobile Browser Studio',description:'An explicitly fictional browser test fixture.',
   categoryId:'20000000-0000-4000-8000-000000000001',categorySlug:'hair',categoryName:{en:'Hair & beauty',el:'Μαλλιά και ομορφιά'},
-  publicContact:{phone:'+357 22000000',email:'',website:''},verificationState:'unverified',status:'published',media:[],
+  publicContact:{phone:'+357 22000000',email:'',website:''},verificationState:'unverified',status:'published',media:[],services:[],staff:[],
   location:{id:'40000000-0000-4000-8000-000000000099',address:'1 Fictional Road',city:'Limassol',district:'Limassol',latitude:null,longitude:null,timezone:'Europe/Nicosia'},
 };
 const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization, apikey, x-client-info, content-type','access-control-allow-methods':'POST, OPTIONS'};
+
+// Every remote call must be explicitly fulfilled below. The configured key is fictional.
+test.beforeEach(async({page})=>{
+  await page.route('https://pdraombytacqqseueuvf.supabase.co/**',route=>route.abort('blockedbyclient'));
+});
 
 test('mobile live catalogue retries network failures and hides stale results when new filters fail',async({page})=>{
   let fail=true;const queries:Record<string,unknown>[]=[];
@@ -51,4 +56,12 @@ test('mobile unpublished or unknown profile remains missing without synthetic fa
   await expect(page.getByText('This published business could not be found.',{exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Appointments are not available yet',exact:true})).toHaveCount(0);
   await expect(page.getByText('Forma Studio',{exact:true})).toHaveCount(0);
+});
+
+test('mobile profile network failure is unavailable rather than a not-found response',async({page})=>{
+  await page.route('**/rest/v1/rpc/get_public_business',route=>route.abort('failed'));
+  await page.goto('/business/fictional-offline?preview=live');
+  await expect(page.getByRole('alert')).toContainText('We could not load businesses.');
+  await expect(page.getByText('This published business could not be found.',{exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Appointments are not available yet',exact:true})).toHaveCount(0);
 });
