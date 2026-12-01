@@ -4,7 +4,7 @@
 
 ## Implementation checklist
 
-**Progress: 5/21 completed.** Next incomplete stage: 0.5 (NOT_STARTED; requires separate founder authorization). Stage 0.4 passed its hosted and application acceptance. Physical-device validation carries forward to the native pilot gate.
+**Progress: 5/21 completed.** Next incomplete stage: 0.5 (IN_PROGRESS; founder-authorized, four prerequisite browser regressions verified resolved). Stage 0.4's recorded local hosted/application acceptance is retained; the CI caveat and prerequisite audit are in STATUS. Physical-device validation carries forward to the native pilot gate.
 
 This checklist must match docs/STATUS.md, the evidence ledger. Check a box only when the stage is COMPLETE and its required acceptance tests have passed. IN_PROGRESS or BLOCKED remains unchecked. Update the count and next stage in the same change; never advance past a blocked prerequisite. Commit these documentation updates together with the verified implementation, then push after founder authorization so GitHub displays the current progress.
 
@@ -13,7 +13,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 - [x] **0.2 — Cloud development & database schema baseline**
 - [x] **0.3 — Auth, sessions & tenant roles** — corrected platform-origin generated-link acceptance28/28; evidence and carried-forward device gate in STATUS.
 - [x] **0.4 — Business onboarding & public profile** — 203 SQL, 54 hosted acceptance and 28 browser checks; full application verification passed.
-- [ ] **0.5 — Services, staff & schedule management**
+- [ ] **0.5 — Services, staff & schedule management** — IN_PROGRESS; prerequisite regressions resolved, acceptance underway; see STATUS.
 - [ ] **0.6 — Authoritative availability engine**
 - [ ] **0.7 — Atomic booking engine**
 - [ ] **0.8 — Customer booking vertical slice**

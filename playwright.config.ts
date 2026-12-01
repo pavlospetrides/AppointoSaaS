@@ -8,7 +8,7 @@ export default defineConfig({
     { name:'mobile-preview', testMatch:['mobile.spec.ts','business-mobile.spec.ts'], use:{ baseURL:'http://localhost:8081', viewport:{ width:390,height:844 }, isMobile:true, hasTouch:true } },
   ],
   webServer:[
-    { command:process.env.CI ? 'npm run start:web' : 'npm run dev:web',url:'http://localhost:3000',reuseExistingServer:!process.env.CI,timeout:120000,env:{ NEXT_TELEMETRY_DISABLED:'1' } },
-    { command:'npm run dev:mobile:web',url:'http://localhost:8081',reuseExistingServer:!process.env.CI,timeout:120000,env:{ EXPO_NO_TELEMETRY:'1' } },
+    { command:process.env.CI ? 'npm run start:web' : 'npm run dev:web',url:'http://localhost:3000',reuseExistingServer:false,timeout:120000,env:{ NEXT_TELEMETRY_DISABLED:'1',NEXT_PUBLIC_SUPABASE_URL:'',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'' } },
+    { command:'npm run dev:mobile:web',url:'http://localhost:8081',reuseExistingServer:false,timeout:120000,env:{ EXPO_NO_TELEMETRY:'1',EXPO_NO_DOTENV:'1',EXPO_PUBLIC_DATA_MODE:'live',EXPO_PUBLIC_SUPABASE_URL:'https://pdraombytacqqseueuvf.supabase.co',EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_browser_fixture_not_a_credential',EXPO_PUBLIC_SITE_URL:'http://localhost:3000' } },
   ],
 });

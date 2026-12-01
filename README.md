@@ -2,6 +2,8 @@
 
 **Rantelio connects authentication, owner onboarding and public business discovery to its development project. The project contains fictional listings. Appointment booking is unavailable.** See [business profiles](docs/BUSINESS_PROFILES.md) and [verification status](docs/STATUS.md).
 
+Stage 0.5 is in progress: PR #4 is merged and all four Stage 0.4 prerequisite browser regressions passed clean credential-free verification. See the [prerequisite audit](docs/STATUS.md#stage-05-prerequisite-audit--2026-12-01). Services, staff and schedule management remain unimplemented.
+
 Rantelio lets customers discover participating appointment-based businesses, compare services, prices, reviews and real availability, then book appointments without calling. Businesses get a public profile, shareable booking page, services, staff and a unified calendar. AI understands Greek, Greeklish and English and searches the same live booking inventory. It cannot invent slots or book autonomously.
 
 Initial pilot: Limassol barbers, hair salons and beauty/nail studios. Expand only after validation. Healthcare, payments and advanced integrations are gated.

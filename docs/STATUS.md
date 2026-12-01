@@ -1,6 +1,6 @@
 # Development status
 
-Stage 0.4 is COMPLETE on `feat/stage-0.4-business-profiles`, following verified hosted and application acceptance on 2026-12-01. PR #3 merged into main at `515344e`. Physical-device checks carry forward to the native pilot gate. Stage 0.5 requires separate founder authorization.
+Stage 0.4 is recorded COMPLETE following its local hosted and application acceptance on 2026-12-01. PR #4 merged into main at `efe6ac3`. Stage 0.5 is IN_PROGRESS after its four Stage 0.4 browser prerequisites passed in a clean credential-free production-build test environment. Physical-device checks carry forward to the native pilot gate.
 
 Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after required checks pass; if a live/device gate is unavailable, mark blocked rather than claiming success. Never skip prerequisites. Record current branch/commit and actual evidence. Do not change next eligible stage until preceding gate is satisfied. On every status change, synchronize the checklist, completion count and next incomplete stage in docs/ROADMAP.md. Only COMPLETE with verified acceptance evidence earns a checked box; keep blocked/in-progress tasks unchecked. Include both files in the implementation commit and push only with founder authorization.
 
@@ -11,7 +11,7 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after requi
 | 0.2 | COMPLETE | Hosted migration 20261130193509/history matched; empty-baseline rollback replay; idempotent seed; 125 SQL assertions; actual generated types/drift; database advisors; 33 unit + 6 native + 22 browser checks and production builds passed. No Docker/reset criterion. |
 | 0.3 | COMPLETE | Approved generated-link flow28/28 across Next and Expo; 41 shared +11 native tests, lint/TypeScript and rebuilt Android/iOS/web exports pass; credential scan173 artifacts passes. Prior hosted SQL163, SDK28 and UI15 checks retained. Physical-device gate remains unverified; Favorites regression is founder-deferred. |
 | 0.4 | COMPLETE | Applied forward migration; 203 SQL, 54 hosted API/Storage/application, 53 shared/tool, 15 native and 28 browser checks passed. Production builds, advisors, history, type drift and credential scans passed. |
-| 0.5 | NOT_STARTED | — |
+| 0.5 | IN_PROGRESS | Four prerequisite regressions verified resolved in a clean checkout: 28/29 browser tests passed; the sole failure is the unchanged founder-deferred Favorites assertion. Operational implementation/acceptance underway. |
 | 0.6 | NOT_STARTED | — |
 | 0.7 | NOT_STARTED | — |
 | 0.8 | NOT_STARTED | — |
@@ -27,6 +27,18 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after requi
 | 1.8 | NOT_STARTED | — |
 | 1.9 | NOT_STARTED | — |
 | 2.0 | NOT_STARTED | — |
+
+## Stage 0.5 prerequisite audit — 2026-12-01
+
+**Resolved on founder authorization:** A detached clean worktree at the merged baseline, containing only the corrected browser harness/tests, ran pinned Node 24.22.3/npm 11.19.1 `npm ci` (native npm log confirms exit 0), a fresh credential-free production web build (exit 0), then `CI=1 npm run test:e2e`. All four prerequisite tests passed. Final result: **28/29 passed**, with only the unchanged founder-deferred Favorites assertion at `mobile.spec.ts:47` failing. No test was disabled or removed. Added coverage distinguishes profile network failure from a mocked null/not-found response. Test servers reject reuse; Expo dotenv loading is disabled and a fictional public key enables only intercepted requests. Production configuration validation is unchanged. Evidence: `.tools/stage-0.5-clean-{install,build,e2e}.log`. The initial blocked audit below is retained as history; Stage 0.5 now proceeds.
+
+- Working branch: `feat/stage-0.5-services-staff-schedules`, based on fetched `origin/main` at `efe6ac38856654489aaeae48567201dc35651016`. GitHub confirms [PR #4](https://github.com/pavlospetrides/AppointoSaaS/pull/4) merged on 2026-12-01. The main tree and Stage 0.4 head `e0107f96c23348c55c77598b9b310075151b266e` have no file differences.
+- Inspected actual GitHub [Actions run 46641173640](https://github.com/pavlospetrides/AppointoSaaS/actions/runs/46641173640), job `142620406906`. `npm ci`, `npm run verify` and Chromium installation passed in that run; `npm run test:e2e` failed: **24 passed, 4 failed**. These are remote results retrieved during this audit, not newly executed local tests.
+- Failing tests: `tests/e2e/web.spec.ts:112` (invalid provider link expected the missing-profile heading), and `tests/e2e/business-mobile.spec.ts:12`, `:34`, `:48` (live catalogue retry, canonical live profile, unknown/unpublished profile). Both Favorites tests passed in this run. Their assertions and founder deferral remain unchanged.
+- Source inspection shows credential-dependent paths requiring investigation: the web live profile returns an unavailable state without configured Supabase, while the mobile live RPC tests need a configured public client before route mocks can intercept requests. Credential-free CI supplies no such configuration. This is diagnostic evidence, not a verified fix or complete root-cause claim.
+- Stopped before Stage 0.5 implementation under AGENTS.md's prohibition on bypassing incomplete prerequisites and the founder's explicit browser-resolution requirement. No operational code, migrations, generated types, hosted records, grants, Storage, publication, availability or booking changes were made. No fresh hosted/application test, advisor, export or credential-scan result is claimed.
+- Next action: resolve and verify the four new Stage 0.4 browser regressions with deterministic credential-free test configuration while retaining Favorites assertions, then execute Stage 0.5. No Stage 0.5 implementation PR was pushed at this failed prerequisite gate; no merge or deployment occurred.
+- Skills applied: using-superpowers (workflow selection), systematic-debugging (CI logs and source-path investigation), verification-before-completion (evidence and status checks). Other workflow/SQL skills were consulted during initial routing; no database or implementation workflow was executed.
 
 ## Stage 0.4 evidence — 2026-12-01
 
