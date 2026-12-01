@@ -4,7 +4,7 @@
 
 ## Implementation checklist
 
-**Progress: 3/21 completed.** Next incomplete stage: 0.3 (NOT_STARTED; explicit founder authorization required).
+**Progress: 3/21 completed.** Next incomplete stage: 0.3 (authorized; BLOCKED at founder-approved email verification/recovery acceptance; implementation and independent checks recorded in STATUS).
 
 This checklist must match docs/STATUS.md, the evidence ledger. Check a box only when the stage is COMPLETE and its required acceptance tests have passed. IN_PROGRESS or BLOCKED remains unchecked. Update the count and next stage in the same change; never advance past a blocked prerequisite. Commit these documentation updates together with the verified implementation, then push after founder authorization so GitHub displays the current progress.
 

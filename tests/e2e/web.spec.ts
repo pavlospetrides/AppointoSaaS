@@ -104,21 +104,22 @@ test('all operational shells navigate without enabling management',async ({ page
   await page.getByRole('button',{ name:'Εβδομάδα',exact:true }).click();
   await expect(page.locator('.calendar-day')).toHaveCount(7);
   await expect(page.getByRole('button',{ name:'Νέο ραντεβού' })).toBeDisabled();
-  await page.goto('/admin');
+  await page.goto('/preview/admin');
   await expect(page.getByRole('button',{ name:'Approve listing' }).first()).toBeDisabled();
   expect(errors).toEqual([]);
 });
 
-test('auth forms have no successful submission and invalid provider links fail safely',async ({ page }) => {
+test('auth forms require configuration and valid input; invalid provider links fail safely',async ({ page }) => {
   await page.setViewportSize({ width:320,height:900 });
   await page.goto('/');
   await page.getByRole('link',{ name:'Log in',exact:true }).click();
   await expect(page).toHaveURL(/\/login$/);
   await page.goto('/login');
-  await expect(page.getByRole('button',{ name:'Authentication is not connected' })).toBeDisabled();
+  await expect(page.locator('form input[name=email]')).toBeVisible();
+  await expect(page.locator('form input[name=password]')).toHaveAttribute('minlength','8');
   await page.getByRole('link',{ name:'Create an account',exact:true }).click();
   await expect(page.getByLabel('Your name',{ exact:true })).toBeVisible();
-  await expect(page.getByRole('button',{ name:'Authentication is not connected' })).toBeDisabled();
+  await expect(page.locator('form input[name=password]')).toHaveAttribute('minlength','8');
   await page.goto('/book/not-a-provider');
   await expect(page.getByRole('heading',{ name:'This place is not here' })).toBeVisible();
 });
@@ -144,7 +145,7 @@ for (const width of [320,390,430,768,1440]) {
 }
 
 test('WCAG checks cover landing, booking, auth, workspace and Greek dark discovery',async ({ page }) => {
-  for (const route of ['/','/book/forma','/login','/dashboard/demo','/admin','/explore']) {
+  for (const route of ['/','/book/forma','/login','/dashboard/demo','/preview/admin','/explore']) {
     await page.goto(route);
     if (route === '/explore') { await page.getByRole('button',{ name:'Language',exact:true }).click(); await page.getByRole('button',{ name:'Σκοτεινή',exact:true }).click(); }
     const results = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();

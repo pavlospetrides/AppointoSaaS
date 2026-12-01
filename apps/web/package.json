@@ -1,30 +1,32 @@
 {
-    "name":  "@rantelio/web",
-    "version":  "0.0.0",
-    "private":  true,
-    "scripts":  {
-                    "dev":  "next dev --hostname 0.0.0.0",
-                    "build":  "next build",
-                    "start":  "next start --hostname 0.0.0.0",
-                    "lint":  "eslint . --max-warnings=0",
-                    "typecheck":  "next typegen \u0026\u0026 tsc --noEmit"
-                },
-    "dependencies":  {
-                         "@rantelio/api-client":  "0.0.0",
-                         "@rantelio/contracts":  "0.0.0",
-                         "@rantelio/design-tokens":  "0.0.0",
-                         "@rantelio/domain":  "0.0.0",
-                         "next":  "16.4.6",
-                         "react":  "19.3.0",
-                         "react-dom":  "19.3.0",
-                         "@rantelio/i18n":  "0.0.0",
-                         "@rantelio/preview":  "0.0.0"
-                     },
-    "devDependencies":  {
-                            "@tailwindcss/postcss":  "4.3.5",
-                            "@types/react":  "19.3.3",
-                            "@types/react-dom":  "19.3.0",
-                            "eslint-config-next":  "16.4.6",
-                            "tailwindcss":  "4.3.5"
-                        }
+    "name": "@rantelio/web",
+    "version": "0.0.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev --hostname 0.0.0.0",
+        "build": "next build",
+        "start": "next start --hostname 0.0.0.0",
+        "lint": "eslint . --max-warnings=0",
+        "typecheck": "next typegen && tsc --noEmit"
+    },
+    "dependencies": {
+        "@rantelio/api-client": "0.0.0",
+        "@rantelio/contracts": "0.0.0",
+        "@rantelio/design-tokens": "0.0.0",
+        "@rantelio/domain": "0.0.0",
+        "@rantelio/i18n": "0.0.0",
+        "@rantelio/preview": "0.0.0",
+        "@supabase/ssr": "0.12.7",
+        "@supabase/supabase-js": "2.120.0",
+        "next": "16.4.6",
+        "react": "19.3.0",
+        "react-dom": "19.3.0"
+    },
+    "devDependencies": {
+        "@tailwindcss/postcss": "4.3.5",
+        "@types/react": "19.3.3",
+        "@types/react-dom": "19.3.0",
+        "eslint-config-next": "16.4.6",
+        "tailwindcss": "4.3.5"
+    }
 }

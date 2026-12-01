@@ -1,5 +1,7 @@
 # Supabase Cloud development — Stage 0.2
 
+Stage 0.3 extends this historical foundation with invitations, private platform administrators, live membership RLS and supported synthetic Auth test accounts. The baseline 16 tables and six fixtures remain; additional records are narrowly guarded. Current authorization and commands: [AUTHENTICATION](AUTHENTICATION.md). See STATUS for verified stage gates.
+
 The founder replaced the former local/Docker architecture with **Supabase Cloud development only**. The designated project is **CPU Clinic / rantelio**, reference **`pdraombytacqqseueuvf`**. The founder clarified the actual display name after the original request called the logical development environment `rantelio-dev`; no project was renamed or created. Production infrastructure is deferred. No Docker, WSL, local Postgres, self-hosted Supabase, `supabase start`, separate backend server or destructive hosted reset is part of this workflow.
 
 ## Verified target and connection

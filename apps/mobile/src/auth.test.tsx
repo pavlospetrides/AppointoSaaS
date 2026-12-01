@@ -1,0 +1,40 @@
+import { act,render,screen,waitFor } from '@testing-library/react-native';
+import { Text,AppState } from 'react-native';
+import type { AppStateStatus } from 'react-native';
+import { AuthProvider,useAuth } from './lib/auth-context';
+import { authClient } from './lib/auth-client';
+jest.mock('./lib/auth-client',()=>({authClient:{auth:{getUser:jest.fn(),onAuthStateChange:jest.fn(),startAutoRefresh:jest.fn(),stopAutoRefresh:jest.fn()},rpc:jest.fn()}}));
+function State() {const {access,loading,networkError}=useAuth();return <Text>{loading ? 'restoring':networkError ? 'network':access?.profile.displayName ?? 'signed-out'}</Text>;}
+const client=authClient!;
+const mockUser=client.auth.getUser as jest.Mock;
+const mockRpc=client.rpc as jest.Mock;
+let eventCallback:(event:string)=>void;
+beforeEach(()=>{
+  jest.spyOn(AppState,'addEventListener').mockReturnValue({remove:jest.fn()});
+  jest.clearAllMocks();mockUser.mockResolvedValue({data:{user:{id:'10000000-0000-4000-8000-000000000003',email_confirmed_at:'2026-12-01'}},error:null});
+  mockRpc.mockResolvedValue({data:{profile:{id:'10000000-0000-4000-8000-000000000003',displayName:'Fictional customer',locale:'en'},memberships:[],platformAdmin:false},error:null});
+  (client.auth.onAuthStateChange as jest.Mock).mockImplementation(callback=>{eventCallback=callback;return {data:{subscription:{unsubscribe:jest.fn()}}};});
+});
+afterEach(()=>jest.restoreAllMocks());
+test('restores a validated session, refreshes only while active and clears live access on signout',async()=>{
+  let stateListener:(value:AppStateStatus)=>void=()=>{};
+  const listener=jest.spyOn(AppState,'addEventListener').mockImplementation((_event,callback)=>{stateListener=callback;return {remove:jest.fn()};});
+  await render(<AuthProvider><State /></AuthProvider>);await act(async()=>stateListener('active'));
+  await waitFor(()=>expect(screen.getByText('Fictional customer')).toBeOnTheScreen());expect(client.auth.startAutoRefresh).toHaveBeenCalled();
+  await act(async()=>stateListener('background'));expect(client.auth.stopAutoRefresh).toHaveBeenCalled();
+  await act(async()=>eventCallback('SIGNED_OUT'));expect(screen.getByText('signed-out')).toBeOnTheScreen();listener.mockRestore();
+});
+test('fails closed when the hosted live-access check rejects a stale or revoked membership',async()=>{
+  mockRpc.mockResolvedValue({data:null,error:{code:'42501'}});
+  await render(<AuthProvider><State /></AuthProvider>);await act(async()=>eventCallback('TOKEN_REFRESHED'));
+  await waitFor(()=>expect(screen.getByText('signed-out')).toBeOnTheScreen());expect(screen.queryByText('Fictional customer')).toBeNull();
+});
+test('keeps protected routes waiting through sign-in validation and ignores a late response after signout',async()=>{
+  mockUser.mockResolvedValue({data:{user:null},error:{status:401}});
+  await render(<AuthProvider><State /></AuthProvider>);await act(async()=>eventCallback('INITIAL_SESSION'));await waitFor(()=>expect(screen.getByText('signed-out')).toBeOnTheScreen());
+  let release:(value:unknown)=>void=()=>{};mockUser.mockImplementation(()=>new Promise(resolve=>{release=resolve;}));
+  await act(async()=>eventCallback('SIGNED_IN'));await waitFor(()=>expect(screen.getByText('restoring')).toBeOnTheScreen());
+  await act(async()=>eventCallback('SIGNED_OUT'));
+  await act(async()=>release({data:{user:{id:'10000000-0000-4000-8000-000000000003',email_confirmed_at:'2026-12-01'}},error:null}));
+  expect(screen.getByText('signed-out')).toBeOnTheScreen();expect(screen.queryByText('Fictional customer')).toBeNull();
+});

@@ -5,6 +5,13 @@ export type { Database, Json } from './database.types';
 export const eurCentsSchema = z.number().int().nonnegative();
 export type EurCents = z.infer<typeof eurCentsSchema>;
 
+export const authAccessSchema = z.object({
+  profile:z.object({ id:z.uuid(),displayName:z.string(),locale:z.enum(['en','el']) }),
+  platformAdmin:z.boolean(),
+  memberships:z.array(z.object({ businessId:z.uuid(),businessName:z.string(),role:z.enum(['owner','manager','staff']) })),
+});
+export type AuthAccess = z.infer<typeof authAccessSchema>;
+
 export type ApiErrorCode =
   | 'UNAUTHENTICATED'
   | 'FORBIDDEN'

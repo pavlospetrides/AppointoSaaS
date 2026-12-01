@@ -1,2 +1,3 @@
 import { redirect } from 'next/navigation';
-export default function Page() { redirect('/dashboard/demo'); }
+import { requireAccess } from '../../src/auth/server';
+export default async function Page() { const access = await requireAccess('/dashboard');redirect(access.memberships[0] ? `/dashboard/${access.memberships[0].businessId}`:'/onboarding'); }

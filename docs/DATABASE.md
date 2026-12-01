@@ -43,3 +43,8 @@ RLS on every exposed table; explicit grants and test both anon/authenticated. Pu
 
 ## Required tests
 Clean migration replay from a confirmed empty authorized Cloud development baseline, without destructive resets, and real generated TS types; seed two or more unrelated businesses, owners, staff, customers. RLS negative tests including membership changes, forged IDs, direct writes, exposed views/functions, cross-tenant FKs and storage. Concurrent same-slot and partial overlap (buffer), adjacent slots, any staff, schedule edit race, duplicate idempotency, invalid past/lead/horizon, DST transitions, price update, reschedule rollback, cancellation cutoff, state transitions and outbox dedupe belong to their authorized later stages. Real parallel clients for concurrency tests; sequential test is insufficient. Verify exact supported Postgres constraint syntax and function grants against the authorized hosted development database; rollback test fixtures rather than resetting it.
+
+
+## Implemented Stage 0.3 extension
+
+The foundational tables remain intact. Three forward migrations add `public.invitations`, `private.platform_admins`, the Auth profile trigger, live session/membership helpers, narrow RLS and five transactional auth/role RPCs. Read [AUTHENTICATION](AUTHENTICATION.md) for the actual schema, grants, expiry/locking, provisioning and verified commands; [STATUS](STATUS.md) is the evidence ledger. No appointments or booking engine tables are introduced.

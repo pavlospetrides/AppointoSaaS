@@ -86,10 +86,10 @@ Use `npm run dev --workspace=@rantelio/mobile -- --clear` to clear Metro cache a
 
 ### Preview routes and controls
 
-- Web: `/` landing, `/explore`, `/favorites`, `/book/forma` (or motion/luma/paws), `/login`, `/register`, `/recovery`, `/privacy`, `/dashboard/demo`, `/dashboard/demo/calendar`, `/services`, `/staff`, `/customers`, `/profile`, `/analytics`, `/settings` beneath `/dashboard/demo`, and `/admin`.
+- Web: `/` landing, `/explore`, `/favorites`, `/book/forma` (or motion/luma/paws), `/login`, `/register`, `/recovery`, `/privacy`, `/dashboard/demo`, `/dashboard/demo/calendar`, `/services`, `/staff`, `/customers`, `/profile`, `/analytics`, `/settings` beneath `/dashboard/demo`, and `/preview/admin` (synthetic administration). `/admin` is now server protected.
 - Mobile: five tabs plus `/business/forma`, `/booking/forma/service`, `/staff`, `/time`, `/review` beneath that provider's booking path, `/appointment/demo-upcoming`, `/favorites`, `/settings`, `/login`, `/register`, `/recovery`, `/privacy`, `/support`.
 - Language/theme controls are in the header and settings. Mobile Profile → Settings also exposes Content/Loading/Empty/Error states; web uses the Data state selector. Retry restores the synthetic content without losing selection.
-- Favorites, drafts and preferences last for the current preview session; a full reload resets them. Synthetic appointment dates are fixed in December 2026 and are not live availability. Confirmation/authentication/management actions are disabled with explanations.
+- Favorites, drafts and preferences last for the current preview session; a full reload resets them. Synthetic appointment dates are fixed in December 2026 and are not live availability. Booking and operational management actions remain disabled; Stage 0.3 authentication has its own live development flow.
 - Identity assets and rationale: [BRAND](docs/BRAND.md). Founder naming decision and photo credits: [RESEARCH](docs/RESEARCH.md). The legacy repository/folder name is intentionally unchanged; active code uses Rantelio.
 
 Browser tests require a browser. Install Playwright Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. Alternatively, to use an installed Chrome on Windows:
@@ -101,15 +101,19 @@ npm run test:e2e
 
 The runner starts missing local servers and reuses existing ones outside CI. After changing Expo source while a server is in CI mode, restart it before testing: CI mode disables normal watching/reload. Failure traces/reports go to ignored `test-results`/`playwright-report`; viewport captures are in ignored `.artifacts/stage-0.1`. Browser preview and native Jest tests do not replace later physical-device and screen-reader verification.
 
-`.env.example` documents future **public** placeholders only. Copy relevant entries to the app's `.env.local` only at the authorized integration stage. Never put private keys in `EXPO_PUBLIC_*`/`NEXT_PUBLIC_*`. Local `.tools`, build/cache directories and environment files are ignored. No application secrets are needed for CI.
+Each application now has an `.env.example` for Stage 0.3 public configuration. Copy it to that app’s ignored `.env.local`; follow [AUTHENTICATION](docs/AUTHENTICATION.md). Never put private keys in `EXPO_PUBLIC_*`/`NEXT_PUBLIC_*`. Local `.tools`, build/cache directories and environment files are ignored. No application secrets are needed for CI.
 
 GitHub Actions runs clean install, verification and browser tests against production Next and the Expo preview on Ubuntu. Windows local evidence and unrun device checks are recorded in [STATUS](docs/STATUS.md). CI execution is only confirmed when an actual Actions run is recorded; adding a workflow is not evidence it ran.
 
 ## Supabase Cloud development (Stage 0.2)
 
-The founder rejected Docker/local Supabase hosting. Development uses only **CPU Clinic / rantelio**, ref `pdraombytacqqseueuvf` (logical development environment), with synthetic data. No Docker, WSL, local Postgres, `supabase start`, self-hosting or separate backend server is required. Production is a later stage. GUI previews remain unchanged and do not use live authentication or booking.
+The founder rejected Docker/local Supabase hosting. Development uses only **CPU Clinic / rantelio**, ref `pdraombytacqqseueuvf` (logical development environment), with synthetic data. No Docker, WSL, local Postgres, `supabase start`, self-hosting or separate backend server is required. Production is a later stage. GUI inventory and bookings retain their synthetic preview adapter. Stage 0.3 connects authentication only; see [AUTHENTICATION](docs/AUTHENTICATION.md) and [STATUS](docs/STATUS.md) for acceptance evidence.
 
 See [CLOUD_DATABASE](docs/CLOUD_DATABASE.md) for schema/security, Windows setup, credential handling, migration history/preview/application, supported Auth seeding, generated types and rollback-only database tests. Root commands: `db:inspect`, `db:history`, `db:preview`, `db:replay` (empty baseline only), `db:apply`, `db:seed`, `db:types`, `db:types:check`, `test:db`, `db:advisors`, `db:verify`. No hosted reset command exists. Credentials remain in ignored configuration; privileged keys are never frontend variables. The intermittent Stage 0.1 CI issue is founder-deferred and all existing tests are retained.
+
+## Authentication development (Stage 0.3)
+
+See [AUTHENTICATION](docs/AUTHENTICATION.md) for secure sessions, callbacks, roles, invitations, environment setup and acceptance commands. Live development auth uses only the designated Cloud project. Email confirmation remains enabled; the development verification flow must be founder-approved. No SMTP delivery or complete stage gate is implied by implemented screens.
 
 ## Start Codex
 Check [STATUS](docs/STATUS.md), open the repository root in VS Code and authorize exactly one eligible stage. The original foundation command is:

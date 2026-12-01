@@ -131,6 +131,38 @@ isOneToOne: false
       referencedColumns: ["business_id","id"]
     }
                   ]
+                },"invitations": {
+                  Row: {
+                    "business_id": string,"created_at": string,"expires_at": string,"id": string,"invited_by": string,"invited_email": string,"redeemed_at": string | null,"redeemed_by": string | null,"role": string,"token_hash": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"expires_at"?: string,"id"?: string,"invited_by": string,"invited_email": string,"redeemed_at"?: string | null,"redeemed_by"?: string | null,"role": string,"token_hash": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"expires_at"?: string,"id"?: string,"invited_by"?: string,"invited_email"?: string,"redeemed_at"?: string | null,"redeemed_by"?: string | null,"role"?: string,"token_hash"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invitations_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invitations_invited_by_fkey"
+      columns: ["invited_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invitations_redeemed_by_fkey"
+      columns: ["redeemed_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"location_hours": {
                   Row: {
                     "business_id": string,"created_at": string,"id": string,"local_end": string,"local_start": string,"location_id": string,"updated_at": string,"weekday": number
@@ -361,7 +393,21 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "begin_business_onboarding":
+{ Args: { "business_name": string,"category": string }; Returns: string
+                           },
+"create_business_invitation":
+{ Args: { "business": string,"recipient": string,"requested_role": string }; Returns: Json
+                           },
+"get_my_access":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"redeem_business_invitation":
+{ Args: { "raw_token": string }; Returns: string
+                           },
+"revoke_business_member":
+{ Args: { "business": string,"member": string }; Returns: undefined
+                           }
           }
           Enums: {
             [_ in never]: never
