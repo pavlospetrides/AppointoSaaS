@@ -17,9 +17,10 @@ function usePreviewState() {
   const [draft,setDraft] = useState(() => createDraft('forma'));
   const [city,setCity] = useState('limassol');
   const [notifications,setNotifications] = useState(false);
+  const [catalogueMode,setCatalogueMode]=useState<'live'|'synthetic'>(process.env.EXPO_PUBLIC_DATA_MODE==='synthetic'?'synthetic':'live');
   const toggleFavorite = (id: string) => setFavorites(current => current.includes(id) ? current.filter(value => value !== id) : [...current,id]);
   useEffect(() => { if (typeof document !== 'undefined') { document.documentElement.lang = locale; document.documentElement.style.colorScheme = theme; } },[locale,theme]);
-  return { locale,setLocale,theme,setTheme,state,setState,favorites,toggleFavorite,draft,setDraft,city,setCity,notifications,setNotifications,t:messages[locale],colors:palettes[theme] };
+  return { locale,setLocale,theme,setTheme,state,setState,favorites,toggleFavorite,draft,setDraft,city,setCity,notifications,setNotifications,catalogueMode,setCatalogueMode,t:messages[locale],colors:palettes[theme] };
 }
 const Context = createContext<ReturnType<typeof usePreviewState> | null>(null);
 export function PreviewProvider({ children }: { children: ReactNode }) { const value = usePreviewState(); return <Context value={value}>{children}</Context>; }

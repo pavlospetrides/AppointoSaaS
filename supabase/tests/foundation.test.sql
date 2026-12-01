@@ -13,7 +13,7 @@ select is((select count(*) from public.staff),4::bigint,'Multiple staff per busi
 select is((select count(*) from public.services),4::bigint,'Multiple priced services per business');
 select ok((select bool_and(email like '%@rantelio.invalid' and raw_app_meta_data->>'rantelio_stage_0_2_synthetic' = 'true' and exists(select 1 from auth.identities i where i.user_id = u.id and i.provider = 'email')) from auth.users u where id in (select id from public.profiles where preferences->>'synthetic' = 'true')),'Supported Auth Admin fixtures have reserved emails, trusted synthetic markers and email identities');
 select ok((select count(*) = 6 from public.profiles where preferences->>'synthetic' = 'true'),'Original profiles explicitly synthetic');
-select ok((select bool_and(name like 'Fictional %' and status = 'draft') from public.businesses),'No seed business is published or represented as real');
+select ok((select bool_and(name like 'Fictional %' and (status = 'draft' or (id='30000000-0000-4000-8000-000000000001' and status='published' and verification_state='unverified'))) from public.businesses),'Only controlled fictional Stage 0.4 demo is published; no false verification');
 select is((select count(distinct weekday) from public.location_hours),2::bigint,'Distinct recurring schedules');
 select is((select labels->>'el' from public.categories where slug = 'hair'),'Μαλλιά','Greek seed labels preserved');
 select ok((select bool_and(timezone = 'Europe/Nicosia') from public.locations),'Cyprus scheduling zone');

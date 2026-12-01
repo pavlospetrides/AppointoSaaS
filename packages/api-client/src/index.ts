@@ -1,4 +1,5 @@
 import type { ApiErrorCode } from '@rantelio/contracts';
+export { listPublicBusinesses,getPublicBusiness,listPublicCategories } from './catalogue';
 
 export { createSecureSessionStorage } from './secure-session-storage';
 export type { SecureKeyValue } from './secure-session-storage';

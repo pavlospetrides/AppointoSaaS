@@ -1,0 +1,54 @@
+import { expect,test } from '@playwright/test';
+import type { PublicBusiness } from '@rantelio/contracts';
+
+const fictional:PublicBusiness={
+  id:'30000000-0000-4000-8000-000000000099',slug:'fictional-mobile-browser',name:'Fictional Mobile Browser Studio',description:'An explicitly fictional browser test fixture.',
+  categoryId:'20000000-0000-4000-8000-000000000001',categorySlug:'hair',categoryName:{en:'Hair & beauty',el:'Μαλλιά και ομορφιά'},
+  publicContact:{phone:'+357 22000000',email:'',website:''},verificationState:'unverified',status:'published',media:[],
+  location:{id:'40000000-0000-4000-8000-000000000099',address:'1 Fictional Road',city:'Limassol',district:'Limassol',latitude:null,longitude:null,timezone:'Europe/Nicosia'},
+};
+const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization, apikey, x-client-info, content-type','access-control-allow-methods':'POST, OPTIONS'};
+
+test('mobile live catalogue retries network failures and hides stale results when new filters fail',async({page})=>{
+  let fail=true;const queries:Record<string,unknown>[]=[];
+  await page.route('**/rest/v1/rpc/list_public_categories',route=>route.fulfill({headers,json:[{id:fictional.categoryId,slug:fictional.categorySlug,name:fictional.categoryName}]}));
+  await page.route('**/rest/v1/rpc/list_public_businesses',route=>{
+    if(route.request().method()==='OPTIONS')return route.fulfill({headers,status:204});
+    queries.push(route.request().postDataJSON() as Record<string,unknown>);
+    return fail?route.abort('failed'):route.fulfill({headers,json:[fictional]});
+  });
+  await page.goto('/explore?preview=live');
+  await expect(page.getByRole('alert')).toContainText('We could not load businesses.');
+  await expect(page.getByText('Forma Studio',{exact:true})).toHaveCount(0);
+  fail=false;await page.getByRole('button',{name:'Try again',exact:true}).click();
+  await expect(page.getByRole('link',{name:`View business: ${fictional.name}`,exact:true})).toBeVisible();
+  await expect(page.getByText('Demo preview',{exact:true})).toHaveCount(0);
+  await page.getByRole('textbox',{name:'Search',exact:true}).fill('Different');
+  await page.getByRole('textbox',{name:'City',exact:true}).fill('Nicosia');
+  fail=true;await page.getByRole('button',{name:'Search',exact:true}).click();
+  await expect(page.getByRole('alert')).toContainText('We could not load businesses.');
+  await expect(page.getByText(fictional.name,{exact:true})).toHaveCount(0);
+  expect(queries.at(-1)).toMatchObject({search_text:'Different',city_filter:'Nicosia',page_limit:24,page_offset:0});
+});
+
+test('mobile live profile uses canonical slugs and offers no fabricated booking availability',async({page})=>{
+  await page.route('**/rest/v1/rpc/get_public_business',route=>route.fulfill({headers,json:fictional}));
+  await page.goto(`/business/${fictional.slug}?preview=live`);
+  await expect(page.getByRole('heading',{name:fictional.name,exact:true}).last()).toBeVisible();
+  await expect(page.getByRole('button',{name:'Appointments are not available yet',exact:true})).toBeDisabled();
+  await expect(page.getByText('Not verified',{exact:true})).toBeVisible();
+  await expect(page.locator('a[href*="/booking/"]')).toHaveCount(0);
+  await expect(page.getByText('No reviews in this preview',{exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Language',exact:true}).click();
+  await page.getByRole('button',{name:'Σκοτεινή',exact:true}).click();
+  await expect(page.getByText('Μη επαληθευμένη',{exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1)).toBe(false);
+});
+
+test('mobile unpublished or unknown profile remains missing without synthetic fallback',async({page})=>{
+  await page.route('**/rest/v1/rpc/get_public_business',route=>route.fulfill({headers,json:null}));
+  await page.goto('/business/fictional-missing?preview=live');
+  await expect(page.getByText('This published business could not be found.',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Appointments are not available yet',exact:true})).toHaveCount(0);
+  await expect(page.getByText('Forma Studio',{exact:true})).toHaveCount(0);
+});

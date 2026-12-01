@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { mkdir } from 'node:fs/promises';
 
 test('search cards display and sort matching prices, then restore provider starting prices',async ({ page }) => {
-  await page.goto('/explore');
+  await page.goto('/explore?preview=synthetic');
   const cards = page.locator('.provider-card');
   const forma = cards.filter({ has:page.getByRole('heading',{ name:'Forma Studio' }) });
   await expect(forma.locator('strong')).toHaveText('€15');
@@ -20,7 +20,7 @@ test('search cards display and sort matching prices, then restore provider start
 });
 
 test('discovery respects Greek search, price, category and explicit widening',async ({ page }) => {
-  await page.goto('/explore');
+  await page.goto('/explore?preview=synthetic');
   await page.getByRole('searchbox').fill('κουρεμα');
   await page.getByLabel('Maximum price (€)').fill('15');
   await expect(page.locator('.provider-card')).toHaveCount(1);
@@ -42,7 +42,7 @@ test('discovery respects Greek search, price, category and explicit widening',as
 });
 
 test('booking preview preserves context and never creates a reservation',async ({ page }) => {
-  await page.goto('/book/forma');
+  await page.goto('/book/forma?preview=synthetic');
   await expect(page.getByRole('button',{ name:'Continue',exact:true })).toBeDisabled();
   await page.getByRole('radio',{ name:/Haircut/ }).check();
   await page.getByRole('button',{ name:'Continue',exact:true }).click();
@@ -62,7 +62,7 @@ test('booking preview preserves context and never creates a reservation',async (
 });
 
 test('favorites, Greek/dark preferences and state recovery work across client navigation',async ({ page }) => {
-  await page.goto('/explore');
+  await page.goto('/explore?preview=synthetic');
   await page.getByRole('button',{ name:'Save business: Forma Studio',exact:true }).click();
   await page.getByRole('navigation',{ name:'Menu' }).getByRole('link',{ name:'Favorites',exact:true }).click();
   await expect(page).toHaveURL(/\/favorites$/);
@@ -70,7 +70,7 @@ test('favorites, Greek/dark preferences and state recovery work across client na
   await expect(page.getByRole('heading',{ name:'Forma Studio' })).toBeVisible();
   await page.reload(); // A full reload intentionally resets session-only favorites.
   await expect(page.getByRole('heading',{ name:'Your favourites start here' })).toBeVisible();
-  await page.goto('/explore');
+  await page.goto('/explore?preview=synthetic');
   await page.getByRole('searchbox').fill('haircut');
   await page.getByRole('button',{ name:'Language',exact:true }).click();
   await page.getByRole('button',{ name:'Σκοτεινή',exact:true }).click();
@@ -128,7 +128,7 @@ for (const width of [320,390,430,768,1440]) {
   test(`public and workspace layouts fit ${width}px in both languages and themes`,async ({ page }) => {
     await page.setViewportSize({ width,height:900 });
     await mkdir('.artifacts/stage-0.1',{ recursive:true });
-    for (const route of ['/','/explore','/dashboard/demo/calendar']) {
+    for (const route of ['/','/explore?preview=synthetic','/dashboard/demo/calendar']) {
       await page.goto(route);
       for (const locale of ['en','el']) {
         if (locale === 'el') await page.getByRole('button',{ name:'Language',exact:true }).click();
@@ -145,9 +145,9 @@ for (const width of [320,390,430,768,1440]) {
 }
 
 test('WCAG checks cover landing, booking, auth, workspace and Greek dark discovery',async ({ page }) => {
-  for (const route of ['/','/book/forma','/login','/dashboard/demo','/preview/admin','/explore']) {
+  for (const route of ['/','/book/forma?preview=synthetic','/login','/dashboard/demo','/preview/admin','/explore?preview=synthetic']) {
     await page.goto(route);
-    if (route === '/explore') { await page.getByRole('button',{ name:'Language',exact:true }).click(); await page.getByRole('button',{ name:'Σκοτεινή',exact:true }).click(); }
+    if (route === '/explore?preview=synthetic') { await page.getByRole('button',{ name:'Language',exact:true }).click(); await page.getByRole('button',{ name:'Σκοτεινή',exact:true }).click(); }
     const results = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
     expect(results.violations,`${route}: ${JSON.stringify(results.violations.map(v => ({ id:v.id,nodes:v.nodes.map(n => n.target) })))}`).toEqual([]);
   }

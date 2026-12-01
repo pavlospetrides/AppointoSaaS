@@ -27,14 +27,14 @@ isOneToOne: true
                   ]
                 },"business_media": {
                   Row: {
-                    "business_id": string,"created_at": string,"id": string,"object_key": string,"sort_order": number,"type": string,"updated_at": string
+                    "approved": boolean,"business_id": string,"byte_size": number,"created_at": string,"id": string,"mime_type": string,"object_key": string,"sort_order": number,"type": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"created_at"?: string,"id"?: string,"object_key": string,"sort_order"?: number,"type": string,"updated_at"?: string
+                    "approved"?: boolean,"business_id": string,"byte_size"?: number,"created_at"?: string,"id"?: string,"mime_type"?: string,"object_key": string,"sort_order"?: number,"type": string,"updated_at"?: string
                   }
                   Update: {
-                    "business_id"?: string,"created_at"?: string,"id"?: string,"object_key"?: string,"sort_order"?: number,"type"?: string,"updated_at"?: string
+                    "approved"?: boolean,"business_id"?: string,"byte_size"?: number,"created_at"?: string,"id"?: string,"mime_type"?: string,"object_key"?: string,"sort_order"?: number,"type"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -73,14 +73,14 @@ isOneToOne: false
                   ]
                 },"businesses": {
                   Row: {
-                    "category_id": string,"created_at": string,"created_by": string,"description": string,"id": string,"name": string,"public_contact": NonNullable<Json>,"slug": string,"status": string,"updated_at": string,"verification_state": string
+                    "active": boolean,"category_id": string,"created_at": string,"created_by": string,"description": string,"id": string,"name": string,"public_contact": NonNullable<Json>,"slug": string,"status": string,"updated_at": string,"verification_state": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category_id": string,"created_at"?: string,"created_by": string,"description"?: string,"id"?: string,"name": string,"public_contact"?: NonNullable<Json>,"slug": string,"status"?: string,"updated_at"?: string,"verification_state"?: string
+                    "active"?: boolean,"category_id": string,"created_at"?: string,"created_by": string,"description"?: string,"id"?: string,"name": string,"public_contact"?: NonNullable<Json>,"slug": string,"status"?: string,"updated_at"?: string,"verification_state"?: string
                   }
                   Update: {
-                    "category_id"?: string,"created_at"?: string,"created_by"?: string,"description"?: string,"id"?: string,"name"?: string,"public_contact"?: NonNullable<Json>,"slug"?: string,"status"?: string,"updated_at"?: string,"verification_state"?: string
+                    "active"?: boolean,"category_id"?: string,"created_at"?: string,"created_by"?: string,"description"?: string,"id"?: string,"name"?: string,"public_contact"?: NonNullable<Json>,"slug"?: string,"status"?: string,"updated_at"?: string,"verification_state"?: string
                   }
                   Relationships: [
                     {
@@ -393,20 +393,59 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "begin_business_onboarding":
+            "acknowledge_media_cleanup":
+{ Args: { "object_path": string }; Returns: undefined
+                           },
+"begin_business_onboarding":
 { Args: { "business_name": string,"category": string }; Returns: string
+                           },
+"commit_business_media":
+{ Args: { "actor": string,"actor_session": string,"business": string,"byte_size": number,"kind": string,"media": string,"mime_type": string,"object_path": string }; Returns: Json
                            },
 "create_business_invitation":
 { Args: { "business": string,"recipient": string,"requested_role": string }; Returns: Json
                            },
+"get_business_media":
+{ Args: { "media": string }; Returns: Json
+                           },
 "get_my_access":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"get_owner_business":
+{ Args: { "business": string }; Returns: Json
+                           },
+"get_public_business":
+{ Args: { "business_slug": string }; Returns: Json
+                           },
+"list_media_cleanup":
+{ Args: { "page_limit"?: number }; Returns: Json
+                           },
+"list_public_businesses":
+{ Args: { "category_filter"?: string,"city_filter"?: string,"page_limit"?: number,"page_offset"?: number,"search_text"?: string }; Returns: Json
+                           },
+"list_public_categories":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "redeem_business_invitation":
 { Args: { "raw_token": string }; Returns: string
                            },
+"remove_business_media":
+{ Args: { "actor": string,"actor_session": string,"business": string,"media": string }; Returns: Json
+                           },
+"request_business_publication":
+{ Args: { "business": string }; Returns: undefined
+                           },
+"reserve_business_media_upload":
+{ Args: { "actor": string,"actor_session": string,"business": string,"byte_size": number,"kind": string,"media": string,"mime_type": string,"object_path": string }; Returns: undefined
+                           },
 "revoke_business_member":
 { Args: { "business": string,"member": string }; Returns: undefined
+                           },
+"save_business_profile":
+{ Args: { "business": string,"profile": Json }; Returns: Json
+                           },
+"unpublish_business":
+{ Args: { "business": string }; Returns: undefined
                            }
           }
           Enums: {

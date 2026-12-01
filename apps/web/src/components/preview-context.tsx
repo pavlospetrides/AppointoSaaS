@@ -23,6 +23,7 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   useEffect(() => { document.documentElement.lang = value.locale; document.documentElement.dataset.theme = value.theme; }, [value.locale, value.theme]);
   useEffect(() => {
+    if(pathname.startsWith('/book/'))return;
     const key = pathname.startsWith('/book/') ? 'chooseService' : pathname.startsWith('/dashboard') ? 'workspace' : pathname === '/admin' ? 'admin' : pathname === '/explore' ? 'explore' : pathname === '/favorites' ? 'favorites' : pathname === '/login' ? 'login' : pathname === '/register' ? 'register' : pathname === '/privacy' ? 'privacy' : pathname === '/recovery' ? 'forgot' : 'hero';
     document.title = `${value.t[key]} | Rantelio`;
     document.querySelector('meta[name="description"]')?.setAttribute('content',value.t.heroBody);

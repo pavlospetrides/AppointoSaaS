@@ -42,7 +42,9 @@
     "db:verify": "node scripts/db-cloud.ts verify",
     "test:auth:cloud": "node scripts/auth-cloud.ts",
     "test:auth:web": "node scripts/auth-web.ts",
-    "test:auth:exposure": "node scripts/check-auth-exposure.ts"
+    "test:auth:exposure": "node scripts/check-auth-exposure.ts",
+    "test:business:cloud": "node scripts/business-cloud.ts",
+    "db:media:cleanup": "node scripts/business-media-cleanup.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
