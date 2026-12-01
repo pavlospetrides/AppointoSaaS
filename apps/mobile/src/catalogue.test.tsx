@@ -1,0 +1,47 @@
+import { screen,userEvent,waitFor } from '@testing-library/react-native';
+import { renderRouter } from 'expo-router/testing-library';
+import type { ReactElement } from 'react';
+import { LiveCatalogue,LiveBusiness } from './features/catalogue';
+import { PreviewProvider } from './lib/preview-context';
+import { listPublicBusinesses,getPublicBusiness,listPublicCategories } from '@rantelio/api-client';
+
+jest.mock('./lib/auth-client',()=>({authClient:{}}));
+jest.mock('@rantelio/api-client',()=>({listPublicBusinesses:jest.fn(),getPublicBusiness:jest.fn(),listPublicCategories:jest.fn()}));
+const listing={id:'30000000-0000-4000-8000-000000000001',slug:'fictional-live',name:'Fictional hosted studio',description:'An explicitly fictional demonstration listing.',categoryId:'20000000-0000-4000-8000-000000000001',categorySlug:'hair',categoryName:{en:'Hair',el:'Μαλλιά'},status:'published' as const,verificationState:'unverified' as const,publicContact:{phone:'+357 22000000',email:'',website:''},location:{id:'40000000-0000-4000-8000-000000000001',address:'Fictional Street 1',city:'Limassol',district:'Limassol',latitude:null,longitude:null,timezone:'Europe/Nicosia' as const},media:[]};
+beforeEach(()=>{jest.clearAllMocks();jest.mocked(listPublicCategories).mockResolvedValue([]);});
+async function render(element:ReactElement){return renderRouter({index:()=>element},{initialUrl:'/'});}
+describe('hosted customer catalogue',()=>{
+  it('shows loading, failure and retry without substituting preview providers',async()=>{
+    jest.mocked(listPublicBusinesses).mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce([listing]);
+    await render(<PreviewProvider><LiveCatalogue /></PreviewProvider>);
+    expect(await screen.findByText('We could not load businesses. Check your connection and try again.')).toBeOnTheScreen();
+    expect(screen.queryByText('Forma Studio')).toBeNull();
+    await userEvent.press(screen.getByRole('button',{name:'Try again'}));
+    expect(await screen.findByText(listing.name)).toBeOnTheScreen();
+    expect(screen.queryByText('From')).toBeNull();
+  });
+  it('renders resolved empty state and submits bounded search/city filters',async()=>{
+    jest.mocked(listPublicBusinesses).mockResolvedValue([]);
+    await render(<PreviewProvider><LiveCatalogue /></PreviewProvider>);
+    expect(await screen.findByText('No published businesses match these filters.')).toBeOnTheScreen();
+    await userEvent.type(screen.getByPlaceholderText('Service or business'),'Fictional');
+    await userEvent.type(screen.getByLabelText('City'),'Limassol');
+    await userEvent.press(screen.getByRole('button',{name:'Search'}));
+    await waitFor(()=>expect(listPublicBusinesses).toHaveBeenLastCalledWith(expect.anything(),expect.objectContaining({search:'Fictional',city:'Limassol',limit:24,offset:0}),expect.anything()));
+  });
+  it('renders an actual public profile without fake bookings or verification',async()=>{
+    jest.mocked(getPublicBusiness).mockResolvedValue(listing);
+    await render(<PreviewProvider><LiveBusiness slug={listing.slug} /></PreviewProvider>);
+    expect(await screen.findByText(listing.name)).toBeOnTheScreen();
+    expect(screen.getByRole('button',{name:'Appointments are not available yet'})).toBeDisabled();
+    expect(screen.getByText('Not verified')).toBeOnTheScreen();
+    expect(screen.queryByText('Choose a service')).toBeNull();
+    expect(screen.queryByText('No reviews in this preview')).toBeNull();
+  });
+  it('does not turn a missing published profile into a synthetic listing',async()=>{
+    jest.mocked(getPublicBusiness).mockResolvedValue(null);
+    await render(<PreviewProvider><LiveBusiness slug="forma" /></PreviewProvider>);
+    expect(await screen.findByText('This published business could not be found.')).toBeOnTheScreen();
+    expect(screen.queryByText('Forma Studio')).toBeNull();
+  });
+});

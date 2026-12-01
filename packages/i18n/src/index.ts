@@ -1,5 +1,7 @@
+import { catalogueEnglish,catalogueGreek } from './catalogue-messages';
 export type Locale = 'en' | 'el';
 export const en = {
+  ...catalogueEnglish,
   home: 'Home', explore: 'Explore', assistant: 'Assistant', appointments: 'Appointments', bookings: 'Bookings', tabSearch: 'Search', country: 'Cyprus', profile: 'Profile', favorites: 'Favorites',
   demo: 'Demo preview', demoNotice: 'Synthetic businesses, people and times. Booking actions are disabled.',
   demoShort: 'Demo only. No real appointments.', synthetic: 'Synthetic listing', illustrative: 'Illustrative photography',
@@ -97,6 +99,7 @@ export const en = {
 
 export type MessageKey = keyof typeof en;
 export const el: Record<MessageKey, string> = {
+  ...catalogueGreek,
   authConfigMissing: "Η σύνδεση δεν είναι διαθέσιμη χωρίς τη δημόσια ρύθμιση ανάπτυξης.",
   authIntro: "Ασφαλής πρόσβαση στον λογαριασμό σου. Οι κρατήσεις παραμένουν δοκιμαστικές.",
   authCheckVerification: "Επαλήθευσε το email πριν συνδεθείς. Η εφαρμογή δεν επιβεβαιώνει την παράδοση.",

@@ -26,7 +26,8 @@ export function developmentCredentials():Credentials {
 }
 export function isManagedAuthFixture(user:{ id:string; email:string; metadata:Record<string,unknown> }):boolean {
   return (fixtureIds.includes(user.id) && user.email === `fictional-${fixtureIds.indexOf(user.id)+1}@rantelio.invalid` && user.metadata.rantelio_stage_0_2_synthetic === true)
-    || (/^stage03-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_3_synthetic === true);
+    || (/^stage03-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_3_synthetic === true)
+    || (/^stage04-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_4_synthetic === true);
 }
 
 export function requirePinnedTarget(target: DevelopmentTarget): asserts target is DevelopmentTarget & { projectRef:string } {
@@ -116,10 +117,20 @@ export async function assertSyntheticDatabase(client:pg.Client):Promise<number> 
   if (tables.rows.length) {
     if (baseline.some(name => !tables.rows.some(row => row.tablename === name))) throw new Error('Partially populated schema requires review; never reset it.');
     const businesses = await client.query<{ id:string; slug:string; name:string; status:string; created_by:string }>('select id,slug,name,status,created_by from public.businesses');
-    if (businesses.rows.some(row => !(['fictional-cedar-studio','fictional-orbit-coaching'].includes(row.slug) && ['30000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000002'].includes(row.id)) && !(row.slug === `pending-${row.id}` && row.status === 'draft' && row.name.startsWith('Fictional ') && users.rows.some(user => user.id === row.created_by && user.metadata.rantelio_stage_0_3_synthetic === true)))) throw new Error('Non-fixture business data found; no mutation permitted.');
+    if (businesses.rows.some(row => !(['fictional-cedar-studio','fictional-orbit-coaching'].includes(row.slug) && ['30000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000002'].includes(row.id))
+      && !(row.slug === `pending-${row.id}` && row.status === 'draft' && row.name.startsWith('Fictional ') && users.rows.some(user => user.id === row.created_by && (user.metadata.rantelio_stage_0_3_synthetic === true || user.metadata.rantelio_stage_0_4_synthetic === true)))
+      && !(/^stage04-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage04') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_4_synthetic===true)))) throw new Error('Non-fixture business data found; no mutation permitted.');
   } else if (users.rows.length) throw new Error('Fresh baseline requires an empty development project.');
   const media = await client.query<{ count:string }>('select count(*) from storage.objects');
-  if (media.rows[0]?.count !== '0') throw new Error('Stored objects require explicit inspection; no mutation permitted.');
+  if (media.rows[0]?.count !== '0') {
+    const supported = await client.query<{ exists:boolean }>("select to_regclass('private.media_cleanup') is not null as exists");
+    if (!supported.rows[0]?.exists) throw new Error('Stored objects require explicit inspection; no mutation permitted.');
+    const unexpected = await client.query<{ count:string }>(`select count(*) from storage.objects o where o.bucket_id<>'business-media' or not exists(
+      select 1 from public.businesses b where split_part(o.name,'/',1)=b.id::text and o.name ~ ('^'||b.id::text||'/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.(jpg|png|webp)$')
+      and (exists(select 1 from public.business_media m where m.business_id=b.id and m.object_key=o.name)
+        or exists(select 1 from private.media_cleanup q where q.business_id=b.id and q.object_path=o.name)))`);
+    if (unexpected.rows[0]?.count !== '0') throw new Error('Non-fixture or untracked stored objects require explicit inspection; no mutation permitted.');
+  }
   return tables.rows.length;
 }
 async function replay(client:pg.Client) {
@@ -149,6 +160,7 @@ async function seed(client:pg.Client, target:DevelopmentTarget, credentials:Cred
     if (result.error) throw new Error('Synthetic Auth Admin creation failed; retry is idempotent and existing accounts will not be overwritten.');
   }
   await client.query(readFileSync(join(root,'supabase/seed.sql'),'utf8'));
+  if (existsSync(join(root,'supabase/seed-business-profile.sql'))) await client.query(readFileSync(join(root,'supabase/seed-business-profile.sql'),'utf8'));
   console.log('Supported Auth Admin fixtures and idempotent synthetic SQL seed applied.');
 }
 async function testDatabase(client:pg.Client) {

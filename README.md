@@ -1,6 +1,6 @@
 # Rantelio — Cyprus appointment marketplace & business SaaS
 
-**Rantelio is the founder-selected product name. Stage 0.1 is a bilingual GUI preview with synthetic data; see STATUS for verification evidence. Real booking and authentication are not connected.**
+**Rantelio connects authentication, owner onboarding and public business discovery to its development project. The project contains fictional listings. Appointment booking is unavailable.** See [business profiles](docs/BUSINESS_PROFILES.md) and [verification status](docs/STATUS.md).
 
 Rantelio lets customers discover participating appointment-based businesses, compare services, prices, reviews and real availability, then book appointments without calling. Businesses get a public profile, shareable booking page, services, staff and a unified calendar. AI understands Greek, Greeklish and English and searches the same live booking inventory. It cannot invent slots or book autonomously.
 
@@ -24,7 +24,7 @@ Expo / React Native / Expo Router / TypeScript (iOS + Android); Next.js App Rout
 
 ## Local setup (Rantelio GUI preview)
 
-Use the repository folder containing this README and `package.json` (not its parent). No Supabase account, Docker, API key, `.env` file or paid account is needed. Both apps display clearly labeled synthetic GUI previews. No booking, authentication, AI request or business/admin mutation is connected.
+Use the repository folder containing this README and `package.json`. To use the synthetic preview without credentials, open `/explore?preview=synthetic` on web and `/?preview=synthetic` in Expo web. For live development setup and media configuration, see [Business profiles](docs/BUSINESS_PROFILES.md).
 
 Install **Node 24.22.3 LTS** with its bundled **npm 11.19.1** from [Node.js](https://nodejs.org/dist/v24.22.3/), or use an existing Node version manager. `.node-version` and `.nvmrc` record the same pin. Reopen PowerShell after installation. The project checks exact engine versions; it does not change the global Node installation.
 
@@ -107,7 +107,7 @@ GitHub Actions runs clean install, verification and browser tests against produc
 
 ## Supabase Cloud development (Stage 0.2)
 
-The founder rejected Docker/local Supabase hosting. Development uses only **CPU Clinic / rantelio**, ref `pdraombytacqqseueuvf` (logical development environment), with synthetic data. No Docker, WSL, local Postgres, `supabase start`, self-hosting or separate backend server is required. Production is a later stage. GUI inventory and bookings retain their synthetic preview adapter. Stage 0.3 connects authentication only; see [AUTHENTICATION](docs/AUTHENTICATION.md) and [STATUS](docs/STATUS.md) for acceptance evidence.
+Development uses **CPU Clinic / rantelio**, ref `pdraombytacqqseueuvf`, with synthetic data. Next.js and Expo read published profiles from that project. The catalogue, owner setup and private Storage flows are described in [Business profiles](docs/BUSINESS_PROFILES.md). Sample booking and schedule screens remain in the synthetic preview.
 
 See [CLOUD_DATABASE](docs/CLOUD_DATABASE.md) for schema/security, Windows setup, credential handling, migration history/preview/application, supported Auth seeding, generated types and rollback-only database tests. Root commands: `db:inspect`, `db:history`, `db:preview`, `db:replay` (empty baseline only), `db:apply`, `db:seed`, `db:types`, `db:types:check`, `test:db`, `db:advisors`, `db:verify`. No hosted reset command exists. Credentials remain in ignored configuration; privileged keys are never frontend variables. The intermittent Stage 0.1 CI issue is founder-deferred and all existing tests are retained.
 

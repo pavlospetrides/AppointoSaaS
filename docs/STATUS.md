@@ -1,6 +1,6 @@
 # Development status
 
-Stage 0.3 COMPLETE following the founder-approved synthetic generated-link acceptance on 2026-12-01. PR #3 remains unmerged on feat/stage-0.3-auth-sessions. Email confirmation stays enabled. Physical-device checks remain unverified and carried forward to the required device validation gate; the founder-deferred Favorites issue remains unchanged. Stage 0.4 is NOT_STARTED and is not authorized.
+Stage 0.4 is COMPLETE on `feat/stage-0.4-business-profiles`, following verified hosted and application acceptance on 2026-12-01. PR #3 merged into main at `515344e`. Physical-device checks carry forward to the native pilot gate. Stage 0.5 requires separate founder authorization.
 
 Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after required checks pass; if a live/device gate is unavailable, mark blocked rather than claiming success. Never skip prerequisites. Record current branch/commit and actual evidence. Do not change next eligible stage until preceding gate is satisfied. On every status change, synchronize the checklist, completion count and next incomplete stage in docs/ROADMAP.md. Only COMPLETE with verified acceptance evidence earns a checked box; keep blocked/in-progress tasks unchecked. Include both files in the implementation commit and push only with founder authorization.
 
@@ -10,7 +10,7 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after requi
 | 0.1 | COMPLETE | Clean npm ci; full verify exit 0; latest pre-merge: 27 shared unit + 6 native component/router + 22 production-web/mobile-preview browser tests passed; Next production build, Android/iOS/web exports and Expo doctor 20/20. Detailed evidence and device limits below. |
 | 0.2 | COMPLETE | Hosted migration 20261130193509/history matched; empty-baseline rollback replay; idempotent seed; 125 SQL assertions; actual generated types/drift; database advisors; 33 unit + 6 native + 22 browser checks and production builds passed. No Docker/reset criterion. |
 | 0.3 | COMPLETE | Approved generated-link flow28/28 across Next and Expo; 41 shared +11 native tests, lint/TypeScript and rebuilt Android/iOS/web exports pass; credential scan173 artifacts passes. Prior hosted SQL163, SDK28 and UI15 checks retained. Physical-device gate remains unverified; Favorites regression is founder-deferred. |
-| 0.4 | NOT_STARTED | — |
+| 0.4 | COMPLETE | Applied forward migration; 203 SQL, 54 hosted API/Storage/application, 53 shared/tool, 15 native and 28 browser checks passed. Production builds, advisors, history, type drift and credential scans passed. |
 | 0.5 | NOT_STARTED | — |
 | 0.6 | NOT_STARTED | — |
 | 0.7 | NOT_STARTED | — |
@@ -27,6 +27,18 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after requi
 | 1.8 | NOT_STARTED | — |
 | 1.9 | NOT_STARTED | — |
 | 2.0 | NOT_STARTED | — |
+
+## Stage 0.4 evidence — 2026-12-01
+
+- Branch `feat/stage-0.4-business-profiles` starts from `515344e`, the merge of PR #3 into `main`. Owners can save and resume a business draft, edit public details and their first location, manage logo, cover and gallery images, preview privately, request publication and unpublish. The dashboard supports switching businesses by membership.
+- Applied forward migration `20261201073550_business_profiles` to the pinned CPU Clinic / rantelio development project. The bucket remains private. Service-only media writes check live membership and session liveness. The upload path decodes and re-encodes images and tracks abandoned and replaced objects. Public media delivery checks current publication eligibility and uses no-store responses. The controlled seed published Fictional Cedar Studio with verification state `unverified`.
+- `npm run db:verify` passed 203 hosted SQL assertions, all five migration history entries, SQL advisors and generated TypeScript drift checks. The guarded media cleanup command ran successfully. `npm run test:business:cloud` passed 52 hosted API, Storage and browser assertions, including dashboard save and reload, tenant denial, private preview, publication transitions, invalid content, image replacement and removal, and Next.js and Expo rendering. Test fixtures and Storage objects were cleaned by invocation. Hosted auth checks passed 28 SDK and 15 application assertions.
+- Final resumed `npm run verify` passed lint, TypeScript, 53 shared/tool tests, 15 native tests, production Next.js build and Android/iOS/web exports, Expo version compatibility and Doctor 20/20. The credential scan passed across 176 public build artifacts and all 69 staged implementation files.
+- The final hosted suite passed 54/54, adding manager workspace access and owner-edit rejection to the earlier 52/52 evidence. It verified real database-backed profiles and approved media on both Next.js and Expo. Both invocation-owned accounts, businesses and Storage prefixes were cleaned. The guarded cleanup queue was empty.
+- Final browser regressions passed 15/15 web and 13/13 mobile, retaining the Favorites assertions. An initial mobile run encountered a Metro unknown-module error after export; restarting Metro resolved it. A missing ignored Expo media URL was configured and the live-media check passed on rerun.
+- Final review corrected description completion validation, manager/staff workspace access, existing-location form validation, stale mobile filter results and native image caching. Applied migrations were preserved. Logs are retained locally under `.tools/stage-0.4-*`. Completion advances ROADMAP to 5/21.
+- One location is editable in the owner UI. Publication decisions use a trusted SQL operation. Service, staff, scheduling and booking management remain gated. Expo live routes were exercised in the browser runtime. Physical Android and iOS device checks remain a native pilot gate.
+- Skills used include Supabase and Postgres best practices for Cloud authorization and SQL, the installed Expo data-fetching skill for request state, and the Superpowers skills for planning, test-first development, review and verification. Tests retain the founder-deferred Favorites assertion.
 
 ## Evidence log template
 - Stage / date / branch / commit (or working tree if uncommitted):

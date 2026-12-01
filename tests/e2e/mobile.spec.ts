@@ -3,7 +3,7 @@ import { mkdir } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 
 test('mobile search cards display and sort matching prices, then restore provider starting prices',async ({ page }) => {
-  await page.goto('/explore');
+  await page.goto('/explore?preview=synthetic');
   const businessLinks = page.getByRole('link',{ name:/^View business:/ });
   const forma = page.getByRole('link',{ name:'View business: Forma Studio',exact:true });
   await expect(forma).toContainText('€15');
@@ -21,7 +21,7 @@ test('mobile search cards display and sort matching prices, then restore provide
 });
 
 test('mobile routes connect discovery to an uncommitted review and back',async ({ page }) => {
-  await page.goto('/business/forma');
+  await page.goto('/business/forma?preview=synthetic');
   await page.getByRole('link',{ name:'Choose a service',exact:true }).click();
   await expect(page.getByRole('button',{ name:'Continue',exact:true })).toBeDisabled();
   await page.getByRole('radio',{ name:/Haircut/ }).click();
@@ -37,7 +37,7 @@ test('mobile routes connect discovery to an uncommitted review and back',async (
 });
 
 test('mobile favorites, tabs, demo appointments and AI preview behave honestly',async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?preview=synthetic');
   await page.getByRole('link',{ name:'View business: Forma Studio',exact:true }).click();
   await page.getByRole('button',{ name:'Save business',exact:true }).click();
   await page.goBack();
@@ -45,7 +45,7 @@ test('mobile favorites, tabs, demo appointments and AI preview behave honestly',
   await expect(page.getByRole('link',{ name:'View business: Forma Studio',exact:true })).toBeVisible();
   await page.reload();
   await expect(page.getByText('Your favourites start here')).toBeVisible();
-  await page.goto('/');
+  await page.goto('/?preview=synthetic');
   await page.getByRole('tab',{ name:/Appointments/ }).click();
   await page.getByRole('button',{ name:'Past',exact:true }).click();
   await expect(page.getByText('Completed · sample')).toBeVisible();
@@ -67,7 +67,7 @@ for (const width of [320,390,430,768]) {
     await page.setViewportSize({ width,height:900 });
     await mkdir('.artifacts/stage-0.1',{ recursive:true });
     const errors:string[] = []; page.on('pageerror',error => errors.push(error.message));
-    await page.goto('/');
+    await page.goto('/?preview=synthetic');
     await expect(page.getByText('Make time for you')).toBeVisible();
     for (const locale of ['en','el']) {
       if (locale === 'el') await page.getByRole('button',{ name:'Language',exact:true }).click();
@@ -83,14 +83,14 @@ for (const width of [320,390,430,768]) {
 }
 
 test('direct review links never fabricate a completed selection',async ({ page }) => {
-  await page.goto('/booking/forma/review');
+  await page.goto('/booking/forma/review?preview=synthetic');
   await expect(page.getByText('Choose a service, professional, date and time first.')).toBeVisible();
-  await page.goto('/business/unknown');
+  await page.goto('/business/unknown?preview=synthetic');
   await expect(page.getByText('The link does not match a demo business. Return to Explore to choose one.')).toBeVisible();
 });
 
 test('mobile decimal filters and Home respect the chosen city',async ({ page }) => {
-  await page.goto('/explore');
+  await page.goto('/explore?preview=synthetic');
   await page.getByRole('button',{ name:'Filters',exact:true }).click();
   await page.getByRole('textbox',{ name:'Maximum price (€)',exact:true }).fill('18,90');
   await expect(page.getByRole('link',{ name:/View business:/ })).toHaveCount(2);
@@ -102,7 +102,7 @@ test('mobile decimal filters and Home respect the chosen city',async ({ page }) 
 });
 
 test('mobile browser semantics and contrast are accessible in both themes',async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?preview=synthetic');
   await expect(page.getByRole('link',{ name:'Explore services',exact:true })).toBeVisible();
   const color = await page.getByRole('link',{ name:'Explore services',exact:true }).evaluate(element => getComputedStyle(element).backgroundColor);
   expect(color).not.toBe('rgba(0, 0, 0, 0)');
