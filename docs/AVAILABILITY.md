@@ -25,7 +25,9 @@ Any-staff search returns each qualified provider explicitly, ordered determinist
 
 ## Scheduling and boundaries
 
-The public RPC takes no clock/actor argument and derives current time with statement_timestamp(). Search dates cannot extend beyond 60 local days from that time; each business's configured elapsed horizon and lead time independently bound candidate starts. Past-only dates return empty results. Missing booking settings or any required qualification/location assignment fails closed.
+The public RPC takes no clock/actor argument and derives current time with statement_timestamp(). The latest permitted search date is the Europe/Nicosia calendar date containing server time + 365 elapsed days, matching the maximum supported business horizon. Each request still spans at most seven inclusive local dates and returns at most 50 offers; searching farther ahead does not expand all intervening days. Each business independently permits starts from server time + effective lead through server time + effective horizon (inclusive). Horizons use days * 1440 elapsed minutes, independent of session timezone and DST. Dates within the global ceiling but beyond a business's horizon are valid searches with no offers for that business; dates beyond the global ceiling reject with VALIDATION. Past-only dates return empty results.
+
+An eligible business without a booking_settings row uses the canonical defaults: 60-minute lead, 60-day horizon and 15-minute grid. Search applies these defaults without creating or changing any row. Explicit settings, including zero lead and longer horizons up to 365 days, remain authoritative. Missing required qualification/location assignments still fail closed.
 
 Business, location, service and provider must all be active, with a published business. Category filtering uses the selected service's category. Candidate starts use the business's midnight-anchored local slot grid. Europe/Nicosia local-to-UTC round trips enumerate offsets +02:00 and +03:00: spring-gap starts are omitted; autumn-fold starts appear as distinct UTC instants with their explicit offsets. Durations and buffers are elapsed minutes.
 
@@ -43,11 +45,11 @@ Like the existing catalogue boundary, the public read-only wrapper uses SECURITY
 
 Use the pinned Node/npm in README. Existing development credential guards and TLS verification apply; only CPU Clinic / rantelio `pdraombytacqqseueuvf` is supported. Never reset, change targets or introduce privileged credentials into public CI.
 
-- `node scripts/availability-cloud.ts rehearse`: apply only pending migration DDL in a hosted transaction and run the availability fixtures, then roll back; never writes migration history.
+- `node scripts/availability-cloud.ts rehearse`: apply only pending migration DDL in a hosted transaction and run the availability fixtures, then roll back; append `availability_policy.test.sql` to rehearse only the focused settings/horizon regressions; never writes migration history.
 - `npm run db:preview`, `npm run db:apply`: guarded reviewed forward migrations only, with founder authorization.
 - `npm run db:types`, `npm run db:verify`: actual hosted types, rollback SQL assertions, history/advisors/drift.
-- `node scripts/availability-cloud.ts test`: focused rollback-only availability assertions.
-- `node scripts/availability-cloud.ts plan`: create 100 transaction-local providers and 700 weekly intervals, run EXPLAIN (ANALYZE, BUFFERS) on the actual core query extracted from its versioned definition, then roll back. Constants supply the documented seven-day fixture, 50-result page and no cursor; no alternate scheduler is benchmarked.
+- `node scripts/availability-cloud.ts test`: focused rollback-only availability assertions. Add `availability_policy.test.sql` for missing/explicit settings, 60/90/120/365-day horizons, elapsed DST boundaries and distant-window/page caps.
+- `node scripts/availability-cloud.ts plan`: create 100 transaction-local providers and 700 weekly intervals, run EXPLAIN (ANALYZE, BUFFERS) on the actual core query extracted from its applied function definition, then roll back. Constants supply the documented seven-day fixture, 50-result page and no cursor; no alternate scheduler is benchmarked.
 - Set `RANTELIO_AVAILABILITY_CLOUD=1`, run `npm test -- packages/api-client/src/availability.test.ts`, then remove the variable: actual publishable-key Data API through the shared adapter, exact SQL response comparison, pagination/budget/private-table checks. Ordinary test/PR runs do not read credentials or register this hosted test.
 
 All SQL fixtures use existing explicitly synthetic seed identities, are transaction-local and roll back. The SDK test is read-only. Plan results and verification evidence are recorded in STATUS; production-scale performance and concurrent reservation correctness belong to later gates. Keep forward migrations immutable after application.

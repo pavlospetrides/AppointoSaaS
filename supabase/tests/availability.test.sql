@@ -79,7 +79,7 @@ select throws_ok($$select pg_temp.search('{"limit":null}')$$,'22023','VALIDATION
 select throws_ok($$select pg_temp.search('{"timeFrom":null}')$$,'22023','VALIDATION','Null local time rejected');
 select throws_ok($$select pg_temp.search('{"sort":null}')$$,'22023','VALIDATION','Null sort rejected');
 select throws_ok($$select pg_temp.search('{"dateTo":"2027-02-01"}')$$,'22023','VALIDATION','Oversized range rejected');
-select throws_ok($$select pg_temp.search('{"dateFrom":"2027-02-01","dateTo":"2027-02-01"}')$$,'22023','VALIDATION','Global 60 day ceiling');
+select throws_ok($$select pg_temp.search('{"dateFrom":"2027-12-02","dateTo":"2027-12-02"}')$$,'22023','VALIDATION','Global 365 day ceiling');
 select throws_ok($$select pg_temp.search('{"dateTo":"2026-12-06"}')$$,'22023','VALIDATION','Reversed dates rejected');
 select throws_ok($$select pg_temp.search('{"limit":"2"}')$$,'22023','VALIDATION','Numeric string limit rejected');
 update public.booking_settings set horizon_days=1 where business_id='30000000-0000-4000-8000-000000000001';

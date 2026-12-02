@@ -57,7 +57,7 @@ Closures and staff absences share strict local-input semantics but remain separa
 
 Both the presentation helper and authoritative SQL independently resolve Cyprus local `YYYY-MM-DDTHH:mm` values. They enumerate UTC+02:00 and UTC+03:00 candidates and round-trip each candidate through `Europe/Nicosia`. Zero matches rejects a nonexistent spring time; two matches rejects an ambiguous autumn time. An optional explicit offset (120 or 180 minutes east of UTC) must yield exactly one matching instant; a wrong offset is rejected. Editing an exception preserves its explicit offset. This is Cyprus-specific input handling, not a general timezone conversion or availability engine.
 
-Booking defaults are 60 minutes lead, 60 days horizon, 24 hours cancellation cutoff and a 15-minute grid. The existing SQL bounds and lead-before-horizon constraint remain authoritative. The dashboard shows cutoff in hours and stores integer minutes. First save creates policy version 1; each subsequent successful settings save increments it. No confirmation/cancellation behavior is enabled.
+Booking defaults are 60 minutes lead, 60 days horizon, 24 hours cancellation cutoff and a 15-minute grid. The existing SQL bounds and lead-before-horizon constraint remain authoritative. The dashboard shows cutoff in hours and stores integer minutes. First save creates policy version 1; each subsequent successful settings save increments it. Availability uses these canonical lead/horizon/grid defaults when a business has no settings row and preserves every explicitly configured value. Horizons up to 365 elapsed days are searchable in windows of at most seven local dates; see [AVAILABILITY](AVAILABILITY.md). No confirmation/cancellation behavior is enabled.
 
 ## Interfaces and public projection
 
