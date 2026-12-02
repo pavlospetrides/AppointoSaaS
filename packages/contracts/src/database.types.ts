@@ -465,6 +465,9 @@ isOneToOne: false
 "save_operational_staff":
 { Args: { "business": string,"definition": Json,"staff_member": string }; Returns: string
                            },
+"search_available_appointments":
+{ Args: { "filters": Json }; Returns: Json
+                           },
 "unpublish_business":
 { Args: { "business": string }; Returns: undefined
                            }

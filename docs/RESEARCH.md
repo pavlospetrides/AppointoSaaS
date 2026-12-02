@@ -73,3 +73,12 @@ Open founder decisions: final name/domain/trademark, pilot participants, pricing
 - Preserve immutable applied migrations. Real HTTP testing caught the deferred constraint trigger executing after its definer RPC returned; a separate forward migration gives only that non-callable trigger definer authority. No client table-write grant was widened.
 - Public synthetic administration preview moves to `/preview/admin`; `/admin` and real UUID tenant routes are server protected. Existing GUI inventory remains synthetic until its authorized integration stage.
 - Hosted email confirmation is enabled. Founder approval of synthetic generated verification/recovery links is pending; SMTP/redirect configuration was not changed and email acceptance is not claimed.
+
+## Stage 0.6 availability decisions - 2026-12-01
+
+- Keep availability authoritative in SQL with one public read boundary and a shared validated SDK adapter. Do not generate slots in clients or add booking tables/mutations early. The private booking-conflict read hook must be replaced by Stage 0.7 before booking writes are enabled.
+- Use elapsed UTC duration/buffers and a Cyprus local midnight grid. Round-trip offsets +02/+03 to omit spring gaps and identify both autumn folds. Union full UTC schedule coverage so adjacency/normalized overnight pieces work without admitting breaks.
+- Bind opaque keyset cursors to normalized filters, cap seven inclusive local days and 50 results, and apply the budget to the actual selected service. Any staff returns explicit qualified provider offers. Published inventory is the sole public source; raw schedules and private absence reasons remain inaccessible.
+- A measured seven-day/100-provider inner SQL plan motivated fetching weekly schedule rows once before interval expansion: execution improved from 11,547.992ms to 1,645.672ms on the synthetic rollback fixture. This is query-plan evidence, not production throughput or HTTP latency. No new dependency or resource was added.
+
+- Stage 0.6 focused review correction: missing booking settings use canonical 60-minute lead/60-day horizon/15-minute grid via a read-only fallback. Explicit settings win. Replace the former global 60-day restriction with the maximum supported 365-elapsed-day ceiling, retaining seven-date windows/50 offers and independent tenant horizons. Use elapsed minutes for horizons so DST/session timezone cannot shift the boundary. Applied migrations remain unchanged.
