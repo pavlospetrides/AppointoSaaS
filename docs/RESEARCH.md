@@ -2,6 +2,13 @@
 
 Product basis: docs/PRODUCT.md. The architecture is a design decision for a solo developer; the following primary technical references were reviewed. Recheck docs and actual package compatibility during implementation. No production infrastructure or pricing commitments made.
 
+## Stage 0.7 booking decisions — 2026-12-02
+
+- Use one SQL transaction engine behind five operation-specific RPCs, business-first serialization and a final staff/half-open occupied-range GiST exclusion. Reuse canonical inventory/interval/working-window helpers in both availability and booking; never add a client scheduler.
+- Preserve creation snapshots through future service/settings changes and rescheduling. Manual creation is owner/manager-only, permits unpublished businesses, and otherwise uses the same scheduling/lead/grid/horizon rules. Customer cancellation/reschedule uses stored cutoff; owner/manager may manage before start. Staff reads assigned appointments only. Terminal states do not resurrect.
+- Hash normalized JSONB for actor/operation/key idempotency and store only successful responses atomically with history/outbox. Use nonblocking cross-business advisory admission to avoid lock-order cycles; uncertain callers retry the same key. Contacts remain private and separate; notifications are queued but never delivered in this stage.
+- Independent review reproduced a nullable-customer authorization bug and standard JavaScript ISO timestamp rejection; forward-only corrections and regression tests resolve them. Auth expiry now uses wall-clock time, verified with a real session expiring during an observed business lock wait. Final review reports no unresolved material findings. Evidence and limits: [BOOKING](BOOKING.md), [STATUS](STATUS.md).
+
 ## Stage 0.2 Cloud development decision — 2026-11-30
 
 - D24 (explicit founder architecture decision): Supabase Cloud development replaces the former local Supabase/Docker requirements in D20–D23. No Docker, WSL, local Postgres, self-hosting, supabase start or separate backend server. Maintain version-controlled SQL, guarded hosted commands and rollback-only tests; never reset a hosted database or create paid/production resources automatically. Canonical AGENTS/README/ARCHITECTURE/DATABASE/SECURITY/ROADMAP/prompts updated; prior local evidence is retained as historical.

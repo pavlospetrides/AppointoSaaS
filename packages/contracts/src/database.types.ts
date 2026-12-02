@@ -5,7 +5,89 @@ export type Database = {
 
   "public": {
           Tables: {
-            "booking_settings": {
+            "appointment_events": {
+                  Row: {
+                    "actor_id": string,"appointment_id": string,"business_id": string,"created_at": string,"event": string,"id": string,"new_state": NonNullable<Json>,"previous_state": Json | null,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor_id": string,"appointment_id": string,"business_id": string,"created_at"?: string,"event": string,"id"?: string,"new_state": NonNullable<Json>,"previous_state"?: Json | null,"version": number
+                  }
+                  Update: {
+                    "actor_id"?: string,"appointment_id"?: string,"business_id"?: string,"created_at"?: string,"event"?: string,"id"?: string,"new_state"?: NonNullable<Json>,"previous_state"?: Json | null,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appointment_events_actor_id_fkey"
+      columns: ["actor_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appointment_events_business_id_appointment_id_fkey"
+      columns: ["business_id","appointment_id"]
+isOneToOne: false
+      referencedRelation: "appointments"
+      referencedColumns: ["business_id","id"]
+    }
+                  ]
+                },"appointments": {
+                  Row: {
+                    "buffer_after_minutes_snapshot": number,"buffer_before_minutes_snapshot": number,"business_id": string,"cancellation_reason": string | null,"cancelled_at": string | null,"cancelled_by": string | null,"created_at": string,"created_by": string,"customer_user_id": string | null,"duration_minutes_snapshot": number,"ends_at": string,"id": string,"location_id": string,"occupied_from": string,"occupied_until": string,"policy_snapshot": NonNullable<Json>,"price_cents_snapshot": number,"reference": string,"service_id": string,"service_name_snapshot": string,"source": string,"staff_id": string,"starts_at": string,"status": string,"updated_at": string,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "buffer_after_minutes_snapshot": number,"buffer_before_minutes_snapshot": number,"business_id": string,"cancellation_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by": string,"customer_user_id"?: string | null,"duration_minutes_snapshot": number,"ends_at": string,"id"?: string,"location_id": string,"occupied_from": string,"occupied_until": string,"policy_snapshot": NonNullable<Json>,"price_cents_snapshot": number,"reference"?: string,"service_id": string,"service_name_snapshot": string,"source": string,"staff_id": string,"starts_at": string,"status"?: string,"updated_at"?: string,"version"?: number
+                  }
+                  Update: {
+                    "buffer_after_minutes_snapshot"?: number,"buffer_before_minutes_snapshot"?: number,"business_id"?: string,"cancellation_reason"?: string | null,"cancelled_at"?: string | null,"cancelled_by"?: string | null,"created_at"?: string,"created_by"?: string,"customer_user_id"?: string | null,"duration_minutes_snapshot"?: number,"ends_at"?: string,"id"?: string,"location_id"?: string,"occupied_from"?: string,"occupied_until"?: string,"policy_snapshot"?: NonNullable<Json>,"price_cents_snapshot"?: number,"reference"?: string,"service_id"?: string,"service_name_snapshot"?: string,"source"?: string,"staff_id"?: string,"starts_at"?: string,"status"?: string,"updated_at"?: string,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appointments_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appointments_business_id_location_id_fkey"
+      columns: ["business_id","location_id"]
+isOneToOne: false
+      referencedRelation: "locations"
+      referencedColumns: ["business_id","id"]
+    },{
+      foreignKeyName: "appointments_business_id_service_id_fkey"
+      columns: ["business_id","service_id"]
+isOneToOne: false
+      referencedRelation: "services"
+      referencedColumns: ["business_id","id"]
+    },{
+      foreignKeyName: "appointments_business_id_staff_id_fkey"
+      columns: ["business_id","staff_id"]
+isOneToOne: false
+      referencedRelation: "staff"
+      referencedColumns: ["business_id","id"]
+    },{
+      foreignKeyName: "appointments_cancelled_by_fkey"
+      columns: ["cancelled_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appointments_created_by_fkey"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appointments_customer_user_id_fkey"
+      columns: ["customer_user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"booking_settings": {
                   Row: {
                     "business_id": string,"cancellation_cutoff_minutes": number,"created_at": string,"horizon_days": number,"id": string,"lead_minutes": number,"policy_version": number,"slot_step_minutes": number,"updated_at": string
                   }
@@ -399,14 +481,26 @@ isOneToOne: false
 "begin_business_onboarding":
 { Args: { "business_name": string,"category": string }; Returns: string
                            },
+"cancel_booking":
+{ Args: { "payload": Json }; Returns: Json
+                           },
 "commit_business_media":
 { Args: { "actor": string,"actor_session": string,"business": string,"byte_size": number,"kind": string,"media": string,"mime_type": string,"object_path": string }; Returns: Json
+                           },
+"create_booking":
+{ Args: { "payload": Json }; Returns: Json
                            },
 "create_business_invitation":
 { Args: { "business": string,"recipient": string,"requested_role": string }; Returns: Json
                            },
+"create_manual_booking":
+{ Args: { "payload": Json }; Returns: Json
+                           },
 "get_business_media":
 { Args: { "media": string }; Returns: Json
+                           },
+"get_manual_booking_contact":
+{ Args: { "appointment": string }; Returns: Json
                            },
 "get_my_access":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -444,6 +538,9 @@ isOneToOne: false
 "request_business_publication":
 { Args: { "business": string }; Returns: undefined
                            },
+"reschedule_booking":
+{ Args: { "payload": Json }; Returns: Json
+                           },
 "reserve_business_media_upload":
 { Args: { "actor": string,"actor_session": string,"business": string,"byte_size": number,"kind": string,"media": string,"mime_type": string,"object_path": string }; Returns: undefined
                            },
@@ -470,6 +567,9 @@ isOneToOne: false
                            },
 "unpublish_business":
 { Args: { "business": string }; Returns: undefined
+                           },
+"update_booking_status":
+{ Args: { "payload": Json }; Returns: Json
                            }
           }
           Enums: {

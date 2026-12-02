@@ -13,6 +13,9 @@ Read PRODUCT.md first. These are implementation decisions, not deployed resource
 - Tests: Vitest shared/web unit tests, React Native Testing Library with Expo-compatible runner, pgTAP/SQL integration and concurrent transaction tests, Playwright browser E2E, Maestro mobile device smoke flows. CI runs feasible automated checks; distinguish simulator/device manual gates.
 
 ## Repository shape
+
+Stage 0.7 implements the authoritative booking boundary as SQL RPCs with business-first locking, final GiST occupied-range exclusion, live authorization, immutable snapshots, atomic idempotency/history/outbox, and shared TypeScript schemas/adapters. Search and booking reuse canonical SQL inventory/interval helpers. There is no separate backend, notification sender or client scheduler. Details: [BOOKING](BOOKING.md).
+
 ```
 apps/
   mobile/             Expo Router routes and feature modules

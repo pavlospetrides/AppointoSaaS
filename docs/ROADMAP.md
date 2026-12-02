@@ -4,7 +4,7 @@
 
 ## Implementation checklist
 
-**Progress: 7/21 completed.** Next incomplete stage: 0.7 (NOT_STARTED; requires separate founder authorization). Stage 0.6 passed 388 hosted SQL assertions (including23 focused defaults/horizon regressions), live typed-adapter checks, synthetic query-plan measurement and full application verification. No booking engine or automatic merge. Detailed evidence is in STATUS; existing browser/device limitations remain recorded there.
+**Progress: 8/21 completed.** Next incomplete stage: 0.8 (NOT_STARTED; requires separate founder authorization). Stage 0.7 passed489 hosted SQL assertions,55 actual parallel acceptance checks, hosted typed adapter10/10, operational/profile/Auth regressions and full application builds/exports/Doctor20/20. Browser28/29 retains only the founder-deferred Favorites failure, still enabled. Detailed evidence and device limitations are in STATUS. No automatic merge or deployment.
 
 This checklist must match docs/STATUS.md, the evidence ledger. Check a box only when the stage is COMPLETE and its required acceptance tests have passed. IN_PROGRESS or BLOCKED remains unchecked. Update the count and next stage in the same change; never advance past a blocked prerequisite. Commit these documentation updates together with the verified implementation, then push after founder authorization so GitHub displays the current progress.
 
@@ -15,7 +15,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 - [x] **0.4 — Business onboarding & public profile** — 203 SQL, 54 hosted acceptance and 28 browser checks; full application verification passed.
 - [x] **0.5 — Services, staff & schedule management** — latest292 hosted SQL including10 two-location permission consistency checks; prior52 operational,54 profile/Storage and43 Auth checks retained; full application verification passed; browser28/29 with only deferred Favorites; see STATUS.
 - [x] **0.6 — Authoritative availability engine** — latest388 hosted SQL/13 migrations; canonical missing-settings defaults, configured horizons up to365 elapsed days, seven-day windows/50 offers; see STATUS.
-- [ ] **0.7 — Atomic booking engine**
+- [x] **0.7 — Atomic booking engine** — three forward migrations, business-first atomic lifecycle, occupied-buffer exclusion, private contacts/idempotency/history/outbox, shared adapters and reservation protections; verified evidence in STATUS/BOOKING.
 - [ ] **0.8 — Customer booking vertical slice**
 - [ ] **0.9 — Business calendar & operational MVP**
 - [ ] **1.0 — Marketplace discovery & profile polish**

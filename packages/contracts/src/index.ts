@@ -1,6 +1,7 @@
 import { z } from 'zod';
 export * from './business';
 export * from './operations';
+export * from './booking';
 export type { Database, Json } from './database.types';
 
 // Do not coerce strings, round fractional cents or allow unsafe JS integers.
