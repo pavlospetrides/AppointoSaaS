@@ -5,8 +5,13 @@ import { localDate, money } from '@rantelio/i18n';
 import { useAuth } from '../lib/auth-context';
 import { usePreview } from '../lib/preview-context';
 import { Action, Chip, DataState, Field, Icon, Label, Notice, Page, Panel, ProviderCard, Row } from '../components/ui';
+import {useCatalogueMode} from '../lib/catalogue-mode';
+import {LiveAppointments} from './customer-appointments';
 
 export function AppointmentsScreen() {
+  return useCatalogueMode()==='synthetic'?<SyntheticAppointmentsScreen/>:<LiveAppointments/>;
+}
+function SyntheticAppointmentsScreen() {
   const { t } = usePreview(); const [past,setPast] = useState(false);
   return <Page title={t.appointments}><Label kind="headline" accessibilityRole="header">{t.appointments}</Label><Row><Chip title={t.upcoming} selected={!past} onPress={() => setPast(false)} /><Chip title={t.past} selected={past} onPress={() => setPast(true)} /></Row><DataState>{previewAppointments.filter(a => past ? a.status === 'completed' : a.status === 'confirmed').map(appointment => <AppointmentCard key={appointment.id} id={appointment.id} />)}</DataState></Page>;
 }
@@ -16,7 +21,8 @@ export function AppointmentCard({ id,details = false }: { id:string; details?:bo
   const provider = providers.find(p => p.id === appointment.providerId)!; const service = provider.services.find(s => s.id === appointment.serviceId)!;
   return <Panel><Row><Icon name="calendar" /><Label kind="small">{appointment.status === 'confirmed' ? t.confirmed : t.completed}</Label></Row><Label kind="title">{service.name[locale]}</Label><Label>{provider.name}</Label><Label kind="muted">{localDate(appointment.startsAt,locale,true)} · Europe/Nicosia</Label><Row style={{ justifyContent:'space-between' }}><Label>{money(service.priceCents,locale)}</Label><Label kind="small">{t.synthetic}</Label></Row>{details ? <><Notice>{t.appointmentDemo}</Notice><Action title={t.reschedule} disabled secondary /><Action title={t.cancel} disabled secondary /><Action title={t.rebook} href={`/business/${provider.id}`} /></> : <Action title={appointment.status === 'confirmed' ? t.manage : t.rebook} secondary href={appointment.status === 'confirmed' ? `/appointment/${id}` : `/business/${provider.id}`} />}</Panel>;
 }
-export function AppointmentDetail({ id }: { id:string }) { const { t } = usePreview(); return <Page title={t.manage}><DataState><AppointmentCard id={id} details /></DataState></Page>; }
+export function AppointmentDetail({ id }: { id:string }) { return useCatalogueMode()==='synthetic'?<SyntheticAppointmentDetail id={id}/>:<LiveAppointments id={id}/>; }
+function SyntheticAppointmentDetail({id}:{id:string}){const {t}=usePreview();return <Page title={t.manage}><DataState><AppointmentCard id={id} details/></DataState></Page>;}
 export function AssistantScreen() {
   const { t } = usePreview(); const [message,setMessage] = useState(''); const [sent,setSent] = useState('');
   return <Page title={t.assistant}><Icon name="spark" size={40} /><Label kind="headline" accessibilityRole="header">{t.aiTitle}</Label><Label>{t.aiBody}</Label><Notice>{t.aiDisclaimer}</Notice><Row><Chip title={t.aiExample} onPress={() => setMessage(t.aiExample)} /><Chip title={t.aiGreeklish} onPress={() => setMessage(t.aiGreeklish)} /></Row><Field label={t.assistant} placeholder={t.aiPlaceholder} value={message} onChangeText={setMessage} maxLength={1000} multiline style={{ minHeight:110 }} /><Action title={t.aiSubmit} disabled={!message.trim()} onPress={() => { setSent(message); setMessage(''); }} /><DataState>{sent ? <><Panel><Label>{sent}</Label><Label>{t.aiReply}</Label><Label kind="small">{t.aiDisclaimer}</Label></Panel><ProviderCard provider={providers[0]!} /></> : null}</DataState></Page>;

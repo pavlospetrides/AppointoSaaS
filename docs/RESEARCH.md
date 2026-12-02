@@ -89,3 +89,13 @@ Open founder decisions: final name/domain/trademark, pilot participants, pricing
 - A measured seven-day/100-provider inner SQL plan motivated fetching weekly schedule rows once before interval expansion: execution improved from 11,547.992ms to 1,645.672ms on the synthetic rollback fixture. This is query-plan evidence, not production throughput or HTTP latency. No new dependency or resource was added.
 
 - Stage 0.6 focused review correction: missing booking settings use canonical 60-minute lead/60-day horizon/15-minute grid via a read-only fallback. Explicit settings win. Replace the former global 60-day restriction with the maximum supported 365-elapsed-day ceiling, retaining seven-date windows/50 offers and independent tenant horizons. Use elapsed minutes for horizons so DST/session timezone cannot shift the boundary. Applied migrations remain unchanged.
+
+## Stage 0.8 customer booking decisions — 2026-12-02
+
+- Reuse both existing clients, design tokens, authentication providers and the authoritative SQL mutation engine. Share contracts, adapters and request orchestration while keeping platform UI separate. No separate scheduler or backend.
+- Project only canonical public eligible triples and safe effective booking terms. Customer history reads independently enforce `customer_user_id = auth.uid()`, including business members, and preserve historical snapshots/presentation after unpublication.
+- Assert the expected actor inside authenticated reads and mutations to close account-switch races across asynchronous persistence. The assertion never selects customer identity. Check reviewed service name/duration/policy alongside price under the existing business lock, after idempotent replay lookup.
+- Refactor availability into one shared private core with an optional owned appointment snapshot for rescheduling. Keep the public wrapper, original interval/DST helpers, page limits and full cleanup occupancy unchanged.
+- Persist exact mutation payload/key before dispatch, use browser Web Locks across tabs and compare the envelope before clearing it. Preserve uncertain outcomes, require explicit reconciliation and do not background-submit. Unsupported browser locking fails closed before dispatch.
+- Offer explicit minimal `.ics` downloads on web/Expo web. Keep native calendar insertion at the existing device/platform gate rather than adding broad calendar permissions or a new dependency. No notification delivery or payment work.
+- Consulted current official [Supabase changelog](https://supabase.com/changelog.md), [JavaScript RPC](https://supabase.com/docs/reference/javascript/rpc) and [SSR client](https://supabase.com/docs/guides/auth/server-side/creating-a-client) references. Existing pinned versions were retained.

@@ -14,8 +14,10 @@ export function AuthForm({ mode,onAuthenticated }:{ mode:AuthMode; onAuthenticat
   async function submit(event:React.FormEvent<HTMLFormElement>) {
     event.preventDefault();setBusy(true);setMessage(null);const fields = Object.fromEntries(new FormData(event.currentTarget));
     try {
+      const current=new URLSearchParams(location.search).get('next')??(location.pathname.startsWith('/book/')?`${location.pathname}${location.search}`:null);
+      if(current)sessionStorage.setItem('rantelio.booking.return',authNextPath(current));
       const result = await authAction(mode,{ ...fields,locale });setMessage(result.message ?? null);await refresh();
-      if (mode === 'login') { if (onAuthenticated) onAuthenticated();else router.replace(authNextPath(new URLSearchParams(location.search).get('next')));router.refresh(); }
+      if (mode === 'login') { if (onAuthenticated) onAuthenticated();else {router.replace(authNextPath(new URLSearchParams(location.search).get('next')??sessionStorage.getItem('rantelio.booking.return')));router.refresh();}sessionStorage.removeItem('rantelio.booking.return'); }
       if (mode === 'updatePassword') router.replace('/login');
     } catch (error) { setMessage(error instanceof Error && error.message in t ? error.message as MessageKey:'authNetwork'); } finally { setBusy(false); }
   }

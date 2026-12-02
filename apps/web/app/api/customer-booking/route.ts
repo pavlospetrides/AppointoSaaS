@@ -1,0 +1,33 @@
+import {z} from 'zod';
+import {availabilityQuerySchema,businessSlugSchema,customerAppointmentQuerySchema,pendingBookingIntentSchema} from '@rantelio/contracts';
+import {BookingError,getBookingInventory,getCustomerAppointments,getPublicBusiness,searchAvailableAppointments,searchRescheduleAvailability,submitPendingIntent} from '@rantelio/api-client';
+import {authOrigin,serverAuth} from '../../../src/auth/server';
+export const dynamic='force-dynamic';
+const input=z.discriminatedUnion('operation',[
+ z.object({operation:z.literal('profile'),slug:businessSlugSchema}).strict(),
+ z.object({operation:z.literal('inventory'),businessId:z.uuid()}).strict(),
+ z.object({operation:z.literal('search'),query:availabilityQuerySchema}).strict(),
+ z.object({operation:z.literal('appointments'),query:customerAppointmentQuerySchema}).strict(),
+ z.object({operation:z.literal('rescheduleSearch'),id:z.uuid(),version:z.number().int().positive(),query:availabilityQuerySchema.safeExtend({expectedActorId:z.uuid().optional()})}).strict(),
+ z.object({operation:z.literal('submit'),intent:pendingBookingIntentSchema}).strict(),
+]);
+const reply=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','Vary':'Cookie, Origin'}});
+export async function POST(request:Request){
+ if(request.headers.get('origin')!==authOrigin()||request.headers.get('content-type')?.split(';')[0]!=='application/json')return reply({error:'FORBIDDEN'},403);
+ if(Number(request.headers.get('content-length')??0)>16384)return reply({error:'VALIDATION'},413);
+ try{
+  const raw=await request.text();if(raw.length>16384)return reply({error:'VALIDATION'},413);
+  const parsed=input.safeParse(JSON.parse(raw));if(!parsed.success)return reply({error:'VALIDATION'},400);
+  const q=parsed.data;const client=await serverAuth();if(!client)return reply({error:'TEMPORARY_FAILURE'},503);
+  let data:unknown;
+  switch(q.operation){
+   case 'profile':data=await getPublicBusiness(client,q.slug,request.signal);break;
+   case 'inventory':data=await getBookingInventory(client,q.businessId,request.signal);break;
+   case 'search':data=await searchAvailableAppointments(client,q.query,request.signal);break;
+   case 'appointments':data=await getCustomerAppointments(client,q.query,request.signal);break;
+   case 'rescheduleSearch':data=await searchRescheduleAvailability(client,q.id,q.version,q.query,request.signal);break;
+   case 'submit':data=await submitPendingIntent(client,q.intent);break;
+  }
+  return reply({data});
+ }catch(error){const code=error instanceof BookingError?error.code:'TEMPORARY_FAILURE';return reply({error:code},code==='UNAUTHENTICATED'?401:code==='FORBIDDEN'?403:409);}
+}

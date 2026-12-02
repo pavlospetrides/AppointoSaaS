@@ -16,6 +16,8 @@ Read PRODUCT.md first. These are implementation decisions, not deployed resource
 
 Stage 0.7 implements the authoritative booking boundary as SQL RPCs with business-first locking, final GiST occupied-range exclusion, live authorization, immutable snapshots, atomic idempotency/history/outbox, and shared TypeScript schemas/adapters. Search and booking reuse canonical SQL inventory/interval helpers. There is no separate backend, notification sender or client scheduler. Details: [BOOKING](BOOKING.md).
 
+Stage 0.8 connects both clients through shared customer contracts, adapters and request recovery orchestration. Public inventory projects canonical eligible triples and effective policy; customer-only reads independently verify ownership. Expected-actor assertions prevent session-switch races. Snapshot rescheduling reuses the same private availability core. The existing Next.js cookie boundary exposes only a same-origin, no-store adapter; Expo calls the same protected RPCs directly. See [CUSTOMER_BOOKING](CUSTOMER_BOOKING.md).
+
 ```
 apps/
   mobile/             Expo Router routes and feature modules

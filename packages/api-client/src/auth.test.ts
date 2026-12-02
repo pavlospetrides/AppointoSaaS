@@ -2,6 +2,11 @@ import { describe,expect,it } from 'vitest';
 import { authNextPath,parseAuthCallback } from './auth';
 import { createSecureSessionStorage } from './secure-session-storage';
 describe('authentication boundaries',()=>{
+  it('retains encoded UTC booking intent while rejecting encoded redirect and credential parameters',()=>{
+    const path='/booking/fictional-studio/review?staffId=any&date=2026-12-10&startsAt=2026-12-10T10%3A00%3A00Z';
+    expect(authNextPath(path)).toBe(path);
+    for(const bad of ['/book/%2f%2fevil.invalid','/book/fictional?next=https%3A%2F%2Fevil.invalid','/booking/fictional/review?access_token=secret%00','/booking/fictional/review?startsAt=%5Cevil','/booking/fictional/review?startsAt=%252F%252Fevil'])expect(authNextPath(bad)).toBe('/account');
+  });
   it('rejects external redirects and accepts bounded application destinations',()=>{
     for (const value of ['https://evil.invalid','//evil.invalid','/\\evil.invalid','/login','/admin\n']) expect(authNextPath(value)).toBe('/account');
     expect(authNextPath('/dashboard/tenant')).toBe('/dashboard/tenant');

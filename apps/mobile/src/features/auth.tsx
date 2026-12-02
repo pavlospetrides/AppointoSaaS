@@ -1,8 +1,9 @@
 import { useEffect,useRef,useState } from 'react';
 import { Platform } from 'react-native';
 import * as Linking from 'expo-linking';
-import { Redirect,useRouter } from 'expo-router';
-import { authFailure,parseAuthCallback } from '@rantelio/api-client';
+import { Redirect,useRouter,useLocalSearchParams } from 'expo-router';
+import { authFailure,parseAuthCallback,authNextPath } from '@rantelio/api-client';
+import {bookingStorage} from '../lib/booking-client';
 import type { MessageKey } from '@rantelio/i18n';
 import { Action,Chip,Field,Label,Notice,Page,Panel,Row } from '../components/ui';
 import { usePreview } from '../lib/preview-context';
@@ -11,12 +12,14 @@ import { useAuth } from '../lib/auth-context';
 
 export function AuthScreen({ mode,onAuthenticated }:{ mode:'login' | 'register' | 'recovery' | 'updatePassword';onAuthenticated?:()=>void }) {
   const { t,locale } = usePreview();const { refresh,recovery,setRecovery } = useAuth();const router = useRouter();
+  const {next}=useLocalSearchParams<{next?:string}>();
   const [email,setEmail] = useState('');const [password,setPassword] = useState('');const [name,setName] = useState('');const [owner,setOwner] = useState(false);const [busy,setBusy] = useState(false);const [message,setMessage] = useState<MessageKey | null>(null);
   async function submit() {
     if (!authClient) return;setBusy(true);setMessage(null);
     try {
       const callback = Linking.createURL('auth/callback');
-      if (mode === 'login') { const { error } = await authClient.auth.signInWithPassword({ email:email.trim(),password });if (error) throw error;await refresh();if (onAuthenticated) onAuthenticated();else router.replace('/account'); }
+      if(next)await bookingStorage.setItem('rantelio.booking.return',authNextPath(next));
+      if (mode === 'login') { const { error } = await authClient.auth.signInWithPassword({ email:email.trim(),password });if (error) throw error;await refresh();if (onAuthenticated) onAuthenticated();else {const destination=authNextPath(next??await bookingStorage.getItem('rantelio.booking.return'));await bookingStorage.removeItem('rantelio.booking.return');router.replace(destination);} }
       if (mode === 'register') { const { error } = await authClient.auth.signUp({ email:email.trim(),password,options:{ emailRedirectTo:callback,data:{ display_name:name,locale } } });if (error) throw error;setMessage('authCheckVerification'); }
       if (mode === 'recovery') { const { error } = await authClient.auth.resetPasswordForEmail(email.trim(),{ redirectTo:callback });if (error) throw error;setMessage('authRecoveryRequested'); }
       if (mode === 'updatePassword') { if (!recovery) { setMessage('authForbidden');return; }const { error } = await authClient.auth.updateUser({ password });if (error) throw error;setRecovery(false);await authClient.auth.signOut({ scope:'local' });router.replace('/login'); }
@@ -36,7 +39,7 @@ export function AuthCallback() {
       const result = parsed.code ? await authClient.auth.exchangeCodeForSession(parsed.code):await authClient.auth.verifyOtp({ token_hash:parsed.tokenHash!,type:parsed.type });
       if (result.error) { setFailed(true);return; }
       const recovered = parsed.code ? 'redirectType' in result.data && result.data.redirectType === 'recovery':parsed.type === 'recovery';
-      setRecovery(recovered);await refresh();router.replace(recovered ? '/auth/update-password':'/account');
+      setRecovery(recovered);await refresh();const destination=authNextPath(await bookingStorage.getItem('rantelio.booking.return'));await bookingStorage.removeItem('rantelio.booking.return');router.replace(recovered ? '/auth/update-password':destination);
     })().catch(()=>setFailed(true));
   },[url,refresh,router,setRecovery]);
   return <Page title={t.authVerify}><Label accessibilityLiveRegion="polite">{failed ? t.authInvalid:t.authWorking}</Label></Page>;

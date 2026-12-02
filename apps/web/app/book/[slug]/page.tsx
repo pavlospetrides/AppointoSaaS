@@ -4,7 +4,8 @@ import { Booking } from '../../../src/features/booking';
 import { businessSlugSchema } from '@rantelio/contracts';
 import { getPublicBusiness } from '@rantelio/api-client';
 import { serverAuth } from '../../../src/auth/server';
-import { BusinessProfile } from '../../../src/business/public-profile';
+import { LiveBooking } from '../../../src/booking/booking-flow';
+import { BusinessUnavailable } from '../../../src/business/unavailable';
 export const dynamic='force-dynamic';
 type Props={params:Promise<{slug:string}>;searchParams:Promise<{preview?:string}>};
 export async function generateMetadata({params,searchParams}:Props){
@@ -24,10 +25,10 @@ export default async function Page({ params,searchParams }: Props) {
   }
   if(!businessSlugSchema.safeParse(slug).success)notFound();
   const client=await serverAuth();
-  if(!client)return <BusinessUnavailable />;
-  let business;
-  try{business=await getPublicBusiness(client,slug);}catch{return <BusinessUnavailable />;}
-  if(!business)notFound();
-  return <BusinessProfile business={business} />;
+  if(client){
+    let business;
+    try{business=await getPublicBusiness(client,slug);}catch{return <BusinessUnavailable/>;}
+    if(!business)notFound();
+  }
+  return <LiveBooking slug={slug} />;
 }
-import { BusinessUnavailable } from '../../../src/business/unavailable';

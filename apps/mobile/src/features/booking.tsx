@@ -5,6 +5,8 @@ import { canReview, createDraft, providers, sampleDates, sampleTimes, setService
 import { localDate, money } from '@rantelio/i18n';
 import { usePreview } from '../lib/preview-context';
 import { Action, Choice, Chip, DataState, Icon, Label, Notice, Page, Panel, photos, Row } from '../components/ui';
+import {useCatalogueMode} from '../lib/catalogue-mode';
+import {LiveBookingScreen} from './live-booking';
 
 export function BusinessScreen({ id }: { id:string }) {
   const { t,locale,colors,favorites,toggleFavorite,setDraft } = usePreview();
@@ -14,6 +16,9 @@ export function BusinessScreen({ id }: { id:string }) {
 }
 
 export function BookingScreen({ id,step }: { id:string; step:'service' | 'staff' | 'time' | 'review' }) {
+  return useCatalogueMode()==='synthetic'?<SyntheticBookingScreen id={id} step={step}/>:<LiveBookingScreen slug={id}/>;
+}
+function SyntheticBookingScreen({ id,step }: { id:string; step:'service' | 'staff' | 'time' | 'review' }) {
   const { t,locale,draft:stored,setDraft,colors } = usePreview();
   const router = useRouter();
   const provider = providers.find(p => p.id === id);

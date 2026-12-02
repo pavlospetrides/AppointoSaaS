@@ -128,7 +128,7 @@ try{
   await native.getByRole('heading',{name:profile.name,exact:true}).last().waitFor({timeout:30000}).catch(()=>assert.fail('Expo did not render the hosted profile heading'));
   check(true,'Expo web runtime renders same genuine hosted profile contract');
   check(await nativeImage,'Expo loads the approved logo through the controlled delivery route');
-  check(!await native.locator('a[href*="/booking/"]').count(),'Real Expo profile does not navigate into fabricated availability');
+  check(await native.locator(`a[href="/booking/${slug}/service"]`).count()===1,'Real Expo profile links to canonical live booking rather than fabricated availability');
   await db.query('update public.businesses set active=false where id=$1',[business]);
   check((await anon.rpc('get_public_business',{business_slug:slug})).data===null,'Inactive listing excluded from public reads');
   check((await publicContext.request.get(`${origin}/api/business-media/${newLogoId}`)).status()===404,'Inactive listing media hidden');
