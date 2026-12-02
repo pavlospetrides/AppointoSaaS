@@ -8,6 +8,9 @@ import {createClient} from '@supabase/supabase-js';
 import type {Database,Json} from '../packages/contracts/src/database.types.ts';
 import {bookingConfirmationSchema} from '../packages/contracts/src/booking.ts';
 import {developmentCredentials,validateDatabaseUrl,assertSyntheticDatabase} from './db-cloud.ts';
+import {testCompletedCleanup} from './booking-cleanup-cloud.ts';
+
+if(![undefined,'cleanup'].includes(process.argv[2])||process.argv.length>3)throw Error('Use no argument or cleanup');
 
 const env=developmentCredentials(),ref='pdraombytacqqseueuvf';
 if(env.SUPABASE_DEV_URL!==`https://${ref}.supabase.co`)throw Error('Pinned development credentials required');
@@ -70,6 +73,11 @@ try{
  const savedStaff=await owner.client.rpc('save_operational_staff',{business,staff_member:null!,definition:{...staffDef,userId:staff.id}});assert.ok(savedStaff.data&&!savedStaff.error);provider=savedStaff.data;
  const week=Array.from({length:7},(_,weekday)=>({weekday,start:'00:00',end:'24:00'}));
  for(const staff_member of [null,provider]){assert.ok(!(await owner.client.rpc('replace_weekly_hours',{business,location,staff_member:staff_member!,intervals:week})).error);}
+ if(process.argv[2]==='cleanup'){
+  phase='completed cleanup races';
+  await testCompletedCleanup({db,connection,owner,customer:customerA,business,location,service,provider,run,check});
+  console.log(`Hosted completed-cleanup acceptance: ${passed} checks passed; synthetic invocation ${run}.`);
+ }else{
  phase='single provider races';
  const at=start();
  const race=await Promise.all([invoke(customerA.client,'create_booking',input(at,'race-a')),invoke(customerB.client,'create_booking',input(at,'race-b'))]);
@@ -219,6 +227,7 @@ try{
  check(await count(expiryAt)===0,'Expired waiter leaves no appointment/event/request/outbox');
  console.log(`Record evidence: ${JSON.stringify(records)}`);
  console.log(`Hosted Stage 0.7 acceptance: ${passed} checks passed; synthetic invocation ${run}.`);
+ }
 }catch(error){console.error(`Booking acceptance failed during ${phase}: ${error instanceof assert.AssertionError?error.message:'error details suppressed'}`);if(error instanceof Error)console.error(error.stack?.split('\n').slice(1,3).join('\n'));process.exitCode=1;}
 finally{
  // Verify invocation ownership before any cleanup. Temporarily disabling only
