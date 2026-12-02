@@ -1,5 +1,7 @@
 # Supabase Cloud development — Stage 0.2
 
+Stage 0.7 adds appointments, append-only events, private booking requests/manual contacts/outbox, five transactional booking RPCs, shared contracts and operational reservation protection on the same pinned project. Three forward migrations were rehearsed with rollback before application; actual schema types were regenerated. See [BOOKING](BOOKING.md) and [STATUS](STATUS.md) for current contracts and acceptance. Guarded tooling now recognizes only the named appointment tables and explicitly marked `stage07-…@rantelio.invalid` synthetic accounts/businesses. `npm run test:booking:cloud` uses real parallel connections and invocation-scoped cleanup; no project switch, TLS bypass, database reset or public CI credentials.
+
 Stage 0.4 adds owner profiles, moderated publication, catalogue RPCs and private media management to the same pinned project. See [Business profiles](BUSINESS_PROFILES.md) for the current access policies and setup.
 
 Stage 0.3 extends this historical foundation with invitations, private platform administrators, live membership RLS and supported synthetic Auth test accounts. The baseline 16 tables and six fixtures remain; additional records are narrowly guarded. Current authorization and commands: [AUTHENTICATION](AUTHENTICATION.md). See STATUS for verified stage gates.

@@ -45,6 +45,7 @@
     "test:auth:exposure": "node scripts/check-auth-exposure.ts",
     "test:business:cloud": "node scripts/business-cloud.ts",
     "test:operations:cloud": "node scripts/operations-cloud.ts",
+    "test:booking:cloud": "node scripts/booking-cloud.ts",
     "db:media:cleanup": "node scripts/business-media-cleanup.ts"
   },
   "devDependencies": {

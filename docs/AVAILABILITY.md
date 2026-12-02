@@ -1,6 +1,6 @@
 # Authoritative availability (Stage 0.6)
 
-`public.search_available_appointments(filters jsonb)` reads actual published inventory on the pinned Rantelio development project. `searchAvailableAppointments` in `@rantelio/api-client` is the shared normal-search adapter; future AI search must reuse this RPC. No client slot generation, booking mutation, appointment table or availability UI is introduced.
+`public.search_available_appointments(filters jsonb)` reads actual published inventory on the pinned Rantelio development project. `searchAvailableAppointments` in `@rantelio/api-client` is the shared normal-search adapter; future AI search must reuse this RPC. Stage 0.7 integrates confirmed appointment occupancy through the shared canonical interval helpers; see [BOOKING](BOOKING.md). No availability UI or client slot generation is introduced.
 
 ## Request and public response
 
@@ -33,7 +33,7 @@ Business, location, service and provider must all be active, with a published bu
 
 Private helpers union UTC minute ranges for recurring location and provider hours. The full half-open occupied interval `[start - preparation, start + duration + cleanup)` must fit both continuous unions. Adjacent intervals and normalized overnight pieces merge; breaks stay unavailable. Dated closures and provider absences reject any occupied overlap, permit exact adjacency and never expose their reason. The expansion includes the neighboring local day on each side so buffers and cross-midnight service ends are checked fully. Weekly rows are fetched once per assignment before expanding intervals.
 
-No appointment table exists at this stage. `private.availability_booking_conflict` is an explicit private integration hook returning false while there are no bookings. **Stage 0.7 must replace it with a confirmed occupied-range overlap read, add tests and revalidate availability under the shared business lock before enabling any booking writes.** This is not a booking engine or a reservation guarantee.
+Stage 0.7 replaces the former false-returning `private.availability_booking_conflict` hook with actual confirmed/completed occupied-range reads. Search and booking share `private.booking_inventory`, `private.booking_interval` and the existing working-window implementation. Successful booking immediately removes overlapping staff offers; cancellation and an authorized no-show release them on commit. Completion at the service end retains cleanup through `occupied_until`, and the exact occupied boundary remains available. Search still does not reserve anything: mutation RPCs revalidate after the business lock and the GiST exclusion remains the final concurrent guarantee. Rescheduling excludes only its own appointment. Public DTOs and private-data boundaries are unchanged.
 
 ## Pagination and privileges
 

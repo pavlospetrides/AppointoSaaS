@@ -28,7 +28,8 @@ export function isManagedAuthFixture(user:{ id:string; email:string; metadata:Re
   return (fixtureIds.includes(user.id) && user.email === `fictional-${fixtureIds.indexOf(user.id)+1}@rantelio.invalid` && user.metadata.rantelio_stage_0_2_synthetic === true)
     || (/^stage03-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_3_synthetic === true)
     || (/^stage04-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_4_synthetic === true)
-    || (/^stage05-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_5_synthetic === true);
+    || (/^stage05-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_5_synthetic === true)
+    || (/^stage07-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_7_synthetic === true);
 }
 
 export function requirePinnedTarget(target: DevelopmentTarget): asserts target is DevelopmentTarget & { projectRef:string } {
@@ -111,7 +112,7 @@ async function management(path:string, token:string) {
 export async function assertSyntheticDatabase(client:pg.Client):Promise<number> {
   const tables = await client.query<{ tablename:string }>("select tablename from pg_tables where schemaname = 'public'");
   const baseline = ['profiles','categories','businesses','business_members','locations','services','staff','staff_services','staff_locations','service_locations','location_hours','staff_hours','closures','staff_time_off','booking_settings','business_media'];
-  const expected = new Set([...baseline,'invitations']);
+  const expected = new Set([...baseline,'invitations','appointments','appointment_events']);
   if (tables.rows.some(row => !expected.has(row.tablename))) throw new Error('Unexpected public tables; inspect non-empty development project before proceeding.');
   const users = await client.query<{ id:string; email:string; metadata:Record<string,unknown> }>('select id,email,raw_app_meta_data as metadata from auth.users');
   if (users.rows.some(row => !isManagedAuthFixture(row))) throw new Error('Project contains non-fixture Auth users; no mutation permitted.');
@@ -119,9 +120,10 @@ export async function assertSyntheticDatabase(client:pg.Client):Promise<number> 
     if (baseline.some(name => !tables.rows.some(row => row.tablename === name))) throw new Error('Partially populated schema requires review; never reset it.');
     const businesses = await client.query<{ id:string; slug:string; name:string; status:string; created_by:string }>('select id,slug,name,status,created_by from public.businesses');
     if (businesses.rows.some(row => !(['fictional-cedar-studio','fictional-orbit-coaching'].includes(row.slug) && ['30000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000002'].includes(row.id))
-      && !(row.slug === `pending-${row.id}` && row.status === 'draft' && row.name.startsWith('Fictional ') && users.rows.some(user => user.id === row.created_by && (user.metadata.rantelio_stage_0_3_synthetic === true || user.metadata.rantelio_stage_0_4_synthetic === true || user.metadata.rantelio_stage_0_5_synthetic === true)))
+      && !(row.slug === `pending-${row.id}` && row.status === 'draft' && row.name.startsWith('Fictional ') && users.rows.some(user => user.id === row.created_by && (user.metadata.rantelio_stage_0_3_synthetic === true || user.metadata.rantelio_stage_0_4_synthetic === true || user.metadata.rantelio_stage_0_5_synthetic === true || user.metadata.rantelio_stage_0_7_synthetic === true)))
       && !(/^stage04-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage04') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_4_synthetic===true))
-      && !(/^stage05-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage05') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_5_synthetic===true)))) throw new Error('Non-fixture business data found; no mutation permitted.');
+      && !(/^stage05-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage05') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_5_synthetic===true))
+      && !(/^stage07-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage07') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_7_synthetic===true)))) throw new Error('Non-fixture business data found; no mutation permitted.');
   } else if (users.rows.length) throw new Error('Fresh baseline requires an empty development project.');
   const media = await client.query<{ count:string }>('select count(*) from storage.objects');
   if (media.rows[0]?.count !== '0') {
@@ -142,7 +144,7 @@ async function replay(client:pg.Client) {
   try {
     for (const file of migrations) await client.query(replaySql(readFileSync(join(root,'supabase/migrations',file),'utf8')));
     const count = await client.query<{ count:string }>("select count(*) from pg_tables where schemaname = 'public'");
-    if (count.rows[0]?.count !== '17') throw new Error('Baseline replay did not create exactly 17 tables.');
+    if (count.rows[0]?.count !== '19') throw new Error('Current migration replay did not create exactly 19 application tables.');
   } finally { await client.query('rollback'); }
   if (await assertSyntheticDatabase(client) !== 0) throw new Error('Replay rollback did not preserve the empty baseline.');
   console.log('Fresh empty-baseline DDL replay and rollback passed.');
@@ -216,7 +218,7 @@ async function main() {
   await client.connect();
   try {
     const count = await assertSyntheticDatabase(client);
-    if (action === 'inspect') console.log(`Founder-pinned CPU Clinic / rantelio endpoint verified; ${count} foundational tables; no non-fixture Auth/business records or stored objects.`);
+    if (action === 'inspect') console.log(`Founder-pinned CPU Clinic / rantelio endpoint verified; ${count} application tables; no non-fixture Auth/business records or stored objects.`);
     if (action === 'replay') await replay(client);
     if (action === 'apply') { if (count === 0) await replay(client); console.log(cli(cloudCommand('apply',target.projectRef),credentials)); }
     if (action === 'seed') await seed(client,target,credentials);
