@@ -3,7 +3,7 @@ import { userEvent } from '@testing-library/react-native';
 
 describe('actual Expo routes', () => {
   it('opens a provider deep link and completes only an uncommitted review, preserving selection on back', async () => {
-    await renderRouter('app',{ initialUrl:'/booking/forma/service' });
+    await renderRouter('app',{ initialUrl:'/booking/forma/service?preview=synthetic' });
     expect(screen).toHavePathname('/booking/forma/service');
     expect(screen.getByRole('button',{ name:'Continue' })).toBeDisabled();
     await userEvent.press(screen.getByRole('radio',{ name:/Haircut/ }));
@@ -22,7 +22,7 @@ describe('actual Expo routes', () => {
     expect(screen.getByRole('link',{ name:'Review selection' })).toBeOnTheScreen();
   },30000);
   it('does not invent a selection for a direct review deep link', async () => {
-    await renderRouter('app',{ initialUrl:'/booking/forma/review' });
+    await renderRouter('app',{ initialUrl:'/booking/forma/review?preview=synthetic' });
     expect(screen.getByText('Choose a service, professional, date and time first.')).toBeOnTheScreen();
     expect(screen.queryByRole('button',{ name:'Booking is unavailable in this demo' })).toBeNull();
   });

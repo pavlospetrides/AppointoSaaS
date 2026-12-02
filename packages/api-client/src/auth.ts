@@ -1,6 +1,12 @@
 export function authNextPath(value:unknown, fallback = '/account'):string {
-  if (typeof value !== 'string' || value.includes('\\') || value.includes('%') || value.split('/').includes('..') || Array.from(value).some(char=>char.charCodeAt(0) <= 32)) return fallback;
-  return /^\/(?:account|onboarding|dashboard|admin|invitations\/accept)(?:[/?#]|$)/.test(value) && !value.startsWith('//') ? value : fallback;
+  if (typeof value !== 'string' || value.length>2048 || value.includes('\\') || value.split('/').includes('..') || Array.from(value).some(char=>char.charCodeAt(0) <= 32)) return fallback;
+  if(value.includes('%')){
+    const [path,query]=value.split('?');
+    if(!/^\/(?:book\/[a-z0-9-]+|booking\/[a-z0-9-]+\/(?:service|staff|time|review))$/.test(path??'')||!query||value.includes('#'))return fallback;
+    const params=new URLSearchParams(query);
+    if([...params].some(([key,entry])=>!['locationId','serviceId','staffId','date','startsAt'].includes(key)||!/^[a-zA-Z0-9:.-]+$/.test(entry)))return fallback;
+  }
+  return /^\/(?:account|onboarding|dashboard|admin|invitations\/accept|book\/[a-z0-9-]+|booking\/[a-z0-9-]+\/(?:service|staff|time|review)|appointments|appointment\/[a-f0-9-]+)(?:[/?#]|$)/.test(value) && !value.startsWith('//') ? value : fallback;
 }
 export function authFailure(error:{ code?:string; status?:number } | null):'authInvalid' | 'authRateLimited' | 'authNetwork' | 'authForbidden' {
   if (error?.status === 429 || error?.code?.includes('rate_limit')) return 'authRateLimited';

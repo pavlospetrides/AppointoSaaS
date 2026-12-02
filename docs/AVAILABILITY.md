@@ -1,6 +1,6 @@
 # Authoritative availability (Stage 0.6)
 
-`public.search_available_appointments(filters jsonb)` reads actual published inventory on the pinned Rantelio development project. `searchAvailableAppointments` in `@rantelio/api-client` is the shared normal-search adapter; future AI search must reuse this RPC. Stage 0.7 integrates confirmed appointment occupancy through the shared canonical interval helpers; see [BOOKING](BOOKING.md). No availability UI or client slot generation is introduced.
+`public.search_available_appointments(filters jsonb)` reads actual published inventory on the pinned Rantelio development project. `searchAvailableAppointments` in `@rantelio/api-client` is the shared normal-search adapter; future AI search must reuse this RPC. Stage 0.7 integrates confirmed/completed occupied intervals through canonical helpers; see [BOOKING](BOOKING.md). [Stage 0.8](CUSTOMER_BOOKING.md) adds live customer pickers without generating slots locally. The public wrapper and owned snapshot reschedule search share one private core, preserving the original validation, pagination, DST and interval behavior.
 
 ## Request and public response
 

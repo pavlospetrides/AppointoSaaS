@@ -4,7 +4,9 @@
 
 ## Implementation checklist
 
-**Progress: 8/21 completed.** Next incomplete stage: 0.8 (NOT_STARTED; requires separate founder authorization). Latest Stage0.7 cleanup correction passed509 hosted SQL assertions,21 focused hosted/concurrency checks,17 matching migrations/advisors/type drift and89 shared tests. Confirmed/completed rows protect full occupied cleanup while cancellation/no-show release immediately. Prior full-stage adapters/regressions/builds/exports/Doctor20/20 remain recorded in STATUS; browser28/29 retains the enabled founder-deferred Favorites failure. No automatic merge or deployment.
+**Progress: 9/21 completed.** Next incomplete stage: 0.9 (NOT_STARTED; requires separate founder authorization). Stage0.8 customer booking passed30 hosted UI checks,536 SQL assertions,19 matching migrations/advisors/type drift,57 booking and21 cleanup checks,96 shared and22 native tests, production builds/exports and Doctor20/20. Browser33/34 preserves only the unchanged founder-deferred Favorites failure. See STATUS and CUSTOMER_BOOKING. No automatic merge or deployment.
+
+PR#8 focused recovery correction: authenticated inspection, explicit account-wide settlement and separate acknowledgment safely unblock corrupted/conflicting intents on both clients; uncertain requests retain exact-key retry. Current evidence:567 SQL/20 migrations,22 hosted recovery checks,56 booking/concurrency and21 cleanup checks,101 shared,28 native and8 focused browser tests; lint/typecheck/builds/exports passed. Historical Stage0.8 counts above remain the original acceptance record. Progress and next stage are unchanged; see STATUS/CUSTOMER_BOOKING.
 
 This checklist must match docs/STATUS.md, the evidence ledger. Check a box only when the stage is COMPLETE and its required acceptance tests have passed. IN_PROGRESS or BLOCKED remains unchecked. Update the count and next stage in the same change; never advance past a blocked prerequisite. Commit these documentation updates together with the verified implementation, then push after founder authorization so GitHub displays the current progress.
 
@@ -16,7 +18,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 - [x] **0.5 — Services, staff & schedule management** — latest292 hosted SQL including10 two-location permission consistency checks; prior52 operational,54 profile/Storage and43 Auth checks retained; full application verification passed; browser28/29 with only deferred Favorites; see STATUS.
 - [x] **0.6 — Authoritative availability engine** — latest388 hosted SQL/13 migrations; canonical missing-settings defaults, configured horizons up to365 elapsed days, seven-day windows/50 offers; see STATUS.
 - [x] **0.7 — Atomic booking engine** — four forward migrations, business-first atomic lifecycle, confirmed/completed occupied-buffer exclusion, private contacts/idempotency/history/outbox, shared adapters and reservation protections; latest509 SQL/21 focused cleanup checks in STATUS/BOOKING.
-- [ ] **0.8 — Customer booking vertical slice**
+- [x] **0.8 — Customer booking vertical slice**
 - [ ] **0.9 — Business calendar & operational MVP**
 - [ ] **1.0 — Marketplace discovery & profile polish**
 - [ ] **1.1 — Favorites, reviews & customer settings**

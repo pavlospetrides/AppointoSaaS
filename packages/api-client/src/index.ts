@@ -9,3 +9,4 @@ export type ApiResult<T> =
   | { ok: false; error: { code: ApiErrorCode; requestId: string } };
 export { searchAvailableAppointments } from './availability';
 export * from './booking';
+export * from './customer-booking';

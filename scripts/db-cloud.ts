@@ -29,7 +29,8 @@ export function isManagedAuthFixture(user:{ id:string; email:string; metadata:Re
     || (/^stage03-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_3_synthetic === true)
     || (/^stage04-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_4_synthetic === true)
     || (/^stage05-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_5_synthetic === true)
-    || (/^stage07-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_7_synthetic === true);
+    || (/^stage07-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_7_synthetic === true)
+    || (/^stage08-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_8_synthetic === true);
 }
 
 export function requirePinnedTarget(target: DevelopmentTarget): asserts target is DevelopmentTarget & { projectRef:string } {
@@ -123,7 +124,8 @@ export async function assertSyntheticDatabase(client:pg.Client):Promise<number> 
       && !(row.slug === `pending-${row.id}` && row.status === 'draft' && row.name.startsWith('Fictional ') && users.rows.some(user => user.id === row.created_by && (user.metadata.rantelio_stage_0_3_synthetic === true || user.metadata.rantelio_stage_0_4_synthetic === true || user.metadata.rantelio_stage_0_5_synthetic === true || user.metadata.rantelio_stage_0_7_synthetic === true)))
       && !(/^stage04-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage04') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_4_synthetic===true))
       && !(/^stage05-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage05') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_5_synthetic===true))
-      && !(/^stage07-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage07') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_7_synthetic===true)))) throw new Error('Non-fixture business data found; no mutation permitted.');
+      && !(/^stage07-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage07') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_7_synthetic===true))
+      && !(/^stage08-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage08') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_8_synthetic===true)))) throw new Error('Non-fixture business data found; no mutation permitted.');
   } else if (users.rows.length) throw new Error('Fresh baseline requires an empty development project.');
   const media = await client.query<{ count:string }>('select count(*) from storage.objects');
   if (media.rows[0]?.count !== '0') {

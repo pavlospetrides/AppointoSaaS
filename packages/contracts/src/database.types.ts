@@ -496,8 +496,14 @@ isOneToOne: false
 "create_manual_booking":
 { Args: { "payload": Json }; Returns: Json
                            },
+"get_booking_inventory":
+{ Args: { "business": string }; Returns: Json
+                           },
 "get_business_media":
 { Args: { "media": string }; Returns: Json
+                           },
+"get_customer_appointments":
+{ Args: { "filters"?: Json }; Returns: Json
                            },
 "get_manual_booking_contact":
 { Args: { "appointment": string }; Returns: Json
@@ -522,6 +528,9 @@ isOneToOne: false
                            },
 "list_public_categories":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"reconcile_booking_recovery":
+{ Args: { "payload": Json }; Returns: Json
                            },
 "redeem_business_invitation":
 { Args: { "raw_token": string }; Returns: string
@@ -564,6 +573,9 @@ isOneToOne: false
                            },
 "search_available_appointments":
 { Args: { "filters": Json }; Returns: Json
+                           },
+"search_reschedule_availability":
+{ Args: { "appointment": string,"expected_version": number,"filters": Json }; Returns: Json
                            },
 "unpublish_business":
 { Args: { "business": string }; Returns: undefined

@@ -77,7 +77,7 @@ export function LiveBusiness({slug}:{slug:string}){
         {business.location&&<Panel><Label kind="title">{t.location}</Label><Label>{business.location.address}</Label><Label>{business.location.city}, {business.location.district}</Label><Label kind="small">{business.location.timezone}</Label></Panel>}
         <Panel><Label>{business.publicContact.phone}</Label>{business.publicContact.email?<Action title={business.publicContact.email} secondary onPress={()=>void Linking.openURL(`mailto:${business.publicContact.email}`)}/>:null}{business.publicContact.website?<Action title={business.publicContact.website} secondary onPress={()=>void Linking.openURL(business.publicContact.website)}/>:null}</Panel>
         {business.media.some(m=>m.kind==='gallery')&&<><Label kind="title">{t.catalogueGallery}</Label>{business.media.filter(m=>m.kind==='gallery').map(media=><BusinessImage key={media.id} media={media} name={business.name} height={220}/>)}</>}
-        <Notice>{t.catalogueIntro}</Notice><Action title={t.catalogueBookingUnavailable} disabled/><Action title={t.exploreAction} href="/explore" secondary/>
+        <Action title={t.bookNow} href={`/booking/${business.slug}/service`}/><Action title={t.exploreAction} href="/explore" secondary/>
       </>}
     </>}
   </Page>;

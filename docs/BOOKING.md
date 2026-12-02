@@ -1,6 +1,8 @@
 # Atomic booking engine — Stage 0.7
 
-Implemented only on the founder-pinned **CPU Clinic / rantelio** Supabase Cloud development project, `pdraombytacqqseueuvf`. This stage provides the authoritative backend and shared TypeScript adapter. Customer booking screens remain Stage 0.8; calendar expansion, payments and notification delivery are outside this stage.
+Implemented only on the founder-pinned **CPU Clinic / rantelio** Supabase Cloud development project, `pdraombytacqqseueuvf`. Stage 0.7 provides the authoritative backend and shared TypeScript adapter; [Stage 0.8 customer booking](CUSTOMER_BOOKING.md) connects both clients. Calendar expansion, payments and notification delivery remain outside this stage.
+
+Stage 0.8 adds optional `expectedActorId` equality assertions for customer mutations, plus `expectedPolicy`, `expectedDurationMinutes` and `expectedServiceName` for reviewed creation. They are part of the canonical idempotency payload. Actor assertions compare to the authenticated session; they never assign customer identity. Reviewed creation values are rechecked under the existing business lock after replay lookup, so an identical uncertain retry can reconcile its original committed response even after inventory changes. A material mismatch returns `PRICE_CHANGED` for fresh review. Public eligible inventory and ownership-scoped history/snapshot search are documented in CUSTOMER_BOOKING.
 
 ## Schema and integrity
 

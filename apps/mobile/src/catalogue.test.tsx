@@ -33,7 +33,7 @@ describe('hosted customer catalogue',()=>{
     jest.mocked(getPublicBusiness).mockResolvedValue(listing);
     await render(<PreviewProvider><LiveBusiness slug={listing.slug} /></PreviewProvider>);
     expect(await screen.findByText(listing.name)).toBeOnTheScreen();
-    expect(screen.getByRole('button',{name:'Appointments are not available yet'})).toBeDisabled();
+    expect(screen.getByRole('link',{name:'Book an appointment'})).toBeOnTheScreen();
     expect(screen.getByText('Not verified')).toBeOnTheScreen();
     expect(screen.queryByText('Choose a service')).toBeNull();
     expect(screen.queryByText('No reviews in this preview')).toBeNull();
@@ -44,12 +44,12 @@ describe('hosted customer catalogue',()=>{
     expect(await screen.findByText('This published business could not be found.')).toBeOnTheScreen();
     expect(screen.queryByText('Forma Studio')).toBeNull();
   });
-  it('displays real service cents, duration and eligible staff while booking stays disabled',async()=>{
+  it('displays real service cents, duration and eligible staff with a live booking entry',async()=>{
     jest.mocked(getPublicBusiness).mockResolvedValue({...listing,services:[{id:'50000000-0000-4000-8000-000000000001',name:'Fictional actual service',description:'Actual contract inventory',categoryId:listing.categoryId,priceCents:1999,durationMinutes:45,locationIds:[listing.location.id],staffIds:['60000000-0000-4000-8000-000000000001']}],staff:[{id:'60000000-0000-4000-8000-000000000001',name:'Fictional eligible provider',locationIds:[listing.location.id],serviceIds:['50000000-0000-4000-8000-000000000001']}]});
     await render(<PreviewProvider><LiveBusiness slug={listing.slug}/></PreviewProvider>);
     expect(await screen.findByText('Fictional actual service')).toBeOnTheScreen();
     expect(screen.getByText('Fictional eligible provider')).toBeOnTheScreen();
     expect(screen.getByText(/19\.99.*45 minutes/)).toBeOnTheScreen();
-    expect(screen.getByRole('button',{name:'Appointments are not available yet'})).toBeDisabled();
+    expect(screen.getByRole('link',{name:'Book an appointment'})).toBeOnTheScreen();
   });
 });

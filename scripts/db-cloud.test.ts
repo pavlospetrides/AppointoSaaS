@@ -8,6 +8,8 @@ const project = { id:ref,name:'rantelio',organization_id:'fixture-org',status:'A
 const organization = { id:'fixture-org',name:'CPU Clinic' };
 describe('hosted development target boundary', () => {
   it('only accepts trusted reserved-domain Stage 0.7 fixtures',()=>{
+      expect(isManagedAuthFixture({id:'fixture',email:'stage08-example@rantelio.invalid',metadata:{rantelio_stage_0_8_synthetic:true}})).toBe(true);
+      expect(isManagedAuthFixture({id:'fixture',email:'stage08-example@real.example',metadata:{rantelio_stage_0_8_synthetic:true}})).toBe(false);
     expect(isManagedAuthFixture({id:'fixture',email:'stage07-example@rantelio.invalid',metadata:{rantelio_stage_0_7_synthetic:true}})).toBe(true);
     expect(isManagedAuthFixture({id:'fixture',email:'stage07-example@real.example',metadata:{rantelio_stage_0_7_synthetic:true}})).toBe(false);
     expect(isManagedAuthFixture({id:'fixture',email:'stage07-example@rantelio.invalid',metadata:{rantelio_stage_0_5_synthetic:true}})).toBe(false);

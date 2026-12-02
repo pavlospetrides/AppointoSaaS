@@ -1,5 +1,5 @@
 'use client';
-import { createContext,use,useCallback,useEffect,useState } from 'react';
+import { createContext,use,useCallback,useEffect,useState,useRef } from 'react';
 import type { ReactNode } from 'react';
 import { authAccessSchema } from '@rantelio/contracts';
 import type { AuthAccess } from '@rantelio/contracts';
@@ -14,11 +14,11 @@ export async function authAction(action:string,fields:Record<string,unknown> = {
 }
 const Context = createContext<{ access:AuthAccess | null; loading:boolean; refresh:()=>Promise<void> } | null>(null);
 export function AuthProvider({ children }:{ children:ReactNode }) {
-  const [access,setAccess] = useState<AuthAccess | null>(null);const [loading,setLoading] = useState(authConfigured);
+  const [access,setAccess] = useState<AuthAccess | null>(null);const [loading,setLoading] = useState(authConfigured);const generation=useRef(0);
   const refresh = useCallback(async()=>{
-    if (!authConfigured) return;
-    try { const response = await fetch('/auth/session',{ cache:'no-store' });const result = await response.json();const parsed = authAccessSchema.safeParse(result.access);setAccess(response.ok && parsed.success ? parsed.data:null); }
-    catch { setAccess(null); } finally { setLoading(false); }
+    const request=++generation.current;
+    try { const response = await fetch('/auth/session',{ cache:'no-store' });const result = await response.json();const parsed = authAccessSchema.safeParse(result.access);if(request===generation.current)setAccess(response.ok && parsed.success ? parsed.data:null); }
+    catch { if(request===generation.current)setAccess(null); } finally { if(request===generation.current)setLoading(false); }
   },[]);
   useEffect(()=>{
     queueMicrotask(()=>void refresh());const activeRefresh = () => { if (document.visibilityState === 'visible') void refresh(); };

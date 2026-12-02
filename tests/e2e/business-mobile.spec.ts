@@ -40,9 +40,9 @@ test('mobile live profile uses canonical slugs and offers no fabricated booking 
   await page.route('**/rest/v1/rpc/get_public_business',route=>route.fulfill({headers,json:fictional}));
   await page.goto(`/business/${fictional.slug}?preview=live`);
   await expect(page.getByRole('heading',{name:fictional.name,exact:true}).last()).toBeVisible();
-  await expect(page.getByRole('button',{name:'Appointments are not available yet',exact:true})).toBeDisabled();
+  await expect(page.getByRole('link',{name:'Book an appointment',exact:true})).toBeVisible();
   await expect(page.getByText('Not verified',{exact:true})).toBeVisible();
-  await expect(page.locator('a[href*="/booking/"]')).toHaveCount(0);
+  await expect(page.locator(`a[href="/booking/${fictional.slug}/service"]`)).toHaveCount(1);
   await expect(page.getByText('No reviews in this preview',{exact:true})).toHaveCount(0);
   await page.getByRole('button',{name:'Language',exact:true}).click();
   await page.getByRole('button',{name:'Σκοτεινή',exact:true}).click();

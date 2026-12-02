@@ -28,7 +28,7 @@ test('real directory filters use bounded requests and link canonical profiles wi
   await page.goto('/explore');
   await expect(page.getByRole('heading',{name:fictional.name})).toBeVisible();
   await expect(page.getByRole('link',{name:fictional.name})).toHaveAttribute('href',`/book/${fictional.slug}`);
-  await expect(page.locator('.provider-card')).toContainText('Appointments are not available yet.');
+  await expect(page.locator('.provider-card')).toContainText('Book an appointment');
   await expect(page.locator('.provider-card')).not.toContainText('€');
   await page.getByRole('searchbox',{name:'Business name'}).fill('Fictional');
   await page.getByRole('textbox',{name:'City',exact:true}).fill('Limassol');
