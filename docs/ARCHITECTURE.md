@@ -18,6 +18,8 @@ Stage 0.7 implements the authoritative booking boundary as SQL RPCs with busines
 
 Stage 0.8 connects both clients through shared customer contracts, adapters and request recovery orchestration. Public inventory projects canonical eligible triples and effective policy; customer-only reads independently verify ownership. Expected-actor assertions prevent session-switch races. Snapshot rescheduling reuses the same private availability core. The existing Next.js cookie boundary exposes only a same-origin, no-store adapter; Expo calls the same protected RPCs directly. See [CUSTOMER_BOOKING](CUSTOMER_BOOKING.md).
 
+Stage 0.9 adds responsive business calendar/agenda, scoped metrics/details/contacts and protected management operations through the same SQL scheduler and atomic booking engine. Management intents persist privately on the server; contacts never enter browser pending storage. All booking operations share the existing account-wide recovery fence and cross-tab account lock. Calendar reads use bounded local-date windows, batched label joins and existing time indexes. The interactive calendar follows the existing abortable request-hook pattern with explicit verified account/role/tenant/query identities; no shared private-response cache or separate scheduling algorithm is introduced. See [BUSINESS_CALENDAR](BUSINESS_CALENDAR.md).
+
 ```
 apps/
   mobile/             Expo Router routes and feature modules

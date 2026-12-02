@@ -4,9 +4,9 @@
 
 ## Implementation checklist
 
-**Progress: 9/21 completed.** Next incomplete stage: 0.9 (NOT_STARTED; requires separate founder authorization). Stage0.8 customer booking passed30 hosted UI checks,536 SQL assertions,19 matching migrations/advisors/type drift,57 booking and21 cleanup checks,96 shared and22 native tests, production builds/exports and Doctor20/20. Browser33/34 preserves only the unchanged founder-deferred Favorites failure. See STATUS and CUSTOMER_BOOKING. No automatic merge or deployment.
+**Progress: 10/21 completed.** Next incomplete stage: **1.0 — Marketplace discovery & profile polish**, separately authorized before implementation. Stage0.9 is COMPLETE:95 actual hosted UI checks,627 SQL assertions/24 matching migrations,22 customer recovery checks,122 shared/28 native tests, full builds/exports/compatibility/Doctor20/20, browser36/37 with only unchanged founder-deferred Favorites, and credential exposure scans. See [STATUS](STATUS.md) and [BUSINESS_CALENDAR](BUSINESS_CALENDAR.md). No automatic merge or deployment.
 
-PR#8 focused recovery correction: authenticated inspection, explicit account-wide settlement and separate acknowledgment safely unblock corrupted/conflicting intents on both clients; uncertain requests retain exact-key retry. Current evidence:567 SQL/20 migrations,22 hosted recovery checks,56 booking/concurrency and21 cleanup checks,101 shared,28 native and8 focused browser tests; lint/typecheck/builds/exports passed. Historical Stage0.8 counts above remain the original acceptance record. Progress and next stage are unchanged; see STATUS/CUSTOMER_BOOKING.
+Historical PR#8 focused recovery correction: authenticated inspection, explicit account-wide settlement and separate acknowledgment safely unblock corrupted/conflicting intents on both clients; uncertain requests retain exact-key retry. Current evidence:567 SQL/20 migrations,22 hosted recovery checks,56 booking/concurrency and21 cleanup checks,101 shared,28 native and8 focused browser tests; lint/typecheck/builds/exports passed. Historical Stage0.8 counts above remain the original acceptance record. These are historical Stage0.8 counts; current Stage0.9 evidence is above and in STATUS/BUSINESS_CALENDAR.
 
 This checklist must match docs/STATUS.md, the evidence ledger. Check a box only when the stage is COMPLETE and its required acceptance tests have passed. IN_PROGRESS or BLOCKED remains unchecked. Update the count and next stage in the same change; never advance past a blocked prerequisite. Commit these documentation updates together with the verified implementation, then push after founder authorization so GitHub displays the current progress.
 
@@ -19,7 +19,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 - [x] **0.6 — Authoritative availability engine** — latest388 hosted SQL/13 migrations; canonical missing-settings defaults, configured horizons up to365 elapsed days, seven-day windows/50 offers; see STATUS.
 - [x] **0.7 — Atomic booking engine** — four forward migrations, business-first atomic lifecycle, confirmed/completed occupied-buffer exclusion, private contacts/idempotency/history/outbox, shared adapters and reservation protections; latest509 SQL/21 focused cleanup checks in STATUS/BOOKING.
 - [x] **0.8 — Customer booking vertical slice**
-- [ ] **0.9 — Business calendar & operational MVP**
+- [x] **0.9 — Business calendar & operational MVP**
 - [ ] **1.0 — Marketplace discovery & profile polish**
 - [ ] **1.1 — Favorites, reviews & customer settings**
 - [ ] **1.2 — AI search backend**

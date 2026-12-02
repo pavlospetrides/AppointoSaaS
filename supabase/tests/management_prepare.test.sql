@@ -1,0 +1,35 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+set local search_path=public,extensions;
+select no_plan();
+update public.businesses set status='draft',active=true where id='30000000-0000-4000-8000-000000000001';
+update public.services set active=true,price_cents=1500,duration_minutes=30,buffer_before_minutes=15,buffer_after_minutes=15 where id='50000000-0000-4000-8000-000000000001';
+delete from public.booking_settings where business_id='30000000-0000-4000-8000-000000000001';
+delete from public.staff_hours where business_id='30000000-0000-4000-8000-000000000001';
+delete from public.location_hours where business_id='30000000-0000-4000-8000-000000000001';
+insert into public.location_hours(business_id,location_id,weekday,local_start,local_end)
+select '30000000-0000-4000-8000-000000000001','40000000-0000-4000-8000-000000000001',d,'00:00','24:00' from generate_series(0,6) d;
+insert into public.staff_hours(business_id,staff_id,location_id,weekday,local_start,local_end)
+select business_id,'60000000-0000-4000-8000-000000000001',location_id,weekday,local_start,local_end from public.location_hours where business_id='30000000-0000-4000-8000-000000000001';
+create temp table results(label text primary key,data jsonb);grant all on results to authenticated;
+select set_config('request.jwt.claims','{"sub":"10000000-0000-4000-8000-000000000001","role":"authenticated"}',true);
+create function pg_temp.input(identity uuid,token uuid default null) returns jsonb language sql as $$select jsonb_build_object('businessId','30000000-0000-4000-8000-000000000001','expectedActorId',auth.uid(),'expectedToken',token,'intentId',identity,'operation','manual','payload',jsonb_build_object('serviceId','50000000-0000-4000-8000-000000000001','locationId','40000000-0000-4000-8000-000000000001','startsAt',to_char((current_date+3)::timestamp at time zone 'UTC','YYYY-MM-DD"T"10:00:00"Z"'),'expectedPriceCents',1500,'idempotencyKey','stage09-prepare-'||identity::text,'contactName','Fictional preparation caller','contactPhone','+35722000009'));$$;
+set local role authenticated;
+select is(public.inspect_management_recovery('30000000-0000-4000-8000-000000000001',auth.uid(),'70000000-0000-4000-8000-000000000091',null)->>'state','unresolved','Missing preparation is uncertain, never empty');
+select is(public.prepare_management_intent(pg_temp.input('70000000-0000-4000-8000-000000000092')),'70000000-0000-4000-8000-000000000092'::uuid,'Client opaque identity binds private server payload');
+select is(public.prepare_management_intent(pg_temp.input('70000000-0000-4000-8000-000000000092')),'70000000-0000-4000-8000-000000000092'::uuid,'Exact preparation retry is idempotent');
+select throws_ok($$select public.prepare_management_intent(jsonb_set(pg_temp.input('70000000-0000-4000-8000-000000000092'),'{payload,contactName}','"Different fictional caller"'))$$,'22023','IDEMPOTENCY_CONFLICT','Same preparation identity cannot change contact payload');
+insert into results values('booked',public.run_management_intent('30000000-0000-4000-8000-000000000001','70000000-0000-4000-8000-000000000092',auth.uid()));
+select public.acknowledge_management_intent('30000000-0000-4000-8000-000000000001','70000000-0000-4000-8000-000000000092',auth.uid());
+insert into results values('settled',public.reconcile_booking_recovery(jsonb_build_object('mode','settle','identity',null,'expectedActorId',auth.uid(),'expectedToken',null)));
+select is(public.inspect_management_recovery('30000000-0000-4000-8000-000000000001',auth.uid(),'70000000-0000-4000-8000-000000000091',null)->>'state','retired','Settlement authoritatively retires missing older preparation');
+select throws_ok($$select public.prepare_management_intent(pg_temp.input('70000000-0000-4000-8000-000000000091'))$$,'22023','IDEMPOTENCY_CONFLICT','Delayed older preparation cannot save after settlement');
+select is(public.prepare_management_intent(pg_temp.input('70000000-0000-4000-8000-000000000092')),'70000000-0000-4000-8000-000000000092'::uuid,'Successful exact preparation retry survives contact erasure and settlement');
+select is(public.run_management_intent('30000000-0000-4000-8000-000000000001','70000000-0000-4000-8000-000000000092',auth.uid()),(select data from results where label='booked'),'Successful engine receipt remains replayable');
+select is(public.inspect_management_recovery('30000000-0000-4000-8000-000000000001',auth.uid(),'70000000-0000-4000-8000-000000000092',null)->>'state','recorded','Known exact receipt remains inspectable after acknowledgment');
+select is(public.inspect_management_recovery('30000000-0000-4000-8000-000000000001',auth.uid())->>'state','empty','Legacy global inspection stays backward compatible');
+reset role;
+select is((select count(*)::integer from private.management_intents where business_id='30000000-0000-4000-8000-000000000001'),1,'No late or duplicate server preparation record');
+select is((select count(*)::integer from public.appointments where business_id='30000000-0000-4000-8000-000000000001'),1,'No duplicate appointment');
+select * from finish();
+rollback;

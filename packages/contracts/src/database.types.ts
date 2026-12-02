@@ -475,7 +475,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "acknowledge_media_cleanup":
+            "acknowledge_management_intent":
+{ Args: { "business": string,"expected_actor": string,"intent": string }; Returns: boolean
+                           },
+"acknowledge_media_cleanup":
 { Args: { "object_path": string }; Returns: undefined
                            },
 "begin_business_onboarding":
@@ -499,11 +502,23 @@ isOneToOne: false
 "get_booking_inventory":
 { Args: { "business": string }; Returns: Json
                            },
+"get_business_appointment":
+{ Args: { "appointment": string,"business": string,"expected_actor": string }; Returns: Json
+                           },
+"get_business_calendar":
+{ Args: { "filters": Json }; Returns: Json
+                           },
+"get_business_customers":
+{ Args: { "filters": Json }; Returns: Json
+                           },
 "get_business_media":
 { Args: { "media": string }; Returns: Json
                            },
 "get_customer_appointments":
 { Args: { "filters"?: Json }; Returns: Json
+                           },
+"get_management_inventory":
+{ Args: { "business": string,"expected_actor": string }; Returns: Json
                            },
 "get_manual_booking_contact":
 { Args: { "appointment": string }; Returns: Json
@@ -520,6 +535,9 @@ isOneToOne: false
 "get_public_business":
 { Args: { "business_slug": string }; Returns: Json
                            },
+"inspect_management_recovery":
+{ Args: { "business": string,"expected_actor": string,"expected_intent"?: string,"expected_token"?: string }; Returns: Json
+                           },
 "list_media_cleanup":
 { Args: { "page_limit"?: number }; Returns: Json
                            },
@@ -528,6 +546,9 @@ isOneToOne: false
                            },
 "list_public_categories":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"prepare_management_intent":
+{ Args: { "input": Json }; Returns: string
                            },
 "reconcile_booking_recovery":
 { Args: { "payload": Json }; Returns: Json
@@ -556,6 +577,9 @@ isOneToOne: false
 "revoke_business_member":
 { Args: { "business": string,"member": string }; Returns: undefined
                            },
+"run_management_intent":
+{ Args: { "business": string,"expected_actor": string,"intent": string }; Returns: Json
+                           },
 "save_booking_settings":
 { Args: { "business": string,"settings": Json }; Returns: number
                            },
@@ -573,6 +597,9 @@ isOneToOne: false
                            },
 "search_available_appointments":
 { Args: { "filters": Json }; Returns: Json
+                           },
+"search_management_availability":
+{ Args: { "appointment"?: string,"business": string,"expected_actor": string,"expected_version"?: number,"filters": Json }; Returns: Json
                            },
 "search_reschedule_availability":
 { Args: { "appointment": string,"expected_version": number,"filters": Json }; Returns: Json

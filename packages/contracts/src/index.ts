@@ -3,6 +3,7 @@ export * from './business.ts';
 export * from './operations.ts';
 export * from './booking.ts';
 export * from './customer-booking.ts';
+export * from './business-calendar.ts';
 export type { Database, Json } from './database.types.ts';
 
 // Do not coerce strings, round fractional cents or allow unsafe JS integers.

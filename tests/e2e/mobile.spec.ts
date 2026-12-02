@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('mobile search cards display and sort matching prices, then restore provider starting prices',async ({ page }) => {
   await page.goto('/explore?preview=synthetic');
+  await page.waitForLoadState('networkidle');
   const businessLinks = page.getByRole('link',{ name:/^View business:/ });
   const forma = page.getByRole('link',{ name:'View business: Forma Studio',exact:true });
   await expect(forma).toContainText('€15');

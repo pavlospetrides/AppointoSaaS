@@ -1,5 +1,7 @@
 # Atomic booking engine — Stage 0.7
 
+Stage0.9 management integration is documented in [BUSINESS_CALENDAR](BUSINESS_CALENDAR.md). All five booking operations now accept the optional account-wide recovery token. Successful historical request identities remain replayable; new server-side management intents retain exact payloads privately until explicit resolution. Booking mutation policy, exclusion constraints, customer ownership and completed-cleanup protection remain authoritative.
+
 Implemented only on the founder-pinned **CPU Clinic / rantelio** Supabase Cloud development project, `pdraombytacqqseueuvf`. Stage 0.7 provides the authoritative backend and shared TypeScript adapter; [Stage 0.8 customer booking](CUSTOMER_BOOKING.md) connects both clients. Calendar expansion, payments and notification delivery remain outside this stage.
 
 Stage 0.8 adds optional `expectedActorId` equality assertions for customer mutations, plus `expectedPolicy`, `expectedDurationMinutes` and `expectedServiceName` for reviewed creation. They are part of the canonical idempotency payload. Actor assertions compare to the authenticated session; they never assign customer identity. Reviewed creation values are rechecked under the existing business lock after replay lookup, so an identical uncertain retry can reconcile its original committed response even after inventory changes. A material mismatch returns `PRICE_CHANGED` for fresh review. Public eligible inventory and ownership-scoped history/snapshot search are documented in CUSTOMER_BOOKING.
