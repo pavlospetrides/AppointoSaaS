@@ -6,6 +6,8 @@
 
 **Progress: 9/21 completed.** Next incomplete stage: 0.9 (NOT_STARTED; requires separate founder authorization). Stage0.8 customer booking passed30 hosted UI checks,536 SQL assertions,19 matching migrations/advisors/type drift,57 booking and21 cleanup checks,96 shared and22 native tests, production builds/exports and Doctor20/20. Browser33/34 preserves only the unchanged founder-deferred Favorites failure. See STATUS and CUSTOMER_BOOKING. No automatic merge or deployment.
 
+PR#8 focused recovery correction: authenticated inspection, explicit account-wide settlement and separate acknowledgment safely unblock corrupted/conflicting intents on both clients; uncertain requests retain exact-key retry. Current evidence:567 SQL/20 migrations,22 hosted recovery checks,56 booking/concurrency and21 cleanup checks,101 shared,28 native and8 focused browser tests; lint/typecheck/builds/exports passed. Historical Stage0.8 counts above remain the original acceptance record. Progress and next stage are unchanged; see STATUS/CUSTOMER_BOOKING.
+
 This checklist must match docs/STATUS.md, the evidence ledger. Check a box only when the stage is COMPLETE and its required acceptance tests have passed. IN_PROGRESS or BLOCKED remains unchecked. Update the count and next stage in the same change; never advance past a blocked prerequisite. Commit these documentation updates together with the verified implementation, then push after founder authorization so GitHub displays the current progress.
 
 - [x] **0.0 — Foundation & tooling** — verified local acceptance; see docs/STATUS.md for evidence and device/CI limitations.

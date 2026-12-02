@@ -1,6 +1,6 @@
 import {z} from 'zod';
-import {availabilityQuerySchema,businessSlugSchema,customerAppointmentQuerySchema,pendingBookingIntentSchema} from '@rantelio/contracts';
-import {BookingError,getBookingInventory,getCustomerAppointments,getPublicBusiness,searchAvailableAppointments,searchRescheduleAvailability,submitPendingIntent} from '@rantelio/api-client';
+import {availabilityQuerySchema,businessSlugSchema,customerAppointmentQuerySchema,pendingBookingIntentSchema,bookingRecoveryQuerySchema} from '@rantelio/contracts';
+import {BookingError,getBookingInventory,getCustomerAppointments,getPublicBusiness,searchAvailableAppointments,searchRescheduleAvailability,submitPendingIntent,reconcileBookingRecovery} from '@rantelio/api-client';
 import {authOrigin,serverAuth} from '../../../src/auth/server';
 export const dynamic='force-dynamic';
 const input=z.discriminatedUnion('operation',[
@@ -10,6 +10,7 @@ const input=z.discriminatedUnion('operation',[
  z.object({operation:z.literal('appointments'),query:customerAppointmentQuerySchema}).strict(),
  z.object({operation:z.literal('rescheduleSearch'),id:z.uuid(),version:z.number().int().positive(),query:availabilityQuerySchema.safeExtend({expectedActorId:z.uuid().optional()})}).strict(),
  z.object({operation:z.literal('submit'),intent:pendingBookingIntentSchema}).strict(),
+ z.object({operation:z.literal('recovery'),query:bookingRecoveryQuerySchema}).strict(),
 ]);
 const reply=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','Vary':'Cookie, Origin'}});
 export async function POST(request:Request){
@@ -27,6 +28,7 @@ export async function POST(request:Request){
    case 'appointments':data=await getCustomerAppointments(client,q.query,request.signal);break;
    case 'rescheduleSearch':data=await searchRescheduleAvailability(client,q.id,q.version,q.query,request.signal);break;
    case 'submit':data=await submitPendingIntent(client,q.intent);break;
+   case 'recovery':data=await reconcileBookingRecovery(client,q.query);break;
   }
   return reply({data});
  }catch(error){const code=error instanceof BookingError?error.code:'TEMPORARY_FAILURE';return reply({error:code},code==='UNAUTHENTICATED'?401:code==='FORBIDDEN'?403:409);}

@@ -1,4 +1,4 @@
-import {availabilityPageSchema,bookingConfirmationSchema,bookingErrorCodeSchema,bookingInventorySchema,customerAppointmentPageSchema,publicBusinessSchema} from '@rantelio/contracts';
+import {availabilityPageSchema,bookingConfirmationSchema,bookingErrorCodeSchema,bookingInventorySchema,customerAppointmentPageSchema,publicBusinessSchema,bookingRecoveryResultSchema} from '@rantelio/contracts';
 import {BookingError} from '@rantelio/api-client';
 import type {BookingTransport} from '@rantelio/api-client/customer-react';
 import type {IntentStorage} from '@rantelio/api-client';
@@ -14,6 +14,7 @@ export const bookingTransport:BookingTransport={
  rescheduleSearch:async(id,version,query,signal)=>availabilityPageSchema.parse(await bookingRead({operation:'rescheduleSearch',id,version,query},signal)),
  appointments:async(query,signal)=>customerAppointmentPageSchema.parse(await bookingRead({operation:'appointments',query},signal)),
  submit:async intent=>bookingConfirmationSchema.parse(await bookingRead({operation:'submit',intent},AbortSignal.timeout(30000))),
+ recovery:async query=>bookingRecoveryResultSchema.parse(await bookingRead({operation:'recovery',query},AbortSignal.timeout(30000))),
  verifyUser:async()=>{const response=await fetch('/auth/session',{cache:'no-store'});const body=await response.json();return response.ok&&typeof body.access?.profile?.id==='string'?body.access.profile.id:null;},
 };
 export const readBookingBusiness=async(slug:string,signal?:AbortSignal)=>{const value=await bookingRead({operation:'profile',slug},signal);return value===null?null:publicBusinessSchema.parse(value);};

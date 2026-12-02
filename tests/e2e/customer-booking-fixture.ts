@@ -1,4 +1,5 @@
-import type {BookingConfirmation,BookingInventory,PublicBusiness,AvailabilityOffer,CustomerAppointment} from '@rantelio/contracts';
+import type {BookingConfirmation,BookingInventory,PublicBusiness,AvailabilityOffer,CustomerAppointment,BookingRecoveryResult} from '@rantelio/contracts';
+export const fixtureRecovery:BookingRecoveryResult={state:'unknown',token:null,appointment:null,recent:null};
 export const customerId='10000000-0000-4000-8000-000000000003';
 export const fixtureBusiness:PublicBusiness={id:'30000000-0000-4000-8000-000000000099',slug:'fictional-booking-fixture',name:'Fictional Booking Studio',description:'Deterministic network fixture, not hosted booking evidence.',categoryId:'20000000-0000-4000-8000-000000000001',categorySlug:'hair',categoryName:{en:'Hair',el:'Μαλλιά'},publicContact:{phone:'',email:'',website:''},verificationState:'unverified',status:'published',location:{id:'40000000-0000-4000-8000-000000000099',address:'1 Fictional Road',city:'Limassol',district:'Limassol',latitude:null,longitude:null,timezone:'Europe/Nicosia'},media:[],services:[],staff:[]};
 export const fixtureDate='2026-12-10';

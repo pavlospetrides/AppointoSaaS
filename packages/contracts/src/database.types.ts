@@ -529,6 +529,9 @@ isOneToOne: false
 "list_public_categories":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"reconcile_booking_recovery":
+{ Args: { "payload": Json }; Returns: Json
+                           },
 "redeem_business_invitation":
 { Args: { "raw_token": string }; Returns: string
                            },

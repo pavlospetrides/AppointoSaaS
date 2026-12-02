@@ -1,3 +1,4 @@
+import {BookingRecoveryPanel} from './booking-recovery';
 import {useCallback,useEffect,useState} from 'react';
 import {ActivityIndicator,AppState,Platform} from 'react-native';
 import {useFocusEffect,useLocalSearchParams} from 'expo-router';
@@ -49,18 +50,18 @@ export function LiveAppointments({id}:{id?:string}){
   {auth.loading?<><ActivityIndicator/><Label>{t.authRestoring}</Label></>:!user?<><Notice>{t.bookingLogin}</Notice><Action title={t.login} href={`/login?next=${encodeURIComponent(id?`/appointment/${id}`:'/appointments')}`}/></>:<>
    {!id&&<Row>{(['upcoming','past','cancelled'] as const).map(v=><Chip selected={view===v} key={v} title={v==='upcoming'?t.bookingUpcoming:v==='past'?t.bookingPast:t.bookingCancelled} onPress={()=>{setView(v);setOffset(0);}}/>)}</Row>}
    <BookingFailure code={state.error??pending.error}/>{(state.loading||state.key!==readKey)&&<><ActivityIndicator/><Label>{t.bookingLoading}</Label></>}
-   {pending.pending&&<Panel><Notice>{t.bookingUncertain}</Notice><Action title={t.bookingRecover} disabled={pending.busy} onPress={async()=>{if(await pending.run())refresh();}}/></Panel>}
+   {pending.blocked&&<BookingRecoveryPanel recovery={pending} onCommitted={()=>refresh()} onCleared={refresh}/>}
    {pending.confirmation&&<Notice>{pending.confirmation.status==='cancelled'?t.bookingCancelled:t.bookingConfirmed} · {pending.confirmation.reference}</Notice>}
    {!state.loading&&state.key===readKey&&!state.error&&!items.length&&<Notice>{t.bookingNoAppointments}</Notice>}
    {items.map(a=><Panel key={a.id}><NativeAppointmentSummary appointment={a}/>{!id?<Action title={t.bookingDetails} href={`/appointment/${a.id}`} secondary/>:<>
     {Platform.OS==='web'?<Action title={t.bookingCalendar} onPress={()=>download(a)} secondary/>:<Notice>{t.bookingCalendarNative}</Notice>}
     <Action title={t.bookingRebook} href={`/booking/${a.businessSlug}/service?locationId=${a.locationId}&serviceId=${a.serviceId}&staffId=${a.staffId}`}/>
-    {a.status==='confirmed'&&<><Action title={t.bookingCancel} disabled={pending.busy||Boolean(pending.pending)} onPress={()=>setAction('cancel')} secondary/><Action title={t.bookingReschedule} disabled={pending.busy||Boolean(pending.pending)} onPress={()=>{setAction('reschedule');setStaff(a.staffId);setDate(cyprusDate(a.startsAt));}} secondary/></>}
-    {action==='cancel'&&<><Label kind="title">{t.bookingCancelReview}</Label><Notice>{t.bookingCancelQuestion}</Notice><Action title={t.bookingCancelReview} disabled={pending.busy||!pending.ready} onPress={()=>void mutate('cancel')}/><Action title={t.bookingClose} onPress={()=>setAction(null)} secondary/></>}
+    {a.status==='confirmed'&&<><Action title={t.bookingCancel} disabled={pending.busy||pending.blocked} onPress={()=>setAction('cancel')} secondary/><Action title={t.bookingReschedule} disabled={pending.busy||pending.blocked} onPress={()=>{setAction('reschedule');setStaff(a.staffId);setDate(cyprusDate(a.startsAt));}} secondary/></>}
+    {action==='cancel'&&<><Label kind="title">{t.bookingCancelReview}</Label><Notice>{t.bookingCancelQuestion}</Notice><Action title={t.bookingCancelReview} disabled={pending.busy||pending.blocked||!pending.ready} onPress={()=>void mutate('cancel')}/><Action title={t.bookingClose} onPress={()=>setAction(null)} secondary/></>}
     {action==='reschedule'&&<><Label kind="title">{t.bookingNewTime}</Label><Label>{t.bookingOriginal}: {formatCyprusInstant(a.startsAt,locale)}</Label><Field editable={!pending.busy} label={t.bookingDate} value={date} onChangeText={value=>{setSelected(null);setDate(value);}} maxLength={10} placeholder="YYYY-MM-DD"/><Row><Chip title="‹" onPress={()=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&setDate(shiftLocalDate(date,-1))}/><Chip title="›" onPress={()=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&setDate(shiftLocalDate(date,1))}/></Row><Choice title={t.bookingAnyStaff} selected={!staff} onPress={()=>setStaff('')}/>{[...new Map([{staffId:a.staffId,staffPublicName:a.staffName},...offers].map(o=>[o.staffId,o])).values()].map(o=><Choice key={o.staffId} title={o.staffPublicName} selected={staff===o.staffId} onPress={()=>setStaff(o.staffId)}/>)}
      <BookingFailure code={searchError}/>{searching?<Label>{t.bookingLoading}</Label>:!offers.length?<Notice>{t.bookingEmpty}</Notice>:null}
      {offers.map(o=><Choice disabled={searching||pending.busy} key={`${o.startsAt}:${o.staffId}`} title={formatCyprusInstant(o.startsAt,locale)} detail={o.staffPublicName} selected={selected===o} onPress={()=>setSelected(o)}/>)}
-     {selected&&<Notice>{t.bookingNewTime}: {formatCyprusInstant(selected.startsAt,locale)} · {selected.staffPublicName}</Notice>}<Action title={t.bookingRescheduleConfirm} disabled={!selected||!offers.includes(selected)||searching||pending.busy||!pending.ready} onPress={()=>void mutate('reschedule')}/>
+     {selected&&<Notice>{t.bookingNewTime}: {formatCyprusInstant(selected.startsAt,locale)} · {selected.staffPublicName}</Notice>}<Action title={t.bookingRescheduleConfirm} disabled={!selected||!offers.includes(selected)||searching||pending.busy||pending.blocked||!pending.ready} onPress={()=>void mutate('reschedule')}/>
     </>}
    </>}</Panel>)}
    {!id&&<Row>{offset>0&&<Action title={t.cataloguePrevious} disabled={state.loading} onPress={()=>setOffset(n=>Math.max(0,n-20))} secondary/>}{state.next!==null&&state.next<=10000&&<Action title={t.bookingMore} disabled={state.loading} onPress={()=>setOffset(state.next!)}/>}</Row>}

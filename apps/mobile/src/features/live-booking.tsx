@@ -7,6 +7,7 @@ import type {BookingSelection} from '@rantelio/api-client/customer-react';
 import {businessSlugSchema} from '@rantelio/contracts';
 import type {BookingErrorCode,PublicBusiness} from '@rantelio/contracts';
 import {money} from '@rantelio/i18n';
+import {BookingRecoveryPanel} from './booking-recovery';
 import {usePreview} from '../lib/preview-context';
 import {useAuth} from '../lib/auth-context';
 import {authClient} from '../lib/auth-client';
@@ -33,7 +34,7 @@ function LiveBookingPicker({business}:{business:PublicBusiness}){
  async function confirm(){if(confirming||mutation.busy)return;setConfirming(true);try{const intent=await flow.prepare('mobile',bookingRequestKey());if(intent){const result=await mutation.run(intent);if(result)router.replace(`/appointment/${result.id}?confirmed=1`);else {flow.clearReview();flow.retry();await auth.refresh();}}}catch{flow.retry();}finally{setConfirming(false);}}
  const login=async()=>{const path=`/booking/${business.slug}/review?${new URLSearchParams({...s})}`;await bookingStorage.setItem('rantelio.booking.return',path);router.push(`/login?next=${encodeURIComponent(path)}`);};
  return <Page title={t.bookNow} synthetic={false}><Label kind="headline">{business.name}</Label><Notice>{t.bookingNotReserved}</Notice><BookingFailure code={flow.error??mutation.error}/>
-  {mutation.confirmation?<Panel><Label kind="title">{t.bookingCommitted}</Label><Label>{mutation.confirmation.reference}</Label><Action title={t.bookingDetails} href={`/appointment/${mutation.confirmation.id}`}/></Panel>:mutation.pending?<Panel><Notice>{t.bookingUncertain}</Notice><Action title={t.bookingRecover} disabled={mutation.busy} onPress={async()=>{const result=await mutation.run();if(result)router.replace(`/appointment/${result.id}?confirmed=1`);}}/><Action title={t.bookingAppointments} href="/appointments"/></Panel>:<>
+  {mutation.confirmation?<Panel><Label kind="title">{t.bookingCommitted}</Label><Label>{mutation.confirmation.reference}</Label><Action title={t.bookingDetails} href={`/appointment/${mutation.confirmation.id}`}/></Panel>:mutation.blocked?<BookingRecoveryPanel recovery={mutation} onCommitted={result=>router.replace(`/appointment/${result.id}?confirmed=1`)} onCleared={flow.retry}/>:<>
   {!inventory&&!flow.loading&&<Notice>{t.bookingUnavailable}</Notice>}
   <Label kind="title">{t.bookingLocation}</Label>{locations.map(o=><Choice disabled={confirming||mutation.busy} key={o.locationId} title={`${o.address}, ${o.city}`} selected={s.locationId===o.locationId} onPress={()=>change({locationId:o.locationId,serviceId:'',staffId:'any'})}/>)}
   <Label kind="title">{t.bookingService}</Label>{services.map(o=><Choice disabled={confirming||mutation.busy} key={o.serviceId} title={o.serviceName} detail={`${o.description} · ${o.durationMinutes} ${t.minutes}`} price={money(o.priceCents,locale)} selected={s.serviceId===o.serviceId} onPress={()=>change({serviceId:o.serviceId,staffId:'any'})}/>)}

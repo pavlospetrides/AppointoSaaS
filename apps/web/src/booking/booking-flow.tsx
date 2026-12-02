@@ -9,6 +9,7 @@ import type {BookingSelection} from '@rantelio/api-client/customer-react';
 import {money} from '@rantelio/i18n';
 import {usePreview} from '../components/preview-context';
 import {Footer,Header} from '../components/ui';
+import {BookingRecoveryPanel} from './recovery-panel';
 import {BusinessProfile} from '../business/public-profile';
 import {businessCopy} from '../business/copy';
 import {useAuth} from '../auth/client';
@@ -42,7 +43,7 @@ export function BookingPicker({business}:{business:PublicBusiness}){
  if(mutation.confirmation)return <><h2>{t.bookingCommitted}</h2><p>{t.bookingReference}: {mutation.confirmation.reference}</p><Link className="button" href={`/appointment/${mutation.confirmation.id}`}>{t.bookingDetails}</Link></>;
  return <><h2>{t.bookNow}</h2><p>{t.bookingNotReserved}</p>
   <BookingErrorMessage code={flow.error??mutation.error}/>
-  {mutation.pending?<div role="status"><p>{t.bookingUncertain}</p><button className="button" disabled={mutation.busy} onClick={async()=>{const result=await mutation.run();if(result)router.push(`/appointment/${result.id}?confirmed=1`);}}>{t.bookingRecover}</button><Link href="/appointments">{t.bookingAppointments}</Link></div>:<>
+  {mutation.blocked?<BookingRecoveryPanel recovery={mutation} onCommitted={result=>router.push(`/appointment/${result.id}?confirmed=1`)} onCleared={flow.retry}/>:<>
   {!inventory&&!flow.loading&&<p role="status">{t.bookingUnavailable}</p>}
   <fieldset disabled={mutation.busy||confirming}><legend>{t.bookingReview}</legend>
    <label>{t.bookingLocation}<select aria-label={t.bookingLocation} value={s.locationId} onChange={e=>flow.change({locationId:e.target.value,serviceId:'',staffId:'any'})}><option value="">—</option>{locations.map(o=><option key={o.locationId} value={o.locationId}>{o.address}, {o.city}</option>)}</select></label>

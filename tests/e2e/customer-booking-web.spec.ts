@@ -1,6 +1,6 @@
 import {expect,test} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
-import {fixtureAccess,fixtureAppointment,fixtureBusiness,fixtureConfirmation,fixtureDate,fixtureInventory,fixtureOffer,fixtureOption} from './customer-booking-fixture';
+import {customerId,fixtureRecovery,fixtureAccess,fixtureAppointment,fixtureBusiness,fixtureConfirmation,fixtureDate,fixtureInventory,fixtureOffer,fixtureOption} from './customer-booking-fixture';
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-12-02T00:00:00Z'));});
 test('public booking uses real-shaped paginated offers, explicit review and exact-key recovery after refresh',async({page})=>{
  let uncertain=true;const mutations:unknown[]=[];let pages=0;
@@ -9,6 +9,7 @@ test('public booking uses real-shaped paginated offers, explicit review and exac
   const body=route.request().postDataJSON();let data:unknown=null;
   if(body.operation==='profile')data=fixtureBusiness;
   if(body.operation==='inventory')data=fixtureInventory;
+  if(body.operation==='recovery')data=fixtureRecovery;
   if(body.operation==='search'){pages++;data={offers:body.query.cursor?[fixtureOffer]:[],nextCursor:body.query.cursor?null:'second-page'};}
   if(body.operation==='appointments')data={appointments:[fixtureAppointment],nextOffset:null};
   if(body.operation==='submit'){mutations.push(body.intent);if(uncertain){uncertain=false;return route.abort('failed');}data=fixtureConfirmation;}
@@ -31,7 +32,7 @@ test('failed availability has a retry and Greek dark mobile booking preserves la
 test('two browser tabs cannot overwrite an uncertain booking envelope',async({page,context})=>{
  let release!:()=>void;const gate=new Promise<void>(resolve=>{release=resolve;});const mutations:unknown[]=[];
  await context.route('**/auth/session',route=>route.fulfill({json:{access:fixtureAccess}}));
- await context.route('**/api/customer-booking',async route=>{const body=route.request().postDataJSON();if(body.operation==='submit'){mutations.push(body.intent);await gate;return route.abort('failed');}const data=body.operation==='profile'?fixtureBusiness:body.operation==='inventory'?fixtureInventory:{offers:[fixtureOffer],nextCursor:null};return route.fulfill({json:{data}});});
+ await context.route('**/api/customer-booking',async route=>{const body=route.request().postDataJSON();if(body.operation==='submit'){mutations.push(body.intent);await gate;return route.abort('failed');}const data=body.operation==='profile'?fixtureBusiness:body.operation==='inventory'?fixtureInventory:body.operation==='recovery'?fixtureRecovery:{offers:[fixtureOffer],nextCursor:null};return route.fulfill({json:{data}});});
  const other=await context.newPage();
  for(const tab of [page,other]){await tab.goto(`/book/${fixtureBusiness.slug}`);await tab.getByLabel('Service',{exact:true}).selectOption(fixtureOption.serviceId);await tab.getByLabel('Appointment date (Cyprus)',{exact:true}).fill(fixtureDate);await tab.getByRole('group',{name:'Time · Europe/Nicosia'}).getByRole('button').first().click();await tab.getByRole('button',{name:'Review appointment',exact:true}).click();}
  await page.getByRole('button',{name:'Confirm booking',exact:true}).click();await expect.poll(()=>mutations.length).toBe(1);await other.getByRole('button',{name:'Confirm booking',exact:true}).click();release();await expect(page.getByRole('button',{name:'Recover saved request',exact:true})).toBeVisible();await expect(other.getByRole('button',{name:'Recover saved request',exact:true})).toBeVisible();expect(mutations).toHaveLength(1);
@@ -43,3 +44,32 @@ test('rescheduling cannot submit an old offer while another date fails to load',
  await page.route('**/api/customer-booking',async route=>{const body=route.request().postDataJSON();if(body.operation==='submit')mutations++;if(body.operation==='appointments'&&failDetails==='network')return route.abort('failed');if(body.operation==='appointments'&&failDetails==='revoked')return route.fulfill({status:401,json:{error:'UNAUTHENTICATED'}});if(body.operation==='rescheduleSearch'&&body.query.dateFrom!==fixtureDate){await gate;return route.abort('failed');}return route.fulfill({json:{data:body.operation==='appointments'?{appointments:[fixtureAppointment],nextOffset:null}:{offers:[fixtureOffer],nextCursor:null}}});});
  await page.goto(`/appointment/${fixtureAppointment.id}`);await page.getByRole('button',{name:'Reschedule appointment',exact:true}).click();const replacement=page.getByRole('region',{name:'Replacement appointment'});await replacement.getByRole('button',{name:/GMT/}).first().click();await expect(page.getByRole('button',{name:'Confirm reschedule',exact:true})).toBeEnabled();await page.getByLabel('Appointment date (Cyprus)',{exact:true}).fill(new Date(Date.parse(`${fixtureDate}T12:00:00Z`)+86400000).toISOString().slice(0,10));await expect(replacement.getByRole('button',{name:/GMT/})).toHaveCount(0);await expect(page.getByRole('button',{name:'Confirm reschedule',exact:true})).toBeDisabled();release();await expect(page.getByRole('main').getByRole('alert')).toBeVisible();await expect(page.getByRole('button',{name:'Confirm reschedule',exact:true})).toBeDisabled();expect(mutations).toBe(0);failDetails='network';await page.getByRole('button',{name:'Refresh appointments',exact:true}).click();await expect(page.getByText(fixtureAppointment.reference,{exact:false})).toBeVisible();await expect(page.getByRole('main').getByRole('alert')).toBeVisible();failDetails='revoked';await page.getByRole('button',{name:'Refresh appointments',exact:true}).click();await expect(page.getByText(fixtureAppointment.reference,{exact:false})).toHaveCount(0);await expect(page.getByLabel('Email address',{exact:true})).toBeVisible();
 });
+for(const kind of ['corrupt','conflict'] as const){
+ test(`explicit ${kind} recovery restores web booking without submitting or replacing unresolved work`,async({page})=>{
+  let token:string|null=null;let conflict=true;const writes:Record<string,unknown>[]=[];const requests:string[]=[];const key=`rantelio.booking.v1.${customerId}`;
+  const saved={operation:'create',payload:{serviceId:fixtureOption.serviceId,locationId:fixtureOption.locationId,staffId:null,startsAt:fixtureOffer.startsAt,expectedPriceCents:1500,idempotencyKey:'saved-recovery-fixture',expectedActorId:customerId,source:'web'}};
+  const raw=kind==='corrupt'?'unreadable-access_token=never-upload-envelope':JSON.stringify(saved);
+  const fresh={...fixtureAppointment,id:'70000000-0000-4000-8000-000000000098',reference:'80000000-0000-4000-8000-000000000098'};
+  await page.route('**/auth/session',route=>route.fulfill({json:{access:fixtureAccess}}));
+  await page.route('**/api/customer-booking',route=>{
+   const body=route.request().postDataJSON();requests.push(route.request().postData()??'');let data:unknown=null;
+   if(body.operation==='profile')data=fixtureBusiness;if(body.operation==='inventory')data=fixtureInventory;if(body.operation==='search')data={offers:[fixtureOffer],nextCursor:null};
+   if(body.operation==='appointments')data={appointments:[body.query.id===fresh.id?fresh:fixtureAppointment],nextOffset:null};
+   if(body.operation==='recovery'){
+    if(body.query.mode==='settle')token='90000000-0000-4000-8000-000000000001';
+    data={...fixtureRecovery,token,state:kind==='conflict'&&body.query.identity?'recorded':body.query.mode==='settle'?'settled':'unknown',appointment:kind==='conflict'&&body.query.identity?fixtureAppointment:null,recent:body.query.mode==='settle'?{appointments:[fixtureAppointment],nextOffset:null}:null};
+   }
+   if(body.operation==='submit'){writes.push(body.intent);if(kind==='conflict'&&conflict){conflict=false;return route.fulfill({status:409,json:{error:'IDEMPOTENCY_CONFLICT'}});}data={...fixtureConfirmation,id:fresh.id,reference:fresh.reference};}
+   return route.fulfill({json:{data}});
+  });
+  await page.goto('/appointments');await page.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key,raw});await page.reload();
+  if(kind==='conflict'){await page.getByRole('button',{name:'Recover saved request',exact:true}).click();await expect(page.getByText('This request key conflicts with an existing result or has been retired. Inspect the result before clearing this record.',{exact:true})).toBeVisible();}
+  await expect(page.getByRole('button',{name:'Recover saved request',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Acknowledge outcome and clear saved request',exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Inspect saved request',exact:true}).click();
+  if(kind==='corrupt'){await page.getByRole('button',{name:'Stop older requests and reconcile',exact:true}).click();expect(await page.evaluate(key=>localStorage.getItem(key),key)).toBe(raw);await page.getByRole('button',{name:'Confirm stop and reconcile',exact:true}).click();}
+  await expect(page.getByRole('button',{name:'Acknowledge outcome and clear saved request',exact:true})).toBeVisible();expect(await page.evaluate(key=>localStorage.getItem(key),key)).toBe(raw);expect(writes).toHaveLength(kind==='conflict'?1:0);
+  await page.getByRole('button',{name:'Acknowledge outcome and clear saved request',exact:true}).click();await expect.poll(()=>page.evaluate(key=>localStorage.getItem(key),key)).toBeNull();
+  await page.goto(`/book/${fixtureBusiness.slug}`);await page.getByLabel('Service',{exact:true}).selectOption(fixtureOption.serviceId);await page.getByLabel('Appointment date (Cyprus)',{exact:true}).fill(fixtureDate);await page.getByRole('group',{name:'Time · Europe/Nicosia'}).getByRole('button').first().click();await page.getByRole('button',{name:'Review appointment',exact:true}).click();await page.getByRole('button',{name:'Confirm booking',exact:true}).click();await page.waitForURL(new RegExp(`/appointment/${fresh.id}`));
+  expect(writes).toHaveLength(kind==='conflict'?2:1);expect(requests.join('')).not.toContain('never-upload-envelope');expect((writes.at(-1) as {payload:{expectedRecoveryToken:string|null}}).payload.expectedRecoveryToken).toBe(token);
+ });
+}

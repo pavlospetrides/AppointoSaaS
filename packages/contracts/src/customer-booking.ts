@@ -16,3 +16,8 @@ export const pendingBookingIntentSchema=z.discriminatedUnion('operation',[
  z.object({operation:z.literal('reschedule'),payload:rescheduleBookingSchema}).strict(),
 ]);
 export type PendingBookingIntent=z.infer<typeof pendingBookingIntentSchema>;
+export const bookingRecoveryIdentitySchema=z.object({operation:z.enum(['create','cancel','reschedule']),idempotencyKey:z.string().min(8).max(128),expectedRecoveryToken:z.uuid().nullable()}).strict();
+export const bookingRecoveryQuerySchema=z.object({mode:z.enum(['inspect','settle']),expectedActorId:z.uuid(),identity:bookingRecoveryIdentitySchema.nullable(),expectedToken:z.uuid().nullable().optional()}).strict().refine(q=>q.mode!=='settle'||q.expectedToken!==undefined,'Settlement requires the inspected token');
+export const bookingRecoveryResultSchema=z.object({state:z.enum(['unknown','unresolved','recorded','recorded_private','retired','settled','changed']),token:z.uuid().nullable(),appointment:customerAppointmentSchema.nullable(),recent:customerAppointmentPageSchema.nullable()}).strict().refine(r=>(r.state!=='settled'||r.token!==null)&&(r.state!=='recorded'||r.appointment!==null),'Invalid recovery evidence');
+export type BookingRecoveryQuery=z.infer<typeof bookingRecoveryQuerySchema>;
+export type BookingRecoveryResult=z.infer<typeof bookingRecoveryResultSchema>;

@@ -1,7 +1,7 @@
 import type {SupabaseClient} from '@supabase/supabase-js';
 import {z} from 'zod';
-import {availabilityQuerySchema,availabilityPageSchema,bookingInventorySchema,customerAppointmentPageSchema,customerAppointmentQuerySchema,pendingBookingIntentSchema,bookingErrorCodeSchema} from '@rantelio/contracts';
-import type {Database,CustomerAppointmentQuery,AvailabilityQuery,AvailabilityPage,AvailabilityOffer,PendingBookingIntent} from '@rantelio/contracts';
+import {availabilityQuerySchema,availabilityPageSchema,bookingInventorySchema,customerAppointmentPageSchema,customerAppointmentQuerySchema,pendingBookingIntentSchema,bookingErrorCodeSchema,bookingRecoveryQuerySchema,bookingRecoveryResultSchema} from '@rantelio/contracts';
+import type {Database,CustomerAppointmentQuery,AvailabilityQuery,AvailabilityPage,AvailabilityOffer,PendingBookingIntent,BookingRecoveryQuery} from '@rantelio/contracts';
 import {BookingError,createBooking,cancelBooking,rescheduleBooking} from './booking.ts';
 
 export async function getBookingInventory(client:SupabaseClient<Database>,businessId:string,signal?:AbortSignal){
@@ -32,9 +32,23 @@ export async function writePendingIntent(storage:IntentStorage,user:string,inten
  await storage.setItem(pendingKey(user),JSON.stringify(pendingBookingIntentSchema.parse(intent)));
 }
 export async function readPendingIntent(storage:IntentStorage,user:string):Promise<PendingBookingIntent|null>{
- const raw=await storage.getItem(pendingKey(user));if(!raw)return null;
- try{const parsed=pendingBookingIntentSchema.safeParse(JSON.parse(raw));if(parsed.success)return parsed.data;}catch{/* Preserve corrupted recovery state for explicit reconciliation. */}
+ const record=await readBookingRecovery(storage,user);if(!record)return null;if(record.kind==='pending')return record.intent;
  throw new BookingError('IDEMPOTENCY_CONFLICT');
+}
+export type StoredBookingRecovery={kind:'pending';raw:string;intent:PendingBookingIntent}|{kind:'corrupt';raw:string};
+/** Raw bytes stay local; never send or display a corrupt envelope. */
+export async function readBookingRecovery(storage:IntentStorage,user:string):Promise<StoredBookingRecovery|null>{
+ const raw=await storage.getItem(pendingKey(user));if(raw===null)return null;
+ try{const parsed=pendingBookingIntentSchema.safeParse(JSON.parse(raw));if(parsed.success&&(!parsed.data.payload.expectedActorId||parsed.data.payload.expectedActorId===user))return {kind:'pending',raw,intent:parsed.data};}catch{/* Unknown identity requires a server fence before explicit local cleanup. */}
+ return {kind:'corrupt',raw};
+}
+export async function clearBookingRecovery(storage:IntentStorage,user:string,expectedRaw:string):Promise<boolean>{
+ if(await storage.getItem(pendingKey(user))!==expectedRaw)return false;await storage.removeItem(pendingKey(user));return true;
+}
+export async function reconcileBookingRecovery(client:SupabaseClient<Database>,input:BookingRecoveryQuery,signal?:AbortSignal){
+ const payload=bookingRecoveryQuerySchema.parse(input);let request=client.rpc('reconcile_booking_recovery',{payload});if(signal)request=request.abortSignal(signal);const result=await request;
+ if(result.error){const code=bookingErrorCodeSchema.safeParse(result.error.message);throw new BookingError(code.success?code.data:'TEMPORARY_FAILURE');}
+ return bookingRecoveryResultSchema.parse(result.data);
 }
 export async function clearPendingIntent(storage:IntentStorage,user:string,expected?:PendingBookingIntent){
  if(expected){const current=await readPendingIntent(storage,user);if(JSON.stringify(current)!==JSON.stringify(expected))return;}
