@@ -1,6 +1,6 @@
 # Customer booking — Stage 0.8
 
-Status: COMPLETE, verified2026-12-02; progress9/21. Only the CPU Clinic / rantelio development project `pdraombytacqqseueuvf` is used. No production deployment, notification delivery, online payments or Stage 0.9 calendar UI.
+Status: COMPLETE, verified2026-12-02; progress9/21. Implementation `adcd326`, founder review [PR #8](https://github.com/pavlospetrides/AppointoSaaS/pull/8). Only the CPU Clinic / rantelio development project `pdraombytacqqseueuvf` is used. No production deployment, notification delivery, online payments or Stage 0.9 calendar UI.
 
 ## Routes and journey
 
