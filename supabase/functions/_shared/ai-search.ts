@@ -6,7 +6,7 @@ export const intentSchema=z.object({...aiFilterShape,relativeDay:z.enum(['today'
 export const searchTool={type:'function' as const,name:'search_available_appointments',description:'Parse appointment search constraints or a follow-up patch. Null means unchanged; clearFields only for explicitly removed constraints. Return clarification when uncertain. Never change an unmentioned constraint. No booking or other actions.',strict:true,parameters:z.toJSONSchema(intentSchema,{target:'draft-7'})};
 export const localDay=(now:Date)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Nicosia',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
 const addDays=(day:string,n:number)=>new Date(Date.parse(day)+n*86400000).toISOString().slice(0,10);
-export function resolveIntent(raw:unknown,previous:AiFilters|null|undefined,now:Date,message=''):{filters:AiFilters|null;reason:string}{
+export function resolveIntent(raw:unknown,previous:AiFilters|null|undefined,now:Date,message=''):{filters:AiFilters|null;partialFilters?:AiFilters;reason:string}{
  const p=intentSchema.parse(raw);
  const normalized=message.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}: ]/gu,' ').replace(/\s+/g,' ').trim();
  const pagination=['next page','more results','περισσοτερα αποτελεσματα'].includes(normalized);
@@ -36,7 +36,14 @@ export function resolveIntent(raw:unknown,previous:AiFilters|null|undefined,now:
  const weekdays=weekdayWords.flatMap((terms,day)=>terms.some(t=>words.includes(t))?[day]:[]);
  if(weekdays.length>1)return {filters:null,reason:'ambiguity'};
  if(weekdays.length){if(p.weekday!==null&&p.weekday!==weekdays[0])return {filters:null,reason:'ambiguity'};p.weekday=weekdays[0]!;}
- if(p.clarification)return {filters:null,reason:p.clarification};
+ const dateOnly=relativeWords.some(terms=>terms.includes(normalized))||weekdayWords.some(terms=>terms.includes(normalized))||/^\d{4}-\d{2}-\d{2}$/.test(message.trim());
+ if(previous&&dateOnly&&(p.clearFields.length||Object.keys(aiFilterShape).some(k=>{
+  const key=k as keyof AiFilters;return p[key]!==null&&p[key]!==previous[key]&&!['dateFrom','dateTo'].includes(key);
+ })))return {filters:null,reason:'ambiguity'};
+ // Ambiguous/unsupported patches are never committed to conversational state.
+ // Missing-field questions may carry other understood constraints, but those
+ // constraints must pass the same merge and validation as a complete search.
+ if(p.clarification==='ambiguity'||p.clarification==='unsupported')return {filters:null,reason:p.clarification};
  const q:Record<string,unknown>=previous?{...aiFiltersSchema.parse(previous)}:Object.fromEntries(Object.keys(aiFilterShape).map(k=>[k,null]));
  // A new semantic query invalidates its cursor. Pagination is explicit only.
  q.cursor=pagination?previous!.cursor:null;
@@ -52,13 +59,14 @@ export function resolveIntent(raw:unknown,previous:AiFilters|null|undefined,now:
  const parsed=aiFiltersSchema.safeParse(q);
  if(!parsed.success)return {filters:null,reason:'ambiguity'};
  const f=parsed.data;
- if(!f.dateFrom||!f.dateTo)return {filters:null,reason:'date'};
- if(!f.service&&!f.serviceId&&!f.category&&!f.categoryId)return {filters:null,reason:'service'};
- if(!f.city&&!f.district&&!f.businessId)return {filters:null,reason:'location'};
- if(f.dateFrom<localDay(now)||f.dateTo>addDays(localDay(now),60))return {filters:null,reason:'date'};
- if(p.weekday!==null&&(f.dateFrom!==f.dateTo||new Date(f.dateFrom).getUTCDay()!==p.weekday))return {filters:null,reason:'ambiguity'};
+ if(f.dateFrom&&f.dateTo&&(f.dateFrom<localDay(now)||f.dateTo>addDays(localDay(now),60)))return {filters:null,reason:'date'};
+ if(p.weekday!==null&&(!f.dateFrom||f.dateFrom!==f.dateTo||new Date(f.dateFrom).getUTCDay()!==p.weekday))return {filters:null,reason:'ambiguity'};
  const dates=message.match(/\b\d{4}-\d{2}-\d{2}\b/g)??[];
  if(dates.length>2||dates.some(d=>!z.iso.date().safeParse(d).success)||(dates.length===1&&(f.dateFrom!==dates[0]||f.dateTo!==dates[0]))||(dates.length===2&&(f.dateFrom!==dates[0]||f.dateTo!==dates[1])))return {filters:null,reason:'ambiguity'};
+ if(p.clarification)return {filters:null,partialFilters:f,reason:p.clarification};
+ if(!f.dateFrom||!f.dateTo)return {filters:null,partialFilters:f,reason:'date'};
+ if(!f.service&&!f.serviceId&&!f.category&&!f.categoryId)return {filters:null,partialFilters:f,reason:'service'};
+ if(!f.city&&!f.district&&!f.businessId)return {filters:null,partialFilters:f,reason:'location'};
  return {filters:f,reason:''};
 }
 const messages={en:{results:'Available appointments matching your filters.',no_results:'No appointments match these filters. Change your filters or use ordinary search.',unavailable:'AI search is unavailable. Please use ordinary search.',date:'Which date or date range do you want?',location:'Which city or district do you want?',service:'Which service do you want?',ambiguity:'Please clarify the date, weekday or search constraints.',unsupported:'Please use ordinary search for this request.'},el:{results:'Διαθέσιμα ραντεβού με τα φίλτρα σας.',no_results:'Δεν βρέθηκαν ραντεβού με αυτά τα φίλτρα. Αλλάξτε τα φίλτρα ή χρησιμοποιήστε την απλή αναζήτηση.',unavailable:'Η αναζήτηση AI δεν είναι διαθέσιμη. Χρησιμοποιήστε την απλή αναζήτηση.',date:'Ποια ημερομηνία ή εύρος ημερομηνιών θέλετε;',location:'Σε ποια πόλη ή περιοχή;',service:'Ποια υπηρεσία θέλετε;',ambiguity:'Διευκρινίστε την ημερομηνία, την ημέρα ή τα φίλτρα αναζήτησης.',unsupported:'Χρησιμοποιήστε την απλή αναζήτηση για αυτό το αίτημα.'}};
@@ -69,7 +77,7 @@ export type ModelAdapter=(request:AiRequest,now:Date,signal:AbortSignal)=>Promis
 export async function runSearch(request:AiRequest,now:Date,model:ModelAdapter,search:(filters:AiFilters,signal:AbortSignal)=>Promise<unknown>,signal:AbortSignal,requestId=crypto.randomUUID()){
  const intent=resolveIntent(await model(request,now,signal),request.previousFilters,now,request.message);
  signal.throwIfAborted();
- if(!intent.filters)return result(requestId,request.locale,'clarification',request.previousFilters??null,intent.reason);
+ if(!intent.filters)return result(requestId,request.locale,'clarification',intent.partialFilters??request.previousFilters??null,intent.reason);
  const page=aiSearchPageSchema.parse(await search(intent.filters,signal));
  signal.throwIfAborted();
  return result(requestId,request.locale,page.offers.length?'results':'no_results',intent.filters,'',page);
