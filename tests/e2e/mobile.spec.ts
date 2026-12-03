@@ -108,9 +108,13 @@ test('mobile decimal filters and Home respect the chosen city',async ({ page }) 
   await page.getByRole('textbox',{ name:'Maximum price (€)',exact:true }).fill('18,90');
   await expect(page.getByRole('link',{ name:/View business:/ })).toHaveCount(2);
   await page.getByRole('button',{ name:'Nicosia',exact:true }).click();
-  await expect(page.getByText('No matches just yet')).toBeVisible();
+  // Expo retains inactive tabs in inert containers; text locators include them.
+  const activeEmptyState = page.getByText('No matches just yet',{ exact:true }).and(page.locator(':not([inert] *)'));
+  await expect(activeEmptyState).toBeVisible();
   await page.getByRole('tab',{ name:'Home',exact:true }).click();
-  await expect(page.getByText('No matches just yet')).toBeVisible();
+  await expect(page.getByRole('tab',{ name:'Home',exact:true })).toHaveAttribute('aria-selected','true');
+  await expect(page.getByText('Nicosia, Cyprus',{ exact:true })).toBeVisible();
+  await expect(activeEmptyState).toBeVisible();
   await expect(page.getByRole('link',{ name:/View business:/ })).toHaveCount(0);
 });
 
