@@ -213,6 +213,52 @@ isOneToOne: false
       referencedColumns: ["business_id","id"]
     }
                   ]
+                },"customer_requests": {
+                  Row: {
+                    "body": string,"created_at": string,"id": string,"kind": string,"retry_key": string,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body"?: string,"created_at"?: string,"id"?: string,"kind": string,"retry_key": string,"status"?: string,"user_id": string
+                  }
+                  Update: {
+                    "body"?: string,"created_at"?: string,"id"?: string,"kind"?: string,"retry_key"?: string,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "customer_requests_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"favorites": {
+                  Row: {
+                    "business_id": string,"created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "business_id"?: string,"created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "favorites_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "favorites_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"invitations": {
                   Row: {
                     "business_id": string,"created_at": string,"expires_at": string,"id": string,"invited_by": string,"invited_email": string,"redeemed_at": string | null,"redeemed_by": string | null,"role": string,"token_hash": string,"updated_at": string
@@ -298,6 +344,70 @@ isOneToOne: false
                   }
                   Relationships: [
 
+                  ]
+                },"review_reports": {
+                  Row: {
+                    "created_at": string,"id": string,"reason": string,"reporter_id": string,"review_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"reason": string,"reporter_id": string,"review_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"reason"?: string,"reporter_id"?: string,"review_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "review_reports_reporter_id_fkey"
+      columns: ["reporter_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "review_reports_review_id_fkey"
+      columns: ["review_id"]
+isOneToOne: false
+      referencedRelation: "reviews"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"reviews": {
+                  Row: {
+                    "appointment_id": string,"body": string,"business_id": string,"created_at": string,"customer_user_id": string,"id": string,"rating": number,"response": string,"response_at": string | null,"response_by": string | null,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "appointment_id": string,"body"?: string,"business_id": string,"created_at"?: string,"customer_user_id": string,"id"?: string,"rating": number,"response"?: string,"response_at"?: string | null,"response_by"?: string | null,"status"?: string
+                  }
+                  Update: {
+                    "appointment_id"?: string,"body"?: string,"business_id"?: string,"created_at"?: string,"customer_user_id"?: string,"id"?: string,"rating"?: number,"response"?: string,"response_at"?: string | null,"response_by"?: string | null,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reviews_appointment_id_fkey"
+      columns: ["appointment_id"]
+isOneToOne: true
+      referencedRelation: "appointments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reviews_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reviews_customer_user_id_fkey"
+      columns: ["customer_user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "reviews_response_by_fkey"
+      columns: ["response_by"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"service_locations": {
                   Row: {
@@ -499,6 +609,9 @@ isOneToOne: false
 "create_manual_booking":
 { Args: { "payload": Json }; Returns: Json
                            },
+"customer_account":
+{ Args: { "payload": Json }; Returns: Json
+                           },
 "get_booking_inventory":
 { Args: { "business": string }; Returns: Json
                            },
@@ -537,6 +650,9 @@ isOneToOne: false
                            },
 "get_public_business":
 { Args: { "business_slug": string }; Returns: Json
+                           },
+"get_public_reviews":
+{ Args: { "business": string,"page_limit"?: number,"page_offset"?: number }; Returns: Json
                            },
 "inspect_management_recovery":
 { Args: { "business": string,"expected_actor": string,"expected_intent"?: string,"expected_token"?: string }; Returns: Json

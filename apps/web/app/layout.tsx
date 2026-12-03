@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { PreviewProvider } from '../src/components/preview-context';
 import './globals.css';
 import { AuthProvider } from '../src/auth/client';
+import {PreferencesBridge} from '../src/account/customer-account';
 
 export const metadata: Metadata = {
   title: { default: 'Rantelio — Make time for you', template: '%s | Rantelio' },
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body><PreviewProvider><AuthProvider>{children}</AuthProvider></PreviewProvider></body>
+      <body><PreviewProvider><AuthProvider><PreferencesBridge/>{children}</AuthProvider></PreviewProvider></body>
     </html>
   );
 }

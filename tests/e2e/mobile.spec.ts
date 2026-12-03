@@ -2,6 +2,19 @@ import { expect,test } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 
+test('mobile login accepts input only after its handlers hydrate',async({page})=>{
+  await page.route('**/node_modules/expo-router/entry.bundle?*',route=>route.fulfill({contentType:'application/javascript',body:''}),{times:1});
+  await page.goto('/login?next=%2Ffavorites');
+  await expect(page.getByLabel('Email address',{exact:true})).not.toBeEditable();
+  await expect(page.getByLabel('Password',{exact:true})).not.toBeEditable();
+  await expect(page.getByRole('button',{name:'Log in',exact:true})).toBeDisabled();
+  await page.reload();
+  await expect(page.getByLabel('Email address',{exact:true})).toBeEditable();
+  await page.getByLabel('Email address',{exact:true}).fill('fictional-hydration@rantelio.invalid');
+  await page.getByLabel('Password',{exact:true}).fill('fictional-hydration-password');
+  await expect(page.getByRole('button',{name:'Log in',exact:true})).toBeEnabled();
+});
+
 test('mobile search cards display and sort matching prices, then restore provider starting prices',async ({ page }) => {
   await page.goto('/explore?preview=synthetic');
   await page.waitForLoadState('networkidle');
@@ -33,6 +46,15 @@ test('mobile demo booking survives a service link clicked before hydration',asyn
   await expect(page.getByRole('link',{ name:'Continue',exact:true })).toBeVisible();
 });
 
+test('mobile preview provider links retain their mode before hydration',async({page})=>{
+  await page.route('**/node_modules/expo-router/entry.bundle?*',route=>route.fulfill({contentType:'application/javascript',body:''}),{times:1});
+  await page.goto('/?preview=synthetic');
+  await page.getByRole('link',{name:'View business: Forma Studio',exact:true}).click();
+  await expect(page).toHaveURL(/\/business\/forma\?preview=synthetic$/);
+  await page.getByRole('button',{name:'Save business',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Saved',exact:true})).toBeVisible();
+});
+
 test('mobile routes connect discovery to an uncommitted review and back',async ({ page }) => {
   await page.goto('/business/forma?preview=synthetic');
   await page.getByRole('link',{ name:'Choose a service',exact:true }).click();
@@ -55,6 +77,10 @@ test('mobile favorites, tabs, demo appointments and AI preview behave honestly',
   await page.getByRole('button',{ name:'Save business',exact:true }).click();
   await page.goBack();
   await page.getByRole('link',{ name:'Favorites',exact:true }).click();
+  // Expo can render the destination before committing its browser history URL.
+  // Reload only after the explicit preview destination is committed.
+  await expect(page).toHaveURL(/\/favorites\?preview=synthetic$/);
+  await expect(page.getByText('Keep a good place close',{exact:true})).toBeVisible();
   await expect(page.getByRole('link',{ name:'View business: Forma Studio',exact:true })).toBeVisible();
   await page.reload();
   await expect(page.getByText('Your favourites start here')).toBeVisible();

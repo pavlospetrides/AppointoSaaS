@@ -16,6 +16,7 @@ export const businessDraftSchema=z.object({
 export type BusinessDraft=z.infer<typeof businessDraftSchema>;
 export const businessMediaSchema=z.object({id:z.uuid(),kind:z.enum(['logo','cover','gallery'])}).strict();
 const businessShape={
+  reviewCount:z.number().int().nonnegative().default(0),averageRating:z.number().min(1).max(5).nullable().default(null),
   id:z.uuid(),slug:businessSlugSchema,name:z.string(),description:z.string(),categoryId:z.uuid(),categorySlug:z.string(),
   categoryName:z.object({en:z.string(),el:z.string()}),publicContact:z.object({phone:z.string(),email:z.string(),website:z.string()}).strict(),
   verificationState:z.enum(['unverified','pending','verified','rejected']),

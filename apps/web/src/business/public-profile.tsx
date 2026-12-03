@@ -1,4 +1,5 @@
 'use client';
+import {FavoriteButton,PublicReviews} from '../account/customer-account';
 import Image from 'next/image';
 import {PublicProfileDetails} from './profile-details';
 import Link from 'next/link';
@@ -17,7 +18,7 @@ export function BusinessProfile({business,privatePreview=false,booking}:{busines
     <div className="provider-heading">{logo&&<Image className="business-logo" unoptimized src={`/api/business-media/${logo.id}`} alt={copy.logo} width={100} height={100} />}<div><p className="muted">{business.categoryName[locale]}</p><h1>{business.name}</h1><p>{copy[business.status]} · {business.verificationState==='verified' ? (locale==='el'?'Επαληθευμένο':'Verified'):copy.unverified}</p></div></div>
     {business.slug.startsWith('fictional-')&&<p className="status-tag">{copy.synthetic}</p>}
     {booking?<><a className="button" href="#booking">{t.bookNow}</a><section id="booking" className="workspace-panel">{booking}</section></>:<button className="button" disabled>{copy.bookingUnavailable}</button>}
-    {!privatePreview&&<PublicProfileDetails slug={business.slug} businessId={business.id}/>}
+    {!privatePreview&&<><FavoriteButton businessId={business.id} returnTo={`/book/${business.slug}`}/><PublicReviews businessId={business.id}/></>}{!privatePreview&&<PublicProfileDetails slug={business.slug} businessId={business.id}/>}
     <section className="workspace-panel"><h2>{t.about}</h2><p className="business-description">{business.description}</p></section>
     {business.services.length>0&&<section className="workspace-panel"><h2>{t.services}</h2><ul>{business.services.map(service=><li key={service.id}><h3>{service.name}</h3><p className="business-description">{service.description}</p><p>{new Intl.NumberFormat(locale==='el'?'el-CY':'en-CY',{style:'currency',currency:'EUR'}).format(service.priceCents/100)} · {service.durationMinutes} {locale==='el'?'λεπτά':'minutes'}</p></li>)}</ul></section>}
     {business.staff.length>0&&<section className="workspace-panel"><h2>{t.staff}</h2><ul>{business.staff.map(person=><li key={person.id}>{person.name}</li>)}</ul></section>}

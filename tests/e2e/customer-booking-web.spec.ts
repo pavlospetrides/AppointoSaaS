@@ -1,7 +1,14 @@
 import {expect,test} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 import {customerId,fixtureRecovery,fixtureAccess,fixtureAppointment,fixtureBusiness,fixtureConfirmation,fixtureDate,fixtureInventory,fixtureOffer,fixtureOption} from './customer-booking-fixture';
-test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-12-02T00:00:00Z'));await page.route('**/api/marketplace?profile=**',r=>r.fulfill({json:{policy:fixtureInventory.policy,branches:[]}}));});
+test.beforeEach(async({page})=>{
+ await page.clock.setFixedTime(new Date('2026-12-02T00:00:00Z'));
+ await page.route('**/api/marketplace?profile=**',r=>r.fulfill({json:{policy:fixtureInventory.policy,branches:[]}}));
+ // Keep booking-error assertions scoped to their intended boundary as profiles
+ // acquire independent reviews and authenticated favorite-status reads.
+ await page.route('**/api/customer-account?**',r=>r.fulfill({json:{data:{average:null,count:0,reviews:[],nextOffset:null}}}));
+ await page.route('**/api/customer-account',r=>r.fulfill({json:{data:r.request().postDataJSON().operation==='favoriteStatus'?{saved:false}:{displayName:fixtureAccess.profile.displayName,locale:'en',preferences:{appearance:'light',city:'',emailNotifications:false,pushNotifications:false}}}}));
+});
 test('public booking uses real-shaped paginated offers, explicit review and exact-key recovery after refresh',async({page})=>{
  let uncertain=true;const mutations:unknown[]=[];let pages=0;
  await page.route('**/auth/session',route=>route.fulfill({json:{access:fixtureAccess}}));

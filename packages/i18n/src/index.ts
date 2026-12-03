@@ -56,7 +56,7 @@ export const en = {
   notFound: 'This place is not here', notFoundBody: 'The link does not match a demo business. Return to Explore to choose one.', homeAction: 'Back to home',
   selectionSummary: 'Appointment summary', sampleCustomer: 'Demo customer', previewWeek: 'Sample week', accessibility: 'Accessibility',
   authConfigMissing: "Authentication is unavailable until public development configuration is supplied.",
-  authIntro: "Secure development access. Use fictional accounts only; booking remains a demo.",
+  authIntro: "Secure development access. Use fictional accounts only.",
   authCheckVerification: "Verify your email before signing in. Delivery is not confirmed by this app.",
   authInvalid: "Check your credentials and email verification, then try again.",
   authForbidden: "You do not have access to this area.",
@@ -104,7 +104,7 @@ export const el: Record<MessageKey, string> = {
   ...bookingGreek,
   ...catalogueGreek,
   authConfigMissing: "Η σύνδεση δεν είναι διαθέσιμη χωρίς τη δημόσια ρύθμιση ανάπτυξης.",
-  authIntro: "Ασφαλής πρόσβαση στον λογαριασμό σου. Οι κρατήσεις παραμένουν δοκιμαστικές.",
+  authIntro: "Ασφαλής πρόσβαση ανάπτυξης. Χρησιμοποιήστε μόνο πλασματικούς λογαριασμούς.",
   authCheckVerification: "Επαλήθευσε το email πριν συνδεθείς. Η εφαρμογή δεν επιβεβαιώνει την παράδοση.",
   authInvalid: "Έλεγξε τα στοιχεία και την επαλήθευση email και δοκίμασε ξανά.",
   authForbidden: "Δεν έχεις πρόσβαση σε αυτή την περιοχή.",
@@ -167,3 +167,4 @@ export const messages: Record<Locale, Record<MessageKey, string>> = { en, el };
 export const money = (cents: number, locale: Locale) => new Intl.NumberFormat(locale === 'el' ? 'el-CY' : 'en-CY', { style: 'currency', currency: 'EUR', maximumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
 export const localDate = (value: string, locale: Locale, withTime = false) => new Intl.DateTimeFormat(locale === 'el' ? 'el-CY' : 'en-CY', { timeZone: 'Europe/Nicosia', day: 'numeric', month: 'short', ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}) }).format(new Date(value.length === 10 ? `${value}T12:00:00Z` : value));
 export {marketplaceCopy} from './marketplace';
+export {accountCopy} from './customer-account.ts';

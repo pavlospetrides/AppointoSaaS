@@ -6,7 +6,7 @@ export function authNextPath(value:unknown, fallback = '/account'):string {
     const params=new URLSearchParams(query);
     if([...params].some(([key,entry])=>!['locationId','serviceId','staffId','date','startsAt'].includes(key)||!/^[a-zA-Z0-9:.-]+$/.test(entry)))return fallback;
   }
-  return /^\/(?:account|onboarding|dashboard|admin|invitations\/accept|book\/[a-z0-9-]+|booking\/[a-z0-9-]+\/(?:service|staff|time|review)|appointments|appointment\/[a-f0-9-]+)(?:[/?#]|$)/.test(value) && !value.startsWith('//') ? value : fallback;
+  return /^\/(?:account|favorites|settings|support|privacy|onboarding|dashboard|admin|invitations\/accept|book\/[a-z0-9-]+|booking\/[a-z0-9-]+\/(?:service|staff|time|review)|appointments|appointment\/[a-f0-9-]+)(?:[/?#]|$)/.test(value) && !value.startsWith('//') ? value : fallback;
 }
 export function authFailure(error:{ code?:string; status?:number } | null):'authInvalid' | 'authRateLimited' | 'authNetwork' | 'authForbidden' {
   if (error?.status === 429 || error?.code?.includes('rate_limit')) return 'authRateLimited';

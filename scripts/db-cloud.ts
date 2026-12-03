@@ -113,7 +113,7 @@ async function management(path:string, token:string) {
 export async function assertSyntheticDatabase(client:pg.Client):Promise<number> {
   const tables = await client.query<{ tablename:string }>("select tablename from pg_tables where schemaname = 'public'");
   const baseline = ['profiles','categories','businesses','business_members','locations','services','staff','staff_services','staff_locations','service_locations','location_hours','staff_hours','closures','staff_time_off','booking_settings','business_media'];
-  const expected = new Set([...baseline,'invitations','appointments','appointment_events']);
+  const expected = new Set([...baseline,'invitations','appointments','appointment_events','favorites','reviews','review_reports','customer_requests']);
   if (tables.rows.some(row => !expected.has(row.tablename))) throw new Error('Unexpected public tables; inspect non-empty development project before proceeding.');
   const users = await client.query<{ id:string; email:string; metadata:Record<string,unknown> }>('select id,email,raw_app_meta_data as metadata from auth.users');
   if (users.rows.some(row => !isManagedAuthFixture(row))) throw new Error('Project contains non-fixture Auth users; no mutation permitted.');

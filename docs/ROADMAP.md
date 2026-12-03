@@ -4,7 +4,9 @@
 
 ## Implementation checklist
 
-**Progress: 11/21 completed.** Next incomplete stage: **1.1 - Favorites, reviews & customer settings**, requiring separate founder authorization. Stage1.0 is COMPLETE: actual Expo/Next discovery, exact service prices and authoritative grouped offers, profile polish, four forward migrations,28 hosted discovery checks,646 SQL/28 migrations/types/advisors,56 booking checks,140 shared/28 native, full verify/builds/exports/Doctor20/20, browser53/54 with only unchanged deferred Favorites, explicit denied-location2/2 and credential scans. See [MARKETPLACE](MARKETPLACE.md) and [STATUS](STATUS.md). Implementation `5b24712` is pushed in [PR #10](https://github.com/pavlospetrides/AppointoSaaS/pull/10) for founder review; no automatic merge or deployment.
+**Progress: 12/21 completed.** Next incomplete stage: **1.2 - AI search backend**, requiring separate founder authorization. Stage1.1 is COMPLETE on `feat/stage-1.1-customer-account`: live favorites/reviews/preferences/requests, tenant responses and private moderation; five forward development migrations;702 SQL/33 migrations/types/advisors;48 account API+3 session-lock+14 hosted UI checks;28 discovery/56 booking;full verify148 shared/28 native/builds/Doctor20/20;complete browser60/60 including resolved Favorites;credential scans. See [CUSTOMER_ACCOUNT](CUSTOMER_ACCOUNT.md) and [STATUS](STATUS.md). Implementation `e8d7f6a` is pushed in [PR #11](https://github.com/pavlospetrides/AppointoSaaS/pull/11) for founder review. No automatic merge, deployment or Stage1.2 work.
+
+PR#11 focused CI infrastructure correction (2026-12-03, based on `e1c35c6`): both runs47157997958/47157987728 passed full verify, then Metro crashed at its approximately4GiB V8 heap limit. The public Ubuntu runner supports16GB RAM; bound only the Expo test server to8192MiB old space and log actual Linux memory in the workflow. Effective child-heap probe passed; complete canonical browser suite run once **60/60**, with no global heap override. Config lint/tools TypeScript/YAML/diff checks passed; all60 tests/assertions, retries and timeouts are unchanged. Actual logs and [resulting PR checks](https://github.com/pavlospetrides/AppointoSaaS/pull/11/checks): [STATUS](STATUS.md). No database/hosted-suite or unrelated implementation rerun. Stage1.1 stays COMPLETE, progress **12/21**; no merge or Stage1.2 work.
 
 PR#10 focused CI correction (2026-12-03, based on `45c3b88`): actual run47104010059 trace shows active Home plus retained inert Explore, each with one empty-state node; the global text locator raced screen mounting. Scope the assertion outside inert content and explicitly require selected Home/Nicosia, retaining price and provider-count coverage. Affected regression **30/30**; complete browser suite run once **53/54**, only the byte-unchanged founder-deferred Favorites reload assertion fails. Focused test lint/tools TypeScript passed. Application/marketplace code unchanged; existing Next test build reused; no database, hosted suite, unrelated build, merge or Stage1.1 work. Stage1.0 remains COMPLETE, progress **11/21**. Evidence: [STATUS](STATUS.md).
 
@@ -27,7 +29,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 - [x] **0.8 — Customer booking vertical slice**
 - [x] **0.9 — Business calendar & operational MVP**
 - [x] **1.0 — Marketplace discovery & profile polish**
-- [ ] **1.1 — Favorites, reviews & customer settings**
+- [x] **1.1 — Favorites, reviews & customer settings** — verified complete; see CUSTOMER_ACCOUNT and STATUS.
 - [ ] **1.2 — AI search backend**
 - [ ] **1.3 — AI assistant mobile experience**
 - [ ] **1.4 — Notifications & reliable delivery**

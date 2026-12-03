@@ -29,3 +29,4 @@ export type ApiErrorCode =
   | 'TEMPORARY_FAILURE';
 export * from './availability.ts';
 export * from './marketplace';
+export * from './customer-account.ts';

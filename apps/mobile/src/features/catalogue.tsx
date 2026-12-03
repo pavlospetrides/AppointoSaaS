@@ -1,3 +1,4 @@
+import {FavoriteButton,PublicReviews} from './customer-account';
 import {MarketplaceProfile} from './marketplace-profile';
 import {useLocalSearchParams} from 'expo-router';
 import { useEffect,useState } from 'react';
@@ -46,7 +47,7 @@ export function LiveBusiness({slug}:{slug:string}){
       {result.loading&&<Loading/>}{result.error&&<Failure retry={result.retry}/>}
       {business===null&&!result.loading&&<Panel><Label kind="title">{t.catalogueNotFound}</Label><Action title={t.exploreAction} href="/explore"/></Panel>}
       {business&&<>{cover&&<BusinessImage media={cover} name={business.name} height={240}/>}<>{logo&&<View style={{width:96}}><BusinessImage media={logo} name={business.name} height={96}/></View>}</>
-        <Label kind="small">{business.categoryName[locale]} · {t.cataloguePublished}</Label><Label kind="headline" accessibilityRole="header">{business.name}</Label>
+        <Label kind="small">{business.categoryName[locale]} · {t.cataloguePublished}</Label><Label kind="headline" accessibilityRole="header">{business.name}</Label><FavoriteButton businessId={business.id} returnTo={`/business/${business.slug}`}/><PublicReviews businessId={business.id}/>
         {business.verificationState!=='verified'&&<Label kind="small">{t.catalogueUnverified}</Label>}
         <MarketplaceProfile slug={business.slug} businessId={business.id}/>
         <Panel><Label kind="title">{t.about}</Label><Label>{business.description}</Label></Panel>

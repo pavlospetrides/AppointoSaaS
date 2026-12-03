@@ -17,6 +17,10 @@ input::placeholder,textarea::placeholder { color: var(--muted); opacity: 1; }
 input[type='radio'],input[type='checkbox'] { width: 22px; height: 22px; min-height: 22px; accent-color: var(--accent); flex-shrink: 0; }
 textarea { min-height: 110px; resize: vertical; }
 label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; }
+.account-settings { max-width: 760px; display: grid; gap: 20px; }
+.account-settings > section { display: grid; gap: 20px; }
+.account-settings h2 { margin-bottom: 0; }
+.account-checkbox { flex-direction: row; align-items: center; }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 legend { font-weight: 600; padding: 0 0 12px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
