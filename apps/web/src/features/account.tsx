@@ -1,4 +1,5 @@
 'use client';
+import {CustomerRequests} from '../account/customer-account';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -32,5 +33,5 @@ export function AuthForm({ mode,onAuthenticated }:{ mode:AuthMode; onAuthenticat
 }
 export function Account({ mode }:{ mode:AuthMode | 'privacy' }) {
   const { t } = usePreview();
-  return <><Header /><DemoNotice /><main id="main" className="account-page"><div className="account-art"><Icon name="mark" size={160} /><p>{t.footer}</p></div><section className="account-form"><h1>{mode === 'login' ? t.loginTitle:mode === 'register' ? t.registerTitle:mode === 'recovery' ? t.forgot:mode === 'updatePassword' ? t.authUpdatePassword:t.privacy}</h1>{mode === 'privacy' ? <p>{t.privacyBody}</p>:<AuthForm mode={mode} />}<Link className="text-link" href="/explore">{t.exploreAction}</Link></section></main><Footer /></>;
+  return <><Header /><DemoNotice /><main id="main" className="account-page"><div className="account-art"><Icon name="mark" size={160} /><p>{t.footer}</p></div><section className="account-form"><h1>{mode === 'login' ? t.loginTitle:mode === 'register' ? t.registerTitle:mode === 'recovery' ? t.forgot:mode === 'updatePassword' ? t.authUpdatePassword:t.privacy}</h1>{mode === 'privacy' ? <><p>{t.privacyBody}</p><CustomerRequests/></>:<AuthForm mode={mode} />}<Link className="text-link" href="/explore">{t.exploreAction}</Link></section></main><Footer /></>;
 }

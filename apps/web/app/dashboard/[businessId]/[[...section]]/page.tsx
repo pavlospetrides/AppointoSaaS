@@ -1,3 +1,4 @@
+import {BusinessReviews} from '../../../../src/account/customer-account';
 import { notFound } from 'next/navigation';
 import { Workspace } from '../../../../src/features/workspace';
 import type { WorkspaceView } from '../../../../src/features/workspace';
@@ -6,7 +7,7 @@ import { TenantControls } from '../../../../src/auth/invitations';
 import { BusinessEditor } from '../../../../src/business/editor';
 import { OperationsEditor } from '../../../../src/operations/editor';
 import { BusinessCalendar,CalendarAccess } from '../../../../src/calendar/calendar';
-const views = ['calendar','services','staff','schedules','exceptions','customers','profile','analytics','settings'];
+const views = ['reviews','calendar','services','staff','schedules','exceptions','customers','profile','analytics','settings'];
 export const metadata = { title: 'Business workspace',robots:{index:false,follow:false} };
 export const dynamic='force-dynamic';
 export default async function Page({ params }: { params: Promise<{ businessId: string; section?: string[] }> }) {
@@ -17,6 +18,7 @@ export default async function Page({ params }: { params: Promise<{ businessId: s
   const access = await requireAccess(`/dashboard/${businessId}`);
   const member = access.memberships.find(m=>m.businessId === businessId);
   if (!member && !access.platformAdmin) notFound();
+  if(section?.[0]==='reviews'){if(member?.role!=='owner'&&member?.role!=='manager')notFound();return <BusinessReviews businessId={businessId}/>;}
   if(!section||section[0]==='calendar'||section[0]==='customers')return <><CalendarAccess><TenantControls businessId={businessId} access={access}/></CalendarAccess><BusinessCalendar businessId={businessId} view={!section?'overview':section[0] as 'calendar'|'customers'} key={`${businessId}:${section?.[0]??'overview'}`}/></>;
   if(section&&['services','staff','schedules','exceptions','settings'].includes(section[0]!))return <><TenantControls businessId={businessId} access={access}/><OperationsEditor businessId={businessId} view={section[0]!} key={`${businessId}:${section[0]}`}/></>;
   if(!section || section[0]==='profile'){

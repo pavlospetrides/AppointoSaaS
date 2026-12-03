@@ -1,3 +1,4 @@
+import {CustomerReview} from './customer-account';
 import {BookingRecoveryPanel} from './booking-recovery';
 import {useCallback,useEffect,useState} from 'react';
 import {ActivityIndicator,AppState,Platform} from 'react-native';
@@ -53,7 +54,7 @@ export function LiveAppointments({id}:{id?:string}){
    {pending.blocked&&<BookingRecoveryPanel recovery={pending} onCommitted={()=>refresh()} onCleared={refresh}/>}
    {pending.confirmation&&<Notice>{pending.confirmation.status==='cancelled'?t.bookingCancelled:t.bookingConfirmed} · {pending.confirmation.reference}</Notice>}
    {!state.loading&&state.key===readKey&&!state.error&&!items.length&&<Notice>{t.bookingNoAppointments}</Notice>}
-   {items.map(a=><Panel key={a.id}><NativeAppointmentSummary appointment={a}/>{!id?<Action title={t.bookingDetails} href={`/appointment/${a.id}`} secondary/>:<>
+   {items.map(a=><Panel key={a.id}><NativeAppointmentSummary appointment={a}/>{a.status==='completed'&&<CustomerReview appointmentId={a.id}/>}{!id?<Action title={t.bookingDetails} href={`/appointment/${a.id}`} secondary/>:<>
     {Platform.OS==='web'?<Action title={t.bookingCalendar} onPress={()=>download(a)} secondary/>:<Notice>{t.bookingCalendarNative}</Notice>}
     <Action title={t.bookingRebook} href={`/booking/${a.businessSlug}/service?locationId=${a.locationId}&serviceId=${a.serviceId}&staffId=${a.staffId}`}/>
     {a.status==='confirmed'&&<><Action title={t.bookingCancel} disabled={pending.busy||pending.blocked} onPress={()=>setAction('cancel')} secondary/><Action title={t.bookingReschedule} disabled={pending.busy||pending.blocked} onPress={()=>{setAction('reschedule');setStaff(a.staffId);setDate(cyprusDate(a.startsAt));}} secondary/></>}

@@ -1,4 +1,5 @@
 'use client';
+import {FavoriteButton,Rating} from '../account/customer-account';
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -19,7 +20,7 @@ async function load(query:MarketplaceQuery,signal:AbortSignal){
 }
 function Card({result:r,discovery}:{result:MarketplaceResult;discovery:string}){
  const {locale,t}=usePreview();const b=r.business;const image=b.media.find(m=>m.kind==='cover')??b.media.find(m=>m.kind==='logo');const href=marketplaceBookingPath(r,false,discovery);
- return <article className="provider-card">{image&&<Link href={href} tabIndex={-1} aria-hidden="true"><Image unoptimized src={`/api/business-media/${image.id}`} alt="" width={650} height={480}/></Link>}<div className="provider-card-body"><span className="muted">{b.categoryName[locale]}</span><h2><Link href={href}>{b.name}</Link></h2><p>{r.location.address}, {r.location.city}</p><p>{r.service.name} · {money(r.service.priceCents,locale)} · {r.service.durationMinutes} {t.minutes}</p>{r.distanceMeters!==null&&r.distanceMeters!==undefined&&<p>{(r.distanceMeters/1000).toFixed(1)} km</p>}{r.offer&&<p>{formatCyprusInstant(r.offer.startsAt,locale)} · {r.offer.staffPublicName}</p>}<Link className="button secondary" href={href}>{t.bookNow}</Link></div></article>;
+ return <article className="provider-card">{image&&<Link href={href} tabIndex={-1} aria-hidden="true"><Image unoptimized src={`/api/business-media/${image.id}`} alt="" width={650} height={480}/></Link>}<div className="provider-card-body"><span className="muted">{b.categoryName[locale]}</span><h2><Link href={href}>{b.name}</Link></h2><Rating count={b.reviewCount} average={b.averageRating}/><FavoriteButton businessId={b.id} returnTo={`/book/${b.slug}`}/><p>{r.location.address}, {r.location.city}</p><p>{r.service.name} · {money(r.service.priceCents,locale)} · {r.service.durationMinutes} {t.minutes}</p>{r.distanceMeters!==null&&r.distanceMeters!==undefined&&<p>{(r.distanceMeters/1000).toFixed(1)} km</p>}{r.offer&&<p>{formatCyprusInstant(r.offer.startsAt,locale)} · {r.offer.staffPublicName}</p>}<Link className="button secondary" href={href}>{t.bookNow}</Link></div></article>;
 }
 function Today({query}:{query:MarketplaceQuery}){
  const {locale,t}=usePreview();const c=marketplaceCopy[locale];const today=cyprusDate();const q=marketplaceTodayQuery(query,today);const result=useMarketplace(load,q??{},q!==null);if(!q)return null;

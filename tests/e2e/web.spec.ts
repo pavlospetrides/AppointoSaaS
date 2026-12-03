@@ -65,7 +65,7 @@ test('favorites, Greek/dark preferences and state recovery work across client na
   await page.goto('/explore?preview=synthetic');
   await page.getByRole('button',{ name:'Save business: Forma Studio',exact:true }).click();
   await page.getByRole('navigation',{ name:'Menu' }).getByRole('link',{ name:'Favorites',exact:true }).click();
-  await expect(page).toHaveURL(/\/favorites$/);
+  await expect(page).toHaveURL(/\/favorites\?preview=synthetic$/);
   await expect(page.getByRole('heading',{ name:'Keep a good place close' })).toBeVisible();
   await expect(page.getByRole('heading',{ name:'Forma Studio' })).toBeVisible();
   await page.reload(); // A full reload intentionally resets session-only favorites.

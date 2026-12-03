@@ -73,3 +73,4 @@ export function useBookingSelection(transport:BookingTransport,businessId:string
  return {selection,inventory,offers,loading,error,review,change,reviewSelection,prepare,retry:()=>setRefresh(n=>n+1),clearReview:()=>setReview(null)};
 }
 export {useMarketplace,useUpcomingAppointment} from './marketplace-react';
+export {useAccountResource} from './account-react.ts';

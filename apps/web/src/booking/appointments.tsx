@@ -1,4 +1,5 @@
 'use client';
+import {CustomerReview} from '../account/customer-account';
 import {BookingRecoveryPanel} from './recovery-panel';
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
@@ -54,7 +55,7 @@ export function CustomerAppointments({id}:{id?:string}){
    {pending.blocked&&<BookingRecoveryPanel recovery={pending} onCommitted={()=>refresh()} onCleared={refresh}/>}
    {pending.confirmation&&<p role="status">{pending.confirmation.status==='cancelled'?t.bookingCancelled:pending.confirmation.status==='confirmed'?t.bookingConfirmed:t.bookingDetails} · {pending.confirmation.reference}</p>}
    {!state.loading&&state.key===readKey&&!state.error&&!items.length&&<p role="status">{t.bookingNoAppointments}</p>}
-   {items.map(a=><article className="workspace-panel" key={a.id}><AppointmentSummary appointment={a}/>{!id?<Link className="button secondary" href={`/appointment/${a.id}`}>{t.bookingDetails}</Link>:<>
+   {items.map(a=><article className="workspace-panel" key={a.id}><AppointmentSummary appointment={a}/>{a.status==='completed'&&<CustomerReview appointmentId={a.id}/>}{!id?<Link className="button secondary" href={`/appointment/${a.id}`}>{t.bookingDetails}</Link>:<>
     <button className="button secondary" onClick={()=>download(a)}>{t.bookingCalendar}</button>
     <Link className="button secondary" href={`/book/${a.businessSlug}?locationId=${a.locationId}&serviceId=${a.serviceId}&staffId=${a.staffId}`}>{t.bookingRebook}</Link>
     {a.status==='confirmed'&&<><button className="button secondary" disabled={pending.busy||pending.blocked} onClick={()=>{setCancel(true);setReschedule(false);}}>{t.bookingCancel}</button><button className="button secondary" disabled={pending.busy||pending.blocked} onClick={()=>{setReschedule(true);setCancel(false);setStaff(a.staffId);setDate(cyprusDate(a.startsAt));}}>{t.bookingReschedule}</button></>}

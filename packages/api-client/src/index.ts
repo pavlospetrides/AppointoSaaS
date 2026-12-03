@@ -15,3 +15,5 @@ export {readManagementMarker,writeManagementMarker,clearManagementMarker} from '
 export type {ManagementMarkerRecord} from './management-marker';
 export {canonicalBookingUrl} from './booking-link';
 export * from './marketplace';
+export * from './customer-account.ts';
+export {invalidateAccount} from './account-events.ts';

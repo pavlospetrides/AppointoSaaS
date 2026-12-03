@@ -1,5 +1,7 @@
 # Architecture — approved planning baseline (Step 2)
 
+Stage 1.1 adds persisted customer favorites, verified appointment reviews, public rating metadata, tenant responses, private admin moderation, preferences and support/privacy requests. Both clients use shared strict account commands and actor-bound reads; Next adds only a same-origin no-store adapter. Review integrity/uniqueness and moderation aggregates remain authoritative in Postgres. Explicit synthetic favorites remain memory-only and separate. See [CUSTOMER_ACCOUNT](CUSTOMER_ACCOUNT.md).
+
 Stage 1.0 public discovery uses one validated marketplace RPC and the existing scoped availability core, with eligible service/branch matching and grouping before keyset pagination. Platform screens share abortable request orchestration and exact booking links; private upcoming appointments remain actor-bound and separate. See [MARKETPLACE](MARKETPLACE.md).
 
 Read PRODUCT.md first. These are implementation decisions, not deployed resources. Scope: a solo-maintained modular monolith, two frontends, one managed backend. No independent Express/FastAPI server, Firebase, Redis, separate search cluster or microservices initially.

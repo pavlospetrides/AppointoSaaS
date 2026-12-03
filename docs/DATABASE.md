@@ -1,5 +1,7 @@
 # PostgreSQL data model and booking engine
 
+Stage 1.1 adds five forward migrations for account-owned favorites/requests, immutable completed-appointment reviews, business responses and append-only private moderation evidence. All new public tables have forced RLS and no direct client table privileges. Narrow invoker wrappers delegate to private scoped implementations; profile preference constraints also cover inherited self-update grants. Public review/count/average projections exclude hidden or ineligible rows and private booking identities. See [CUSTOMER_ACCOUNT](CUSTOMER_ACCOUNT.md).
+
 Stage0.9 adds narrowly authorized calendar/detail/customer projections, canonical private management availability and `private.management_intents` for contact-safe exact recovery. Four forward migrations preserve the original engine, customer boundaries and reservations. Account-wide fences now admit all five booking operations, with successful historical replay preserved. Scope, grants, pagination, returned fields and acceptance: [BUSINESS_CALENDAR](BUSINESS_CALENDAR.md).
 
 Stage 0.5 operational RPCs, permission matrix, recurring schedule rules and Cyprus/DST conversion are documented in [OPERATIONS.md](OPERATIONS.md). Stage 0.6 availability/search is documented in [AVAILABILITY.md](AVAILABILITY.md). Stage 0.7 implements the transactional booking schema, RPCs, shared adapter and reservation protections in [BOOKING.md](BOOKING.md); unrelated later-stage entities below remain future contracts.
