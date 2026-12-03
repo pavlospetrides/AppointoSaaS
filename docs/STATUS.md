@@ -2,6 +2,8 @@
 
 Stage 1.2 is COMPLETE on `feat/stage-1.2-ai-search`, explicitly founder-authorized. PR #11 was verified merged at `1f85b2182120215069dae23739cc8db03ed4e270`, including correction `4f78243`, before pulling main and branching. Actual acceptance is recorded below and in [AI](AI.md). Progress is **13/21**; Stage 1.3 is next and requires separate authorization. The development Edge Function is deployed with JWT verification; live AI remains disabled with zero database budget. No OpenAI calls, production deployment, automatic merge or Stage1.3 work.
 
+Implementation `8b40e07` is pushed in [PR #12](https://github.com/pavlospetrides/AppointoSaaS/pull/12) for founder review. Local acceptance passes as recorded below; remote CI is independently reported by the PR checks and was not yet complete when this record was written.
+
 Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after required checks pass; if a live/device gate is unavailable, mark blocked rather than claiming success. Never skip prerequisites. Record current branch/commit and actual evidence. Do not change next eligible stage until preceding gate is satisfied. On every status change, synchronize the checklist, completion count and next incomplete stage in docs/ROADMAP.md. Only COMPLETE with verified acceptance evidence earns a checked box; keep blocked/in-progress tasks unchecked. Include both files in the implementation commit and push only with founder authorization.
 
 | Stage | Status | Evidence / blocker |
