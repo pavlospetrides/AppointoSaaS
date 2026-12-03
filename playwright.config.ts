@@ -10,6 +10,8 @@ export default defineConfig({
   webServer:[
     // Rebuild with the fixture environment: NEXT_PUBLIC values can be embedded at build time.
     { command:'npm run build:web && npm run start:web',url:'http://localhost:3000',reuseExistingServer:false,timeout:180000,env:{ NEXT_TELEMETRY_DISABLED:'1',NEXT_PUBLIC_SUPABASE_URL:'',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'' } },
-    { command:'npm run dev:web --workspace=@rantelio/mobile -- --clear',url:'http://localhost:8081',reuseExistingServer:false,timeout:120000,env:{ CI:'1',EXPO_NO_TELEMETRY:'1',EXPO_NO_METRO_LAZY:'1',EXPO_NO_DOTENV:'1',EXPO_PUBLIC_DATA_MODE:'live',EXPO_PUBLIC_SUPABASE_URL:'https://pdraombytacqqseueuvf.supabase.co',EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_browser_fixture_not_a_credential',EXPO_PUBLIC_SITE_URL:'http://localhost:3000' } },
+    // Public-repository ubuntu-latest runners have 16 GiB RAM. Bound Metro to
+    // 8 GiB old space, leaving headroom for Next, Chromium and the test worker.
+    { command:'npm run dev:web --workspace=@rantelio/mobile -- --clear',url:'http://localhost:8081',reuseExistingServer:false,timeout:120000,env:{ CI:'1',NODE_OPTIONS:'--max-old-space-size=8192',EXPO_NO_TELEMETRY:'1',EXPO_NO_METRO_LAZY:'1',EXPO_NO_DOTENV:'1',EXPO_PUBLIC_DATA_MODE:'live',EXPO_PUBLIC_SUPABASE_URL:'https://pdraombytacqqseueuvf.supabase.co',EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'sb_publishable_browser_fixture_not_a_credential',EXPO_PUBLIC_SITE_URL:'http://localhost:3000' } },
   ],
 });
