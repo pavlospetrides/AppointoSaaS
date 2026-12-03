@@ -1,5 +1,7 @@
 # Services, staff and operational schedules
 
+Stage0.9's [business calendar](BUSINESS_CALENDAR.md) reuses these operational editors and protected RPCs. Its Block Time action wraps exception creation in authenticated server-side durable intent recovery; reservation protection, explicit DST offsets and business-first locking remain unchanged. Other existing operational editors retain their established interfaces and permissions.
+
 Stage 0.5 uses the existing CPU Clinic / rantelio synthetic development project. Stage 0.6 provides the [authoritative availability RPC](AVAILABILITY.md). Stage 0.7 adds the [atomic booking engine and reservation protection policy](BOOKING.md); public catalogue prices/durations alone do not represent availability. Operational RPCs retain their original implementations behind authenticated wrappers that reject changes invalidating confirmed/completed occupied reservations under the same business lock. Price/duration/settings edits and unpublishing preserve existing snapshots and reservations. [Stage 0.8](CUSTOMER_BOOKING.md) connects customer booking to this inventory without adding a business calendar or manual-booking UI.
 
 ## Permission matrix

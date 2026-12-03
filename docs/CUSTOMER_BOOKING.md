@@ -1,5 +1,7 @@
 # Customer booking — Stage 0.8
 
+Stage0.9's [business calendar](BUSINESS_CALENDAR.md) manages the same authoritative appointments. Management availability, details, contacts and recovery use separate protected projections. The existing customer-only recovery/read boundaries remain intact, including for accounts that also manage businesses. The account-wide fence now covers manual creation and status updates as well as customer creation/cancellation/rescheduling; older successful exact requests remain replayable.
+
 Status: COMPLETE, verified2026-12-02; progress9/21. Implementation `adcd326`, founder review [PR #8](https://github.com/pavlospetrides/AppointoSaaS/pull/8). Only the CPU Clinic / rantelio development project `pdraombytacqqseueuvf` is used. No production deployment, notification delivery, online payments or Stage 0.9 calendar UI.
 
 ## Routes and journey

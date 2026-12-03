@@ -10,3 +10,7 @@ export type ApiResult<T> =
 export { searchAvailableAppointments } from './availability';
 export * from './booking';
 export * from './customer-booking';
+export {businessCalendarRequest,getBusinessCalendar,getBusinessAppointment,getBusinessCustomers,getManagementAvailability,getManagementRecovery} from './business-calendar';
+export {readManagementMarker,writeManagementMarker,clearManagementMarker} from './management-marker';
+export type {ManagementMarkerRecord} from './management-marker';
+export {canonicalBookingUrl} from './booking-link';

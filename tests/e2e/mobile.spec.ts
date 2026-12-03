@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('mobile search cards display and sort matching prices, then restore provider starting prices',async ({ page }) => {
   await page.goto('/explore?preview=synthetic');
+  await page.waitForLoadState('networkidle');
   const businessLinks = page.getByRole('link',{ name:/^View business:/ });
   const forma = page.getByRole('link',{ name:'View business: Forma Studio',exact:true });
   await expect(forma).toContainText('€15');
@@ -18,6 +19,18 @@ test('mobile search cards display and sort matching prices, then restore provide
   await page.getByRole('textbox',{ name:'Search',exact:true }).fill('');
   await expect(businessLinks).toHaveText([/Paws & Company/, /Forma Studio/, /Motion House/, /Luma Learning/]);
   await expect(forma).toContainText('€15');
+});
+
+test('mobile demo booking survives a service link clicked before hydration',async ({ page }) => {
+  // Keep the initial SSR page interactive as HTML only. The destination loads
+  // its real bundle, just as a link followed before hydration would.
+  await page.route('**/node_modules/expo-router/entry.bundle?*',route => route.fulfill({ contentType:'application/javascript',body:'' }),{ times:1 });
+  await page.goto('/business/forma?preview=synthetic');
+  await page.getByRole('link',{ name:'Choose a service',exact:true }).click();
+  await expect(page).toHaveURL(/\/booking\/forma\/service\?preview=synthetic$/);
+  await expect(page.getByRole('button',{ name:'Continue',exact:true })).toBeDisabled();
+  await page.getByRole('radio',{ name:/Haircut/ }).click();
+  await expect(page.getByRole('link',{ name:'Continue',exact:true })).toBeVisible();
 });
 
 test('mobile routes connect discovery to an uncommitted review and back',async ({ page }) => {

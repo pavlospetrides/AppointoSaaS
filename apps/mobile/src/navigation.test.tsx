@@ -18,7 +18,7 @@ describe('actual Expo routes', () => {
     expect(screen).toHavePathname('/booking/forma/review');
     expect(screen.getByRole('button',{ name:'Booking is unavailable in this demo' })).toBeDisabled();
     expect(screen.getByText('Nothing has been reserved. Your selection is a preview only.')).toBeOnTheScreen();
-    await testRouter.back('/booking/forma/time');
+    await testRouter.back('/booking/forma/time?preview=synthetic');
     expect(screen.getByRole('link',{ name:'Review selection' })).toBeOnTheScreen();
   },30000);
   it('does not invent a selection for a direct review deep link', async () => {

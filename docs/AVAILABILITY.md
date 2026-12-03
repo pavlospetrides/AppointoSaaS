@@ -1,5 +1,7 @@
 # Authoritative availability (Stage 0.6)
 
+Stage0.9 adds authenticated owner/manager availability for eligible unpublished inventory and management rescheduling. `search_management_availability` uses the same canonical private search core, with a server-derived tenant scope and original appointment snapshots when supplied; public search and customer-owned snapshot wrappers retain their independent authorization/publication/cutoff boundaries. Cursor fingerprints include management scope. See [BUSINESS_CALENDAR](BUSINESS_CALENDAR.md).
+
 `public.search_available_appointments(filters jsonb)` reads actual published inventory on the pinned Rantelio development project. `searchAvailableAppointments` in `@rantelio/api-client` is the shared normal-search adapter; future AI search must reuse this RPC. Stage 0.7 integrates confirmed/completed occupied intervals through canonical helpers; see [BOOKING](BOOKING.md). [Stage 0.8](CUSTOMER_BOOKING.md) adds live customer pickers without generating slots locally. The public wrapper and owned snapshot reschedule search share one private core, preserving the original validation, pagination, DST and interval behavior.
 
 ## Request and public response
