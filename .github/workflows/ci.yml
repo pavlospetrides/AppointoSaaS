@@ -22,6 +22,8 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      - name: Check Deno Edge Function (no network API calls)
+        run: npm exec --yes --package=deno@2.9.6 -- deno check --frozen --config supabase/functions/ai-search/deno.json supabase/functions/ai-search/index.ts
       - run: npm run verify
       - run: npx playwright install --with-deps chromium
       - name: Browser tests (Expo heap limited to 8192 MiB)

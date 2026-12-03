@@ -1,6 +1,9 @@
 {
   "$schema": "https://supabase.com/schemas/config/v1.json",
   "project_id": "rantelio-cloud-development",
+  "functions": {
+    "ai-search": {"verify_jwt": true, "entrypoint": "./functions/ai-search/index.ts", "import_map": "./functions/ai-search/deno.json"}
+  },
   "db": {
     "migrations": {
       "enabled": true,
