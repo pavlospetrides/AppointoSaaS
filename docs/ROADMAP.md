@@ -4,7 +4,7 @@
 
 ## Implementation checklist
 
-**Progress: 12/21 completed.** Next incomplete stage: **1.2 - AI search backend**, requiring separate founder authorization. Stage1.1 is COMPLETE on `feat/stage-1.1-customer-account`: live favorites/reviews/preferences/requests, tenant responses and private moderation; five forward development migrations;702 SQL/33 migrations/types/advisors;48 account API+3 session-lock+14 hosted UI checks;28 discovery/56 booking;full verify148 shared/28 native/builds/Doctor20/20;complete browser60/60 including resolved Favorites;credential scans. See [CUSTOMER_ACCOUNT](CUSTOMER_ACCOUNT.md) and [STATUS](STATUS.md). Implementation `e8d7f6a` is pushed in [PR #11](https://github.com/pavlospetrides/AppointoSaaS/pull/11) for founder review. No automatic merge, deployment or Stage1.2 work.
+**Progress: 13/21 completed.** Next incomplete stage: **1.3 - AI assistant mobile experience**, requiring separate founder authorization. Stage1.2 is COMPLETE on `feat/stage-1.2-ai-search`: authenticated read-only AI backend, exact canonical offers/public ratings, durable atomic quotas and conservative budget reservations; two forward development migrations;733 SQL/35 migrations/types/advisors;36 deterministic AI tests;18 hosted Auth/search/quota and5 actual disabled deployed-Deno checks;full verify184 shared/28 native/builds/Doctor20/20;complete browser60/60 including Favorites;exposure182 public artifacts. See [AI](AI.md) and [STATUS](STATUS.md). Live AI remains disabled with zero budget; no OpenAI calls, production deployment, automatic merge or Stage1.3 work.
 
 PR#11 focused CI infrastructure correction (2026-12-03, based on `e1c35c6`): both runs47157997958/47157987728 passed full verify, then Metro crashed at its approximately4GiB V8 heap limit. The public Ubuntu runner supports16GB RAM; bound only the Expo test server to8192MiB old space and log actual Linux memory in the workflow. Effective child-heap probe passed; complete canonical browser suite run once **60/60**, with no global heap override. Config lint/tools TypeScript/YAML/diff checks passed; all60 tests/assertions, retries and timeouts are unchanged. Actual logs and [resulting PR checks](https://github.com/pavlospetrides/AppointoSaaS/pull/11/checks): [STATUS](STATUS.md). No database/hosted-suite or unrelated implementation rerun. Stage1.1 stays COMPLETE, progress **12/21**; no merge or Stage1.2 work.
 
@@ -30,7 +30,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 - [x] **0.9 — Business calendar & operational MVP**
 - [x] **1.0 — Marketplace discovery & profile polish**
 - [x] **1.1 — Favorites, reviews & customer settings** — verified complete; see CUSTOMER_ACCOUNT and STATUS.
-- [ ] **1.2 — AI search backend**
+- [x] **1.2 — AI search backend**
 - [ ] **1.3 — AI assistant mobile experience**
 - [ ] **1.4 — Notifications & reliable delivery**
 - [ ] **1.5 — Platform administration & business insights**

@@ -591,6 +591,9 @@ isOneToOne: false
 "acknowledge_media_cleanup":
 { Args: { "object_path": string }; Returns: undefined
                            },
+"ai_search_context":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "begin_business_onboarding":
 { Args: { "business_name": string,"category": string }; Returns: string
                            },
@@ -611,6 +614,9 @@ isOneToOne: false
                            },
 "customer_account":
 { Args: { "payload": Json }; Returns: Json
+                           },
+"finish_ai_search":
+{ Args: { "actor": string,"actor_session": string,"input_tokens": number,"latency_ms": number,"outcome": string,"output_tokens": number,"request_id": string }; Returns: undefined
                            },
 "get_booking_inventory":
 { Args: { "business": string }; Returns: Json
@@ -693,6 +699,9 @@ isOneToOne: false
 "reschedule_booking":
 { Args: { "payload": Json }; Returns: Json
                            },
+"reserve_ai_search":
+{ Args: { "actor": string,"actor_session": string,"request_id": string }; Returns: boolean
+                           },
 "reserve_business_media_upload":
 { Args: { "actor": string,"actor_session": string,"business": string,"byte_size": number,"kind": string,"media": string,"mime_type": string,"object_path": string }; Returns: undefined
                            },
@@ -716,6 +725,9 @@ isOneToOne: false
                            },
 "save_operational_staff":
 { Args: { "business": string,"definition": Json,"staff_member": string }; Returns: string
+                           },
+"search_ai_appointments":
+{ Args: { "filters": Json,"request_id": string }; Returns: Json
                            },
 "search_available_appointments":
 { Args: { "filters": Json }; Returns: Json
