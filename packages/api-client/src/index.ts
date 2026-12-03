@@ -14,3 +14,4 @@ export {businessCalendarRequest,getBusinessCalendar,getBusinessAppointment,getBu
 export {readManagementMarker,writeManagementMarker,clearManagementMarker} from './management-marker';
 export type {ManagementMarkerRecord} from './management-marker';
 export {canonicalBookingUrl} from './booking-link';
+export * from './marketplace';

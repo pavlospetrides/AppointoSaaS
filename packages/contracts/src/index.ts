@@ -28,3 +28,4 @@ export type ApiErrorCode =
   | 'RATE_LIMITED'
   | 'TEMPORARY_FAILURE';
 export * from './availability.ts';
+export * from './marketplace';

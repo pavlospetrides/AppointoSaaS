@@ -57,3 +57,6 @@ Use the pinned Node/npm in README. Existing development credential guards and TL
 All SQL fixtures use existing explicitly synthetic seed identities, are transaction-local and roll back. The SDK test is read-only. Plan results and verification evidence are recorded in STATUS; production-scale performance and concurrent reservation correctness belong to later gates. Keep forward migrations immutable after application.
 
 References: [Supabase functions and execution privileges](https://supabase.com/docs/guides/database/functions), [Postgres 17 date/time behavior](https://www.postgresql.org/docs/17/functions-datetime.html), [Postgres EXPLAIN](https://www.postgresql.org/docs/17/using-explain.html).
+## Stage 1.0 discovery integration
+
+Marketplace matching and per-business grouping execute inside the same scoped private availability implementation before cursor pagination. Legacy public/customer/management wrappers, scheduling rules and slot identities remain unchanged. Exact selected-service prices, date/time bounds and optional legitimate-coordinate sorting are documented in [MARKETPLACE](MARKETPLACE.md).

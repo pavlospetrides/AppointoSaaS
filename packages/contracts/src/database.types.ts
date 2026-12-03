@@ -523,6 +523,9 @@ isOneToOne: false
 "get_manual_booking_contact":
 { Args: { "appointment": string }; Returns: Json
                            },
+"get_marketplace_profile":
+{ Args: { "business_slug": string }; Returns: Json
+                           },
 "get_my_access":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -537,6 +540,9 @@ isOneToOne: false
                            },
 "inspect_management_recovery":
 { Args: { "business": string,"expected_actor": string,"expected_intent"?: string,"expected_token"?: string }; Returns: Json
+                           },
+"list_marketplace_categories":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "list_media_cleanup":
 { Args: { "page_limit"?: number }; Returns: Json
@@ -600,6 +606,9 @@ isOneToOne: false
                            },
 "search_management_availability":
 { Args: { "appointment"?: string,"business": string,"expected_actor": string,"expected_version"?: number,"filters": Json }; Returns: Json
+                           },
+"search_marketplace":
+{ Args: { "filters"?: Json }; Returns: Json
                            },
 "search_reschedule_availability":
 { Args: { "appointment": string,"expected_version": number,"filters": Json }; Returns: Json

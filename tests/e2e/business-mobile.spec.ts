@@ -7,6 +7,7 @@ const fictional:PublicBusiness={
   publicContact:{phone:'+357 22000000',email:'',website:''},verificationState:'unverified',status:'published',media:[],services:[],staff:[],
   location:{id:'40000000-0000-4000-8000-000000000099',address:'1 Fictional Road',city:'Limassol',district:'Limassol',latitude:null,longitude:null,timezone:'Europe/Nicosia'},
 };
+const result={business:fictional,service:{id:'50000000-0000-4000-8000-000000000099',name:'Fictional haircut',priceCents:1500,durationMinutes:30},location:{id:fictional.location!.id,address:fictional.location!.address,city:'Limassol',district:'Limassol'},offer:null};
 const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization, apikey, x-client-info, content-type','access-control-allow-methods':'POST, OPTIONS'};
 
 // Every remote call must be explicitly fulfilled below. The configured key is fictional.
@@ -16,11 +17,11 @@ test.beforeEach(async({page})=>{
 
 test('mobile live catalogue retries network failures and hides stale results when new filters fail',async({page})=>{
   let fail=true;const queries:Record<string,unknown>[]=[];
-  await page.route('**/rest/v1/rpc/list_public_categories',route=>route.fulfill({headers,json:[{id:fictional.categoryId,slug:fictional.categorySlug,name:fictional.categoryName}]}));
-  await page.route('**/rest/v1/rpc/list_public_businesses',route=>{
+  await page.route('**/rest/v1/rpc/list_marketplace_categories',route=>route.fulfill({headers,json:[{id:fictional.categoryId,slug:fictional.categorySlug,name:fictional.categoryName}]}));
+  await page.route('**/rest/v1/rpc/search_marketplace',route=>{
     if(route.request().method()==='OPTIONS')return route.fulfill({headers,status:204});
     queries.push(route.request().postDataJSON() as Record<string,unknown>);
-    return fail?route.abort('failed'):route.fulfill({headers,json:[fictional]});
+    return fail?route.abort('failed'):route.fulfill({headers,json:{results:[result],nextCursor:null,state:'results'}});
   });
   await page.goto('/explore?preview=live');
   await expect(page.getByRole('alert')).toContainText('We could not load businesses.');
@@ -33,7 +34,7 @@ test('mobile live catalogue retries network failures and hides stale results whe
   fail=true;await page.getByRole('button',{name:'Search',exact:true}).click();
   await expect(page.getByRole('alert')).toContainText('We could not load businesses.');
   await expect(page.getByText(fictional.name,{exact:true})).toHaveCount(0);
-  expect(queries.at(-1)).toMatchObject({search_text:'Different',city_filter:'Nicosia',page_limit:24,page_offset:0});
+  expect(queries.at(-1)).toMatchObject({filters:{search:'Different',city:'Nicosia',limit:24,cursor:null}});
 });
 
 test('mobile live profile uses canonical slugs and offers no fabricated booking availability',async({page})=>{
