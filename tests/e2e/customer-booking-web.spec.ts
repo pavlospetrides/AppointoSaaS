@@ -1,7 +1,7 @@
 import {expect,test} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 import {customerId,fixtureRecovery,fixtureAccess,fixtureAppointment,fixtureBusiness,fixtureConfirmation,fixtureDate,fixtureInventory,fixtureOffer,fixtureOption} from './customer-booking-fixture';
-test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-12-02T00:00:00Z'));});
+test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-12-02T00:00:00Z'));await page.route('**/api/marketplace?profile=**',r=>r.fulfill({json:{policy:fixtureInventory.policy,branches:[]}}));});
 test('public booking uses real-shaped paginated offers, explicit review and exact-key recovery after refresh',async({page})=>{
  let uncertain=true;const mutations:unknown[]=[];let pages=0;
  await page.route('**/auth/session',route=>route.fulfill({json:{access:fixtureAccess}}));

@@ -1,5 +1,7 @@
 # Architecture — approved planning baseline (Step 2)
 
+Stage 1.0 public discovery uses one validated marketplace RPC and the existing scoped availability core, with eligible service/branch matching and grouping before keyset pagination. Platform screens share abortable request orchestration and exact booking links; private upcoming appointments remain actor-bound and separate. See [MARKETPLACE](MARKETPLACE.md).
+
 Read PRODUCT.md first. These are implementation decisions, not deployed resources. Scope: a solo-maintained modular monolith, two frontends, one managed backend. No independent Express/FastAPI server, Firebase, Redis, separate search cluster or microservices initially.
 
 ## Stack and responsibilities

@@ -3,16 +3,17 @@ import { renderRouter } from 'expo-router/testing-library';
 import type { ReactElement } from 'react';
 import { LiveCatalogue,LiveBusiness } from './features/catalogue';
 import { PreviewProvider } from './lib/preview-context';
-import { listPublicBusinesses,getPublicBusiness,listPublicCategories } from '@rantelio/api-client';
+import { searchMarketplace,getPublicBusiness,listMarketplaceCategories } from '@rantelio/api-client';
 
 jest.mock('./lib/auth-client',()=>({authClient:{}}));
-jest.mock('@rantelio/api-client',()=>({listPublicBusinesses:jest.fn(),getPublicBusiness:jest.fn(),listPublicCategories:jest.fn()}));
+jest.mock('@rantelio/api-client',()=>({...jest.requireActual('@rantelio/api-client'),searchMarketplace:jest.fn(),getPublicBusiness:jest.fn(),listMarketplaceCategories:jest.fn(),getMarketplaceProfile:jest.fn().mockResolvedValue(null),searchAvailableAppointments:jest.fn().mockResolvedValue({offers:[],nextCursor:null})}));
 const listing={id:'30000000-0000-4000-8000-000000000001',slug:'fictional-live',name:'Fictional hosted studio',description:'An explicitly fictional demonstration listing.',categoryId:'20000000-0000-4000-8000-000000000001',categorySlug:'hair',categoryName:{en:'Hair',el:'Μαλλιά'},status:'published' as const,verificationState:'unverified' as const,publicContact:{phone:'+357 22000000',email:'',website:''},location:{id:'40000000-0000-4000-8000-000000000001',address:'Fictional Street 1',city:'Limassol',district:'Limassol',latitude:null,longitude:null,timezone:'Europe/Nicosia' as const},media:[],services:[],staff:[]};
-beforeEach(()=>{jest.clearAllMocks();jest.mocked(listPublicCategories).mockResolvedValue([]);});
+const result={business:listing,service:{id:'50000000-0000-4000-8000-000000000001',name:'Fictional haircut',priceCents:1500,durationMinutes:30},location:{id:listing.location.id,address:listing.location.address,city:listing.location.city,district:listing.location.district},offer:null,distanceMeters:null};
+beforeEach(()=>{jest.clearAllMocks();jest.mocked(listMarketplaceCategories).mockResolvedValue([]);});
 async function render(element:ReactElement){return renderRouter({index:()=>element},{initialUrl:'/'});}
 describe('hosted customer catalogue',()=>{
   it('shows loading, failure and retry without substituting preview providers',async()=>{
-    jest.mocked(listPublicBusinesses).mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce([listing]);
+    jest.mocked(searchMarketplace).mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({results:[result],nextCursor:null,state:'results'});
     await render(<PreviewProvider><LiveCatalogue /></PreviewProvider>);
     expect(await screen.findByText('We could not load businesses. Check your connection and try again.')).toBeOnTheScreen();
     expect(screen.queryByText('Forma Studio')).toBeNull();
@@ -21,13 +22,13 @@ describe('hosted customer catalogue',()=>{
     expect(screen.queryByText('From')).toBeNull();
   });
   it('renders resolved empty state and submits bounded search/city filters',async()=>{
-    jest.mocked(listPublicBusinesses).mockResolvedValue([]);
+    jest.mocked(searchMarketplace).mockResolvedValue({results:[],nextCursor:null,state:'no_businesses'});
     await render(<PreviewProvider><LiveCatalogue /></PreviewProvider>);
     expect(await screen.findByText('No published businesses match these filters.')).toBeOnTheScreen();
     await userEvent.type(screen.getByPlaceholderText('Service or business'),'Fictional');
     await userEvent.type(screen.getByLabelText('City'),'Limassol');
     await userEvent.press(screen.getByRole('button',{name:'Search'}));
-    await waitFor(()=>expect(listPublicBusinesses).toHaveBeenLastCalledWith(expect.anything(),expect.objectContaining({search:'Fictional',city:'Limassol',limit:24,offset:0}),expect.anything()));
+    await waitFor(()=>expect(searchMarketplace).toHaveBeenLastCalledWith(expect.anything(),expect.objectContaining({search:'Fictional',city:'Limassol',limit:24,cursor:null}),expect.anything()));
   });
   it('renders an actual public profile without fake bookings or verification',async()=>{
     jest.mocked(getPublicBusiness).mockResolvedValue(listing);

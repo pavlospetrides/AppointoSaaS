@@ -4,9 +4,9 @@
 
 ## Implementation checklist
 
-**Progress: 10/21 completed.** Next incomplete stage: **1.0 — Marketplace discovery & profile polish**, separately authorized before implementation. Stage0.9 is COMPLETE:95 actual hosted UI checks,627 SQL assertions/24 matching migrations,22 customer recovery checks,122 shared/28 native tests, full builds/exports/compatibility/Doctor20/20, latest focused CI correction20/20 repeated navigation checks and browser37/38 with only unchanged founder-deferred Favorites, and credential exposure scans. See [STATUS](STATUS.md) and [BUSINESS_CALENDAR](BUSINESS_CALENDAR.md). No automatic merge or deployment.
+**Progress: 11/21 completed.** Next incomplete stage: **1.1 - Favorites, reviews & customer settings**, requiring separate founder authorization. Stage1.0 is COMPLETE: actual Expo/Next discovery, exact service prices and authoritative grouped offers, profile polish, four forward migrations,28 hosted discovery checks,646 SQL/28 migrations/types/advisors,56 booking checks,140 shared/28 native, full verify/builds/exports/Doctor20/20, browser53/54 with only unchanged deferred Favorites, explicit denied-location2/2 and credential scans. See [MARKETPLACE](MARKETPLACE.md) and [STATUS](STATUS.md). No automatic merge or deployment.
 
-PR#9 focused CI correction (2026-12-03): preserve explicit synthetic booking URLs before hydration and disable synthetic booking choices until handlers attach. Both navigation regressions passed10 repetitions each; final full browser suite37/38 retains only unchanged deferred Favorites. Lint/all-workspace TypeScript, shared122/native28 passed. The prior full invocation had an unrelated Home/city duplicate-text failure; the unchanged test passed in the final full rerun. Local stress verification required an8GiB Node heap after a documented Metro OOM. Full evidence and preserved Stage0.9 gates are in STATUS. Progress remains10/21; Stage1.0 is not authorized.
+Historical PR#9 focused CI correction (before Stage1.0 authorization, 2026-12-03): preserve explicit synthetic booking URLs before hydration and disable synthetic booking choices until handlers attach. Both navigation regressions passed10 repetitions each; final full browser suite37/38 retains only unchanged deferred Favorites. Lint/all-workspace TypeScript, shared122/native28 passed. The prior full invocation had an unrelated Home/city duplicate-text failure; the unchanged test passed in the final full rerun. Local stress verification required an8GiB Node heap after a documented Metro OOM. Full evidence and preserved Stage0.9 gates are in STATUS. Progress remains10/21; Stage1.0 is not authorized.
 
 CI for correction `77b9df6`: [PR run47095274503](https://github.com/pavlospetrides/AppointoSaaS/actions/runs/47095274503) passed full verify; browser37/38 passed both booking regressions and failed only the unchanged founder-deferred Favorites reload assertion. The workflow remains red on that preserved test. No merge or Stage1.0 work.
 
@@ -24,7 +24,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 - [x] **0.7 — Atomic booking engine** — four forward migrations, business-first atomic lifecycle, confirmed/completed occupied-buffer exclusion, private contacts/idempotency/history/outbox, shared adapters and reservation protections; latest509 SQL/21 focused cleanup checks in STATUS/BOOKING.
 - [x] **0.8 — Customer booking vertical slice**
 - [x] **0.9 — Business calendar & operational MVP**
-- [ ] **1.0 — Marketplace discovery & profile polish**
+- [x] **1.0 — Marketplace discovery & profile polish**
 - [ ] **1.1 — Favorites, reviews & customer settings**
 - [ ] **1.2 — AI search backend**
 - [ ] **1.3 — AI assistant mobile experience**

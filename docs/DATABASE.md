@@ -54,3 +54,6 @@ Clean migration replay from a confirmed empty authorized Cloud development basel
 ## Implemented Stage 0.3 extension
 
 The foundational tables remain intact. Three forward migrations add `public.invitations`, `private.platform_admins`, the Auth profile trigger, live session/membership helpers, narrow RLS and five transactional auth/role RPCs. Read [AUTHENTICATION](AUTHENTICATION.md) for the actual schema, grants, expiry/locking, provisioning and verified commands; [STATUS](STATUS.md) is the evidence ledger. No appointments or booking engine tables are introduced.
+## Stage 1.0 marketplace extension
+
+Four forward development migrations add public search/profile/category contracts, deterministic aliases, visible-page projection and coordinate-only distance ordering around the existing canonical availability core. Public grants stay narrow; no table/RLS change or second scheduler. Contracts, measured plans and acceptance: [MARKETPLACE](MARKETPLACE.md).

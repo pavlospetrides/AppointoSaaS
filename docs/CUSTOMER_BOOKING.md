@@ -111,3 +111,6 @@ Hosted cases prove exact-key recovery after a real committed-response loss, owne
 - Workflow skills: using-superpowers, brainstorming, writing-plans, executing-plans, using-git-worktrees, test-driven-development, systematic-debugging, requesting-code-review, verification-before-completion and finishing-a-development-branch. The founder-supplied design and execution authorization governed routine choices. Read-only independent review findings on actor binding, cross-tab recovery and stale offers were fixed and re-reviewed without unresolved important findings.
 
 No skill installation, new native dependency, new backend service, paid resource, deployment or automatic merge was required. React is declared as a peer of the shared hook entry point at the already installed19.3.0 version; the lockfile adds only that peer declaration.
+## Stage 1.0 discovery continuation
+
+Marketplace offer links select the exact service, branch, staff, Cyprus date and UTC start in this existing journey. The separate discovery query survives authentication and return navigation. Explicit review and authoritative confirmation remain mandatory; no result click creates a reservation. See [MARKETPLACE](MARKETPLACE.md).

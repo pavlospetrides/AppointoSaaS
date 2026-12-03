@@ -1,5 +1,5 @@
 import { catalogueQuerySchema } from '@rantelio/contracts';
-import { listPublicBusinesses,listPublicCategories } from '@rantelio/api-client';
+import { listPublicBusinesses,listPublicCategories,listMarketplaceCategories } from '@rantelio/api-client';
 import { serverAuth } from '../../../src/auth/server';
 export async function GET(request:Request){
   const params=new URL(request.url).searchParams;
@@ -8,6 +8,7 @@ export async function GET(request:Request){
   if(!parsed.success)return Response.json({error:'VALIDATION'},{status:400,headers});
   try{
     const client=await serverAuth();if(!client)return Response.json({error:'TEMPORARY_FAILURE'},{status:503,headers});
+    if(params.get('marketplaceCategories')==='1')return Response.json({categories:await listMarketplaceCategories(client,request.signal)},{headers});
     const [businesses,categories]=await Promise.all([listPublicBusinesses(client,parsed.data),listPublicCategories(client)]);
     return Response.json({businesses,categories},{headers});
   }catch{return Response.json({error:'TEMPORARY_FAILURE'},{status:503,headers});}

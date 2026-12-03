@@ -1,30 +1,62 @@
 'use client';
-import { useEffect,useState } from 'react';
+import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { publicBusinessSchema,publicCategorySchema } from '@rantelio/contracts';
-import type { PublicBusiness } from '@rantelio/contracts';
-import { Header,Footer } from '../components/ui';
-import { usePreview } from '../components/preview-context';
-import { businessCopy } from './copy';
-type Category={id:string;slug:string;name:{en:string;el:string}};
-export function BusinessDirectory(){
-  const {locale,t}=usePreview();const copy=businessCopy[locale];
-  const [search,setSearch]=useState('');const [city,setCity]=useState('');const [category,setCategory]=useState('');const [offset,setOffset]=useState(0);const [retry,setRetry]=useState(0);
-  const [state,setState]=useState<'loading'|'ready'|'error'>('loading');const [businesses,setBusinesses]=useState<PublicBusiness[]>([]);const [categories,setCategories]=useState<Category[]>([]);
-  useEffect(()=>{
-    const controller=new AbortController();let current=true;
-    const timer=setTimeout(()=>{if(!current)return;setState('loading');const params=new URLSearchParams({search,city,category,offset:String(offset)});
-      void fetch(`/api/catalogue?${params}`,{cache:'no-store',signal:controller.signal}).then(async response=>{if(!response.ok)throw new Error('TEMPORARY_FAILURE');const data=await response.json();const rows=publicBusinessSchema.array().parse(data.businesses);const groups=publicCategorySchema.array().parse(data.categories);if(current){setBusinesses(rows);setCategories(groups);setState('ready');}}).catch(()=>{if(current&&!controller.signal.aborted){setBusinesses([]);setState('error');}});
-    },180);
-    return()=>{current=false;clearTimeout(timer);controller.abort();};
-  },[search,city,category,offset,retry]);
-  return <><Header /><main id="main" className="page-container"><div className="page-heading"><div><h1>{copy.directory}</h1><p>{copy.directoryIntro}</p></div><Link href="/explore?preview=synthetic">{copy.preview}</Link></div>
-    <div className="search-form"><label>{copy.search}<input type="search" value={search} maxLength={100} onChange={event=>{setSearch(event.target.value);setOffset(0);}} /></label><label>{copy.city}<input value={city} placeholder={copy.allCities} maxLength={100} onChange={event=>{setCity(event.target.value);setOffset(0);}} /></label><label>{copy.category}<select value={category} onChange={event=>{setCategory(event.target.value);setOffset(0);}}><option value="">{copy.allCategories}</option>{categories.map(item=><option key={item.id} value={item.slug}>{item.name[locale]}</option>)}</select></label></div>
-    {state==='loading'?<section className="state-panel" role="status" aria-busy="true">{copy.loading}</section>:state==='error'?<section className="state-panel" role="alert"><p>{copy.network}</p><button className="button" onClick={()=>setRetry(value=>value+1)}>{copy.retry}</button></section>:!businesses.length?<section className="state-panel" role="status">{copy.empty}</section>:<div className="provider-grid">{businesses.map(business=>{
-      const image=business.media.find(item=>item.kind==='cover')??business.media.find(item=>item.kind==='logo');
-      return <article className="provider-card" key={business.id}>{image&&<Link className="provider-image" href={`/book/${business.slug}`} tabIndex={-1} aria-hidden="true"><Image unoptimized src={`/api/business-media/${image.id}`} alt="" width={650} height={480} /></Link>}<div className="provider-card-body"><span className="muted">{business.categoryName[locale]}</span><h2><Link href={`/book/${business.slug}`}>{business.name}</Link></h2><p>{business.location?.city}</p><p className="small muted">{t.bookNow}</p></div></article>;
-    })}</div>}
-    <div className="row wrap">{offset>0&&<button className="button secondary" onClick={()=>setOffset(value=>Math.max(0,value-24))}>{locale==='el'?'Προηγούμενα':'Previous'}</button>}{state==='ready'&&businesses.length===24&&<button className="button secondary" disabled={offset>=9984} onClick={()=>setOffset(value=>value+24)}>{copy.more}</button>}</div>
-  </main><Footer /></>;
+import {marketplaceQuerySchema,marketplacePageSchema,publicCategorySchema} from '@rantelio/contracts';
+import type {MarketplaceQuery,MarketplaceResult} from '@rantelio/contracts';
+import {cyprusDate,marketplaceBookingPath,marketplaceTodayQuery,formatCyprusInstant} from '@rantelio/api-client';
+import {useMarketplace,useUpcomingAppointment} from '@rantelio/api-client/customer-react';
+import {marketplaceCopy,money} from '@rantelio/i18n';
+import {eurosToCents} from '@rantelio/domain';
+import {Header,Footer} from '../components/ui';
+import {usePreview} from '../components/preview-context';
+import {businessCopy} from './copy';
+import {useAuth} from '../auth/client';
+import {bookingTransport} from '../booking/transport';
+async function load(query:MarketplaceQuery,signal:AbortSignal){
+ const response=await fetch(`/api/marketplace?filters=${encodeURIComponent(JSON.stringify(query))}`,{cache:'no-store',signal});
+ if(!response.ok)throw Error('TEMPORARY_FAILURE');return marketplacePageSchema.parse(await response.json());
+}
+function Card({result:r,discovery}:{result:MarketplaceResult;discovery:string}){
+ const {locale,t}=usePreview();const b=r.business;const image=b.media.find(m=>m.kind==='cover')??b.media.find(m=>m.kind==='logo');const href=marketplaceBookingPath(r,false,discovery);
+ return <article className="provider-card">{image&&<Link href={href} tabIndex={-1} aria-hidden="true"><Image unoptimized src={`/api/business-media/${image.id}`} alt="" width={650} height={480}/></Link>}<div className="provider-card-body"><span className="muted">{b.categoryName[locale]}</span><h2><Link href={href}>{b.name}</Link></h2><p>{r.location.address}, {r.location.city}</p><p>{r.service.name} · {money(r.service.priceCents,locale)} · {r.service.durationMinutes} {t.minutes}</p>{r.distanceMeters!==null&&r.distanceMeters!==undefined&&<p>{(r.distanceMeters/1000).toFixed(1)} km</p>}{r.offer&&<p>{formatCyprusInstant(r.offer.startsAt,locale)} · {r.offer.staffPublicName}</p>}<Link className="button secondary" href={href}>{t.bookNow}</Link></div></article>;
+}
+function Today({query}:{query:MarketplaceQuery}){
+ const {locale,t}=usePreview();const c=marketplaceCopy[locale];const today=cyprusDate();const q=marketplaceTodayQuery(query,today);const result=useMarketplace(load,q??{},q!==null);if(!q)return null;
+ return <section><h2>{c.today}</h2>{result.loading?<p role="status">{t.catalogueLoading}</p>:result.error?<><p role="alert">{t.catalogueError}</p><button className="button" onClick={result.retry}>{t.retry}</button></>:<><div className="provider-grid">{result.data?.results.map(r=><Card key={r.business.id} result={r} discovery={JSON.stringify(q)}/>)}</div>{result.data&&!result.data.results.length&&<p>{result.data?.state==='no_businesses'?t.catalogueEmpty:c.noSlots}</p>}</>}</section>;
+}
+function Upcoming(){const {access}=useAuth();const {t,locale}=usePreview();const a=useUpcomingAppointment(bookingTransport,access?.profile.id??null);return a?<section className="workspace-panel"><h2>{t.upcoming}</h2><Link href={`/appointments/${a.id}`}>{a.businessName} · {a.serviceName} · {formatCyprusInstant(a.startsAt,locale)}</Link></section>:null;}
+export function BusinessDirectory({home=false,initialDiscovery=''}:{home?:boolean;initialDiscovery?:string}){
+ const {locale,t}=usePreview();const c=marketplaceCopy[locale];
+ const initiallyInvalid=()=>{try{if(initialDiscovery)marketplaceQuerySchema.parse(JSON.parse(initialDiscovery));return false;}catch{return true;}};const [blocked,setBlocked]=useState(initiallyInvalid);
+ const initial=()=>{try{return marketplaceQuerySchema.parse(initialDiscovery?JSON.parse(initialDiscovery):{});}catch{return marketplaceQuerySchema.parse({});}};
+ const [query,setQuery]=useState(initial);const [draft,setDraft]=useState(initial);const [budget,setBudget]=useState(()=>draft.maxPriceCents===null?'':String(draft.maxPriceCents/100));const [originLatitude,setOriginLatitude]=useState(()=>draft.originLatitude===null?'':String(draft.originLatitude));const [originLongitude,setOriginLongitude]=useState(()=>draft.originLongitude===null?'':String(draft.originLongitude));
+ const [pageHistory,setPageHistory]=useState<(string|null)[]>([]);const [invalid,setInvalid]=useState(initiallyInvalid);const [categoryError,setCategoryError]=useState(false);const [categoryAttempt,setCategoryAttempt]=useState(0);const [categories,setCategories]=useState<{slug:string;name:{en:string;el:string}}[]>([]);
+ const result=useMarketplace(load,query,!blocked);const discovery=JSON.stringify(query);
+ useEffect(()=>{if(!blocked)history.replaceState(null,'',`${location.pathname}?discovery=${encodeURIComponent(discovery)}`);},[discovery,blocked]);
+ useEffect(()=>{const abort=new AbortController();void fetch('/api/catalogue?marketplaceCategories=1',{cache:'no-store',signal:abort.signal}).then(async r=>{if(!r.ok)throw Error();const v=await r.json();if(!abort.signal.aborted){setCategories(publicCategorySchema.array().parse(v.categories));setCategoryError(false);}}).catch(()=>{if(!abort.signal.aborted)setCategoryError(true);});return()=>abort.abort();},[categoryAttempt]);
+ const apply=()=>{try{const next=marketplaceQuerySchema.parse({...draft,maxPriceCents:budget===''?null:eurosToCents(budget),originLatitude:originLatitude.trim()===''?null:Number(originLatitude),originLongitude:originLongitude.trim()===''?null:Number(originLongitude),cursor:null});setPageHistory([]);setQuery(next);setDraft(next);setInvalid(false);setBlocked(false);result.retry();}catch{setInvalid(true);}};
+ const clear=()=>{const q=marketplaceQuerySchema.parse({});setDraft(q);setQuery(q);setBudget('');setOriginLatitude('');setOriginLongitude('');setInvalid(false);setBlocked(false);setPageHistory([]);};
+ const change=(key:keyof typeof draft,value:unknown)=>setDraft(d=>({...d,[key]:value,cursor:null}));
+ return <><Header/><main id="main" className="page-container"><div className="page-heading"><div><h1>{home?t.hero:businessCopy[locale].directory}</h1><p>{t.catalogueIntro}</p></div><Link href="/explore?preview=synthetic">{t.demo}</Link></div>
+ {categoryError&&<section role="alert"><p>{t.catalogueError}</p><button className="button secondary" onClick={()=>setCategoryAttempt(n=>n+1)}>{t.retry}</button></section>}
+ <form onSubmit={e=>{e.preventDefault();apply();}}><div className="search-form">
+ <label>{t.search}<input type="search" value={draft.search} placeholder={t.searchPlaceholder} maxLength={100} onChange={e=>change('search',e.target.value)}/></label>
+ <label>{t.city}<input value={draft.city} maxLength={100} onChange={e=>change('city',e.target.value)}/></label>
+ <label>{c.district}<input value={draft.district} maxLength={100} onChange={e=>change('district',e.target.value)}/></label>
+ <label>{c.service}<input value={draft.service} maxLength={100} onChange={e=>change('service',e.target.value)}/></label>
+ <label>{t.categories}<select value={draft.category} onChange={e=>change('category',e.target.value)}><option value="">{t.all}</option>{categories.map(v=><option key={v.slug} value={v.slug}>{v.name[locale]}</option>)}</select></label>
+ <label>{t.budget}<input inputMode="decimal" value={budget} maxLength={12} placeholder={t.anyPrice} onChange={e=>setBudget(e.target.value)}/></label>
+ <label>{c.from}<input type="date" value={draft.dateFrom??''} onChange={e=>setDraft(d=>({...d,dateFrom:e.target.value||null,dateTo:e.target.value?d.dateTo??e.target.value:null,cursor:null}))}/></label>
+ <label>{c.to}<input type="date" value={draft.dateTo??''} onChange={e=>change('dateTo',e.target.value||null)}/></label>
+ <label>{c.timeFrom}<input type="time" value={draft.timeFrom} onChange={e=>change('timeFrom',e.target.value)}/></label>
+ <label>{c.timeTo}<input value={draft.timeTo} placeholder="24:00" maxLength={5} onChange={e=>change('timeTo',e.target.value)}/></label>
+ <label>{c.latitude}<input inputMode="decimal" value={originLatitude} maxLength={20} onChange={e=>setOriginLatitude(e.target.value)}/></label><label>{c.longitude}<input inputMode="decimal" value={originLongitude} maxLength={20} onChange={e=>setOriginLongitude(e.target.value)}/></label>
+ <label>{t.sort}<select value={draft.sort} onChange={e=>change('sort',e.target.value)}><option value="relevance">{c.relevance}</option><option value="earliest">{c.earliest}</option><option value="price">{t.lowestPrice}</option><option value="distance" disabled={!originLatitude||!originLongitude}>{c.distance}</option></select></label>
+ <label><input type="checkbox" checked={draft.availableOnly} onChange={e=>change('availableOnly',e.target.checked)}/>{c.available}</label></div>
+ <p className="muted">{c.manual} {c.range} {c.coordinates}</p>{invalid&&<p role="alert">{c.invalid}</p>}<div className="row wrap"><button className="button" type="submit">{t.search}</button><button type="button" className="button secondary" onClick={clear}>{t.reset}</button></div></form>
+ {result.loading?<p role="status">{t.catalogueLoading}</p>:result.error?<section role="alert"><p>{t.catalogueError}</p><button className="button" onClick={result.retry}>{t.retry}</button></section>:<><div className="provider-grid">{result.data?.results.map(r=><Card key={r.business.id} result={r} discovery={discovery}/>)}</div>{result.data&&!result.data.results.length&&<p role="status">{result.data?.state==='no_slots'?c.noSlots:t.catalogueEmpty}</p>}</>}
+ <div className="row wrap">{query.cursor&&<button className="button secondary" onClick={()=>{setQuery(q=>({...q,cursor:pageHistory.at(-1)??null}));setPageHistory(p=>p.slice(0,-1));}}>{t.cataloguePrevious}</button>}{result.data?.nextCursor&&<button className="button secondary" onClick={()=>{setPageHistory(p=>[...p,query.cursor]);setQuery(q=>({...q,cursor:result.data!.nextCursor}));}}>{t.catalogueMore}</button>}</div>
+ {home&&!blocked&&<><Upcoming/><Today query={query}/></>}
+ </main><Footer/></>;
 }

@@ -32,7 +32,7 @@ export function BookingPicker({business}:{business:PublicBusiness}){
  const flow=useBookingSelection(bookingTransport,business.id,initialSelection());const mutation=usePendingBooking(bookingTransport,bookingStorage,user);
  const [confirming,setConfirming]=useState(false);const [authOpen,setAuthOpen]=useState(false);
  const {selection:s,inventory,review}=flow;
- useEffect(()=>{const q=new URLSearchParams();for(const [key,value] of Object.entries(s))if(value)q.set(key,value);history.replaceState(null,'',`${location.pathname}?${q}`);},[s]);
+ useEffect(()=>{const q=new URLSearchParams();const discovery=new URLSearchParams(location.search).get('discovery');if(discovery)q.set('discovery',discovery);for(const [key,value] of Object.entries(s))if(value)q.set(key,value);history.replaceState(null,'',`${location.pathname}?${q}`);},[s]);
  useEffect(()=>{const pop=()=>{flow.change(initialSelection());};window.addEventListener('popstate',pop);return ()=>window.removeEventListener('popstate',pop);});
  useEffect(()=>{const focus=()=>{if(document.visibilityState==='visible')flow.retry();};window.addEventListener('focus',focus);return ()=>window.removeEventListener('focus',focus);},[flow]);
  const options=inventory?.options??[];const locations=[...new Map(options.map(o=>[o.locationId,o])).values()];const services=[...new Map(options.filter(o=>o.locationId===s.locationId).map(o=>[o.serviceId,o])).values()];const staff=options.filter(o=>o.locationId===s.locationId&&o.serviceId===s.serviceId);

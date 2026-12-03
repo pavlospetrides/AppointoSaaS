@@ -32,7 +32,7 @@ function LiveBookingPicker({business}:{business:PublicBusiness}){
  const times=[...new Map(flow.offers.map(o=>[o.startsAt,o])).values()];const min=cyprusDate(inventory?.serverNow);const max=inventory?cyprusDate(new Date(Date.parse(inventory.serverNow)+inventory.policy.horizonDays*86400000).toISOString()):shiftLocalDate(min,60);
  const dateValid=/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&s.date>=min&&s.date<=max;
  async function confirm(){if(confirming||mutation.busy)return;setConfirming(true);try{const intent=await flow.prepare('mobile',bookingRequestKey());if(intent){const result=await mutation.run(intent);if(result)router.replace(`/appointment/${result.id}?confirmed=1`);else {flow.clearReview();flow.retry();await auth.refresh();}}}catch{flow.retry();}finally{setConfirming(false);}}
- const login=async()=>{const path=`/booking/${business.slug}/review?${new URLSearchParams({...s})}`;await bookingStorage.setItem('rantelio.booking.return',path);router.push(`/login?next=${encodeURIComponent(path)}`);};
+ const login=async()=>{const path=`/booking/${business.slug}/review?${new URLSearchParams({...s,...(params.discovery?{discovery:params.discovery}:{})})}`;await bookingStorage.setItem('rantelio.booking.return',path);router.push(`/login?next=${encodeURIComponent(path)}`);};
  return <Page title={t.bookNow} synthetic={false}><Label kind="headline">{business.name}</Label><Notice>{t.bookingNotReserved}</Notice><BookingFailure code={flow.error??mutation.error}/>
   {mutation.confirmation?<Panel><Label kind="title">{t.bookingCommitted}</Label><Label>{mutation.confirmation.reference}</Label><Action title={t.bookingDetails} href={`/appointment/${mutation.confirmation.id}`}/></Panel>:mutation.blocked?<BookingRecoveryPanel recovery={mutation} onCommitted={result=>router.replace(`/appointment/${result.id}?confirmed=1`)} onCleared={flow.retry}/>:<>
   {!inventory&&!flow.loading&&<Notice>{t.bookingUnavailable}</Notice>}
@@ -48,6 +48,6 @@ function LiveBookingPicker({business}:{business:PublicBusiness}){
    {!user?<Action title={t.bookingLogin} onPress={()=>void login()}/>:<Action title={confirming||mutation.busy?t.authWorking:t.confirmBooking} disabled={confirming||mutation.busy||!mutation.ready||auth.loading} onPress={()=>void confirm()}/>}
   </Panel>}
   </>}
-  <Action title={t.bookingAppointments} href="/appointments" secondary/><Action title={t.bookingDiscover} href="/explore" secondary/>
+  <Action title={t.bookingAppointments} href="/appointments" secondary/><Action title={t.bookingDiscover} href={params.discovery?`/explore?discovery=${encodeURIComponent(params.discovery)}`:"/explore"} secondary/>
  </Page>;
 }
