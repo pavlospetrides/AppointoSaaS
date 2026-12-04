@@ -29,6 +29,7 @@ export const iconPaths = {
   pets: 'M8 14c-7 9 15 9 8 0l-4-4Zm-1-7a2 3 0 1 1-4 0 2 3 0 0 1 4 0m14 0a2 3 0 1 1-4 0 2 3 0 0 1 4 0m-10-4a2 3 0 1 1-4 0 2 3 0 0 1 4 0m6 0a2 3 0 1 1-4 0 2 3 0 0 1 4 0',
   chart: 'M4 3v18h18M8 17v-5m5 5V8m5 9V4', settings: 'M4 7h16M4 17h16M8 3v8m8 2v8',
   clock: 'M12 7v5l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4',
   mark: 'M5 21V3h7a6 6 0 0 1 0 12H5m7-6 8 12',
 } as const;
 export type IconName = keyof typeof iconPaths;

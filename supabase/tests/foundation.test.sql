@@ -5,7 +5,7 @@ set local search_path = public, extensions;
 grant usage on schema extensions to anon, authenticated;
 select no_plan();
 
-select is((select count(*) from pg_tables where schemaname = 'public' and tablename not in ('invitations','appointments','appointment_events','favorites','reviews','review_reports','customer_requests')),16::bigint,'All 16 foundation tables retained; only authorized Stage 0.3/0.7/1.1 additions');
+select is((select count(*) from pg_tables where schemaname = 'public' and tablename not in ('invitations','appointments','appointment_events','favorites','reviews','review_reports','customer_requests','notifications')),16::bigint,'All 16 foundation tables retained; only authorized Stage 0.3/0.7/1.1/1.4 additions');
 select is((select count(*) from public.businesses where slug in ('fictional-cedar-studio','fictional-orbit-coaching')),2::bigint,'Two original unrelated synthetic businesses retained');
 select is((select count(distinct user_id) from public.business_members where role = 'owner' and status = 'active' and business_id in ('30000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000002')),2::bigint,'Separate original active owners');
 select is((select count(*) from public.profiles where preferences->>'synthetic' = 'true'),6::bigint,'Original six seed profiles retained');

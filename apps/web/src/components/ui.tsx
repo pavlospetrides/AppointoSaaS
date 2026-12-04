@@ -8,6 +8,7 @@ import { money } from '@rantelio/i18n';
 import type { Provider } from '@rantelio/preview';
 import { usePreview } from './preview-context';
 import { useAuth } from '../auth/client';
+import {NotificationLink} from '../notifications/inbox';
 
 export function Icon({ name, size = 22 }: { name: IconName; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={iconPaths[name]} /></svg>;
@@ -17,7 +18,7 @@ export function Header({synthetic=false}:{synthetic?:boolean}={}) {
   const { t, locale, setLocale, theme, setTheme } = usePreview();
   const { access } = useAuth();
   // Customer navigation shares the same authenticated session as booking.
-  return <><a className="skip-link" href="#main">{t.skip}</a><header className="site-header"><Link href="/" aria-label="Rantelio"><Wordmark /></Link><nav aria-label={t.menu} className="public-nav"><Link href="/explore">{t.explore}</Link><Link href="/appointments">{t.bookingAppointments}</Link><Link href="/dashboard/demo">{t.business}</Link><Link href={synthetic?"/favorites?preview=synthetic":"/favorites"} aria-label={t.favorites}><Icon name="heart" size={21} /></Link></nav><div className="header-tools"><button className="plain language" onClick={() => setLocale(locale === 'en' ? 'el' : 'en')} aria-label={t.language}>{locale === 'en' ? 'ΕΛ' : 'EN'}</button><button className="icon-button" aria-label={theme === 'light' ? t.dark : t.light} onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}><Icon name={theme === 'light' ? 'moon' : 'sun'} /></button><Link className="button compact header-login" href={access ? "/account":"/login"} aria-label={access ? t.authAccount:t.login}><span className="login-copy">{access ? t.authAccount:t.login}</span><span className="login-symbol"><Icon name="user" /></span></Link></div></header></>;
+  return <><a className="skip-link" href="#main">{t.skip}</a><header className="site-header"><Link href="/" aria-label="Rantelio"><Wordmark /></Link><nav aria-label={t.menu} className="public-nav"><Link href="/explore">{t.explore}</Link><Link href="/appointments">{t.bookingAppointments}</Link><Link href="/dashboard/demo">{t.business}</Link><Link href={synthetic?"/favorites?preview=synthetic":"/favorites"} aria-label={t.favorites}><Icon name="heart" size={21} /></Link></nav><div className="header-tools"><NotificationLink/><button className="plain language" onClick={() => setLocale(locale === 'en' ? 'el' : 'en')} aria-label={t.language}>{locale === 'en' ? 'ΕΛ' : 'EN'}</button><button className="icon-button" aria-label={theme === 'light' ? t.dark : t.light} onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}><Icon name={theme === 'light' ? 'moon' : 'sun'} /></button><Link className="button compact header-login" href={access ? "/account":"/login"} aria-label={access ? t.authAccount:t.login}><span className="login-copy">{access ? t.authAccount:t.login}</span><span className="login-symbol"><Icon name="user" /></span></Link></div></header></>;
 }
 export function DemoNotice({ workspace = false }: { workspace?: boolean }) {
   const { t } = usePreview();

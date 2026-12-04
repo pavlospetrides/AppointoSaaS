@@ -25,6 +25,8 @@ jobs:
       - name: Check Deno Edge Function (no network API calls)
         run: npm exec --yes --package=deno@2.9.6 -- deno check --frozen --config supabase/functions/ai-search/deno.json supabase/functions/ai-search/index.ts
       - run: npm run verify
+      - name: Check notification worker (no provider calls)
+        run: npm exec --yes --package=deno@2.9.6 -- deno check --frozen --config supabase/functions/notification-worker/deno.json supabase/functions/notification-worker/index.ts
       - run: npx playwright install --with-deps chromium
       - name: Browser tests (Expo heap limited to 8192 MiB)
         run: |

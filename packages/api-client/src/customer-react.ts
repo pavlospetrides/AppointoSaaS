@@ -74,3 +74,4 @@ export function useBookingSelection(transport:BookingTransport,businessId:string
 }
 export {useMarketplace,useUpcomingAppointment} from './marketplace-react';
 export {useAccountResource} from './account-react.ts';
+export {useNotificationInbox} from './notifications-react.ts';

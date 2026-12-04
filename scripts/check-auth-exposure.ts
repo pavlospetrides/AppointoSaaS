@@ -7,7 +7,8 @@ import {execFileSync} from 'node:child_process';
 import { developmentCredentials } from './db-cloud.ts';
 const env=developmentCredentials();
 const web=parseEnv(readFileSync('apps/web/.env.local','utf8'));
-const privateValues=[env.SUPABASE_DEV_SECRET_KEY,new URL(env.SUPABASE_DEV_DATABASE_URL!).password,decodeURIComponent(new URL(env.SUPABASE_DEV_DATABASE_URL!).password),web.RANTELIO_AUTH_COOKIE_SECRET].filter((v):v is string=>Boolean(v && v.length>=8));
+const configuredSecrets=['.env.local','apps/web/.env.local','apps/mobile/.env.local'].filter(existsSync).flatMap(path=>Object.entries(parseEnv(readFileSync(path,'utf8'))).filter(([name])=>/OPENAI_API_KEY|RESEND_API_KEY|EXPO_ACCESS_TOKEN|SERVICE_ROLE|SECRET_KEY|ACCESS_TOKEN|COOKIE_SECRET/.test(name)).map(([,value])=>value));
+const privateValues=[...configuredSecrets,env.SUPABASE_DEV_SECRET_KEY,new URL(env.SUPABASE_DEV_DATABASE_URL!).password,decodeURIComponent(new URL(env.SUPABASE_DEV_DATABASE_URL!).password),web.RANTELIO_AUTH_COOKIE_SECRET].filter((v):v is string=>Boolean(v && v.length>=8));
 let count=0;
 function inspect(path:string){for(const entry of readdirSync(path,{withFileTypes:true})){const file=join(path,entry.name);if(entry.isDirectory())inspect(file);else {
   const content=readFileSync(file);

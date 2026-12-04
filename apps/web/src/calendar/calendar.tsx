@@ -1,4 +1,6 @@
 'use client';
+import {useSearchParams} from 'next/navigation';
+import {notificationCopy} from '@rantelio/i18n';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import Link from 'next/link';
@@ -23,9 +25,10 @@ export function CalendarAccess({children}:{children:ReactNode}){const {t}=usePre
 export function BusinessCalendar({businessId,view='calendar'}:{businessId:string;view?:'calendar'|'overview'|'customers'}){
  const {access,refresh:refreshAuth}=useAuth(),{locale,t}=usePreview(),c=calendarCopy[locale];
  const userId=access?.profile.id??null,allowed=access?.memberships.find(m=>m.businessId===businessId)?.role;
+ const notificationAppointment=useSearchParams().get('appointment');
  const manager=allowed==='owner'||allowed==='manager';
  const [date,setDate]=useState(todayCyprus),[mode,setMode]=useState<'day'|'week'|'agenda'>('day'),[location,setLocation]=useState(''),[staff,setStaff]=useState(''),[service,setService]=useState(''),[status,setStatus]=useState(''),[offset,setOffset]=useState(0),[revision,setRevision]=useState(0);
- const [stored,setStored]=useState<{key:string;page:BusinessCalendarPage;workspace:OperationalWorkspace}|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(''),[selected,setSelected]=useState<string|null>(null),[form,setForm]=useState<'manual'|'block'|null>(null);
+ const [stored,setStored]=useState<{key:string;page:BusinessCalendarPage;workspace:OperationalWorkspace}|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(''),[selected,setSelected]=useState<string|null>(notificationAppointment&&/^[a-f0-9-]{36}$/.test(notificationAppointment)?notificationAppointment:null),[form,setForm]=useState<'manual'|'block'|null>(null);
  const dates=calendarDates(view==='overview'?todayCyprus():date,view==='overview'?'day':mode),first=dates[0]!,last=dates.at(-1)!;
  const key=JSON.stringify([businessId,userId,allowed,first,last,location,staff,service,status,offset]),current=useRef(key);useLayoutEffect(()=>{current.current=key;},[key]);
  const refresh=useCallback(()=>setRevision(v=>v+1),[setRevision]);
@@ -51,7 +54,7 @@ export function BusinessCalendar({businessId,view='calendar'}:{businessId:string
  const data=stored?.key===key&&userId&&allowed?stored:null;
  const change=(task:()=>void)=>{setOffset(0);setSelected(null);task();};
  return <><Header/><main id="main" className="page-container business-calendar"><div className="page-heading"><div><p className="eyebrow">{data?.page.business.name??access?.memberships.find(m=>m.businessId===businessId)?.businessName}</p><h1>{view==='customers'?c.customers:view==='overview'?c.overview:c.title}</h1></div><button className="button secondary" onClick={refresh}>{c.refresh}</button></div>
- <nav className="category-tabs" aria-label={t.workspace}>{manager&&<Link className="button secondary" href={`/dashboard/${businessId}/reviews`}>{locale==='el'?'Αξιολογήσεις':'Reviews'}</Link>}{(['overview','calendar','customers','services','staff','schedules','exceptions','profile'] as const).map(section=><Link className="button secondary" aria-current={section===view?'page':undefined} href={`/dashboard/${businessId}${section==='overview'?'':`/${section}`}`} key={section}>{section==='overview'?c.overview:section==='profile'?t.businessProfile:section==='schedules'||section==='exceptions'?operationCopy[locale][section]:t[section]}</Link>)}</nav>
+ <nav className="category-tabs" aria-label={t.workspace}><Link className="button secondary" href={`/dashboard/${businessId}/notifications`}>{notificationCopy[locale].title}</Link>{manager&&<Link className="button secondary" href={`/dashboard/${businessId}/reviews`}>{locale==='el'?'Αξιολογήσεις':'Reviews'}</Link>}{(['overview','calendar','customers','services','staff','schedules','exceptions','profile'] as const).map(section=><Link className="button secondary" aria-current={section===view?'page':undefined} href={`/dashboard/${businessId}${section==='overview'?'':`/${section}`}`} key={section}>{section==='overview'?c.overview:section==='profile'?t.businessProfile:section==='schedules'||section==='exceptions'?operationCopy[locale][section]:t[section]}</Link>)}</nav>
  {!manager&&<p>{c.readOnly}</p>}
  {view==='customers'?<CustomerDirectory businessId={businessId} userId={userId} permitted={manager} revision={revision} c={c} locale={locale}/>:<>
  {view!=='overview'&&<div className="calendar-toolbar"><button className="button secondary" onClick={()=>change(()=>setDate(todayCyprus()))}>{c.today}</button><button className="button secondary" aria-label={c.previous} onClick={()=>change(()=>setDate(shiftCalendarDate(date,mode==='day'?-1:-7)))}>←</button><label>{c.date}<input aria-label={c.date} type="date" value={date} onChange={e=>{if(e.target.value)change(()=>setDate(e.target.value));}}/></label><button className="button secondary" aria-label={c.next} onClick={()=>change(()=>setDate(shiftCalendarDate(date,mode==='day'?1:7)))}>→</button><label>{c.calendar}<select aria-label={c.calendar} value={mode} onChange={e=>change(()=>setMode(e.target.value as typeof mode))}>{(['day','week','agenda'] as const).map(v=><option key={v} value={v}>{c[v]}</option>)}</select></label></div>}
