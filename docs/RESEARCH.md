@@ -1,5 +1,13 @@
 # Research and decision record — Step 2 (2026-11-30)
 
+## Stage 1.4 decisions — 2026-12-04
+
+- Reuse canonical booking outbox/version/reminder scheduling. Separate transactional/idempotent in-app delivery from external uncertainty; fenced leases and preflight checks preserve booking success under provider failure.
+- Recommend [Resend](https://resend.com/pricing) behind a small REST provider adapter (free development option, currently 3,000/month and 100/day); use stable delivery UUID [idempotency keys](https://resend.com/docs/dashboard/emails/idempotency-keys). No real sending setup or traffic authorized.
+- Follow current [Expo notifications](https://docs.expo.dev/versions/latest/sdk/notifications/) and [push ticket/receipt](https://docs.expo.dev/push-notifications/sending-notifications/) contracts with SDK-compatible pinned dependencies. Real credentials/builds/device sending remain separately gated.
+- Supabase's managed [pg_net queue grants cannot be revoked per project](https://supabase.com/kb/troubleshooting/database-roles-can-read-request-headers-queued-by-pg_net-ad6357). Do not queue a reusable server key: use purpose-bound HMAC timestamp/nonce, 60-second validity and atomic single-use admission instead. The earlier ineffective revokes remain historical applied migration evidence.
+- Founder authorizes the already-merged PR #14 baseline, preserving AI code/evidence/51 reservations. Further AI quality/live evaluation is deferred to Stage 1.7 and pilot preparation; AI remains disabled/budget zero. A pre-existing development Auth account is explicitly preserved via an ignored local allowlist and acceptance preservation hashes.
+
 Product basis: docs/PRODUCT.md. The architecture is a design decision for a solo developer; the following primary technical references were reviewed. Recheck docs and actual package compatibility during implementation. No production infrastructure or pricing commitments made.
 
 ## Stage 0.7 booking decisions — 2026-12-02

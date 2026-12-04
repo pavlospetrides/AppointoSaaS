@@ -22,7 +22,7 @@ export function developmentCredentials():Credentials {
   if (existsSync(path)) return parseEnv(readFileSync(path,'utf8'));
   const supplied = parseEnv(readFileSync(join(root,'.env.local'),'utf8'));
   if (supplied.SUPABASE_URL !== `https://${target.projectRef}.supabase.co`) throw new Error('Supplied environment does not match the pinned development endpoint.');
-  return { SUPABASE_DEV_URL:supplied.SUPABASE_URL,SUPABASE_DEV_DATABASE_URL:supplied.DATABASE_URL,SUPABASE_DEV_SECRET_KEY:supplied.SUPABASE_SECRET_KEY,SUPABASE_DEV_PUBLISHABLE_KEY:supplied.SUPABASE_PUBLISHABLE_KEY };
+  return { SUPABASE_DEV_PRESERVED_AUTH_IDS:supplied.SUPABASE_DEV_PRESERVED_AUTH_IDS, SUPABASE_DEV_URL:supplied.SUPABASE_URL,SUPABASE_DEV_DATABASE_URL:supplied.DATABASE_URL,SUPABASE_DEV_SECRET_KEY:supplied.SUPABASE_SECRET_KEY,SUPABASE_DEV_PUBLISHABLE_KEY:supplied.SUPABASE_PUBLISHABLE_KEY };
 }
 export function isManagedAuthFixture(user:{ id:string; email:string; metadata:Record<string,unknown> }):boolean {
   return (fixtureIds.includes(user.id) && user.email === `fictional-${fixtureIds.indexOf(user.id)+1}@rantelio.invalid` && user.metadata.rantelio_stage_0_2_synthetic === true)
@@ -111,12 +111,16 @@ async function management(path:string, token:string) {
   return response.json();
 }
 export async function assertSyntheticDatabase(client:pg.Client):Promise<number> {
+  // Stage 1.4 founder exception: explicitly allowlisted pre-existing Auth accounts are
+  // preserved, never treated as fixtures. Only the ignored local server environment holds IDs.
+  const preserved=(developmentCredentials().SUPABASE_DEV_PRESERVED_AUTH_IDS??'').split(',').filter(Boolean);
+  if(preserved.some(id=>!/^[a-f0-9-]{36}$/.test(id)))throw Error('Invalid preserved account allowlist');
   const tables = await client.query<{ tablename:string }>("select tablename from pg_tables where schemaname = 'public'");
   const baseline = ['profiles','categories','businesses','business_members','locations','services','staff','staff_services','staff_locations','service_locations','location_hours','staff_hours','closures','staff_time_off','booking_settings','business_media'];
-  const expected = new Set([...baseline,'invitations','appointments','appointment_events','favorites','reviews','review_reports','customer_requests']);
+  const expected = new Set([...baseline,'invitations','appointments','appointment_events','favorites','reviews','review_reports','customer_requests','notifications']);
   if (tables.rows.some(row => !expected.has(row.tablename))) throw new Error('Unexpected public tables; inspect non-empty development project before proceeding.');
   const users = await client.query<{ id:string; email:string; metadata:Record<string,unknown> }>('select id,email,raw_app_meta_data as metadata from auth.users');
-  if (users.rows.some(row => !isManagedAuthFixture(row))) throw new Error('Project contains non-fixture Auth users; no mutation permitted.');
+  if (users.rows.some(row => !isManagedAuthFixture(row)&&!preserved.includes(row.id))) throw new Error('Project contains non-fixture Auth users; no mutation permitted.');
   if (tables.rows.length) {
     if (baseline.some(name => !tables.rows.some(row => row.tablename === name))) throw new Error('Partially populated schema requires review; never reset it.');
     const businesses = await client.query<{ id:string; slug:string; name:string; status:string; created_by:string }>('select id,slug,name,status,created_by from public.businesses');
@@ -220,7 +224,7 @@ async function main() {
   await client.connect();
   try {
     const count = await assertSyntheticDatabase(client);
-    if (action === 'inspect') console.log(`Founder-pinned CPU Clinic / rantelio endpoint verified; ${count} application tables; no non-fixture Auth/business records or stored objects.`);
+    if (action === 'inspect') console.log(`Founder-pinned CPU Clinic / rantelio endpoint verified; ${count} application tables; only synthetic fixtures and explicitly preserved Auth accounts; no unapproved business records or stored objects.`);
     if (action === 'replay') await replay(client);
     if (action === 'apply') { if (count === 0) await replay(client); console.log(cli(cloudCommand('apply',target.projectRef),credentials)); }
     if (action === 'seed') await seed(client,target,credentials);

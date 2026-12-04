@@ -331,6 +331,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"notifications": {
+                  Row: {
+                    "appointment_id": string,"audience": string,"business_id": string,"created_at": string,"id": string,"kind": string,"outbox_id": string,"read_at": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "appointment_id": string,"audience": string,"business_id": string,"created_at"?: string,"id"?: string,"kind": string,"outbox_id": string,"read_at"?: string | null,"user_id": string
+                  }
+                  Update: {
+                    "appointment_id"?: string,"audience"?: string,"business_id"?: string,"created_at"?: string,"id"?: string,"kind"?: string,"outbox_id"?: string,"read_at"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "notifications_appointment_id_fkey"
+      columns: ["appointment_id"]
+isOneToOne: false
+      referencedRelation: "appointments"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "notifications_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"display_name": string,"id": string,"locale": string,"phone": string | null,"preferences": NonNullable<Json>,"updated_at": string
@@ -674,6 +706,12 @@ isOneToOne: false
                            },
 "list_public_categories":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"notification_center":
+{ Args: { "payload": Json }; Returns: Json
+                           },
+"notification_worker":
+{ Args: { "payload": Json }; Returns: Json
                            },
 "prepare_management_intent":
 { Args: { "input": Json }; Returns: string

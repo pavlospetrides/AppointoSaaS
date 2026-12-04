@@ -31,3 +31,4 @@ export * from './availability.ts';
 export * from './marketplace';
 export * from './customer-account.ts';
 export * from './ai-search.ts';
+export * from './notifications.ts';

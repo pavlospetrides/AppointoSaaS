@@ -1,5 +1,5 @@
 export function authNextPath(value:unknown, fallback = '/account'):string {
-  if(value==='/assistant')return value;
+    if(value==='/assistant'||value==='/notifications')return value;
   if (typeof value !== 'string' || value.length>2048 || value.includes('\\') || value.split('/').includes('..') || Array.from(value).some(char=>char.charCodeAt(0) <= 32)) return fallback;
   if(value.includes('%')){
     const [path,query]=value.split('?');

@@ -9,10 +9,11 @@ import type { MessageKey } from '@rantelio/i18n';
 import { Action,Chip,Field,Label,Notice,Page,Panel,Row } from '../components/ui';
 import { usePreview } from '../lib/preview-context';
 import { authClient } from '../lib/auth-client';
+import {removePushDevice} from '../lib/native-push';
 import { useAuth } from '../lib/auth-context';
 
 export function AuthScreen({ mode,onAuthenticated }:{ mode:'login' | 'register' | 'recovery' | 'updatePassword';onAuthenticated?:()=>void }) {
-  const { t,locale } = usePreview();const { refresh,recovery,setRecovery } = useAuth();const router = useRouter();
+  const { t,locale } = usePreview();const { access,refresh,recovery,setRecovery } = useAuth();const router = useRouter();
   const hydrated=useSyncExternalStore(()=>()=>{},()=>true,()=>false);
   const {next}=useLocalSearchParams<{next?:string}>();
   const [email,setEmail] = useState('');const [password,setPassword] = useState('');const [name,setName] = useState('');const [owner,setOwner] = useState(false);const [busy,setBusy] = useState(false);const [message,setMessage] = useState<MessageKey | null>(null);
@@ -21,7 +22,7 @@ export function AuthScreen({ mode,onAuthenticated }:{ mode:'login' | 'register' 
     try {
       const callback = Linking.createURL('auth/callback');
       if(next)await bookingStorage.setItem('rantelio.booking.return',authNextPath(next));
-      if (mode === 'login') { const { error } = await authClient.auth.signInWithPassword({ email:email.trim(),password });if (error) throw error;await refresh();if (onAuthenticated) onAuthenticated();else {const destination=authNextPath(next??await bookingStorage.getItem('rantelio.booking.return'));await bookingStorage.removeItem('rantelio.booking.return');router.replace(destination);} }
+      if (mode === 'login') { if(access)await removePushDevice(access.profile.id);const { error } = await authClient.auth.signInWithPassword({ email:email.trim(),password });if (error) throw error;await refresh();if (onAuthenticated) onAuthenticated();else {const destination=authNextPath(next??await bookingStorage.getItem('rantelio.booking.return'));await bookingStorage.removeItem('rantelio.booking.return');router.replace(destination);} }
       if (mode === 'register') { const { error } = await authClient.auth.signUp({ email:email.trim(),password,options:{ emailRedirectTo:callback,data:{ display_name:name,locale } } });if (error) throw error;setMessage('authCheckVerification'); }
       if (mode === 'recovery') { const { error } = await authClient.auth.resetPasswordForEmail(email.trim(),{ redirectTo:callback });if (error) throw error;setMessage('authRecoveryRequested'); }
       if (mode === 'updatePassword') { if (!recovery) { setMessage('authForbidden');return; }const { error } = await authClient.auth.updateUser({ password });if (error) throw error;setRecovery(false);await authClient.auth.signOut({ scope:'local' });router.replace('/login'); }
@@ -51,7 +52,7 @@ export function AccountScreen() {
   if (loading) return <Page title={t.authAccount} synthetic={false}><Label>{t.authRestoring}</Label></Page>;
   if (networkError) return <Page title={t.authAccount} synthetic={false}><Notice>{t.authNetwork}</Notice><Action title={t.retry} onPress={()=>void refresh()} /></Page>;
   if (!access) return <Redirect href="/login" />;
-  return <Page title={t.authAccount} synthetic={false}><Label kind="headline">{access.profile.displayName}</Label><Label>{t.authSignedIn}</Label><AccountSettings/><Panel><Label kind="title">{t.authMemberships}</Label>{access.memberships.map(member=><Label key={member.businessId}>{member.businessName} · {member.role === 'owner' ? t.authOwner:member.role === 'manager' ? t.authManager:t.authStaff}</Label>)}{!access.memberships.length && <Label>{t.authNoBusinesses}</Label>}</Panel><Action title={t.authOnboarding} href="/onboarding" /><Action title={t.signOut} onPress={async()=>{const result = await authClient?.auth.signOut({ scope:'local' });if (result?.error) setError(true);else { await refresh();router.replace('/login'); }}} secondary />{error && <Notice>{t.authNetwork}</Notice>}</Page>;
+  return <Page title={t.authAccount} synthetic={false}><Label kind="headline">{access.profile.displayName}</Label><Label>{t.authSignedIn}</Label><AccountSettings/><Panel><Label kind="title">{t.authMemberships}</Label>{access.memberships.map(member=><Label key={member.businessId}>{member.businessName} · {member.role === 'owner' ? t.authOwner:member.role === 'manager' ? t.authManager:t.authStaff}</Label>)}{!access.memberships.length && <Label>{t.authNoBusinesses}</Label>}</Panel><Action title={t.authOnboarding} href="/onboarding" /><Action title={t.signOut} onPress={async()=>{try{await removePushDevice(access.profile.id);}catch{/* Session revocation remains the delivery safety boundary when offline. */}const result = await authClient?.auth.signOut({ scope:'local' });if (result?.error) setError(true);else { await refresh();router.replace('/login'); }}} secondary />{error && <Notice>{t.authNetwork}</Notice>}</Page>;
 }
 export function OnboardingScreen() {
   const { access,loading,refresh } = useAuth();const { t } = usePreview();const [name,setName] = useState('');const [category,setCategory] = useState('20000000-0000-4000-8000-000000000001');const [busy,setBusy] = useState(false);const [message,setMessage] = useState<MessageKey | null>(null);
