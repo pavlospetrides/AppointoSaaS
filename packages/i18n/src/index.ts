@@ -1,4 +1,5 @@
 import { catalogueEnglish,catalogueGreek } from './catalogue-messages';
+export {assistantCopy} from './assistant';
 import {bookingEnglish,bookingGreek} from './booking-messages';
 export type Locale = 'en' | 'el';
 export const en = {

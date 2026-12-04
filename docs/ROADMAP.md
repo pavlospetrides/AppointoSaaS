@@ -4,11 +4,9 @@
 
 ## Implementation checklist
 
-**Progress: 13/21 completed.** Next incomplete stage: **1.3 - AI assistant mobile experience**, requiring separate founder authorization. Stage1.2 is COMPLETE on `feat/stage-1.2-ai-search`: authenticated read-only AI backend, exact canonical offers/public ratings, durable atomic quotas and conservative budget reservations; two forward development migrations;733 SQL/35 migrations/types/advisors;36 deterministic AI tests;18 hosted Auth/search/quota and5 actual disabled deployed-Deno checks;full verify184 shared/28 native/builds/Doctor20/20;complete browser60/60 including Favorites;exposure182 public artifacts. See [AI](AI.md) and [STATUS](STATUS.md). Live AI remains disabled with zero budget; no OpenAI calls, production deployment, automatic merge or Stage1.3 work.
+**Progress: 14/21 completed.** Next incomplete stage: **1.4 - Notifications & reliable delivery**, requiring separate founder authorization; not started. Stage1.3 is COMPLETE on `feat/stage-1.3-ai-assistant`: typed authenticated Expo chat, authoritative partial filters and exact result/booking continuation, bounded private memory, explicit edits/pagination and honest recovery. Final full verify:217 shared/32 native, builds/exports/Doctor20/20; complete browser76/76 including all60 original tests/Favorites; frozen Deno and credential scans passed. See [AI](AI.md) and [STATUS](STATUS.md).
 
-Stage1.2 implementation `8b40e07` is pushed in [PR #12](https://github.com/pavlospetrides/AppointoSaaS/pull/12), awaiting founder review. Local acceptance is verified; remote CI status is separate.
-
-PR#12 focused conversational-state correction: validated partial filters survive missing-field clarification; date-only replies cannot overwrite unrelated constraints. Focused AI51/51, frozen Deno, affected lint and all-workspace TypeScript pass. Both prior remote CI runs are founder-reported green; no full-suite/database/deployment repetition, AI activation or spending. Stage1.2 remains COMPLETE at13/21; Stage1.3 is not authorized. See [STATUS](STATUS.md).
+PR#12 is verified merged at `227125485242e27f16fd121dceb8c9f0e9e94685`, including `02445f6`; preceding CI was successful before Stage1.3 began. Corrected development ai-search version3 has JWT verification and five actual authenticated disabled-mode checks. Live AI stays disabled with zero budget and no OpenAI calls/spending. Enabled experience acceptance uses deterministic fixtures; live-model quality and physical devices remain unverified. No production deployment, automatic merge or Stage1.4 work.
 
 PR#11 focused CI infrastructure correction (2026-12-03, based on `e1c35c6`): both runs47157997958/47157987728 passed full verify, then Metro crashed at its approximately4GiB V8 heap limit. The public Ubuntu runner supports16GB RAM; bound only the Expo test server to8192MiB old space and log actual Linux memory in the workflow. Effective child-heap probe passed; complete canonical browser suite run once **60/60**, with no global heap override. Config lint/tools TypeScript/YAML/diff checks passed; all60 tests/assertions, retries and timeouts are unchanged. Actual logs and [resulting PR checks](https://github.com/pavlospetrides/AppointoSaaS/pull/11/checks): [STATUS](STATUS.md). No database/hosted-suite or unrelated implementation rerun. Stage1.1 stays COMPLETE, progress **12/21**; no merge or Stage1.2 work.
 
@@ -35,7 +33,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 - [x] **1.0 — Marketplace discovery & profile polish**
 - [x] **1.1 — Favorites, reviews & customer settings** — verified complete; see CUSTOMER_ACCOUNT and STATUS.
 - [x] **1.2 — AI search backend**
-- [ ] **1.3 — AI assistant mobile experience**
+- [x] **1.3 — AI assistant mobile experience**
 - [ ] **1.4 — Notifications & reliable delivery**
 - [ ] **1.5 — Platform administration & business insights**
 - [ ] **1.6 — Privacy, security & abuse hardening**
