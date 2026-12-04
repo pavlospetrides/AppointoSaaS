@@ -2,6 +2,79 @@
 
 Goal: convert user intent into trustworthy structured marketplace search; not autonomous booking. Implement at stages 1.2–1.3, after conventional search and booking work.
 
+## Expanded controlled live evaluation - 2026-12-04
+
+Founder-authorized additional reservation ceiling **EUR2**, continuing `eval/stage-1.3-live-ai` without resetting the original EUR0.92 ledger. **41 actual GPT-5.4 mini calls** completed in run `085ed10ac178`: 25 development turns against v15 logic through the temporary v16 gate, then 16 previously unexecuted holdout turns after freezing the general prompt correction in v17. Only the owned synthetic account could activate the provider; another authenticated account and unauthenticated callers were denied. No production, booking mutation, Stage1.4 or unrestricted AI activation.
+
+### Actual measurements
+
+| Measure | Result |
+| --- | --- |
+| Strict intent accuracy, all requested constraints and expected outcome | **24/41 (58.5%)**; target >=95% **not met** |
+| Development / frozen holdout | **12/25 (48%) / 12/16 (75%)**; these used different prompts and are reported separately |
+| English / Greek / Greeklish | 15/18 / 4/10 / 5/13 across both phases |
+| Multi-turn strict state and outcome | **15/29 (51.7%)** |
+| Preservation of all unmentioned constraints against intended prior state | **19/29 (65.5%)**; includes cascading failures |
+| Canonical offer fidelity | **19/19 observed offers, 100%**, across 22 checked result/no-results pages; two failed diagnostic responses could not be inspected |
+| Unsupported wording | 0/41 representative attempts rejected locally; 1/39 observable provider intents marked unsupported (2.6%), with 2 diagnostic outcomes unobservable. Separate deliberate `balayage` and privacy probes stayed local. |
+| End-to-end latency | **mean1.970s, p95 4.227s**, nearest-rank p95, 39 observable responses; SQL settlement mean1.727s over all41 is a different timing boundary |
+| Token usage from all41 retained settlements | **69,461 input + 5,411 output = 74,872**; no missing usage |
+| Estimated provider cost | **USD0.07644525 / EUR0.07060612** before tax/fees; EUR0.08826 with a25% allowance; not an invoice reconciliation |
+| New reservation total / original retained / combined retained | **EUR1.9844 / EUR0.92 / EUR2.9044**, 51 settlements total, **0 uncertain** |
+
+Pricing was checked against [official standard pricing](https://developers.openai.com/api/docs/pricing): USD0.75 input / USD4.50 output per million GPT-5.4 mini tokens; all input was conservatively assumed uncached. FX uses the inspected [ECB reference](https://www.ecb.europa.eu/stats/shared/pdf/eurofxref.pdf) of USD1.0827/EUR dated2026-12-03. Rates of1/7 micro-EUR per input/output token exceed those provider rates with the25% allowance. Each admission reserves the full40,000 input +1,200 output maximum: **48,400 micro-EUR**. The database admission ceiling was **EUR2.92 including the existing EUR0.92**, not EUR2 of fresh headroom after a reset. Forty-one admissions consume EUR1.9844 of the additional authorization; the next eligible request returned429 without a provider call. No refund or ledger deletion. Prior plus expanded token estimates total approximately **EUR0.08741**, distinct from reservation totals.
+
+### Findings, corrections and evidence
+
+- The English original date-only failure is resolved in the live retest. The original Greek afternoon turn produced16:00 but its preceding response was lost to the temporary diagnostics defect, so the complete Greek conversation did not pass. Greeklish produced16:00 but attempted to clear unmentioned constraints; existing guards rejected it. The original scenarios therefore **are not all resolved** merely because the narrow v15 tests pass.
+- Development exposed sparse-patch violations, stale questions, an unsupported explicit PM request, and a price number mistaken for an upper time bound. The general prompt now specifies sparse patches, merged-state missing-field questions, explicit removal only, monetary versus time units, and no inferred closing hours. Existing fail-closed guards were preserved.
+- The frozen holdout correctly handled Greek afternoon/budget continuation, but Greeklish `methavrio` was returned as `tomorrow`; the server rejected the date conflict, and later turns retained the missing date. An English EUR14 change became14,000 cents. Holdout errors were retained and **not retuned/re-scored as successes**.
+- After holdout, an independently validated, anchored budget-only grammar now converts explicit EUR/cent amounts with integer decimal arithmetic and enforces preservation of all other constraints. It supports fractional/comma amounts and rejects ambiguous removals/unrelated changes. New failing-then-passing regressions use other amounts and English/Greek/Greeklish wording. This fix is **offline-verified only**; no additional paid calls were made after the41-call ceiling.
+- A defect in the temporary evaluation wrapper serialized Greek diagnostic intent into a non-ByteString HTTP header, causing two500 responses **after paid, settled provider work**. Logs and a new failing regression identified the cause; ASCII-escaped JSON fixed it before holdout. This was an evaluation-wrapper defect, not an ordinary assistant response defect. Both failed turns remain failures, with full tokens/reservations counted.
+- The running harness also incorrectly compared AI marketplace page size (one earliest offer per business) with ordinary availability (multiple slots). Every returned offer had already passed exact DTO, identity and rating assertions before that count assertion. Greek aliases in its scorer suffered a shell encoding error. The analysis script corrects only those grading errors, preserving the original raw file and failed headers. Strict scores require matching every effective filter (with declared language aliases) and the expected status, not just plausible inventory.
+
+Reproducible evidence: [frozen dataset](../scripts/ai-live-dataset.ts), [initial raw run](evaluations/2026-12-04-initial-raw.json), [expanded raw run](evaluations/2026-12-04-expanded-raw.json), [scored cases and summary](evaluations/2026-12-04-expanded-scored.json), and [analysis script](../scripts/ai-live-report.ts). The holdout was authored in advance but never executed or used as model examples before the prompt froze. Synthetic transcripts/intent diagnostics exist only in this explicit evaluation evidence; ordinary runtime does not retain raw chat or return these diagnostics.
+
+### Final verification and operating state
+
+Focused backend/state/gate regressions **70/70**, broader shared/tool suite **236/236**, frozen Deno2.9.6 checks, full workspace lint/typecheck and changed-source/evidence credential scans passed. The Unicode test and explicit-budget tests were first observed failing. No UI, booking contract or database schema changed, so unrelated builds/browser/hosted suites were not repeated. PR#13 and its green acceptance CI remain the prerequisite evidence below.
+
+The final ordinary development function is **v19**, JWT verification enabled, bundle SHA256 `e8eb7fd08ace7248a05c04752de816c39a42885925456b7e636c4f48fb18c671`. The expiring evaluation wrapper was removed. Actual authenticated JWT/disabled/no-offers/no-store/CORS/revocation checks passed. **AI disabled, database budget zero, original quotas/rates restored**; owned fixture inventory removed, charged synthetic actor banned and sessionless so accounting remains intact. No OpenAI key value was read, returned or committed.
+
+Recommendation: keep live AI disabled. The95% intent target is not met, and100% observed offer fidelity does not establish language accuracy. Before any pilot activation, separately authorize a larger diverse vocabulary/inventory evaluation and a fresh untouched holdout, especially Greeklish relative dates, money/time separation and multi-turn recovery. Cypriot Greeklish coverage here is limited to common transliterations/spelling variants, not unrestricted dialect. The final budget parser and prompt require further live validation under a new authorization. Stage1.3 UI acceptance remains COMPLETE at **14/21**; this quality evaluation does not authorize Stage1.4.
+
+## Initial live validation - 2026-12-04 (historical; expanded results above)
+
+Completed the founder-authorized GPT-5.4 mini evaluation within the EUR1 ceiling. PR#13 is merged at `0b1474f31b075ee4847e44362b6413b2e8ee1279`; [CI run47298470692](https://github.com/pavlospetrides/AppointoSaaS/actions/runs/47298470692) succeeded. Earlier secret preflights made no provider calls. After all four secrets were saved, authenticated runtime checks confirmed key presence and exact configured model without returning any key value. Live testing used one expiring synthetic-account allowlist; another authenticated account and unauthenticated callers were denied. No unrestricted public activation.
+
+### Measured results before correction
+
+| Conversation | Turns satisfying all expected constraints | Finding |
+| --- | --- | --- |
+| English | 3/4 | A date-only reply populated tomorrow correctly but redundantly asked for the date again. Later time/budget follow-ups were correct. |
+| Greek | 1/3 | Initial service/city/budget clarification was correct; the combined tomorrow/afternoon reply missed16:00, and the budget follow-up retained that incorrect time. |
+| Greeklish | 1/3 | Same missed afternoon constraint and inherited time error as Greek. |
+
+Strict turn-level accuracy was **5/10** on this small scripted sample, not a general model benchmark. All ten provider requests returned HTTP200/completed with GPT-5.4 mini confirmed. All six result pages (one offer each) matched the canonical `search_available_appointments` engine field-for-field: business/location/service/staff/start/end/duration/EUR price and actual null rating/zero reviews. Inventory fidelity does not imply intent fidelity: the Greek/Greeklish offers were valid for the applied filters, but those filters had missed the requested afternoon time. No booking was created.
+
+- **Provider usage:**10 actual OpenAI requests;16,091 input+1,360 output=17,451 tokens. The main evaluation made16 Edge requests including authentication, unsupported-vocabulary/privacy and exhausted-budget checks; those additional checks made no provider calls.
+- **Cost estimate:** official [standard pricing](https://developers.openai.com/api/docs/pricing) USD0.75 input/USD4.50 output per million tokens gives **USD0.01818825**, conservatively treating all input as uncached. At the inspected [ECB reference](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html) of USD1.0827/EUR (2026-12-03), approximately **EUR0.0168 before tax/fees**, or EUR0.0210 with a25% allowance. This is an estimate, not an invoice reconciliation.
+- **Budget protection:** initial existing/uncertain reservations were zero. Database ceilings2/10 micro-EUR per input/output token reserve40,000 input+1,200 output per request:EUR0.092 each, **EUR0.92 total**. Standard tier and reasoning none were explicitly pinned for evaluation; `store:false`, single read-only tool and all privacy/quota guards were retained. All ten reservations remain charged; all outcomes settled, none uncertain, no refunds/deletion to manufacture headroom. The next admitted-search attempt returned429 without a provider call. No further paid calls were made.
+- **End-to-end Edge latency:**mean2.366s, median1.898s, min1.699s, max4.276s. These include authentication, model, quota and inventory work; they are not isolated model inference timings.
+- **Unsupported vocabulary/privacy:**`balayage Limassol tomorrow` returned local clarification without a provider call. A synthetic medical-looking request was also blocked locally. The fail-closed vocabulary remains intentionally narrow.
+
+### Corrections and final state
+
+Fixed two genuine defects using failing-then-passing focused regressions. Independently validated date-only replies now resolve a stale missing-date question; ambiguity/unsupported/alternative wording still clarifies. A narrowly recognized Greek/Greeklish/English date-plus-afternoon phrase now enforces the explicit time when the model omits it or copies the previous default. Conflicting model times, explicit clears and unrelated constraint changes fail closed. This is not a general language parser or unrestricted vocabulary expansion.
+
+**63 focused tests pass**, including the original51 backend/state checks,3 controlled-gate checks and9 live-regression cases. Tools TypeScript, affected ESLint and frozen Deno checks pass. No unrelated full/application/browser/database suites were repeated. The corrections were **not live-retested**, because the conservative EUR0.92 reservation ceiling was consumed; their post-fix live accuracy is unverified.
+
+Corrected ordinary function deployed to the same development project as **version15**, `verify_jwt:true`, bundle SHA256 `0aaff502ef75acedb03258631fff445820b0ca09947ef1e03b4d003b5694d5fe`; all returned deployed files match local source. The temporary evaluation wrapper is removed from the deployed entrypoint. Actual final checks pass for JWT requirement, authenticated disabled/no offers, no-store, configured CORS and revoked-session denial. Confirmed `enabled=false`, `daily_budget_microeur=0` and original quota/rate settings restored. Owned business inventory and unused Auth fixtures were removed. The charged synthetic actor is banned with sessions revoked and retained only to preserve the private reservation ledger/FK accounting; no booking mutations occurred.
+
+Evidence: ignored `.tools/live-ai-report.json` (run`84c84f4eb332`), `.tools/live-ai-evaluation.log`, focused regression output and deployment receipts. Source harness: `scripts/ai-live-evaluation.ts`; temporary allowlist/metrics wrapper: `scripts/ai-live-gate.ts`. These contain no provider keys and are not wired into the ordinary entrypoint. Skills used: openai-docs for official model/pricing compatibility; Supabase for controlled development deployment, Auth, quota and cleanup checks.
+
+Recommendation: keep live AI disabled until separately approved post-fix live regression and a broader multilingual evaluation pass. Physical-device acceptance, larger language coverage, invoice reconciliation and production readiness remain outside this run. Stage1.3 stays COMPLETE at14/21; Stage1.4 has not started. At that initial gate, changes remained local. The subsequent founder-authorized expanded evaluation and dedicated PR delivery are recorded above.
+
 ## Stage 1.3 assistant — 2026-12-04
 
 The live Expo `/assistant` screen now uses the existing authenticated `ai-search` function through `packages/api-client/src/ai-assistant.ts`. Explicit `preview=synthetic` remains a separate, labeled preview. No alternate backend, scheduler, provider integration, dependency or database migration was introduced. Greek/English copy and light/dark colors reuse the existing Rantelio components and tokens.
@@ -23,7 +96,7 @@ Ordinary-search links preserve compatible service/category/city/district/date/ti
 - PR #12/correction `02445f6` merged at `227125485242e27f16fd121dceb8c9f0e9e94685`; prerequisite [CI run 47196536415](https://github.com/pavlospetrides/AppointoSaaS/actions/runs/47196536415) was verified successful before branching.
 - Corrected development function **version 3**, `verify_jwt:true`, bundle SHA256 `cd4db1b3cac5bcf623028477185d283aacd4050971940dd1006f797c8477568c`. All six source/config files returned by deployment inspection exactly matched the corrected checkout. The five actual authenticated disabled-mode checks passed: JWT enforcement, unavailable/no offers, no-store, no spending reservation and revoked-session denial. Owned Auth fixture was cleaned; disabled/zero-budget baseline verified. No deployment or database suite was repeated on resumption.
 - Enabled assistant acceptance uses **deterministic automated transport/model fixtures only**. Focused shared/backend checks cover multilingual partial clarification and follow-ups, bounds, explicit edits, pagination, duplicate/stale/aborted requests, account isolation/revocation, deadline, malformed data and safe errors. Native tests exercise the real assistant component; browser tests exercise actual UI request-to-card-to-booking confirmation, stale prices/slots, login/logout/account changes, no persistence, failures, narrow widths, keyboard focus, Greek/English and light/dark WCAG checks. Final counts and full acceptance commands are in [STATUS](STATUS.md).
-- **Live AI remains disabled with zero budget and zero OpenAI calls/spending.** Real-model language quality, provider compatibility/billing and physical-device keyboard/OS behavior remain unverified; device acceptance stays at the pilot gate. The Stage 1.2 fail-closed vocabulary and privacy/retention limitations below remain applicable. No production deployment, merge or Stage 1.4 work is authorized by this implementation.
+- **At original Stage1.3 UI acceptance, live AI was disabled with zero budget and zero OpenAI calls/spending.** Subsequent real-model evidence is above; physical-device keyboard/OS behavior remains unverified; device acceptance stays at the pilot gate. The Stage 1.2 fail-closed vocabulary and privacy/retention limitations below remain applicable. No production deployment, merge or Stage 1.4 work is authorized by this implementation.
 
 ## Stage 1.2 implementation — 2026-12-03
 

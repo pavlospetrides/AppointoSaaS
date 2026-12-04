@@ -1,0 +1,22 @@
+/** Frozen synthetic benchmark: expected constraints are independent of model output. */
+import type {AiFilters} from '../packages/contracts/src/ai-search.ts';
+type Expected=Partial<AiFilters>&{day?:number;endDay?:number};
+export type EvaluationTurn={text:string;expected:Expected;status:'results'|'clarification'|'no_results'};
+export type EvaluationConversation={id:string;split:'development'|'holdout';language:'English'|'Greek'|'Greeklish';locale:'en'|'el';turns:EvaluationTurn[]};
+const t=(text:string,expected:Expected,status:EvaluationTurn['status']='results'):EvaluationTurn=>({text,expected,status});
+const partial={service:'haircut',city:'Limassol',maxPriceCents:1500};
+export const dataset:EvaluationConversation[]=[
+ {id:'original-en',split:'development',language:'English',locale:'en',turns:[t('Find a haircut in Limassol under 15 euros',partial,'clarification'),t('Tomorrow',{day:1}),t('After 4 instead',{timeFrom:'16:00'}),t('Make the budget 20 euros',{maxPriceCents:2000})]},
+ {id:'original-el',split:'development',language:'Greek',locale:'el',turns:[t('Κούρεμα Λεμεσό μέχρι 15 ευρώ',partial,'clarification'),t('Αύριο μετά τις 4 το απόγευμα',{day:1,timeFrom:'16:00'}),t('Κάνε το όριο 20 ευρώ',{maxPriceCents:2000})]},
+ {id:'original-gl',split:'development',language:'Greeklish',locale:'en',turns:[t('Kourema Lemeso mexri 15 euro',partial,'clarification'),t('Avrio meta tis 4 apogevma',{day:1,timeFrom:'16:00'}),t('20 euro',{maxPriceCents:2000})]},
+ {id:'window-en',split:'development',language:'English',locale:'en',turns:[t('Haircut Limassol tomorrow between 10:00 and 12:00 under 18 euros',{service:'haircut',city:'Limassol',day:1,timeFrom:'10:00',timeTo:'12:00',maxPriceCents:1800}),t('Make the budget 10 euros',{maxPriceCents:1000},'no_results'),t('Remove the budget',{maxPriceCents:null})]},
+ {id:'window-el',split:'development',language:'Greek',locale:'el',turns:[t('Θέλω κούρεμα στη Λεμεσό μεθαύριο από 09:00 έως 11:00 μέχρι 15 ευρώ',{service:'haircut',city:'Limassol',day:2,timeFrom:'09:00',timeTo:'11:00',maxPriceCents:1500}),t('Κάνε το όριο 12 ευρώ',{maxPriceCents:1200},'no_results'),t('Κάνε το όριο 25 ευρώ',{maxPriceCents:2500})]},
+ {id:'spelling-gl',split:'development',language:'Greeklish',locale:'en',turns:[t('8elw kourema stin lemeso avrio apo 10:00 eos 12:00 mexri 15 evro',{service:'haircut',city:'Limassol',day:1,timeFrom:'10:00',timeTo:'12:00',maxPriceCents:1500}),t('Methavrio',{day:2}),t('25 euro',{maxPriceCents:2500})]},
+ {id:'date-en',split:'development',language:'English',locale:'en',turns:[t('Haircut Limassol under 20 euros',{service:'haircut',city:'Limassol',maxPriceCents:2000},'clarification'),t('Tomorrow after 5 pm',{day:1,timeFrom:'17:00'}),t('Before 19:00',{timeTo:'19:00'})]},
+ {id:'late-gl',split:'development',language:'Greeklish',locale:'en',turns:[t('Vres kourema Lemesos avrio meta tis 18:00 mexri 20 euro',{service:'haircut',city:'Limassol',day:1,timeFrom:'18:00',maxPriceCents:2000}),t('Meta tis 21:00',{timeFrom:'21:00'},'no_results'),t('Meta tis 17:00',{timeFrom:'17:00'})]},
+ // Holdout wording is not used to tune production logic or prompts. Run only after freezing corrections.
+ {id:'holdout-en',split:'holdout',language:'English',locale:'en',turns:[t('Please find a haircut in Limassol tomorrow from 09:30 to 11:30 max 16 euros',{service:'haircut',city:'Limassol',day:1,timeFrom:'09:30',timeTo:'11:30',maxPriceCents:1600}),t('Make my budget 14 euros',{maxPriceCents:1400},'no_results'),t('Make my budget 19 euros',{maxPriceCents:1900}),t('Tomorrow',{day:1})]},
+ {id:'holdout-el',split:'holdout',language:'Greek',locale:'el',turns:[t('Βρες μου κούρεμα Λεμεσό έως 17 ευρώ',{service:'haircut',city:'Limassol',maxPriceCents:1700},'clarification'),t('Μεθαύριο μετά τις 5 το απόγευμα',{day:2,timeFrom:'17:00'}),t('Κάνε το όριο 13 ευρώ',{maxPriceCents:1300},'no_results'),t('Κάνε το όριο 23 ευρώ',{maxPriceCents:2300})]},
+ {id:'holdout-gl',split:'holdout',language:'Greeklish',locale:'en',turns:[t('Thelo kourema stin Lemeso mexri 18 evro',{service:'haircut',city:'Limassol',maxPriceCents:1800},'clarification'),t('Methavrio meta tis 5 apogeuma',{day:2,timeFrom:'17:00'}),t('14 euro',{maxPriceCents:1400},'no_results'),t('22 euro',{maxPriceCents:2200})]},
+ {id:'holdout-range',split:'holdout',language:'English',locale:'en',turns:[t('Haircut Limassol tomorrow under 15 euros',{service:'haircut',city:'Limassol',day:1,maxPriceCents:1500}),t('After 10:30',{timeFrom:'10:30'}),t('Before 13:15',{timeTo:'13:15'}),t('Make the budget 11 euros',{maxPriceCents:1100},'no_results')]},
+];
