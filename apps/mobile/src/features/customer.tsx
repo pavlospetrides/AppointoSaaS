@@ -8,6 +8,7 @@ import { usePreview } from '../lib/preview-context';
 import { Action, Chip, DataState, Field, Icon, Label, Notice, Page, Panel, ProviderCard, Row } from '../components/ui';
 import {useCatalogueMode} from '../lib/catalogue-mode';
 import {LiveAppointments} from './customer-appointments';
+import {LiveAssistant} from './assistant';
 
 export function AppointmentsScreen() {
   return useCatalogueMode()==='synthetic'?<SyntheticAppointmentsScreen/>:<LiveAppointments/>;
@@ -25,6 +26,9 @@ export function AppointmentCard({ id,details = false }: { id:string; details?:bo
 export function AppointmentDetail({ id }: { id:string }) { return useCatalogueMode()==='synthetic'?<SyntheticAppointmentDetail id={id}/>:<LiveAppointments id={id}/>; }
 function SyntheticAppointmentDetail({id}:{id:string}){const {t}=usePreview();return <Page title={t.manage}><DataState><AppointmentCard id={id} details/></DataState></Page>;}
 export function AssistantScreen() {
+  return useCatalogueMode()==='synthetic'?<SyntheticAssistantScreen/>:<LiveAssistant/>;
+}
+function SyntheticAssistantScreen() {
   const { t } = usePreview(); const [message,setMessage] = useState(''); const [sent,setSent] = useState('');
   return <Page title={t.assistant}><Icon name="spark" size={40} /><Label kind="headline" accessibilityRole="header">{t.aiTitle}</Label><Label>{t.aiBody}</Label><Notice>{t.aiDisclaimer}</Notice><Row><Chip title={t.aiExample} onPress={() => setMessage(t.aiExample)} /><Chip title={t.aiGreeklish} onPress={() => setMessage(t.aiGreeklish)} /></Row><Field label={t.assistant} placeholder={t.aiPlaceholder} value={message} onChangeText={setMessage} maxLength={1000} multiline style={{ minHeight:110 }} /><Action title={t.aiSubmit} disabled={!message.trim()} onPress={() => { setSent(message); setMessage(''); }} /><DataState>{sent ? <><Panel><Label>{sent}</Label><Label>{t.aiReply}</Label><Label kind="small">{t.aiDisclaimer}</Label></Panel><ProviderCard provider={providers[0]!} /></> : null}</DataState></Page>;
 }

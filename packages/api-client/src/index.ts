@@ -17,3 +17,4 @@ export {canonicalBookingUrl} from './booking-link';
 export * from './marketplace';
 export * from './customer-account.ts';
 export {invalidateAccount} from './account-events.ts';
+export * from './ai-assistant';

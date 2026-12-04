@@ -2,6 +2,10 @@ import { describe,expect,it } from 'vitest';
 import { authNextPath,parseAuthCallback } from './auth';
 import { createSecureSessionStorage } from './secure-session-storage';
 describe('authentication boundaries',()=>{
+  it('retains the assistant login destination without accepting conversation or external redirects',()=>{
+    expect(authNextPath('/assistant')).toBe('/assistant');
+    expect(authNextPath('/assistant?message=private')).toBe('/account');
+  });
   it('retains encoded UTC booking intent while rejecting encoded redirect and credential parameters',()=>{
     const path='/booking/fictional-studio/review?staffId=any&date=2026-12-10&startsAt=2026-12-10T10%3A00%3A00Z';
     expect(authNextPath(path)).toBe(path);

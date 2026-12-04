@@ -23,4 +23,7 @@ const storage = Platform.OS === 'web' ? {
   setItem:async(key:string,value:string)=>{ window.sessionStorage.setItem(key,value); },
   removeItem:async(key:string)=>{ window.sessionStorage.removeItem(key); },
 }:createSecureSessionStorage({ get:key=>SecureStore.getItemAsync(key,options),set:(key,value)=>SecureStore.setItemAsync(key,value,options),remove:key=>SecureStore.deleteItemAsync(key,options) });
-export const authClient = config ? createClient<Database>(config.url,config.key,{ auth:{ storage,autoRefreshToken:true,persistSession:true,detectSessionInUrl:false,flowType:'pkce' } }):null;
+// Every Expo server render evaluates this module in a fresh context. A refresh
+// interval would retain that entire context after the response, even for guests.
+const serverRendering=Platform.OS==='web'&&typeof window==='undefined';
+export const authClient = config ? createClient<Database>(config.url,config.key,{ auth:{ storage,autoRefreshToken:!serverRendering,persistSession:!serverRendering,detectSessionInUrl:false,flowType:'pkce' } }):null;
