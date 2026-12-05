@@ -4,13 +4,13 @@ import type {MarketplacePage,MarketplaceQuery} from '@rantelio/contracts';
 export function useMarketplace(load:(q:MarketplaceQuery,signal:AbortSignal)=>Promise<MarketplacePage>,query:MarketplaceQuery,enabled=true){
  const key=JSON.stringify(query);const [attempt,setAttempt]=useState(0);
  const requestKey=`${key}:${attempt}:${enabled}`;
- const [state,setState]=useState<{key:string;data?:MarketplacePage;error:boolean}>({key:'',error:false});
+ const [state,setState]=useState<{key:string;data?:MarketplacePage;error:boolean;errorCode?:string}>({key:'',error:false});
  useEffect(()=>{const abort=new AbortController();let current=true;if(!enabled)return()=>abort.abort();
-  void load(query,abort.signal).then(data=>{if(current)setState({key:requestKey,data,error:false});},()=>{if(current)setState({key:requestKey,error:true});});
+  void load(query,abort.signal).then(data=>{if(current)setState({key:requestKey,data,error:false});},e=>{if(current)setState({key:requestKey,error:true,errorCode:e instanceof Error&&e.message==='RATE_LIMITED'?'RATE_LIMITED':undefined});});
   return ()=>{current=false;abort.abort();};
   // Every captured filter is represented by key; loaders are platform adapters.
  },[requestKey]);
- return {data:enabled&&state.key===requestKey?state.data:undefined,error:enabled&&state.key===requestKey&&state.error,loading:enabled&&state.key!==requestKey,retry:()=>setAttempt(n=>n+1)};
+ return {errorCode:enabled&&state.key===requestKey?state.errorCode:null,data:enabled&&state.key===requestKey?state.data:undefined,error:enabled&&state.key===requestKey&&state.error,loading:enabled&&state.key!==requestKey,retry:()=>setAttempt(n=>n+1)};
 }
 export function useUpcomingAppointment(transport:import('./customer-react').BookingTransport,actor:string|null){
  const [state,setState]=useState<{actor:string;appointment:import('@rantelio/contracts').CustomerAppointment}|null>(null);

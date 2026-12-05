@@ -1,0 +1,15 @@
+# Rantelio Account Deletion Policy
+
+**DRAFT — founder and appropriate professional review required; not published.** Operator/contact `[LEGAL ENTITY NAME]`, `[SUPPORT / PRIVACY CONTACT]`; public deletion/support URL `[PUBLIC SUPPORT / DELETION URL]`; effective date `[EFFECTIVE DATE AFTER APPROVAL]`.
+
+The implemented web and Expo account Privacy controls allow a signed-in verified owner to request deletion after recent authentication and explicit confirmation. Request history shows the reviewed state/reason. An active AAL2 platform admin must review and approve; submission does not mean deletion is complete. An alternative proportionate verification/support process for people unable to sign in must be established before pilot.
+
+Active business membership, linked active staff, an unsuspended business created by the account, confirmed appointments for the customer or linked staff and active platform-admin responsibility block automated execution. A reviewer must help resolve responsibilities through authorized processes or explain a justified decision. These safeguards are not a general exemption from privacy duties; do not silently cancel a booking, erase another customer's history or transfer a business.
+
+Execution uses Auth soft deletion/session removal and transactional database pseudonymization, with a retained retry fence for partial failure. Eligible optional preferences, favorites, phone details, device tokens and author text are erased or minimized. The profile becomes a UUID-linked deleted-account tombstone. Historical booking snapshots, appointment events, recovery/accounting, reports, notification evidence and restricted audit/choice history remain pending approved purpose-specific retention. Pseudonymization is not full anonymization. Tenant media and separately owned manual contacts need their own reviewed process. See the [complete category register](../RETENTION.md).
+
+No persisted export files are created; downloaded user copies are outside the service's control. Provider-managed backups/logs can retain historical data; their actual expiry and restore safeguards remain unverified. We cannot promise immediate removal from every backup. Auth soft deletion does not justify hard-cascading profiles or erasing spend obligations.
+
+A human must track statutory response deadlines and provide reasons/remedies when applicable; technical size/rate/operational blockers do not stop the clock. See [EU rights-request guidance](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/dealing-requests-individuals_en).
+
+Release preparation must verify the live discoverable in-app route and an accessible relevant web deletion resource, with retained data explained. [Apple 5.1.1(v)](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion) requires an in-app initiation path for account-creating apps; [Google Play](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en) requires both in-app and web request routes. These technical drafts are not evidence of store approval or that the public URL exists.

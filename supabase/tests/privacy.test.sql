@@ -1,0 +1,27 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+set local search_path=public,extensions;
+select no_plan();
+select has_function('public','privacy_account',array['jsonb'],'Actor privacy boundary exists');
+select has_function('public','privacy_admin',array['jsonb'],'Reviewed AAL2 privacy boundary exists');
+select ok(c.relrowsecurity and c.relforcerowsecurity,'Forced RLS: '||c.relname) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='private' and c.relname in ('privacy_workflows','privacy_audit','privacy_deletions','consent_history','abuse_windows');
+select ok(not has_table_privilege(r,t,'SELECT,INSERT,UPDATE,DELETE'),r||' cannot manipulate '||t) from unnest(array['anon','authenticated','service_role']) r cross join unnest(array['private.privacy_workflows','private.privacy_audit','private.privacy_deletions','private.consent_history','private.abuse_windows']) t;
+select ok(not has_function_privilege('anon',f,'EXECUTE'),'Guest denied '||f) from unnest(array['public.privacy_account(jsonb)','public.privacy_admin(jsonb)','public.finish_privacy_deletion(uuid,uuid)']) f;
+select ok(not has_function_privilege('authenticated','public.finish_privacy_deletion(uuid,uuid)','EXECUTE'),'No ordinary client deletion finalization');
+select ok((select confdeltype='r' from pg_constraint where conrelid='private.ai_requests'::regclass and conname='ai_requests_actor_fkey'),'AI spending ledger restricts hard Auth deletion');
+select is((select count(*)::integer from private.ai_requests),51,'All retained AI reservations present');
+select ok(not (select enabled from private.ai_settings),'AI remains disabled');
+select is((select daily_budget_microeur::text from private.ai_settings),'0','AI database budget remains zero');
+select ok(not (select enabled from private.privacy_retention_settings),'Destructive retention disabled');
+select lives_ok(format('select private.privacy_export_rows(%L,%L,0)','10000000-0000-4000-8000-000000000003',category),'Scoped export category compiles: '||category)
+from unnest(array['profile','consents','bookings','reviews','favorites','notifications','requests','memberships','invitations','usage']) category;
+select ok(not exists(select 1 from pg_policies where schemaname='public' and coalesce(qual,'') like '%verified_actor_before_privacy%'),'Existing RLS dependencies retain the original actor boundary');
+select set_config('request.jwt.claims','{"sub":"10000000-0000-4000-8000-000000000003","role":"authenticated"}',true);
+set local role authenticated;
+select lives_ok($$select id from public.profiles where id=auth.uid()$$,'Own-profile RLS retains execute privileges');
+select throws_ok($$select public.privacy_account('{"operation":"requests","expectedActorId":"10000000-0000-4000-8000-000000000004"}')$$,'42501','FORBIDDEN','Cross-account request identity denied');
+select throws_ok($$select public.privacy_account('{"operation":"submit","expectedActorId":"10000000-0000-4000-8000-000000000003","kind":"deletion","retryKey":"10000000-0000-4000-8000-000000000003","confirmation":true,"policyVersion":"2026-12-05"}')$$,'42501','RECENT_AUTH_REQUIRED','Claimless or old session cannot submit sensitive request');
+select throws_ok($$select public.privacy_admin('{"operation":"queue","expectedActorId":"10000000-0000-4000-8000-000000000003"}')$$,'42501','FORBIDDEN','Ordinary account cannot process privacy');
+reset role;
+select * from finish();
+rollback;

@@ -1,0 +1,6 @@
+import {expect,it,vi} from 'vitest';
+import {executeReviewedDeletion} from '../apps/web/src/privacy/deletion';
+const id='10000000-0000-4000-8000-000000000001';
+it('fences using caller before soft Auth delete, then finishes with execution token',async()=>{const order:string[]=[];const prepare=vi.fn(async()=>{order.push('fence');return {requestId:id,state:'executing',executionId:id,targetUserId:id};});const remove=vi.fn(async(target,soft)=>{expect(target).toBe(id);expect(soft).toBe(true);order.push('auth');});const finish=vi.fn(async()=>{order.push('finish');return {accepted:true,state:'completed'};});await executeReviewedDeletion(prepare,remove,finish);expect(order).toEqual(['fence','auth','finish']);expect(finish).toHaveBeenCalledWith(id,id);});
+it('does not delete Auth if authorization fails',async()=>{const remove=vi.fn(),finish=vi.fn();await expect(executeReviewedDeletion(async()=>{throw Error('FORBIDDEN');},remove,finish)).rejects.toThrow();expect(remove).not.toHaveBeenCalled();expect(finish).not.toHaveBeenCalled();});
+it('does not claim completion after Auth failure',async()=>{const finish=vi.fn();await expect(executeReviewedDeletion(async()=>({requestId:id,state:'executing',executionId:id,targetUserId:id}),async()=>{throw Error('UNAVAILABLE');},finish)).rejects.toThrow();expect(finish).not.toHaveBeenCalled();});
