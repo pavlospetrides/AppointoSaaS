@@ -33,7 +33,7 @@ export function useBookingSelection(transport:BookingTransport,businessId:string
      const service=data?.options.some(o=>o.locationId===place&&o.serviceId===s.serviceId)?s.serviceId:'';
      const staff=s.staffId==='any'||data?.options.some(o=>o.locationId===place&&o.serviceId===service&&o.staffId===s.staffId)?s.staffId:'';
      return {...s,locationId:place,serviceId:service,staffId:staff};});
-   }catch{if(active)setError('TEMPORARY_FAILURE');}finally{if(active)setLoading(false);}
+   }catch(e){if(active)setError(e instanceof BookingError?e.code:'TEMPORARY_FAILURE');}finally{if(active)setLoading(false);}
   })();return ()=>{active=false;abort.abort();};
  },[businessId,transport,refresh]);
  const {locationId,serviceId,staffId,date}=selection;
@@ -42,7 +42,7 @@ export function useBookingSelection(transport:BookingTransport,businessId:string
    setLoading(true);setError(null);
    try{const values=await loadAllSlots(cursor=>transport.search({businessId,locationId,serviceId,staffId:staffId==='any'?null:staffId,dateFrom:date,dateTo:date,limit:50,cursor},abort.signal));
     if(request===generation.current&&!abort.signal.aborted){setOffers(values);setSelection(s=>({...s,startsAt:values.some(o=>o.startsAt===s.startsAt)?s.startsAt:''}));}
-   }catch{if(!abort.signal.aborted)setError('TEMPORARY_FAILURE');}finally{if(!abort.signal.aborted)setLoading(false);}
+   }catch(e){if(!abort.signal.aborted)setError(e instanceof BookingError?e.code:'TEMPORARY_FAILURE');}finally{if(!abort.signal.aborted)setLoading(false);}
   })();return ()=>{++generation.current;abort.abort();};
  },[businessId,locationId,serviceId,staffId,date,transport,refresh]);
  const change=(patch:Partial<BookingSelection>)=>{++generation.current;setReview(null);setSelection(s=>({...s,...patch,startsAt:patch.startsAt??''}));};

@@ -55,7 +55,8 @@ export function usePendingBooking(transport:BookingTransport,storage:IntentStora
    if(current())setState(s=>({...s,record:cleared?null:record,issue:cleared?null:'uncertain',error:cleared?null:'TEMPORARY_FAILURE',confirmation:result}));
    return current()?result:null;
   }catch(e){
-   const code=e instanceof BookingError?e.code:'TEMPORARY_FAILURE';const definitive=!['TEMPORARY_FAILURE','IDEMPOTENCY_CONFLICT','UNAUTHENTICATED'].includes(code);
+   // A throttled retry says nothing about an earlier attempt with this saved key.
+   const code=e instanceof BookingError?e.code:'TEMPORARY_FAILURE';const definitive=!['TEMPORARY_FAILURE','IDEMPOTENCY_CONFLICT','UNAUTHENTICATED','RATE_LIMITED'].includes(code);
    const cleared=definitive?await clearBookingRecovery(storage,userId!,record.raw).catch(()=>false):false;
    if(current())setState(s=>({...s,record:cleared?null:record,issue:cleared?null:code==='IDEMPOTENCY_CONFLICT'?'conflict':definitive?'rejected':'uncertain',error:code}));return null;
   }

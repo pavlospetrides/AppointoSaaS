@@ -13,10 +13,10 @@ import {usePreview} from '../components/preview-context';
 import {Header,Footer} from '../components/ui';
 import {accountTransport} from './transport';
 function useAccount(){const {access}=useAuth();const {locale}=usePreview();return {user:access?.profile.id??null,c:accountCopy[locale]};}
-function Feedback({loading,error,retry}:{loading:boolean;error:boolean;retry:()=>void}){const {c}=useAccount();return <>{loading&&<p role="status">{c.loading}</p>}{error&&<p role="alert">{c.error} <button type="button" onClick={retry}>{c.retry}</button></p>}</>;}
+function Feedback({loading,error,errorCode,retry}:{loading:boolean;error:boolean;errorCode?:string|null;retry:()=>void}){const {c}=useAccount();return <>{loading&&<p role="status">{c.loading}</p>}{error&&<p role="alert">{errorCode==='RATE_LIMITED'?c.rateLimited:c.error} <button type="button" onClick={retry}>{c.retry}</button></p>}</>;}
 function Mutation({query,label,onAccepted}:{query:AccountCommand;label:string;onAccepted?:()=>void}){
- const {c}=useAccount();const [state,setState]=useState<'idle'|'busy'|'accepted'|'error'>('idle');
- return <><button type="button" className="button secondary" disabled={state==='busy'} onClick={async()=>{setState('busy');try{await accountTransport(query);setState('accepted');onAccepted?.();if(query.operation!=='report')invalidateAccount();}catch{setState('error');}}}>{state==='busy'?c.loading:label}</button>{state==='error'&&<p role="alert">{c.error}</p>}{state==='accepted'&&<p role="status">{c.accepted}</p>}</>;
+ const {c}=useAccount();const [state,setState]=useState<'idle'|'busy'|'accepted'|'error'>('idle');const [errorCode,setErrorCode]=useState<string|null>(null);
+ return <><button type="button" className="button secondary" disabled={state==='busy'} onClick={async()=>{setState('busy');try{await accountTransport(query);setState('accepted');onAccepted?.();if(query.operation!=='report')invalidateAccount();}catch(e){setErrorCode(e instanceof Error&&e.message==='RATE_LIMITED'?'RATE_LIMITED':null);setState('error');}}}>{state==='busy'?c.loading:label}</button>{state==='error'&&<p role="alert">{errorCode==='RATE_LIMITED'?c.rateLimited:c.error}</p>}{state==='accepted'&&<p role="status">{c.accepted}</p>}</>;
 }
 export function FavoriteButton({businessId,returnTo}:{businessId:string;returnTo:string}){
  const {user,c}=useAccount();const s=useAccountResource(accountTransport,user?{operation:'favoriteStatus',expectedActorId:user,businessId}:null);

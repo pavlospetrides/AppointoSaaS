@@ -31,5 +31,5 @@ export async function POST(request:Request){
    case 'recovery':data=await reconcileBookingRecovery(client,q.query);break;
   }
   return reply({data});
- }catch(error){if(error instanceof Error&&error.message==='TOO_LARGE')return reply({error:'VALIDATION'},413);const code=error instanceof BookingError?error.code:'TEMPORARY_FAILURE';return reply({error:code},code==='UNAUTHENTICATED'?401:code==='FORBIDDEN'?403:409);}
+ }catch(error){if(error instanceof Error&&error.message==='TOO_LARGE')return reply({error:'VALIDATION'},413);const code=error instanceof BookingError?error.code:'TEMPORARY_FAILURE';return reply({error:code},code==='RATE_LIMITED'?429:code==='UNAUTHENTICATED'?401:code==='FORBIDDEN'?403:409);}
 }

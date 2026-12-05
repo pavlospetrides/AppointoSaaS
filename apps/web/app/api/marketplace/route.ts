@@ -9,5 +9,5 @@ export async function GET(request:Request){
   let input:unknown;try{input=JSON.parse(p.get('filters')??'{}');}catch{return Response.json({error:'VALIDATION'},{status:400,headers});}
   const parsed=marketplaceQuerySchema.safeParse(input);if(!parsed.success)return Response.json({error:'VALIDATION'},{status:400,headers});
   return Response.json(await searchMarketplace(client,parsed.data,request.signal),{headers});
- }catch{return Response.json({error:'TEMPORARY_FAILURE'},{status:503,headers});}
+ }catch(error){return error instanceof Error&&error.message==='RATE_LIMITED'?Response.json({error:'RATE_LIMITED'},{status:429,headers}):Response.json({error:'TEMPORARY_FAILURE'},{status:503,headers});}
 }
