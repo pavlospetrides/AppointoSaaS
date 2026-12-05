@@ -170,3 +170,4 @@ export const localDate = (value: string, locale: Locale, withTime = false) => ne
 export {marketplaceCopy} from './marketplace';
 export {accountCopy} from './customer-account.ts';
 export {notificationCopy} from './notifications.ts';
+export {privacyLabels,privacyMessage} from './privacy';
