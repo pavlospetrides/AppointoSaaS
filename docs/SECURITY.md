@@ -33,3 +33,5 @@ Appointment mutation and event/outbox atomic; worker claims jobs with lease and 
 - Verify brand/domain, business onboarding terms, pricing/payment-at-venue, no misleading verification. Monitor availability latency, booking conflicts, errors, notification failures, AI cost; incident procedure, kill flags and support owner.
 - Pilot consenting Limassol providers; record real feedback and defects, do not report fabricated traction.
 - Only founder authorizes paid accounts, remote changes, production release and store submissions. Stage 2.0 prepares release; release itself separate explicit approval.
+
+Production scripts use a per-request nonce with strict-dynamic; inline/eval scripts are disallowed. Inline CSS remains a compatibility exception. Private routes use no-store and bounded streamed JSON. Database quotas govern accepted work across instances; rolled-back exceptions do not persist a counter. Exact limits, findings and residual provider/edge gates are in SECURITY_AUDIT.md.
