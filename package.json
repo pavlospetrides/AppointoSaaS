@@ -44,6 +44,7 @@
     "test:auth:web": "node scripts/auth-web.ts",
     "test:auth:exposure": "node scripts/check-auth-exposure.ts",
     "test:notifications:cloud": "node scripts/notifications-cloud.ts",
+    "test:admin:cloud": "node scripts/admin-insights-cloud.ts",
     "notifications:scheduler": "node scripts/notifications-scheduler.ts",
     "test:business:cloud": "node scripts/business-cloud.ts",
     "test:operations:cloud": "node scripts/operations-cloud.ts",

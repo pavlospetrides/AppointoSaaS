@@ -61,3 +61,4 @@ The foundational tables remain intact. Three forward migrations add `public.invi
 ## Stage 1.0 marketplace extension
 
 Four forward development migrations add public search/profile/category contracts, deterministic aliases, visible-page projection and coordinate-only distance ordering around the existing canonical availability core. Public grants stay narrow; no table/RLS change or second scheduler. Contracts, measured plans and acceptance: [MARKETPLACE](MARKETPLACE.md).
+Stage 1.5 adds private forced-RLS `admin_audit` and `report_resolutions`, narrow validated `admin_console` / `business_insights` RPCs, live AAL2/factor enforcement, indexed aggregate/queue reads and bounded tenant relationship history. No new public tables or unrestricted customer projections. Four forward migrations and exact contracts: [ADMIN](ADMIN.md), [BUSINESS_INSIGHTS](BUSINESS_INSIGHTS.md).

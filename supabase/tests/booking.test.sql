@@ -13,6 +13,9 @@ select has_function('public','create_booking',array['jsonb'],'Protected customer
 update public.businesses set status='published',active=true where id='30000000-0000-4000-8000-000000000001';
 update public.services set active=true,price_cents=1500,duration_minutes=30,buffer_before_minutes=15,buffer_after_minutes=15 where id='50000000-0000-4000-8000-000000000001';
 delete from public.booking_settings where business_id='30000000-0000-4000-8000-000000000001';
+-- This suite defines full-day availability below. Isolate that synthetic setup
+-- from the seed's fixed Christmas closure as relative dates advance. Rolled back.
+delete from public.closures where business_id='30000000-0000-4000-8000-000000000001';
 delete from public.staff_hours where business_id='30000000-0000-4000-8000-000000000001';
 delete from public.location_hours where business_id='30000000-0000-4000-8000-000000000001';
 insert into public.location_hours(business_id,location_id,weekday,local_start,local_end)

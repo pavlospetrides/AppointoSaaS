@@ -4,7 +4,7 @@ export default defineConfig({
   reporter:[['list'],['html',{ open:'never' }]],
   use:{ channel:process.env.PLAYWRIGHT_CHANNEL as 'chrome' | undefined, headless:true, screenshot:'only-on-failure', trace:'retain-on-failure', actionTimeout:15000 },
   projects:[
-    { name:'web', testMatch:['notifications.spec.ts','web.spec.ts','business-web.spec.ts','customer-booking-web.spec.ts','marketplace.spec.ts','customer-account.spec.ts'], use:{ baseURL:'http://localhost:3000', viewport:{ width:1440,height:1000 } } },
+    { name:'web', testMatch:['admin-insights.spec.ts','notifications.spec.ts','web.spec.ts','business-web.spec.ts','customer-booking-web.spec.ts','marketplace.spec.ts','customer-account.spec.ts'], use:{ baseURL:'http://localhost:3000', viewport:{ width:1440,height:1000 } } },
     { name:'mobile-preview', testMatch:['notifications.spec.ts','mobile.spec.ts','business-mobile.spec.ts','customer-booking-mobile.spec.ts','marketplace.spec.ts','customer-account.spec.ts','assistant-mobile.spec.ts'], use:{ baseURL:'http://localhost:8081', viewport:{ width:390,height:844 }, isMobile:true, hasTouch:true } },
   ],
   webServer:[

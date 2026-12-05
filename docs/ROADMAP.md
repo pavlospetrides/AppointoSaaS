@@ -6,7 +6,7 @@ Historical expanded live evaluation (2026-12-04): progress at that gate was **14
 
 ## Implementation checklist
 
-**Progress: 15/21 completed.** Stage 1.4 is COMPLETE on `feat/stage-1.4-notifications`: private persistent inboxes, reliable versioned outbox processing, signed development scheduler, preferences and disabled external provider foundations. Full verify: 251 shared/tool and 35 native tests, builds/exports/Doctor20/20; 779 SQL assertions and 41 matching migrations/types/advisors; 66 hosted checks; complete browser84/84 including all original76/Favorites; frozen Deno and credential scans. Next incomplete stage: **1.5 - Platform administration & business insights**, not authorized or started. AI improvements/live evaluation are founder-deferred to **Stage 1.7 and pilot preparation**; AI remains disabled/budget zero and all51 reservations retained. See [NOTIFICATIONS](NOTIFICATIONS.md) and [STATUS](STATUS.md).
+**Progress: 16/21 completed.** Stage 1.5 is COMPLETE on `feat/stage-1.5-admin-insights`: restricted AAL2 administration, atomic moderation/audit, tenant insights and relationship-only customer history. Four forward migrations; 822 SQL assertions/45 matching migrations/types/advisors; hosted78 including actual MFA and nine UI/accessibility checks; full verify257 shared/35 native/builds/exports/Doctor20/20; final browser87/87 retains all84 original tests. Independent security findings corrected; existing account/data/notification/AI preservation verified. Next incomplete stage: **1.6 - Privacy, security & abuse hardening**, not authorized or started. AI improvements remain deferred to Stage1.7/pilot preparation; AI disabled/budget zero, all51 reservations retained, real email/push off. See [ADMIN](ADMIN.md), [BUSINESS_INSIGHTS](BUSINESS_INSIGHTS.md) and [STATUS](STATUS.md).
 
 Historical initial live evaluation (superseded by expanded findings above): PR#12 is verified merged at`2271254`, including`02445f6`; PR#13 merged at`0b1474f` with successful CI. Subsequent controlled GPT-5.4 mini validation made10 live calls:strict intent5/10, canonical inventory6/6,16,091 input/1,360 output tokens, estimated EUR0.0168 cost; EUR0.92 reservations retained. Date/time defects corrected with63 focused tests; post-fix live quality not retested within the consumed ceiling. Development version15/JWT enabled is deployed; live AI disabled/zero budget/original quotas confirmed. Details:[AI](AI.md),[STATUS](STATUS.md). Progress remains14/21. No production, automatic merge or Stage1.4 work.
 
@@ -37,7 +37,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 - [x] **1.2 — AI search backend**
 - [x] **1.3 — AI assistant mobile experience**
 - [x] **1.4 — Notifications & reliable delivery** — verified complete; 779 SQL/41 migrations, 66 hosted checks, full verify 251 shared/35 native, browser84/84. Real push/email disabled and separately unverified; see NOTIFICATIONS/STATUS.
-- [ ] **1.5 — Platform administration & business insights**
+- [x] **1.5 — Platform administration & business insights** — verified complete; 822 SQL/45 migrations, hosted78 with actual MFA, full verify257 shared/35 native, final browser87/87. Historical occupancy/unsupported analytics unavailable; no real-account promotion. See ADMIN/BUSINESS_INSIGHTS/STATUS.
 - [ ] **1.6 — Privacy, security & abuse hardening**
 - [ ] **1.7 — Full system QA & performance**
 - [ ] **1.8 — Staging & distribution setup**
