@@ -2,6 +2,7 @@ import {z} from 'zod';
 import {availabilityQuerySchema,businessSlugSchema,customerAppointmentQuerySchema,pendingBookingIntentSchema,bookingRecoveryQuerySchema} from '@rantelio/contracts';
 import {BookingError,getBookingInventory,getCustomerAppointments,getPublicBusiness,searchAvailableAppointments,searchRescheduleAvailability,submitPendingIntent,reconcileBookingRecovery} from '@rantelio/api-client';
 import {authOrigin,serverAuth} from '../../../src/auth/server';
+import {readBoundedJson} from '../../../src/http/read-json';
 export const dynamic='force-dynamic';
 const input=z.discriminatedUnion('operation',[
  z.object({operation:z.literal('profile'),slug:businessSlugSchema}).strict(),
@@ -17,8 +18,7 @@ export async function POST(request:Request){
  if(request.headers.get('origin')!==authOrigin()||request.headers.get('content-type')?.split(';')[0]!=='application/json')return reply({error:'FORBIDDEN'},403);
  if(Number(request.headers.get('content-length')??0)>16384)return reply({error:'VALIDATION'},413);
  try{
-  const raw=await request.text();if(raw.length>16384)return reply({error:'VALIDATION'},413);
-  const parsed=input.safeParse(JSON.parse(raw));if(!parsed.success)return reply({error:'VALIDATION'},400);
+  const parsed=input.safeParse(await readBoundedJson(request,16384));if(!parsed.success)return reply({error:'VALIDATION'},400);
   const q=parsed.data;const client=await serverAuth();if(!client)return reply({error:'TEMPORARY_FAILURE'},503);
   let data:unknown;
   switch(q.operation){
@@ -31,5 +31,5 @@ export async function POST(request:Request){
    case 'recovery':data=await reconcileBookingRecovery(client,q.query);break;
   }
   return reply({data});
- }catch(error){const code=error instanceof BookingError?error.code:'TEMPORARY_FAILURE';return reply({error:code},code==='UNAUTHENTICATED'?401:code==='FORBIDDEN'?403:409);}
+ }catch(error){if(error instanceof Error&&error.message==='TOO_LARGE')return reply({error:'VALIDATION'},413);const code=error instanceof BookingError?error.code:'TEMPORARY_FAILURE';return reply({error:code},code==='RATE_LIMITED'?429:code==='UNAUTHENTICATED'?401:code==='FORBIDDEN'?403:409);}
 }

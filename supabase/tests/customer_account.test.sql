@@ -33,8 +33,15 @@ select pg_temp.actor(3);set local role authenticated;
 select is(public.customer_account('{"operation":"favorites","expectedActorId":"10000000-0000-4000-8000-000000000003"}')->'favorites'->0->'business','null'::jsonb,'Unpublished favorite reveals no profile');
 select lives_ok($$select public.customer_account('{"operation":"favorite","expectedActorId":"10000000-0000-4000-8000-000000000003","businessId":"30000000-0000-4000-8000-000000000001","saved":false}')$$,'Unpublished favorite can be removed');
 select throws_ok($$select public.customer_account('{"operation":"saveProfile","expectedActorId":"10000000-0000-4000-8000-000000000003","displayName":"Name","locale":"en","preferences":{"appearance":"light","city":"","emailNotifications":false,"pushNotifications":false,"role":"owner"}}')$$,'P0001','VALIDATION','Unknown preference keys rejected by SQL');
-select lives_ok($$select public.customer_account('{"operation":"request","expectedActorId":"10000000-0000-4000-8000-000000000003","retryKey":"90000000-0000-4000-8000-000000000001","kind":"data_access","body":"Synthetic request"}')$$,'Data access request accepted');
-select lives_ok($$select public.customer_account('{"operation":"request","expectedActorId":"10000000-0000-4000-8000-000000000003","retryKey":"90000000-0000-4000-8000-000000000001","kind":"data_access","body":"Synthetic request"}')$$,'Same request retry accepted');
+select throws_ok($$select public.customer_account('{"operation":"request","expectedActorId":"10000000-0000-4000-8000-000000000003","retryKey":"90000000-0000-4000-8000-000000000001","kind":"data_access","body":"Synthetic request"}')$$,'22023','VALIDATION','Legacy privacy command cannot bypass confirmation');
+reset role;
+-- Preserve the existing request/retry assertions with the new mandatory confirmation
+-- and a rollback-only recent synthetic session. No real Auth account is changed.
+insert into auth.sessions(id,user_id,created_at,updated_at,not_after) values('90000000-0000-4000-8000-000000000099','10000000-0000-4000-8000-000000000003',clock_timestamp(),clock_timestamp(),clock_timestamp()+interval '1 hour');
+select set_config('request.jwt.claims',jsonb_build_object('sub','10000000-0000-4000-8000-000000000003','role','authenticated','session_id','90000000-0000-4000-8000-000000000099','amr',jsonb_build_array(jsonb_build_object('method','password','timestamp',extract(epoch from clock_timestamp())::bigint)))::text,true);
+set local role authenticated;
+select lives_ok($$select public.customer_account('{"operation":"request","expectedActorId":"10000000-0000-4000-8000-000000000003","retryKey":"90000000-0000-4000-8000-000000000001","kind":"data_access","body":"Synthetic request","confirmation":true,"policyVersion":"2026-12-05"}')$$,'Data access request accepted');
+select lives_ok($$select public.customer_account('{"operation":"request","expectedActorId":"10000000-0000-4000-8000-000000000003","retryKey":"90000000-0000-4000-8000-000000000001","kind":"data_access","body":"Synthetic request","confirmation":true,"policyVersion":"2026-12-05"}')$$,'Same request retry accepted');
 select is(jsonb_array_length(public.customer_account('{"operation":"requests","expectedActorId":"10000000-0000-4000-8000-000000000003"}')->'requests'),1,'Request retry persisted once');
 reset role;
 set local role anon;

@@ -16,7 +16,7 @@ export const bookingConfirmationSchema=z.object({
  startsAt:z.iso.datetime({offset:true}),endsAt:z.iso.datetime({offset:true}),priceCents:cents,durationMinutes:z.number().int().min(1).max(720),bufferBeforeMinutes:z.number().int().min(0).max(240),bufferAfterMinutes:z.number().int().min(0).max(240),
  serviceName:z.string().min(1).max(160),reference:z.uuid(),version:z.number().int().positive(),policy:bookingPolicySchema,
 }).strict().refine(value=>Date.parse(value.endsAt)-Date.parse(value.startsAt)===value.durationMinutes*60000,'Invalid appointment duration');
-export const bookingErrorCodeSchema=z.enum(['UNAUTHENTICATED','FORBIDDEN','VALIDATION','SLOT_TAKEN','PRICE_CHANGED','VERSION_CONFLICT','IDEMPOTENCY_CONFLICT','CANCELLATION_NOT_ALLOWED','INVALID_STATUS_TRANSITION','TEMPORARY_FAILURE']);
+export const bookingErrorCodeSchema=z.enum(['UNAUTHENTICATED','FORBIDDEN','VALIDATION','SLOT_TAKEN','PRICE_CHANGED','VERSION_CONFLICT','IDEMPOTENCY_CONFLICT','CANCELLATION_NOT_ALLOWED','INVALID_STATUS_TRANSITION','RATE_LIMITED','TEMPORARY_FAILURE']);
 export type CreateBookingInput=z.input<typeof createBookingSchema>;
 export type ManualBookingInput=z.input<typeof manualBookingSchema>;
 export type CancelBookingInput=z.input<typeof cancelBookingSchema>;

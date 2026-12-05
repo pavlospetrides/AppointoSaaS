@@ -3,16 +3,16 @@ import type {Database,MarketplaceQuery,MarketplaceResult} from '@rantelio/contra
 import {marketplaceQuerySchema,marketplacePageSchema,marketplaceProfileSchema,publicCategorySchema} from '@rantelio/contracts';
 export async function listMarketplaceCategories(client:SupabaseClient<Database>,signal?:AbortSignal){
  let request=client.rpc('list_marketplace_categories');if(signal)request=request.abortSignal(signal);
- const {data,error}=await request;if(error)throw Error('MARKETPLACE_UNAVAILABLE');return publicCategorySchema.array().parse(data);
+ const {data,error}=await request;if(error)throw Error(error.message==='RATE_LIMITED'?'RATE_LIMITED':'MARKETPLACE_UNAVAILABLE');return publicCategorySchema.array().parse(data);
 }
 export async function searchMarketplace(client:SupabaseClient<Database>,input:MarketplaceQuery,signal?:AbortSignal){
  const filters=marketplaceQuerySchema.parse(input);
  let request=client.rpc('search_marketplace',{filters});if(signal)request=request.abortSignal(signal);
- const {data,error}=await request;if(error)throw Error('MARKETPLACE_UNAVAILABLE');return marketplacePageSchema.parse(data);
+ const {data,error}=await request;if(error)throw Error(error.message==='RATE_LIMITED'?'RATE_LIMITED':'MARKETPLACE_UNAVAILABLE');return marketplacePageSchema.parse(data);
 }
 export async function getMarketplaceProfile(client:SupabaseClient<Database>,slug:string,signal?:AbortSignal){
  let request=client.rpc('get_marketplace_profile',{business_slug:slug});if(signal)request=request.abortSignal(signal);
- const {data,error}=await request;if(error)throw Error('MARKETPLACE_UNAVAILABLE');return data===null?null:marketplaceProfileSchema.parse(data);
+ const {data,error}=await request;if(error)throw Error(error.message==='RATE_LIMITED'?'RATE_LIMITED':'MARKETPLACE_UNAVAILABLE');return data===null?null:marketplaceProfileSchema.parse(data);
 }
 export function marketplaceBookingPath(result:MarketplaceResult,mobile=false,discovery=''){
  const o=result.offer;const q=new URLSearchParams({locationId:result.location.id,serviceId:result.service.id});

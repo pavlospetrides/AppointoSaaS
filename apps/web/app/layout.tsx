@@ -4,6 +4,8 @@ import { PreviewProvider } from '../src/components/preview-context';
 import './globals.css';
 import { AuthProvider } from '../src/auth/client';
 import {PreferencesBridge} from '../src/account/customer-account';
+// Nonce-bound Next.js scripts require request-time rendering.
+export const dynamic='force-dynamic';
 
 export const metadata: Metadata = {
   title: { default: 'Rantelio — Make time for you', template: '%s | Rantelio' },

@@ -656,6 +656,9 @@ isOneToOne: false
 "finish_ai_search":
 { Args: { "actor": string,"actor_session": string,"input_tokens": number,"latency_ms": number,"outcome": string,"output_tokens": number,"request_id": string }; Returns: undefined
                            },
+"finish_privacy_deletion":
+{ Args: { "execution": string,"request": string }; Returns: Json
+                           },
 "get_booking_inventory":
 { Args: { "business": string }; Returns: Json
                            },
@@ -722,6 +725,12 @@ isOneToOne: false
 "prepare_management_intent":
 { Args: { "input": Json }; Returns: string
                            },
+"privacy_account":
+{ Args: { "payload": Json }; Returns: Json
+                           },
+"privacy_admin":
+{ Args: { "payload": Json }; Returns: Json
+                           },
 "reconcile_booking_recovery":
 { Args: { "payload": Json }; Returns: Json
                            },
@@ -754,6 +763,9 @@ isOneToOne: false
                            },
 "run_management_intent":
 { Args: { "business": string,"expected_actor": string,"intent": string }; Returns: Json
+                           },
+"run_privacy_retention":
+{ Args: { "dry_run"?: boolean,"execution": string,"policy_revision": string,"subject": string }; Returns: Json
                            },
 "save_booking_settings":
 { Args: { "business": string,"settings": Json }; Returns: number

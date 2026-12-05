@@ -16,7 +16,7 @@ import {useAuth} from '../auth/client';
 import {bookingTransport} from '../booking/transport';
 async function load(query:MarketplaceQuery,signal:AbortSignal){
  const response=await fetch(`/api/marketplace?filters=${encodeURIComponent(JSON.stringify(query))}`,{cache:'no-store',signal});
- if(!response.ok)throw Error('TEMPORARY_FAILURE');return marketplacePageSchema.parse(await response.json());
+ if(!response.ok)throw Error(response.status===429?'RATE_LIMITED':'TEMPORARY_FAILURE');return marketplacePageSchema.parse(await response.json());
 }
 function Card({result:r,discovery}:{result:MarketplaceResult;discovery:string}){
  const {locale,t}=usePreview();const b=r.business;const image=b.media.find(m=>m.kind==='cover')??b.media.find(m=>m.kind==='logo');const href=marketplaceBookingPath(r,false,discovery);
@@ -24,7 +24,7 @@ function Card({result:r,discovery}:{result:MarketplaceResult;discovery:string}){
 }
 function Today({query}:{query:MarketplaceQuery}){
  const {locale,t}=usePreview();const c=marketplaceCopy[locale];const today=cyprusDate();const q=marketplaceTodayQuery(query,today);const result=useMarketplace(load,q??{},q!==null);if(!q)return null;
- return <section><h2>{c.today}</h2>{result.loading?<p role="status">{t.catalogueLoading}</p>:result.error?<><p role="alert">{t.catalogueError}</p><button className="button" onClick={result.retry}>{t.retry}</button></>:<><div className="provider-grid">{result.data?.results.map(r=><Card key={r.business.id} result={r} discovery={JSON.stringify(q)}/>)}</div>{result.data&&!result.data.results.length&&<p>{result.data?.state==='no_businesses'?t.catalogueEmpty:c.noSlots}</p>}</>}</section>;
+ return <section><h2>{c.today}</h2>{result.loading?<p role="status">{t.catalogueLoading}</p>:result.error?<><p role="alert">{result.errorCode==='RATE_LIMITED'?marketplaceCopy[locale].rateLimited:t.catalogueError}</p><button className="button" onClick={result.retry}>{t.retry}</button></>:<><div className="provider-grid">{result.data?.results.map(r=><Card key={r.business.id} result={r} discovery={JSON.stringify(q)}/>)}</div>{result.data&&!result.data.results.length&&<p>{result.data?.state==='no_businesses'?t.catalogueEmpty:c.noSlots}</p>}</>}</section>;
 }
 function Upcoming(){const {access}=useAuth();const {t,locale}=usePreview();const a=useUpcomingAppointment(bookingTransport,access?.profile.id??null);return a?<section className="workspace-panel"><h2>{t.upcoming}</h2><Link href={`/appointments/${a.id}`}>{a.businessName} · {a.serviceName} · {formatCyprusInstant(a.startsAt,locale)}</Link></section>:null;}
 export function BusinessDirectory({home=false,initialDiscovery=''}:{home?:boolean;initialDiscovery?:string}){
@@ -56,7 +56,7 @@ export function BusinessDirectory({home=false,initialDiscovery=''}:{home?:boolea
  <label>{t.sort}<select value={draft.sort} onChange={e=>change('sort',e.target.value)}><option value="relevance">{c.relevance}</option><option value="earliest">{c.earliest}</option><option value="price">{t.lowestPrice}</option><option value="distance" disabled={!originLatitude||!originLongitude}>{c.distance}</option></select></label>
  <label><input type="checkbox" checked={draft.availableOnly} onChange={e=>change('availableOnly',e.target.checked)}/>{c.available}</label></div>
  <p className="muted">{c.manual} {c.range} {c.coordinates}</p>{invalid&&<p role="alert">{c.invalid}</p>}<div className="row wrap"><button className="button" type="submit">{t.search}</button><button type="button" className="button secondary" onClick={clear}>{t.reset}</button></div></form>
- {result.loading?<p role="status">{t.catalogueLoading}</p>:result.error?<section role="alert"><p>{t.catalogueError}</p><button className="button" onClick={result.retry}>{t.retry}</button></section>:<><div className="provider-grid">{result.data?.results.map(r=><Card key={r.business.id} result={r} discovery={discovery}/>)}</div>{result.data&&!result.data.results.length&&<p role="status">{result.data?.state==='no_slots'?c.noSlots:t.catalogueEmpty}</p>}</>}
+ {result.loading?<p role="status">{t.catalogueLoading}</p>:result.error?<section role="alert"><p>{result.errorCode==='RATE_LIMITED'?marketplaceCopy[locale].rateLimited:t.catalogueError}</p><button className="button" onClick={result.retry}>{t.retry}</button></section>:<><div className="provider-grid">{result.data?.results.map(r=><Card key={r.business.id} result={r} discovery={discovery}/>)}</div>{result.data&&!result.data.results.length&&<p role="status">{result.data?.state==='no_slots'?c.noSlots:t.catalogueEmpty}</p>}</>}
  <div className="row wrap">{query.cursor&&<button className="button secondary" onClick={()=>{setQuery(q=>({...q,cursor:pageHistory.at(-1)??null}));setPageHistory(p=>p.slice(0,-1));}}>{t.cataloguePrevious}</button>}{result.data?.nextCursor&&<button className="button secondary" onClick={()=>{setPageHistory(p=>[...p,query.cursor]);setQuery(q=>({...q,cursor:result.data!.nextCursor}));}}>{t.catalogueMore}</button>}</div>
  {home&&!blocked&&<><Upcoming/><Today query={query}/></>}
  </main><Footer/></>;
