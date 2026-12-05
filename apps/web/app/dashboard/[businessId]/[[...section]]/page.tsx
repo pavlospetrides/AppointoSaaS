@@ -1,4 +1,5 @@
 import {NotificationInbox} from '../../../../src/notifications/inbox';
+import {BusinessInsights} from '../../../../src/insights/business';
 import {Header} from '../../../../src/components/ui';
 import {BusinessReviews} from '../../../../src/account/customer-account';
 import { notFound } from 'next/navigation';
@@ -19,7 +20,8 @@ export default async function Page({ params }: { params: Promise<{ businessId: s
   if (!/^[a-f0-9-]{36}$/.test(businessId)) notFound();
   const access = await requireAccess(`/dashboard/${businessId}`);
   const member = access.memberships.find(m=>m.businessId === businessId);
-  if (!member && !access.platformAdmin) notFound();
+  if (!member) notFound();
+  if(section?.[0]==='analytics'||section?.[0]==='customers'){if(member.role!=='owner'&&member.role!=='manager')notFound();return <BusinessInsights businessId={businessId} directory={section[0]==='customers'}/>;}
   if(section?.[0]==='notifications'){if(!member)notFound();return <><Header/><main id="main" className="page-container"><NotificationInbox businessId={businessId}/></main></>;}
   if(section?.[0]==='reviews'){if(member?.role!=='owner'&&member?.role!=='manager')notFound();return <BusinessReviews businessId={businessId}/>;}
   if(!section||section[0]==='calendar'||section[0]==='customers')return <><CalendarAccess><TenantControls businessId={businessId} access={access}/></CalendarAccess><BusinessCalendar businessId={businessId} view={!section?'overview':section[0] as 'calendar'|'customers'} key={`${businessId}:${section?.[0]??'overview'}`}/></>;

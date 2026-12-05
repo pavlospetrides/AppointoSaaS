@@ -1,5 +1,7 @@
 # Architecture — approved planning baseline (Step 2)
 
+Stage 1.5 adds the AAL2-protected `/admin` portal and PostgreSQL-only tenant business insights/customer history. Private live-session/factor checks, business-first moderation locks and atomic append-only audit use narrow caller-JWT RPCs; inherited broad admin table browsing is removed. No real admin is auto-provisioned. Historical occupancy is unavailable without schedule evidence. See [ADMIN](ADMIN.md) and [BUSINESS_INSIGHTS](BUSINESS_INSIGHTS.md).
+
 Stage 1.4 adds persistent actor/tenant-authorized inboxes, a server-only notification worker, fenced SQL leases, private external delivery attempts and signed single-use development cron invocations. Booking event/reminder scheduling remains canonical in the existing booking transaction; provider failures cannot roll it back. External email/push gates default off. See [NOTIFICATIONS](NOTIFICATIONS.md) for guarantees, security, setup and actual acceptance evidence.
 
 Stage1.2 adds a development-only authenticated `ai-search` Deno Edge Function with one Responses API intent tool, shared strict contracts and authoritative existing scheduler/matcher results. Private durable SQL reservations enforce user/global abuse and budget limits across workers; both live flags default off and budget defaults zero. No frontend or booking mutation is added. Contracts, privacy vocabulary, configuration, evaluation and live-model limitations: [AI](AI.md).

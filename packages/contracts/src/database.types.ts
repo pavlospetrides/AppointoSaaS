@@ -623,11 +623,17 @@ isOneToOne: false
 "acknowledge_media_cleanup":
 { Args: { "object_path": string }; Returns: undefined
                            },
+"admin_console":
+{ Args: { "payload": Json }; Returns: Json
+                           },
 "ai_search_context":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "begin_business_onboarding":
 { Args: { "business_name": string,"category": string }; Returns: string
+                           },
+"business_insights":
+{ Args: { "payload": Json }; Returns: Json
                            },
 "cancel_booking":
 { Args: { "payload": Json }; Returns: Json
