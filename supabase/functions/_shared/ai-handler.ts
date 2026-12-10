@@ -1,13 +1,13 @@
 import {z} from 'zod';
 import {aiRequestSchema,type AiRequest,type AiResult} from '../../../packages/contracts/src/ai-search.ts';
-import {boundedJson,createResponsesAdapter,result,runSearch,type ModelAdapter} from './ai-search.ts';
+import {boundedJson,createResponsesAdapter,createHybridAdapter,result,runSearch,type ModelAdapter} from './ai-search.ts';
 
 const endpoint='https://pdraombytacqqseueuvf.supabase.co';
 const contextSchema=z.object({actor:z.uuid(),session:z.uuid(),now:z.iso.datetime({offset:true})}).strict();
 export type AiEnvironment={SUPABASE_URL?:string;SUPABASE_ANON_KEY?:string;SUPABASE_SERVICE_ROLE_KEY?:string;OPENAI_API_KEY?:string;AI_SEARCH_MODEL?:string;AI_SEARCH_ENABLED?:string;AI_SEARCH_ALLOWED_ORIGINS?:string};
 // Test injection is a code-level dependency only. There is no mock environment
 // variable, HTTP switch, or production fallback adapter.
-export function createAiHandler(env:AiEnvironment,deps:{fetcher?:typeof fetch;model?:ModelAdapter;timeoutMs?:number}={}){
+export function createAiHandler(env:AiEnvironment,deps:{fetcher?:typeof fetch;model?:ModelAdapter;timeoutMs?:number;providerOnly?:boolean}={}){
  const fetcher=deps.fetcher??fetch;
  return async(req:Request):Promise<Response>=>{
   const requestId=crypto.randomUUID(),started=Date.now();
@@ -51,7 +51,8 @@ export function createAiHandler(env:AiEnvironment,deps:{fetcher?:typeof fetch;mo
    const accepted=await rpc('reserve_ai_search',{actor:context.actor,actor_session:context.session,request_id:requestId},env.SUPABASE_SERVICE_ROLE_KEY,env.SUPABASE_SERVICE_ROLE_KEY);
    if(accepted!==true)return unavailable(429);
    reservation={actor:context.actor,session:context.session};
-   const adapter=deps.model??createResponsesAdapter({key:env.OPENAI_API_KEY,model:env.AI_SEARCH_MODEL,fetcher,usage:(a,b)=>{if(a<=40000&&b<=1200){inputTokens=a;outputTokens=b;}}});
+   const provider=createResponsesAdapter({key:env.OPENAI_API_KEY,model:env.AI_SEARCH_MODEL,fetcher,usage:(a,b)=>{if(a<=40000&&b<=1200){inputTokens=a;outputTokens=b;}}});
+   const adapter=deps.model??(deps.providerOnly?provider:createHybridAdapter(provider,()=>{inputTokens=0;outputTokens=0;}));
    const value=await runSearch(input,new Date(context.now),adapter,async(filters,searchSignal)=>{
     searchSignal.throwIfAborted();return rpc('search_ai_appointments',{request_id:requestId,filters},token,env.SUPABASE_ANON_KEY!);
    },signal,requestId);
@@ -88,6 +89,9 @@ export function isPublicSearchLanguage(input:AiRequest){
  const texts=[input.message,...(['service','category','city','district'] as const).map(k=>input.previousFilters?.[k]??'')];
  return texts.every(text=>{
   const tokens=text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').match(/[\p{L}\p{N}_]+/gu)??[];
-  return tokens.every(token=>vocabulary.has(token)||/^\d{1,4}$/.test(token));
+  return tokens.every(token=>vocabulary.has(token)||grammarVocabulary.has(token)||/^\d{1,4}$/.test(token));
  });
 }
+// Reviewed additions cover public grammar only; arbitrary narratives remain
+// outside the allowlist and medical/contact checks still run first.
+const grammarVocabulary=new Set('constraints limits limit without afairese vgale xoris orio timi kane allaxe deftera avrioo methaurio pentikiour pedikiour αφαιρεσε βγαλε πμ μμ'.split(' '));

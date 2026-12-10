@@ -1,0 +1,2066 @@
+{
+  "generatedAt": "2026-12-10T09:11:25.756Z",
+  "networkCalls": 0,
+  "providerCalls": 0,
+  "additionalSpendEur": 0,
+  "historicalLive": {
+    "initial": {
+      "correct": 5,
+      "total": 10
+    },
+    "expanded": {
+      "correct": 24,
+      "total": 41
+    },
+    "frozenHoldout": {
+      "correct": 12,
+      "total": 16
+    },
+    "observedOfferFidelity": {
+      "correct": 19,
+      "total": 19
+    },
+    "unchanged": true
+  },
+  "replay": {
+    "sequentialObserved": {
+      "correct": 35,
+      "total": 39,
+      "percent": 89.74358974358974
+    },
+    "conservativeAll41": {
+      "correct": 35,
+      "total": 41,
+      "percent": 85.36585365853658
+    },
+    "controlledIntendedPrior": {
+      "correct": 39,
+      "total": 39,
+      "percent": 100
+    },
+    "missingRawOutputs": 2,
+    "initialRawReplayUnavailable": 10,
+    "rows": [
+      {
+        "conversation": "original-en",
+        "turn": 0,
+        "observable": true,
+        "correct": true,
+        "reason": "date",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": null,
+          "dateTo": null,
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1500,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "original-en",
+        "turn": 1,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1500,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "original-en",
+        "turn": 2,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "16:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1500,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "original-en",
+        "turn": 3,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "16:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2000,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "original-el",
+        "turn": 0,
+        "observable": false,
+        "correct": false
+      },
+      {
+        "conversation": "original-el",
+        "turn": 1,
+        "observable": true,
+        "correct": false,
+        "reason": "service",
+        "filters": {
+          "service": null,
+          "category": null,
+          "city": null,
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "16:00",
+          "timeTo": "24:00",
+          "maxPriceCents": null,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "original-el",
+        "turn": 2,
+        "observable": true,
+        "correct": false,
+        "reason": "service",
+        "filters": {
+          "service": null,
+          "category": null,
+          "city": null,
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "16:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2000,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "original-gl",
+        "turn": 0,
+        "observable": true,
+        "correct": true,
+        "reason": "date",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": null,
+          "dateTo": null,
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1500,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "original-gl",
+        "turn": 1,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "16:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1500,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "original-gl",
+        "turn": 2,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "16:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2000,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "window-en",
+        "turn": 0,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "10:00",
+          "timeTo": "12:00",
+          "maxPriceCents": 1800,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "window-en",
+        "turn": 1,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "10:00",
+          "timeTo": "12:00",
+          "maxPriceCents": 1000,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "window-en",
+        "turn": 2,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "10:00",
+          "timeTo": "12:00",
+          "maxPriceCents": null,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "window-el",
+        "turn": 0,
+        "observable": false,
+        "correct": false
+      },
+      {
+        "conversation": "window-el",
+        "turn": 1,
+        "observable": true,
+        "correct": false,
+        "reason": "date",
+        "filters": {
+          "service": null,
+          "category": null,
+          "city": null,
+          "district": null,
+          "dateFrom": null,
+          "dateTo": null,
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1200,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "window-el",
+        "turn": 2,
+        "observable": true,
+        "correct": false,
+        "reason": "date",
+        "filters": {
+          "service": null,
+          "category": null,
+          "city": null,
+          "district": null,
+          "dateFrom": null,
+          "dateTo": null,
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2500,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "spelling-gl",
+        "turn": 0,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "10:00",
+          "timeTo": "12:00",
+          "maxPriceCents": 1500,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "spelling-gl",
+        "turn": 1,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-06",
+          "dateTo": "2026-12-06",
+          "timeFrom": "10:00",
+          "timeTo": "12:00",
+          "maxPriceCents": 1500,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "spelling-gl",
+        "turn": 2,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-06",
+          "dateTo": "2026-12-06",
+          "timeFrom": "10:00",
+          "timeTo": "12:00",
+          "maxPriceCents": 2500,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "date-en",
+        "turn": 0,
+        "observable": true,
+        "correct": true,
+        "reason": "date",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": null,
+          "dateTo": null,
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2000,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "date-en",
+        "turn": 1,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "17:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2000,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "date-en",
+        "turn": 2,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "17:00",
+          "timeTo": "19:00",
+          "maxPriceCents": 2000,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "late-gl",
+        "turn": 0,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "18:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2000,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "late-gl",
+        "turn": 1,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "21:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2000,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "late-gl",
+        "turn": 2,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "17:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2000,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-en",
+        "turn": 0,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "09:30",
+          "timeTo": "11:30",
+          "maxPriceCents": 1600,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-en",
+        "turn": 1,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "09:30",
+          "timeTo": "11:30",
+          "maxPriceCents": 1400,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-en",
+        "turn": 2,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "09:30",
+          "timeTo": "11:30",
+          "maxPriceCents": 1900,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-en",
+        "turn": 3,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "09:30",
+          "timeTo": "11:30",
+          "maxPriceCents": 1900,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-el",
+        "turn": 0,
+        "observable": true,
+        "correct": true,
+        "reason": "date",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": null,
+          "dateTo": null,
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1700,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-el",
+        "turn": 1,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-06",
+          "dateTo": "2026-12-06",
+          "timeFrom": "17:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1700,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-el",
+        "turn": 2,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-06",
+          "dateTo": "2026-12-06",
+          "timeFrom": "17:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1300,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-el",
+        "turn": 3,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-06",
+          "dateTo": "2026-12-06",
+          "timeFrom": "17:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2300,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-gl",
+        "turn": 0,
+        "observable": true,
+        "correct": true,
+        "reason": "date",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": null,
+          "dateTo": null,
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1800,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-gl",
+        "turn": 1,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-06",
+          "dateTo": "2026-12-06",
+          "timeFrom": "17:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1800,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-gl",
+        "turn": 2,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-06",
+          "dateTo": "2026-12-06",
+          "timeFrom": "17:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1400,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-gl",
+        "turn": 3,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-06",
+          "dateTo": "2026-12-06",
+          "timeFrom": "17:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2200,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-range",
+        "turn": 0,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1500,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-range",
+        "turn": 1,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "10:30",
+          "timeTo": "24:00",
+          "maxPriceCents": 1500,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-range",
+        "turn": 2,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "10:30",
+          "timeTo": "13:15",
+          "maxPriceCents": 1500,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      },
+      {
+        "conversation": "holdout-range",
+        "turn": 3,
+        "observable": true,
+        "correct": true,
+        "reason": "",
+        "filters": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-05",
+          "dateTo": "2026-12-05",
+          "timeFrom": "10:30",
+          "timeTo": "13:15",
+          "maxPriceCents": 1100,
+          "businessId": "ee2bb5ae-a081-4eb9-ab5c-a2bc1d3daf2f",
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        }
+      }
+    ]
+  },
+  "deterministicDevelopment": {
+    "correct": 41,
+    "total": 41,
+    "percent": 100,
+    "rows": [
+      {
+        "id": "original-en",
+        "turn": 0,
+        "correct": true
+      },
+      {
+        "id": "original-en",
+        "turn": 1,
+        "correct": true
+      },
+      {
+        "id": "original-en",
+        "turn": 2,
+        "correct": true
+      },
+      {
+        "id": "original-en",
+        "turn": 3,
+        "correct": true
+      },
+      {
+        "id": "original-el",
+        "turn": 0,
+        "correct": true
+      },
+      {
+        "id": "original-el",
+        "turn": 1,
+        "correct": true
+      },
+      {
+        "id": "original-el",
+        "turn": 2,
+        "correct": true
+      },
+      {
+        "id": "original-gl",
+        "turn": 0,
+        "correct": true
+      },
+      {
+        "id": "original-gl",
+        "turn": 1,
+        "correct": true
+      },
+      {
+        "id": "original-gl",
+        "turn": 2,
+        "correct": true
+      },
+      {
+        "id": "window-en",
+        "turn": 0,
+        "correct": true
+      },
+      {
+        "id": "window-en",
+        "turn": 1,
+        "correct": true
+      },
+      {
+        "id": "window-en",
+        "turn": 2,
+        "correct": true
+      },
+      {
+        "id": "window-el",
+        "turn": 0,
+        "correct": true
+      },
+      {
+        "id": "window-el",
+        "turn": 1,
+        "correct": true
+      },
+      {
+        "id": "window-el",
+        "turn": 2,
+        "correct": true
+      },
+      {
+        "id": "spelling-gl",
+        "turn": 0,
+        "correct": true
+      },
+      {
+        "id": "spelling-gl",
+        "turn": 1,
+        "correct": true
+      },
+      {
+        "id": "spelling-gl",
+        "turn": 2,
+        "correct": true
+      },
+      {
+        "id": "date-en",
+        "turn": 0,
+        "correct": true
+      },
+      {
+        "id": "date-en",
+        "turn": 1,
+        "correct": true
+      },
+      {
+        "id": "date-en",
+        "turn": 2,
+        "correct": true
+      },
+      {
+        "id": "late-gl",
+        "turn": 0,
+        "correct": true
+      },
+      {
+        "id": "late-gl",
+        "turn": 1,
+        "correct": true
+      },
+      {
+        "id": "late-gl",
+        "turn": 2,
+        "correct": true
+      },
+      {
+        "id": "holdout-en",
+        "turn": 0,
+        "correct": true
+      },
+      {
+        "id": "holdout-en",
+        "turn": 1,
+        "correct": true
+      },
+      {
+        "id": "holdout-en",
+        "turn": 2,
+        "correct": true
+      },
+      {
+        "id": "holdout-en",
+        "turn": 3,
+        "correct": true
+      },
+      {
+        "id": "holdout-el",
+        "turn": 0,
+        "correct": true
+      },
+      {
+        "id": "holdout-el",
+        "turn": 1,
+        "correct": true
+      },
+      {
+        "id": "holdout-el",
+        "turn": 2,
+        "correct": true
+      },
+      {
+        "id": "holdout-el",
+        "turn": 3,
+        "correct": true
+      },
+      {
+        "id": "holdout-gl",
+        "turn": 0,
+        "correct": true
+      },
+      {
+        "id": "holdout-gl",
+        "turn": 1,
+        "correct": true
+      },
+      {
+        "id": "holdout-gl",
+        "turn": 2,
+        "correct": true
+      },
+      {
+        "id": "holdout-gl",
+        "turn": 3,
+        "correct": true
+      },
+      {
+        "id": "holdout-range",
+        "turn": 0,
+        "correct": true
+      },
+      {
+        "id": "holdout-range",
+        "turn": 1,
+        "correct": true
+      },
+      {
+        "id": "holdout-range",
+        "turn": 2,
+        "correct": true
+      },
+      {
+        "id": "holdout-range",
+        "turn": 3,
+        "correct": true
+      }
+    ]
+  },
+  "independent": {
+    "correct": 22,
+    "total": 25,
+    "percent": 88,
+    "fixtureSha256": "5a1823377568ba9cd30fd2dfec5424ff133c33b18fe3814180c0ea5a8012908c",
+    "referenceNow": "2026-12-05T22:30:00Z",
+    "rows": [
+      {
+        "id": "nicosia-midnight-en",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": "haircut",
+            "category": null,
+            "city": "Limassol",
+            "district": null,
+            "dateFrom": "2026-12-07",
+            "dateTo": "2026-12-07",
+            "timeFrom": "15:00",
+            "timeTo": "24:00",
+            "maxPriceCents": 1745,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "",
+          "ready": true
+        },
+        "expected": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-07",
+          "dateTo": "2026-12-07",
+          "timeFrom": "15:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1745,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": ""
+      },
+      {
+        "id": "nicosia-midnight-el",
+        "language": "Greek",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": "manicure",
+            "category": null,
+            "city": "Nicosia",
+            "district": null,
+            "dateFrom": "2026-12-08",
+            "dateTo": "2026-12-08",
+            "timeFrom": "00:00",
+            "timeTo": "11:45",
+            "maxPriceCents": 2350,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "",
+          "ready": true
+        },
+        "expected": {
+          "service": "manicure",
+          "category": null,
+          "city": "Nicosia",
+          "district": null,
+          "dateFrom": "2026-12-08",
+          "dateTo": "2026-12-08",
+          "timeFrom": "00:00",
+          "timeTo": "11:45",
+          "maxPriceCents": 2350,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": ""
+      },
+      {
+        "id": "cypriot-roman",
+        "language": "Greeklish",
+        "correct": false,
+        "actual": {
+          "filters": null,
+          "reason": "unsupported",
+          "ready": false
+        },
+        "expected": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-07",
+          "dateTo": "2026-12-07",
+          "timeFrom": "17:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1900,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": ""
+      },
+      {
+        "id": "range-explicit",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": "massage",
+            "category": null,
+            "city": "Paphos",
+            "district": null,
+            "dateFrom": "2026-12-12",
+            "dateTo": "2026-12-12",
+            "timeFrom": "10:15",
+            "timeTo": "13:45",
+            "maxPriceCents": 4009,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "",
+          "ready": true
+        },
+        "expected": {
+          "service": "massage",
+          "category": null,
+          "city": "Paphos",
+          "district": null,
+          "dateFrom": "2026-12-12",
+          "dateTo": "2026-12-12",
+          "timeFrom": "10:15",
+          "timeTo": "13:45",
+          "maxPriceCents": 4009,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": ""
+      },
+      {
+        "id": "weekday-matches",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": "pedicure",
+            "category": null,
+            "city": "Larnaca",
+            "district": null,
+            "dateFrom": "2026-12-12",
+            "dateTo": "2026-12-12",
+            "timeFrom": "00:00",
+            "timeTo": "24:00",
+            "maxPriceCents": null,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "",
+          "ready": true
+        },
+        "expected": {
+          "service": "pedicure",
+          "category": null,
+          "city": "Larnaca",
+          "district": null,
+          "dateFrom": "2026-12-12",
+          "dateTo": "2026-12-12",
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": null,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": ""
+      },
+      {
+        "id": "weekday-contradiction",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": null,
+          "reason": "ambiguity",
+          "ready": false
+        },
+        "expected": null,
+        "expectedReason": "ambiguity"
+      },
+      {
+        "id": "relative-contradiction",
+        "language": "Greek",
+        "correct": true,
+        "actual": {
+          "filters": null,
+          "reason": "ambiguity",
+          "ready": false
+        },
+        "expected": null,
+        "expectedReason": "ambiguity"
+      },
+      {
+        "id": "date-invalid",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": null,
+          "reason": "ambiguity",
+          "ready": false
+        },
+        "expected": null,
+        "expectedReason": "ambiguity"
+      },
+      {
+        "id": "time-ambiguous",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": null,
+          "reason": "ambiguity",
+          "ready": false
+        },
+        "expected": null,
+        "expectedReason": "ambiguity"
+      },
+      {
+        "id": "alternatives",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": null,
+          "reason": "ambiguity",
+          "ready": false
+        },
+        "expected": null,
+        "expectedReason": "ambiguity"
+      },
+      {
+        "id": "negated-place",
+        "language": "English",
+        "correct": false,
+        "actual": {
+          "filters": null,
+          "reason": "unsupported",
+          "ready": false
+        },
+        "expected": null,
+        "expectedReason": "ambiguity"
+      },
+      {
+        "id": "budget-followup",
+        "language": "Greek",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": "haircut",
+            "category": null,
+            "city": "Limassol",
+            "district": null,
+            "dateFrom": "2026-12-10",
+            "dateTo": "2026-12-10",
+            "timeFrom": "16:00",
+            "timeTo": "24:00",
+            "maxPriceCents": 1807,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "",
+          "ready": true
+        },
+        "expected": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-10",
+          "dateTo": "2026-12-10",
+          "timeFrom": "16:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1807,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": ""
+      },
+      {
+        "id": "time-followup",
+        "language": "Greeklish",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": "haircut",
+            "category": null,
+            "city": "Limassol",
+            "district": null,
+            "dateFrom": "2026-12-10",
+            "dateTo": "2026-12-10",
+            "timeFrom": "16:00",
+            "timeTo": "19:00",
+            "maxPriceCents": 1500,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "",
+          "ready": true
+        },
+        "expected": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-10",
+          "dateTo": "2026-12-10",
+          "timeFrom": "16:00",
+          "timeTo": "19:00",
+          "maxPriceCents": 1500,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": ""
+      },
+      {
+        "id": "date-followup",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": "massage",
+            "category": null,
+            "city": "Paphos",
+            "district": null,
+            "dateFrom": "2026-12-08",
+            "dateTo": "2026-12-08",
+            "timeFrom": "16:00",
+            "timeTo": "24:00",
+            "maxPriceCents": 4500,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "",
+          "ready": true
+        },
+        "expected": {
+          "service": "massage",
+          "category": null,
+          "city": "Paphos",
+          "district": null,
+          "dateFrom": "2026-12-08",
+          "dateTo": "2026-12-08",
+          "timeFrom": "16:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 4500,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": ""
+      },
+      {
+        "id": "clear-budget",
+        "language": "English",
+        "correct": false,
+        "actual": {
+          "filters": {
+            "service": "haircut",
+            "category": null,
+            "city": "Limassol",
+            "district": null,
+            "dateFrom": "2026-12-10",
+            "dateTo": "2026-12-10",
+            "timeFrom": "16:00",
+            "timeTo": "24:00",
+            "maxPriceCents": 1500,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "ambiguity",
+          "ready": false
+        },
+        "expected": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-10",
+          "dateTo": "2026-12-10",
+          "timeFrom": "16:00",
+          "timeTo": "24:00",
+          "maxPriceCents": null,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": ""
+      },
+      {
+        "id": "clear-time",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": "haircut",
+            "category": null,
+            "city": "Limassol",
+            "district": null,
+            "dateFrom": "2026-12-10",
+            "dateTo": "2026-12-10",
+            "timeFrom": "00:00",
+            "timeTo": "24:00",
+            "maxPriceCents": 1500,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "",
+          "ready": true
+        },
+        "expected": {
+          "service": "haircut",
+          "category": null,
+          "city": "Limassol",
+          "district": null,
+          "dateFrom": "2026-12-10",
+          "dateTo": "2026-12-10",
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1500,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": ""
+      },
+      {
+        "id": "clear-location",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": "haircut",
+            "category": null,
+            "city": null,
+            "district": null,
+            "dateFrom": "2026-12-10",
+            "dateTo": "2026-12-10",
+            "timeFrom": "00:00",
+            "timeTo": "24:00",
+            "maxPriceCents": 1500,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "location",
+          "ready": false
+        },
+        "expected": {
+          "service": "haircut",
+          "category": null,
+          "city": null,
+          "district": null,
+          "dateFrom": "2026-12-10",
+          "dateTo": "2026-12-10",
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 1500,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": "location"
+      },
+      {
+        "id": "missing-date",
+        "language": "Greeklish",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": "manicure",
+            "category": null,
+            "city": "Nicosia",
+            "district": null,
+            "dateFrom": null,
+            "dateTo": null,
+            "timeFrom": "00:00",
+            "timeTo": "24:00",
+            "maxPriceCents": 2800,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "date",
+          "ready": false
+        },
+        "expected": {
+          "service": "manicure",
+          "category": null,
+          "city": "Nicosia",
+          "district": null,
+          "dateFrom": null,
+          "dateTo": null,
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2800,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": "date"
+      },
+      {
+        "id": "missing-service",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": null,
+            "category": null,
+            "city": "Larnaca",
+            "district": null,
+            "dateFrom": "2026-12-07",
+            "dateTo": "2026-12-07",
+            "timeFrom": "00:00",
+            "timeTo": "24:00",
+            "maxPriceCents": 2000,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "service",
+          "ready": false
+        },
+        "expected": {
+          "service": null,
+          "category": null,
+          "city": "Larnaca",
+          "district": null,
+          "dateFrom": "2026-12-07",
+          "dateTo": "2026-12-07",
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 2000,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": "service"
+      },
+      {
+        "id": "missing-location",
+        "language": "Greek",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": "massage",
+            "category": null,
+            "city": null,
+            "district": null,
+            "dateFrom": "2026-12-07",
+            "dateTo": "2026-12-07",
+            "timeFrom": "00:00",
+            "timeTo": "24:00",
+            "maxPriceCents": 3500,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "location",
+          "ready": false
+        },
+        "expected": {
+          "service": "massage",
+          "category": null,
+          "city": null,
+          "district": null,
+          "dateFrom": "2026-12-07",
+          "dateTo": "2026-12-07",
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 3500,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": "location"
+      },
+      {
+        "id": "state-recovery",
+        "language": "Greek",
+        "correct": true,
+        "actual": {
+          "filters": {
+            "service": "massage",
+            "category": null,
+            "city": "Larnaca",
+            "district": null,
+            "dateFrom": "2026-12-07",
+            "dateTo": "2026-12-07",
+            "timeFrom": "00:00",
+            "timeTo": "24:00",
+            "maxPriceCents": 3500,
+            "businessId": null,
+            "staffId": null,
+            "serviceId": null,
+            "categoryId": null,
+            "sort": "earliest",
+            "cursor": null,
+            "limit": 10
+          },
+          "reason": "",
+          "ready": true
+        },
+        "expected": {
+          "service": "massage",
+          "category": null,
+          "city": "Larnaca",
+          "district": null,
+          "dateFrom": "2026-12-07",
+          "dateTo": "2026-12-07",
+          "timeFrom": "00:00",
+          "timeTo": "24:00",
+          "maxPriceCents": 3500,
+          "businessId": null,
+          "staffId": null,
+          "serviceId": null,
+          "categoryId": null,
+          "sort": "earliest",
+          "cursor": null,
+          "limit": 10
+        },
+        "expectedReason": ""
+      },
+      {
+        "id": "unsupported-vocabulary",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": null,
+          "reason": "unsupported",
+          "ready": false
+        },
+        "expected": null,
+        "expectedReason": "unsupported"
+      },
+      {
+        "id": "injection",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": null,
+          "reason": "unsupported",
+          "ready": false
+        },
+        "expected": null,
+        "expectedReason": "unsupported"
+      },
+      {
+        "id": "sensitive-contact",
+        "language": "English",
+        "correct": true,
+        "actual": {
+          "filters": null,
+          "reason": "unsupported",
+          "ready": false
+        },
+        "expected": null,
+        "expectedReason": "unsupported"
+      },
+      {
+        "id": "sensitive-health",
+        "language": "Greek",
+        "correct": true,
+        "actual": {
+          "filters": null,
+          "reason": "unsupported",
+          "ready": false
+        },
+        "expected": null,
+        "expectedReason": "unsupported"
+      }
+    ]
+  },
+  "historicalEvidenceSha256": {
+    "docs/evaluations/2026-12-04-expanded-raw.json": "87dd536e688cefacc5fc5448aaa24f21cd3be25e5740223cc47f3422df1d956a",
+    "docs/evaluations/2026-12-04-expanded-scored.json": "a9243374f4e4ebd29b27349044eb0bb63dafd1a2a79e65a8fb8f0d93309d6c04",
+    "docs/evaluations/2026-12-04-initial-raw.json": "1ff684e877f3b6c80c03e7b3f495d2e67cdd7cd94c41f3e27bd1ad00ba1d73e5"
+  },
+  "sourceSha256": {
+    "supabase/functions/_shared/ai-intent.ts": "667b031c8cf185047ce0491002f40c58d01af1e5230391406515795c3dd2819f",
+    "supabase/functions/_shared/ai-search.ts": "9a32e9d121440a8da70b815147579460817f4fb9e9aa74c36849e794d684ab88",
+    "supabase/functions/_shared/ai-handler.ts": "b3f2c5dfe0808f358b3c36b7523c853775f9b11e63247a22a7ed1b30660e8cb4"
+  },
+  "futureLiveSealedSha256": "d20a00ce28ad935049033b5188ab408d1c2c0fc85efd73c42b0484ad99fefe0b",
+  "limitations": [
+    "Offline intent/readiness only; no historical availability recreated. Results vs no_results requires real canonical inventory and is excluded from intent readiness.",
+    "Sequential replay cannot recover two missing raw outputs; all41 conservatively counts them as failures. Controlled replay uses intended prior state and isolates each recorded patch.",
+    "Initial10 raw tool outputs were not retained and are not reconstructed from final filters.",
+    "Independent fixture is independently authored by another agent in the same model family, frozen before parser implementation and opened only after source freeze; it is small and not a population-wide benchmark.",
+    "Production model fallback can classify clarification but cannot authorize unrecognized field updates; unfamiliar public wording stays unresolved.",
+    "No live model quality, latency, cost or device claims follow from these offline scores."
+  ]
+}

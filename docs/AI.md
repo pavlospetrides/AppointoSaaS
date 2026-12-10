@@ -2,6 +2,44 @@
 
 Goal: convert user intent into trustworthy structured marketplace search; not autonomous booking. Implement at stages 1.2–1.3, after conventional search and booking work.
 
+## Stage 1.7 hybrid interpretation and offline QA — 2026-12-10
+
+The ordinary handler now wraps the existing Responses adapter with a reusable public-search grammar in `supabase/functions/_shared/ai-intent.ts`. It recognizes bounded English, Greek and Greeklish aliases, relative days, ISO dates/ranges, weekdays, exact EUR/cents amounts, AM/PM and dayparts, before/after/range times, sorting and explicit budget/city/service/time removal. Relative dates use the server's Europe/Nicosia calendar. Every parsed field has a matched text span; unconsumed words prevent deterministic completion. It does not match evaluation sentences or invent availability.
+
+Completely understood input can avoid the provider after the existing auth, live-session, feature/configuration, privacy/vocabulary and quota gates. The handler still reserves and settles the request, records provider usage as zero, retains the full reservation and rechecks the session. A disabled feature or exhausted/zero budget continues to deny the request. This change introduces no environment or HTTP bypass, deployment, migration, paid call, booking tool or activation. The configured provider/model is unchanged.
+
+For unresolved public wording, the existing provider remains a bounded clarification classifier. Its field updates and removals cannot override deterministic interpretation or change unmentioned prior constraints. Unknown wording does not authorize an approximate replacement filter. Ambiguous/unsupported input retains the existing clarification behavior; partial understood state is preserved only through the validated merge. Contradictory AM/PM versus daypart, simultaneous clear/set of one field, impossible dates, weekday conflicts, alternatives and incompatible opposite time bounds fail closed. Existing appointment-context bare-hour behavior is retained: unqualified 1–7 becomes 13:00–19:00; other bare hours require clarification. This convention is limited and still needs broader user/language validation.
+
+The historical `scripts/ai-live-gate.ts` deliberately uses a code-only provider measurement mode so its original diagnostics and provider-boundary assertions retain their meaning. It is not the hybrid evaluation harness and has not been deployed or run live. The ordinary entrypoint supplies no such override. Mock adapters still exercise the original model guard contract unchanged.
+
+### Actual offline results
+
+Run `node scripts/ai-offline-evaluation.ts` with pinned Node 24.22.3 from the repository root. It has no network operations and writes only the new `docs/evaluations/2026-12-10-ai-offline.json`; the three historical JSON files remain unchanged. Scores compare every filter plus clarification versus search readiness. They do **not** recreate historical inventory or distinguish `results` from `no_results`; that requires canonical inventory. Exact clarification reason is also required on the independent dataset.
+
+| Evidence | Actual outcome | Interpretation |
+| --- | --- | --- |
+| Historical actual live | Initial **5/10**; expanded **24/41 (58.5%)**; historical holdout **12/16 (75%)** | Unchanged; 51 actual provider calls remain the only live evidence |
+| Recorded-output replay, sequential retained state | **35/39 (89.74%)** observable; **35/41 (85.37%)** conservatively including missing outputs | Two missing first-turn outputs cause four further state failures; none reconstructed |
+| Recorded-output replay with independently intended prior state per turn | **39/39 (100%)** | Controlled patch reconciliation; avoids cascading missing-state errors and is reported separately |
+| New deterministic parser on historical development wording | **41/41 (100%)** | These are known development sentences, not an unseen language benchmark |
+| Independently authored frozen multilingual offline dataset | **22/25 (88%)** | First run after source freeze; **>=95% target not met**; no tuning after inspection |
+| Mock canonical offer fidelity | **12/12 (100%)** distinct DTO-valid synthetic offers | Exact field preservation through `runSearch` with a fake canonical search callback; no hosted inventory claim |
+| Historical observed canonical offer fidelity | **19/19 (100%)** | Unchanged live observation; two diagnostic responses were unobservable |
+
+The initial ten live runs did not retain raw tool arguments, so they cannot be replayed as provider outputs. The expanded raw evidence retains 39 of 41 outputs; the two Unicode-diagnostics losses remain unobservable. Replay validates the stored raw schema before applying the same hybrid reconciliation; it never substitutes final historical filters for missing model arguments.
+
+The independent fixture `2026-12-05-ai-independent.json` was authored by another agent in the same model family before parser implementation and kept sealed until the first implementation froze. It uses reference instant `2026-12-05T22:30:00Z`, already December 6 in Nicosia. Its first-run misses are `cypriot-roman` (unrecognized `Thelw` spelling), `negated-place` (unsupported classification instead of ambiguity), and `clear-budget` (explicit price-limit removal remains unresolved with prior state intact). Those failures and the actual expected/returned states are retained in the new report. Coverage is small; independent authorship does not make it representative of unrestricted Cypriot speech.
+
+Regression verification: **369/369 shared/tool tests across 46 files**, including **59 hybrid regressions** and the preserved original model/handler/provider-gate tests; tools TypeScript and affected ESLint passed. TDD exposed and fixed model-independent money/time extraction, removal/date-range preservation, explicit AM/PM/daypart conflicts and clear/set broadening. Existing assertions were preserved. Frozen Deno verification is part of the final Stage 1.7 acceptance run. The AI implementation adds no dependency. Skills used: test-driven-development for behavioral regressions; verification-before-completion for command evidence; brainstorming for checking the already-specified design boundaries.
+
+### Remaining AI activation gate
+
+Keep live AI disabled, budget zero and all 51 historical reservations intact. Neither these offline scores nor zero-provider deterministic results establish post-fix live model accuracy. The 95% independent intent target remains unmet; this is an AI activation quality gate, separate from unrelated core-system QA.
+
+`docs/evaluations/2026-12-10-ai-future-live-sealed.json` contains ten additional independently authored cases and remains **unread and unevaluated** by the parser implementer. Its SHA256 is `d20a00ce28ad935049033b5188ab408d1c2c0fc85efd73c42b0484ad99fefe0b`; the evaluator reads its bytes only to hash it. Do not tune against this fixture. The current report also retains the source and input hashes for the first independent run.
+
+Any subsequent live evaluation needs separate founder spending/activation authorization and a reviewed hybrid-aware harness. Before activation, improve broad language coverage using development data, freeze source/prompt and preserve a fresh untouched holdout. Use only owned synthetic accounts/inventory, expiring actor allowlisting, existing auth/privacy/quota controls and the retained global reservation ledger. Record deterministic requests separately from actual provider calls; force a separately bounded provider-reconciliation sample only when explicitly authorized. Reserve the full configured maximum before every admitted provider request, stop before the authorized cap, retain uncertain settlements, and never refund history to manufacture headroom. Score full state and actual canonical outcomes, report language/turn/holdout strata and exact offer DTO fidelity, include latency/usage/cost, then restore disabled/zero-budget state and clean up only invocation-owned fixtures. Do not reuse the original provider-only harness and label its result hybrid quality. No such run is authorized or executed here.
+
 ## Expanded controlled live evaluation - 2026-12-04
 
 Founder-authorized additional reservation ceiling **EUR2**, continuing `eval/stage-1.3-live-ai` without resetting the original EUR0.92 ledger. **41 actual GPT-5.4 mini calls** completed in run `085ed10ac178`: 25 development turns against v15 logic through the temporary v16 gate, then 16 previously unexecuted holdout turns after freezing the general prompt correction in v17. Only the owned synthetic account could activate the provider; another authenticated account and unauthenticated callers were denied. No production, booking mutation, Stage1.4 or unrestricted AI activation.
@@ -180,7 +218,7 @@ Result envelope: requestId, status (results|clarification|no_results|unavailable
 
 ## Flow
 1. Auth, validation, per-user/IP abuse limits; check feature flag, quotas and timeout.
-2. Model parses Greek, Greeklish or English and determines if clarification needed. Strict function calling; validate arguments and preserve explicit user constraints. Call existing search RPC with bounded query.
+2. The deterministic Greek/Greeklish/English grammar establishes explicit constraint provenance. Completely interpreted requests can avoid the provider; unresolved admitted wording uses the configured model for bounded clarification. Validate the merged state, preserve unmentioned constraints and call the existing search RPC only with executable bounded filters. Raw provider arguments retain the strict function contract.
 3. Return server-generated structured cards; optional natural-language explanation derived from status/count/filters. Enforce max 2 tool calls and hard timeout; handle empty results without invented suggestions. Avoid untrusted descriptions as instructions. No raw model output in UI without safe escaping.
 4. Clicking offer opens standard booking review. User confirms explicitly, backend recalculates and commits through normal booking RPC. Stale/price change conflict shown with alternatives.
 5. On provider failure, rate limit, invalid output or missing key, show localized retry and ordinary-search fallback; no fake slots or automatic broaden.

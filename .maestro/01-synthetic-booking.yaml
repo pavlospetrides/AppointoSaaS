@@ -1,0 +1,42 @@
+# Definition only: run against a dedicated development install, never a personal session.
+appId: ${APP_ID}
+name: Synthetic booking review and back navigation
+tags:
+  - core
+  - synthetic
+---
+- stopApp
+- openLink: "rantelio-dev://booking/forma/service?preview=synthetic"
+- assertVisible: "Demo preview"
+- assertVisible:
+    text: "Continue"
+    enabled: false
+- tapOn: "Haircut.*"
+- scrollUntilVisible:
+    element: "Continue"
+- tapOn: "Continue"
+- tapOn: "Any qualified professional.*"
+- scrollUntilVisible:
+    element: "Continue"
+- tapOn: "Continue"
+- scrollUntilVisible:
+    element: "2 Dec"
+- tapOn: "2 Dec"
+- tapOn: "10:00"
+- scrollUntilVisible:
+    element: "Review selection"
+- tapOn: "Review selection"
+- scrollUntilVisible:
+    element: "Booking is unavailable in this demo"
+- assertVisible:
+    text: "Booking is unavailable in this demo"
+    enabled: false
+- assertVisible: "Nothing has been reserved.*"
+- scrollUntilVisible:
+    element: "Back"
+- tapOn: "Back"
+- scrollUntilVisible:
+    element: "Review selection"
+- assertVisible:
+    text: "Review selection"
+    enabled: true

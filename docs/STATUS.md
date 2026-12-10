@@ -1,6 +1,18 @@
 # Development status
 
-Stage 1.6 is **COMPLETE**, progress **17/21**, on `feat/stage-1.6-security-privacy`, based on merged PR #16 / main `243558e40109d643baa716fa0eb7f8854d979c4e`. Reviewed privacy export/deletion, consent history, abuse limits and security corrections pass technical acceptance. Stage 1.7 is next and has not started. AI remains disabled with database budget zero; real email/push and destructive retention remain disabled. All existing data and 51 AI reservations are preserved. See [SECURITY_AUDIT](SECURITY_AUDIT.md), [PRIVACY](PRIVACY.md), [RETENTION](RETENTION.md) and [draft legal documents](legal/README.md).
+Stage 1.7 is **COMPLETE**, progress **18/21**, on `feat/stage-1.7-qa-performance`. Canonical technical QA passed: clean installation, full verification, 95/95 browser tests, hosted acceptance, preservation and green branch CI. AI remains disabled with database budget zero; real email/push and destructive retention remain disabled. Offline AI quality **22/25 (88%)** is a separate unmet activation gate. Physical-device, staging, provider and legal/pilot gates remain open. Next incomplete stage: **1.8 — Staging & distribution setup**, NOT_STARTED and not authorized by this completion. See [QA](QA.md), [PERFORMANCE](PERFORMANCE.md), [AI](AI.md) and [SECURITY_AUDIT](SECURITY_AUDIT.md).
+
+## Stage 1.7 technical acceptance — 2026-12-10
+
+- Implementation `ff19c44f75538344ff083eac4cc2b6f48ba89061`: [push CI](https://github.com/pavlospetrides/AppointoSaaS/actions/runs/48604414183) and [PR CI](https://github.com/pavlospetrides/AppointoSaaS/actions/runs/48604485756) both passed. Dedicated [PR #18](https://github.com/pavlospetrides/AppointoSaaS/pull/18); no merge or deployment.
+- Final clean Node24.22.3/npm11.19.1 installation and full verify passed: 369 shared/tool tests,42 native tests, Next build, Android/iOS/web exports, SDK compatibility and Doctor20/20. Complete browser suite95/95 preserves all89 originals plus6 regressions; no reduced assertions, retries or timeouts. Frozen Deno checks and credential scan passed.
+- Hosted acceptance699 checks; database890 assertions/22 suites,51 matching migrations, generated types match and advisors report No issues found. Final read-only handoff check confirms original47 table hashes plus separately documented six privacy hashes (later baseline2026-12-10T09:29:48.520Z); accounts/data and all51 AI reservations unchanged. In-app scheduler active; AI/budget0, external delivery and destructive retention disabled.
+- Performance evidence:261 baseline and261 final hosted RPC measurements, zero errors/rate limits;54 original navigation samples and27 affected Expo final samples. Sequential search p95 261.0→216.0ms and booking380.2→161.3ms are development observations, not demonstrated optimization or production capacity. Raw reports and limitations are in PERFORMANCE.
+- Hybrid intent constraint/recovery defects corrected and independently reviewed; no unresolved critical release-candidate defect identified in scope. Frozen holdout22/25 remains unchanged and below95%; historical live evidence is preserved separately. No new paid calls, deployment or AI activation.
+- Dependency audit25 moderate (23 omit-dev), zero high/critical; reachability and compatible-remedy limits in SECURITY_AUDIT. Android/iOS exports and component tests passed; emulator/simulator/physical execution unavailable and explicitly unclaimed. These and AI/provider/legal gates still block relevant activation/production acceptance.
+- Skills used and detailed command evidence: QA.md. Stage1.8 remains NOT_STARTED.
+
+Historical Stage1.6 handoff summary (before Stage1.7): Stage 1.6 is **COMPLETE**, progress **17/21**, on `feat/stage-1.6-security-privacy`, based on merged PR #16 / main `243558e40109d643baa716fa0eb7f8854d979c4e`. Reviewed privacy export/deletion, consent history, abuse limits and security corrections pass technical acceptance. Stage 1.7 is next and has not started. AI remains disabled with database budget zero; real email/push and destructive retention remain disabled. All existing data and 51 AI reservations are preserved. See [SECURITY_AUDIT](SECURITY_AUDIT.md), [PRIVACY](PRIVACY.md), [RETENTION](RETENTION.md) and [draft legal documents](legal/README.md).
 
 ## Stage 1.6 evidence - 2026-12-05
 
@@ -100,7 +112,7 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after requi
 | 1.4 | COMPLETE | Six forward development migrations; 779 SQL/41 matching history/types/advisors; 66 actual hosted worker/cron/UI checks; full verify 251 shared/35 native/builds/Doctor20/20; browser84/84; frozen Deno and exposure186 artifacts. Real push/email separately unverified and disabled. See NOTIFICATIONS. |
 | 1.5 | NOT_STARTED | — |
 | 1.6 | NOT_STARTED | — |
-| 1.7 | NOT_STARTED | — |
+| 1.7 | COMPLETE | Canonical technical acceptance passed;18/21. Final verify369 shared/42 native, browser95/95, hosted699, database890 assertions/51 migrations/types/advisors, preservation47+6 and green branch CI. Offline AI88%, physical-device and production gates remain separate; see QA.md. |
 | 1.8 | NOT_STARTED | — |
 | 1.9 | NOT_STARTED | — |
 | 2.0 | NOT_STARTED | — |

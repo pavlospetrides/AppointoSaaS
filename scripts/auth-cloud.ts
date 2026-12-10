@@ -85,6 +85,7 @@ finally {
   try {
     // Only IDs created by this invocation, only guarded synthetic draft businesses, never baseline users.
     await db.query("delete from public.businesses where created_by=any($1::uuid[]) and slug='pending-'||id::text and name like 'Fictional Stage03 %'",[accountIds]);
+    await db.query('delete from private.abuse_windows where subject=any($1::text[])',[accountIds]);
     for (const id of accountIds) {const u=await admin.auth.admin.getUserById(id);assert.ok(u.data.user?.app_metadata.rantelio_stage_0_3_synthetic===true && u.data.user.email?.startsWith('stage03-'));const deleted=await admin.auth.admin.deleteUser(id);assert.ok(!deleted.error,'Synthetic account cleanup');}
     console.log(`Cleaned ${accountIds.length} invocation-owned synthetic Auth accounts.`);
   } catch { console.error('Scoped synthetic cleanup failed; inspect invocation-owned stage03 records before proceeding.');process.exitCode=1; }

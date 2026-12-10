@@ -20,7 +20,7 @@ const category='20000000-0000-4000-8000-000000000001';
 const fixtures:{business:string;location:string;service:string;staff:string;price:number}[]=[];
 try{
  await db.connect();await assertSyntheticDatabase(db);
- const created=await admin.auth.admin.createUser({email:`stage08-marketplace-${run}@rantelio.invalid`,password:randomBytes(24).toString('hex'),email_confirm:true,user_metadata:{rantelio_stage_0_8_synthetic:true,display_name:'Fictional Stage08 Marketplace'}});assert.ok(created.data.user&&!created.error);user=created.data.user.id;
+ const created=await admin.auth.admin.createUser({email:`stage08-marketplace-${run}@rantelio.invalid`,password:randomBytes(24).toString('hex'),email_confirm:true,app_metadata:{rantelio_stage_0_8_synthetic:true},user_metadata:{display_name:'Fictional Stage08 Marketplace'}});assert.ok(created.data.user&&!created.error);user=created.data.user.id;
  await db.query('begin');
  for(let i=0;i<2;i++){
   const b=(await db.query("insert into public.businesses(slug,name,description,category_id,created_by) values($1,$2,'Synthetic marketplace acceptance only',$3,$4) returning id",[`stage08-marketplace-${run}-${i}`,`Fictional Stage08 Marketplace ${run} ${i}`,category,user])).rows[0].id as string;ids.push(b);
@@ -70,9 +70,12 @@ try{
  check((await search({search:run,service:'haircut',sort:'distance',...origin})).results.length===1,'Unknown branch coordinates are never fabricated');
  check((await search({search:run,service:'haircut'})).results.length===2,'Missing coordinates do not block manual discovery');
  const plans=[];
- for(const sort of ['relevance','price','earliest']){const plan=await db.query('explain (analyze,buffers,format json) select public.search_marketplace($1::jsonb)',[JSON.stringify({...q,sort,limit:24})]);plans.push({sort,plan:plan.rows[0]});}
- writeFileSync('.tools/stage10-plans.json',JSON.stringify(plans,null,2));console.log('Hosted query plans saved: '+plans.map(p=>`${p.sort} ${p.plan['QUERY PLAN'][0]['Execution Time']}ms`).join(', '));
+ await db.query('begin');
+ try{for(const sort of ['relevance','price','earliest']){const plan=await db.query('explain (analyze,buffers,format json) select public.search_marketplace($1::jsonb)',[JSON.stringify({...q,sort,limit:24})]);plans.push({sort,plan:plan.rows[0]});}}finally{await db.query('rollback');}
+ writeFileSync(`.tools/stage17-marketplace-plans-${run}.json`,JSON.stringify(plans,null,2));console.log('Hosted rollback-only query plans saved: '+plans.map(p=>`${p.sort} ${p.plan['QUERY PLAN'][0]['Execution Time']}ms`).join(', '));
  console.log(`Marketplace hosted acceptance: ${passed} checks; invocation ${run}.`);
 }finally{
- await db.query('rollback');for(const id of ids.reverse())await db.query('delete from public.businesses where id=$1',[id]);if(user){const deleted=await admin.auth.admin.deleteUser(user);assert.equal(deleted.error,null);}await assertSyntheticDatabase(db);await db.end();console.log('Invocation-owned fixtures removed; synthetic baseline verified.');
+ await db.query('rollback');
+ if(user){const owned=await admin.auth.admin.getUserById(user);assert.equal(owned.data.user?.email,`stage08-marketplace-${run}@rantelio.invalid`);assert.equal(owned.data.user?.app_metadata.rantelio_stage_0_8_synthetic,true);}
+ for(const id of ids.reverse())await db.query('delete from public.businesses where id=$1 and created_by=$2',[id,user]);if(user){await db.query('delete from private.abuse_windows where subject=$1',[user]);const deleted=await admin.auth.admin.deleteUser(user);assert.equal(deleted.error,null);}await assertSyntheticDatabase(db);await db.end();console.log('Invocation-owned fixtures removed; synthetic baseline verified.');
 }

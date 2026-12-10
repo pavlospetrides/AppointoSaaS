@@ -1,0 +1,2491 @@
+{
+  "environment": {
+    "os": "win32",
+    "node": "v24.22.3",
+    "network": "loopback production Next server and static production Expo web export; no CPU throttling; external browser requests blocked",
+    "concurrency": 1,
+    "samplesPerRoute": 9,
+    "warmDefinition": "first navigation in fresh context reported separately; eight later full navigations reuse browser cache; this is browser-cache warmth, not database/server cold start",
+    "vitalsLimit": "Lab LCP/CLS observations only. No field Core Web Vitals or native OS memory/INP claims."
+  },
+  "routes": [
+    {
+      "platform": "web",
+      "path": "/?preview=synthetic",
+      "coldBrowser": {
+        "ttfbMs": 50.5,
+        "domContentLoadedMs": 739.0999999940395,
+        "loadMs": 739.2000000178814,
+        "paint": [
+          {
+            "name": "first-paint",
+            "ms": 668
+          },
+          {
+            "name": "first-contentful-paint",
+            "ms": 668
+          }
+        ],
+        "lcp": 680,
+        "cls": 0,
+        "longTasks": 1,
+        "longTaskMs": 62,
+        "requests": 30,
+        "duplicateResourceEntries": 0,
+        "transferBytes": 373555,
+        "decodedBytes": 929700,
+        "jsHeapBytes": 10000000,
+        "supportedEntryTypes": [
+          "element",
+          "event",
+          "first-input",
+          "interaction-contentful-paint",
+          "largest-contentful-paint",
+          "layout-shift",
+          "long-animation-frame",
+          "longtask",
+          "mark",
+          "measure",
+          "navigation",
+          "paint",
+          "resource",
+          "soft-navigation",
+          "visibility-state"
+        ]
+      },
+      "coldReadyMs": 1609.4009999999998,
+      "warmReadyMs": {
+        "samples": 8,
+        "mean": 730.2569374999998,
+        "median": 739.09555,
+        "p95": 787.2332999999999,
+        "max": 787.2332999999999
+      },
+      "warmMeasurements": [
+        {
+          "ttfbMs": 8.5,
+          "domContentLoadedMs": 36.099999994039536,
+          "loadMs": 69,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 52
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 52
+            }
+          ],
+          "lcp": 52,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 30,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 373555,
+          "decodedBytes": 929700,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 13.600000023841858,
+          "domContentLoadedMs": 47.599999994039536,
+          "loadMs": 105.40000000596046,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 88
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 88
+            }
+          ],
+          "lcp": 88,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 30,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 373555,
+          "decodedBytes": 929700,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 6.5,
+          "domContentLoadedMs": 25.19999998807907,
+          "loadMs": 98.09999999403954,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 76
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 76
+            }
+          ],
+          "lcp": 76,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 30,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 373559,
+          "decodedBytes": 929700,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 7,
+          "domContentLoadedMs": 36.60000002384186,
+          "loadMs": 88,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 56
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 56
+            }
+          ],
+          "lcp": 56,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 30,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 373559,
+          "decodedBytes": 929700,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 12.400000005960464,
+          "domContentLoadedMs": 46.900000005960464,
+          "loadMs": 112.59999999403954,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 68
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 68
+            }
+          ],
+          "lcp": 68,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 30,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 373563,
+          "decodedBytes": 929700,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 6.5999999940395355,
+          "domContentLoadedMs": 25.19999998807907,
+          "loadMs": 88.19999998807907,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 68
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 68
+            }
+          ],
+          "lcp": 68,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 30,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 373558,
+          "decodedBytes": 929700,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 5.5,
+          "domContentLoadedMs": 23.700000017881393,
+          "loadMs": 92.30000001192093,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 72
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 72
+            }
+          ],
+          "lcp": 72,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 30,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 373557,
+          "decodedBytes": 929700,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 5.5,
+          "domContentLoadedMs": 25.69999998807907,
+          "loadMs": 95.7999999821186,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 92
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 92
+            }
+          ],
+          "lcp": 92,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 30,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 373556,
+          "decodedBytes": 929700,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "platform": "web",
+      "path": "/explore?preview=synthetic",
+      "coldBrowser": {
+        "ttfbMs": 6.399999976158142,
+        "domContentLoadedMs": 22.5,
+        "loadMs": 116.40000000596046,
+        "paint": [
+          {
+            "name": "first-paint",
+            "ms": 76
+          },
+          {
+            "name": "first-contentful-paint",
+            "ms": 76
+          }
+        ],
+        "lcp": 76,
+        "cls": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "requests": 39,
+        "duplicateResourceEntries": 0,
+        "transferBytes": 338091,
+        "decodedBytes": 895013,
+        "jsHeapBytes": 10000000,
+        "supportedEntryTypes": [
+          "element",
+          "event",
+          "first-input",
+          "interaction-contentful-paint",
+          "largest-contentful-paint",
+          "layout-shift",
+          "long-animation-frame",
+          "longtask",
+          "mark",
+          "measure",
+          "navigation",
+          "paint",
+          "resource",
+          "soft-navigation",
+          "visibility-state"
+        ]
+      },
+      "coldReadyMs": 766.0060999999987,
+      "warmReadyMs": {
+        "samples": 8,
+        "mean": 705.7132625000008,
+        "median": 706.1066500000015,
+        "p95": 719.081000000002,
+        "max": 719.081000000002
+      },
+      "warmMeasurements": [
+        {
+          "ttfbMs": 6.700000017881393,
+          "domContentLoadedMs": 26.400000005960464,
+          "loadMs": 92.09999999403954,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 72
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 72
+            }
+          ],
+          "lcp": 72,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 39,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 338089,
+          "decodedBytes": 895013,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 6.700000017881393,
+          "domContentLoadedMs": 31.299999982118607,
+          "loadMs": 95,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 44
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 44
+            }
+          ],
+          "lcp": 44,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 39,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 338089,
+          "decodedBytes": 895013,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 6.299999982118607,
+          "domContentLoadedMs": 31,
+          "loadMs": 70.2999999821186,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 44
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 44
+            }
+          ],
+          "lcp": 44,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 39,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 338086,
+          "decodedBytes": 895013,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 6.5,
+          "domContentLoadedMs": 31.69999998807907,
+          "loadMs": 69.7999999821186,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 44
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 44
+            }
+          ],
+          "lcp": 44,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 39,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 338087,
+          "decodedBytes": 895013,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 5.800000011920929,
+          "domContentLoadedMs": 24.900000005960464,
+          "loadMs": 65.80000001192093,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 72
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 72
+            }
+          ],
+          "lcp": 72,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 39,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 338086,
+          "decodedBytes": 895013,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 4.899999976158142,
+          "domContentLoadedMs": 27,
+          "loadMs": 87.5,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 40
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 40
+            }
+          ],
+          "lcp": 40,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 39,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 338085,
+          "decodedBytes": 895013,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 5.199999988079071,
+          "domContentLoadedMs": 26.799999982118607,
+          "loadMs": 83.40000000596046,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 36
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 36
+            }
+          ],
+          "lcp": 36,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 39,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 338085,
+          "decodedBytes": 895013,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 5.300000011920929,
+          "domContentLoadedMs": 26.200000017881393,
+          "loadMs": 101.7000000178814,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 72
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 72
+            }
+          ],
+          "lcp": 72,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 39,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 338084,
+          "decodedBytes": 895013,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "platform": "web",
+      "path": "/book/forma?preview=synthetic",
+      "coldBrowser": {
+        "ttfbMs": 87,
+        "domContentLoadedMs": 125.7000000178814,
+        "loadMs": 185.90000000596046,
+        "paint": [
+          {
+            "name": "first-paint",
+            "ms": 140
+          },
+          {
+            "name": "first-contentful-paint",
+            "ms": 140
+          }
+        ],
+        "lcp": 140,
+        "cls": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "requests": 26,
+        "duplicateResourceEntries": 0,
+        "transferBytes": 288324,
+        "decodedBytes": 856823,
+        "jsHeapBytes": 10000000,
+        "supportedEntryTypes": [
+          "element",
+          "event",
+          "first-input",
+          "interaction-contentful-paint",
+          "largest-contentful-paint",
+          "layout-shift",
+          "long-animation-frame",
+          "longtask",
+          "mark",
+          "measure",
+          "navigation",
+          "paint",
+          "resource",
+          "soft-navigation",
+          "visibility-state"
+        ]
+      },
+      "coldReadyMs": 753.7909,
+      "warmReadyMs": {
+        "samples": 8,
+        "mean": 670.0885624999996,
+        "median": 666.7171500000004,
+        "p95": 682.3832000000002,
+        "max": 682.3832000000002
+      },
+      "warmMeasurements": [
+        {
+          "ttfbMs": 4.799999982118607,
+          "domContentLoadedMs": 26,
+          "loadMs": 85.19999998807907,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 40
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 40
+            }
+          ],
+          "lcp": 40,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 26,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 288322,
+          "decodedBytes": 856823,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 5.5,
+          "domContentLoadedMs": 25.299999982118607,
+          "loadMs": 91.09999999403954,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 40
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 40
+            }
+          ],
+          "lcp": 40,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 26,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 288321,
+          "decodedBytes": 856823,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 8.099999994039536,
+          "domContentLoadedMs": 27,
+          "loadMs": 84,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 40
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 40
+            }
+          ],
+          "lcp": 40,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 26,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 288323,
+          "decodedBytes": 856823,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 8.199999988079071,
+          "domContentLoadedMs": 29.69999998807907,
+          "loadMs": 87.09999999403954,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 40
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 40
+            }
+          ],
+          "lcp": 40,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 26,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 288332,
+          "decodedBytes": 856823,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 6,
+          "domContentLoadedMs": 26,
+          "loadMs": 81.7999999821186,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 40
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 40
+            }
+          ],
+          "lcp": 40,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 26,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 288321,
+          "decodedBytes": 856823,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 7.300000011920929,
+          "domContentLoadedMs": 27.30000001192093,
+          "loadMs": 99,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 96
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 96
+            }
+          ],
+          "lcp": 96,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 26,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 288326,
+          "decodedBytes": 856823,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 5.5999999940395355,
+          "domContentLoadedMs": 26.599999994039536,
+          "loadMs": 83.59999999403954,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 40
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 40
+            }
+          ],
+          "lcp": 40,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 26,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 288319,
+          "decodedBytes": 856823,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 5.200000017881393,
+          "domContentLoadedMs": 20.799999982118607,
+          "loadMs": 86.69999998807907,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 68
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 68
+            }
+          ],
+          "lcp": 68,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 26,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 288324,
+          "decodedBytes": 856823,
+          "jsHeapBytes": 10000000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "platform": "expo-static",
+      "path": "/explore?preview=synthetic",
+      "coldBrowser": {
+        "ttfbMs": 27.5,
+        "domContentLoadedMs": 749,
+        "loadMs": 750.5999999940395,
+        "paint": [
+          {
+            "name": "first-paint",
+            "ms": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "ms": 84
+          }
+        ],
+        "lcp": 972,
+        "cls": 0,
+        "longTasks": 3,
+        "longTaskMs": 209,
+        "requests": 10,
+        "duplicateResourceEntries": 0,
+        "transferBytes": 2875403,
+        "decodedBytes": 2872403,
+        "jsHeapBytes": 18200000,
+        "supportedEntryTypes": [
+          "element",
+          "event",
+          "first-input",
+          "interaction-contentful-paint",
+          "largest-contentful-paint",
+          "layout-shift",
+          "long-animation-frame",
+          "longtask",
+          "mark",
+          "measure",
+          "navigation",
+          "paint",
+          "resource",
+          "soft-navigation",
+          "visibility-state"
+        ]
+      },
+      "coldReadyMs": 1469.1865000000034,
+      "warmReadyMs": {
+        "samples": 8,
+        "mean": 649.7471250000017,
+        "median": 639.7285500000035,
+        "p95": 677.879200000003,
+        "max": 677.879200000003
+      },
+      "warmMeasurements": [
+        {
+          "ttfbMs": 0.699999988079071,
+          "domContentLoadedMs": 53.599999994039536,
+          "loadMs": 54.099999994039536,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 16
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 16
+            }
+          ],
+          "lcp": 144,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 10,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2875403,
+          "decodedBytes": 2872403,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.7999999821186066,
+          "domContentLoadedMs": 54.29999998211861,
+          "loadMs": 54.900000005960464,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 20
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 20
+            }
+          ],
+          "lcp": 140,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 10,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2875403,
+          "decodedBytes": 2872403,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 1.0999999940395355,
+          "domContentLoadedMs": 51.099999994039536,
+          "loadMs": 51.80000001192093,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 20
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 20
+            }
+          ],
+          "lcp": 148,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 10,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2875403,
+          "decodedBytes": 2872403,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.5999999940395355,
+          "domContentLoadedMs": 52,
+          "loadMs": 52.5,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 24
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 24
+            }
+          ],
+          "lcp": 136,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 10,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2875403,
+          "decodedBytes": 2872403,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.7999999821186066,
+          "domContentLoadedMs": 62,
+          "loadMs": 62.599999994039536,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 20
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 20
+            }
+          ],
+          "lcp": 164,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 10,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2875403,
+          "decodedBytes": 2872403,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 1.300000011920929,
+          "domContentLoadedMs": 77.7000000178814,
+          "loadMs": 78.80000001192093,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 24
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 24
+            }
+          ],
+          "lcp": 180,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 10,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2875403,
+          "decodedBytes": 2872403,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 1.0999999940395355,
+          "domContentLoadedMs": 53.70000001788139,
+          "loadMs": 54.30000001192093,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 20
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 20
+            }
+          ],
+          "lcp": 144,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 10,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2875403,
+          "decodedBytes": 2872403,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.699999988079071,
+          "domContentLoadedMs": 55.20000001788139,
+          "loadMs": 55.80000001192093,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 20
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 20
+            }
+          ],
+          "lcp": 152,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 10,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2875403,
+          "decodedBytes": 2872403,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "platform": "expo-static",
+      "path": "/business/forma?preview=synthetic",
+      "coldBrowser": {
+        "ttfbMs": 16.399999976158142,
+        "domContentLoadedMs": 70.5,
+        "loadMs": 71.09999999403954,
+        "paint": [
+          {
+            "name": "first-paint",
+            "ms": 44
+          },
+          {
+            "name": "first-contentful-paint",
+            "ms": 44
+          }
+        ],
+        "lcp": 176,
+        "cls": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "requests": 9,
+        "duplicateResourceEntries": 0,
+        "transferBytes": 2625872,
+        "decodedBytes": 2623172,
+        "jsHeapBytes": 18200000,
+        "supportedEntryTypes": [
+          "element",
+          "event",
+          "first-input",
+          "interaction-contentful-paint",
+          "largest-contentful-paint",
+          "layout-shift",
+          "long-animation-frame",
+          "longtask",
+          "mark",
+          "measure",
+          "navigation",
+          "paint",
+          "resource",
+          "soft-navigation",
+          "visibility-state"
+        ]
+      },
+      "coldReadyMs": 686.1438999999955,
+      "warmReadyMs": {
+        "samples": 8,
+        "mean": 650.4502249999996,
+        "median": 653.0797499999971,
+        "p95": 669.4058000000005,
+        "max": 669.4058000000005
+      },
+      "warmMeasurements": [
+        {
+          "ttfbMs": 0.800000011920929,
+          "domContentLoadedMs": 59.599999994039536,
+          "loadMs": 60.19999998807907,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 28
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 28
+            }
+          ],
+          "lcp": 164,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 9,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2625872,
+          "decodedBytes": 2623172,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.800000011920929,
+          "domContentLoadedMs": 52.599999994039536,
+          "loadMs": 53.19999998807907,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 16
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 16
+            }
+          ],
+          "lcp": 140,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 9,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2625872,
+          "decodedBytes": 2623172,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.7000000178813934,
+          "domContentLoadedMs": 58.20000001788139,
+          "loadMs": 58.599999994039536,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 20
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 20
+            }
+          ],
+          "lcp": 156,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 9,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2625872,
+          "decodedBytes": 2623172,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.699999988079071,
+          "domContentLoadedMs": 52.599999994039536,
+          "loadMs": 53.19999998807907,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 16
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 16
+            }
+          ],
+          "lcp": 148,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 9,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2625872,
+          "decodedBytes": 2623172,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.9000000059604645,
+          "domContentLoadedMs": 57.60000002384186,
+          "loadMs": 58.10000002384186,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 20
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 20
+            }
+          ],
+          "lcp": 152,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 9,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2625872,
+          "decodedBytes": 2623172,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.7000000178813934,
+          "domContentLoadedMs": 50.900000005960464,
+          "loadMs": 51.5,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 16
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 16
+            }
+          ],
+          "lcp": 136,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 9,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2625872,
+          "decodedBytes": 2623172,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.9000000059604645,
+          "domContentLoadedMs": 55.69999998807907,
+          "loadMs": 56.400000005960464,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 20
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 20
+            }
+          ],
+          "lcp": 156,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 9,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2625872,
+          "decodedBytes": 2623172,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.699999988079071,
+          "domContentLoadedMs": 52.5,
+          "loadMs": 53,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 16
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 16
+            }
+          ],
+          "lcp": 144,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 9,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2625872,
+          "decodedBytes": 2623172,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        }
+      ],
+      "blockedExternalRequests": 0
+    },
+    {
+      "platform": "expo-static",
+      "path": "/booking/forma/service?preview=synthetic",
+      "coldBrowser": {
+        "ttfbMs": 18.599999994039536,
+        "domContentLoadedMs": 65.30000001192093,
+        "loadMs": 65.80000001192093,
+        "paint": [
+          {
+            "name": "first-paint",
+            "ms": 32
+          },
+          {
+            "name": "first-contentful-paint",
+            "ms": 32
+          }
+        ],
+        "lcp": 32,
+        "cls": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "requests": 8,
+        "duplicateResourceEntries": 0,
+        "transferBytes": 2475589,
+        "decodedBytes": 2473189,
+        "jsHeapBytes": 18200000,
+        "supportedEntryTypes": [
+          "element",
+          "event",
+          "first-input",
+          "interaction-contentful-paint",
+          "largest-contentful-paint",
+          "layout-shift",
+          "long-animation-frame",
+          "longtask",
+          "mark",
+          "measure",
+          "navigation",
+          "paint",
+          "resource",
+          "soft-navigation",
+          "visibility-state"
+        ]
+      },
+      "coldReadyMs": 650.6836000000039,
+      "warmReadyMs": {
+        "samples": 8,
+        "mean": 636.1161749999992,
+        "median": 637.8614500000003,
+        "p95": 654.9772999999986,
+        "max": 654.9772999999986
+      },
+      "warmMeasurements": [
+        {
+          "ttfbMs": 0.800000011920929,
+          "domContentLoadedMs": 45.400000005960464,
+          "loadMs": 46,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 20
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 20
+            }
+          ],
+          "lcp": 20,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 8,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2475589,
+          "decodedBytes": 2473189,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.5999999940395355,
+          "domContentLoadedMs": 54.20000001788139,
+          "loadMs": 54.80000001192093,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 16
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 16
+            }
+          ],
+          "lcp": 16,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 8,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2475589,
+          "decodedBytes": 2473189,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.9000000059604645,
+          "domContentLoadedMs": 68.2999999821186,
+          "loadMs": 68.7999999821186,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 24
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 24
+            }
+          ],
+          "lcp": 24,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 8,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2475589,
+          "decodedBytes": 2473189,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.800000011920929,
+          "domContentLoadedMs": 52.10000002384186,
+          "loadMs": 52.60000002384186,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 16
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 16
+            }
+          ],
+          "lcp": 16,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 8,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2475589,
+          "decodedBytes": 2473189,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.8999999761581421,
+          "domContentLoadedMs": 55.70000001788139,
+          "loadMs": 56.10000002384186,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 16
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 16
+            }
+          ],
+          "lcp": 16,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 8,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2475589,
+          "decodedBytes": 2473189,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 1,
+          "domContentLoadedMs": 54.599999994039536,
+          "loadMs": 55.19999998807907,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 20
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 20
+            }
+          ],
+          "lcp": 20,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 8,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2475589,
+          "decodedBytes": 2473189,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.800000011920929,
+          "domContentLoadedMs": 57,
+          "loadMs": 57.69999998807907,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 16
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 16
+            }
+          ],
+          "lcp": 16,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 8,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2475589,
+          "decodedBytes": 2473189,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        },
+        {
+          "ttfbMs": 0.5999999940395355,
+          "domContentLoadedMs": 54,
+          "loadMs": 54.5,
+          "paint": [
+            {
+              "name": "first-paint",
+              "ms": 16
+            },
+            {
+              "name": "first-contentful-paint",
+              "ms": 16
+            }
+          ],
+          "lcp": 16,
+          "cls": 0,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "requests": 8,
+          "duplicateResourceEntries": 0,
+          "transferBytes": 2475589,
+          "decodedBytes": 2473189,
+          "jsHeapBytes": 18200000,
+          "supportedEntryTypes": [
+            "element",
+            "event",
+            "first-input",
+            "interaction-contentful-paint",
+            "largest-contentful-paint",
+            "layout-shift",
+            "long-animation-frame",
+            "longtask",
+            "mark",
+            "measure",
+            "navigation",
+            "paint",
+            "resource",
+            "soft-navigation",
+            "visibility-state"
+          ]
+        }
+      ],
+      "blockedExternalRequests": 0
+    }
+  ],
+  "journeys": [
+    {
+      "platform": "web",
+      "journey": "discovery to business profile",
+      "navigationMs": 107.03979999999865
+    },
+    {
+      "platform": "expo-static",
+      "journey": "discovery to business profile",
+      "navigationMs": 925.1085999999996
+    }
+  ],
+  "resilience": [
+    {
+      "platform": "web",
+      "scenario": "offline synthetic filtering then online reload",
+      "passed": true,
+      "limitation": "local synthetic inventory, not hosted booking success while offline"
+    },
+    {
+      "platform": "web",
+      "scenario": "production explore at150ms RTT/200000Bps down/100000Bps up",
+      "readyMs": 3720.6762000000017,
+      "metrics": {
+        "ttfbMs": 150.09999999403954,
+        "domContentLoadedMs": 621.7999999821186,
+        "loadMs": 2059.2999999821186,
+        "paint": [
+          {
+            "name": "first-paint",
+            "ms": 632
+          },
+          {
+            "name": "first-contentful-paint",
+            "ms": 632
+          }
+        ],
+        "lcp": 656,
+        "cls": 0,
+        "longTasks": 0,
+        "longTaskMs": 0,
+        "requests": 39,
+        "duplicateResourceEntries": 0,
+        "transferBytes": 338087,
+        "decodedBytes": 895013,
+        "jsHeapBytes": 10000000,
+        "supportedEntryTypes": [
+          "element",
+          "event",
+          "first-input",
+          "interaction-contentful-paint",
+          "largest-contentful-paint",
+          "layout-shift",
+          "long-animation-frame",
+          "longtask",
+          "mark",
+          "measure",
+          "navigation",
+          "paint",
+          "resource",
+          "soft-navigation",
+          "visibility-state"
+        ]
+      }
+    },
+    {
+      "platform": "expo-static",
+      "scenario": "offline synthetic filtering then online reload",
+      "passed": true,
+      "limitation": "local synthetic inventory, not hosted booking success while offline"
+    },
+    {
+      "platform": "expo-static",
+      "scenario": "production explore at150ms RTT/200000Bps down/100000Bps up",
+      "readyMs": 15766.744000000006,
+      "metrics": {
+        "ttfbMs": 150.19999998807907,
+        "domContentLoadedMs": 12910.09999999404,
+        "loadMs": 12911.09999999404,
+        "paint": [
+          {
+            "name": "first-paint",
+            "ms": 268
+          },
+          {
+            "name": "first-contentful-paint",
+            "ms": 280
+          }
+        ],
+        "lcp": 15232,
+        "cls": 0,
+        "longTasks": 1,
+        "longTaskMs": 54,
+        "requests": 10,
+        "duplicateResourceEntries": 0,
+        "transferBytes": 2875403,
+        "decodedBytes": 2872403,
+        "jsHeapBytes": 18200000,
+        "supportedEntryTypes": [
+          "element",
+          "event",
+          "first-input",
+          "interaction-contentful-paint",
+          "largest-contentful-paint",
+          "layout-shift",
+          "long-animation-frame",
+          "longtask",
+          "mark",
+          "measure",
+          "navigation",
+          "paint",
+          "resource",
+          "soft-navigation",
+          "visibility-state"
+        ]
+      }
+    }
+  ],
+  "bundles": {
+    "web": {
+      "files": 33,
+      "bytes": 1282057,
+      "gzipBytes": 394961,
+      "largest": [
+        {
+          "path": "apps\\web\\.next\\static\\chunks\\092r-mewpaf3q.js",
+          "bytes": 229052
+        },
+        {
+          "path": "apps\\web\\.next\\static\\chunks\\1svvyrm64lk_o.js",
+          "bytes": 179507
+        },
+        {
+          "path": "apps\\web\\.next\\static\\chunks\\06twdmh57hwdm.js",
+          "bytes": 146275
+        },
+        {
+          "path": "apps\\web\\.next\\static\\chunks\\0cz1d0mv5g_q7.js",
+          "bytes": 112594
+        },
+        {
+          "path": "apps\\web\\.next\\static\\chunks\\04s9_br4tmeo-.js",
+          "bytes": 102493
+        }
+      ]
+    },
+    "expo": {
+      "files": 32,
+      "bytes": 2569624,
+      "gzipBytes": 627326,
+      "largest": [
+        {
+          "path": "apps\\mobile\\dist\\_expo\\static\\js\\web\\__common-16f6d6b668dcdb5cdb397d84c5d98af0.js",
+          "bytes": 1325261
+        },
+        {
+          "path": "apps\\mobile\\dist\\_expo\\static\\js\\web\\entry-560ac3574e6453f7c062fdd1c532a55b.js",
+          "bytes": 1133834
+        },
+        {
+          "path": "apps\\mobile\\dist\\_expo\\static\\js\\web\\index-b6cab45fd05134acae796d4d801d1564.js",
+          "bytes": 62764
+        },
+        {
+          "path": "apps\\mobile\\dist\\_expo\\static\\js\\web\\Device-0539dfffbcd339a58ac35dd62262829a.js",
+          "bytes": 25238
+        },
+        {
+          "path": "apps\\mobile\\dist\\_expo\\static\\js\\web\\__expo-metro-runtime-852cfd124ba251ce4afb9a697cab0118.js",
+          "bytes": 10159
+        }
+      ]
+    }
+  }
+}

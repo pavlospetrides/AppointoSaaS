@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: Direct synthetic review cannot invent a booking selection
+tags:
+  - core
+  - synthetic
+---
+- stopApp
+- openLink: "rantelio-dev://booking/forma/review?preview=synthetic"
+- assertVisible: "Demo preview"
+- assertVisible: "Choose a service, professional, date and time first."
+- assertNotVisible: "Booking is unavailable in this demo"
+- assertNotVisible: "Nothing has been reserved.*"

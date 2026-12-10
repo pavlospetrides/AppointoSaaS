@@ -20,7 +20,10 @@ export function createEvaluationHandler(env:AiEnvironment,config:{actor:string;e
    if(url.origin!=='https://pdraombytacqqseueuvf.supabase.co')throw Error('EVALUATION_NETWORK_DENIED');
    return fetcher(resource,init);
   };
-  const response=await createAiHandler({...env,AI_SEARCH_ENABLED:allowed?'true':'false',AI_SEARCH_MODEL:'gpt-5.4-mini'},{fetcher:controlledFetch})(request);
+  // This historical harness measures provider outputs, including protocol
+  // failures. It must not silently become a deterministic-parser evaluation.
+  // A future hybrid live run requires its own reviewed evaluation protocol.
+  const response=await createAiHandler({...env,AI_SEARCH_ENABLED:allowed?'true':'false',AI_SEARCH_MODEL:'gpt-5.4-mini'},{fetcher:controlledFetch,providerOnly:true})(request);
   if(allowed)response.headers.set('x-rantelio-evaluation-metrics',JSON.stringify(metrics).replace(/[\u0080-\uFFFF]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')));
   return response;
  };

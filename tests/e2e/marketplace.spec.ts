@@ -15,6 +15,30 @@ async function setup(page:Page,mobile:boolean,handler:(route:Route,q:Record<stri
 }
 const respond=(r:Route,state='results',results=state==='results'?[result]:[],nextCursor:string|null=null)=>r.fulfill({headers,json:{results,state,nextCursor}});
 
+for(const failure of ['timeout','server'] as const)test(`marketplace ${failure} recovery retains explicit compound filters`,async({page},info)=>{
+ const mobile=info.project.name==='mobile-preview';let failing=false;const queries:Record<string,unknown>[]=[];
+ await setup(page,mobile,async(r,q)=>{queries.push(q);if(!failing)return respond(r);return failure==='timeout'?r.abort('timedout'):r.fulfill({headers,status:503,json:{error:'TEMPORARY_FAILURE'}});});
+ await page.goto('/explore?preview=live');await expect(page.getByText(business.name,{exact:true}).first()).toBeVisible();
+ await page.getByLabel('City',{exact:true}).fill('Limassol');await page.getByLabel('Service name',{exact:true}).fill('haircut');await page.getByLabel('Maximum price (€)',{exact:true}).fill('15.25');
+ failing=true;await page.getByRole('button',{name:'Search',exact:true}).click();
+ await expect(page.getByRole('alert').filter({hasText:'We could not load businesses.'})).toBeVisible();
+ await expect(page.getByLabel('City',{exact:true})).toHaveValue('Limassol');await expect(page.getByLabel('Maximum price (€)',{exact:true})).toHaveValue('15.25');
+ failing=false;await page.getByRole('button',{name:'Try again',exact:true}).click();await expect(page.getByText(business.name,{exact:true}).first()).toBeVisible();
+ expect(queries.slice(1).length).toBeGreaterThanOrEqual(2);for(const q of queries.slice(1))expect(q).toMatchObject({city:'Limassol',service:'haircut',maxPriceCents:1525});
+ await page.reload();await expect(page.getByLabel('City',{exact:true})).toHaveValue('Limassol');await expect(page.getByLabel('Service name',{exact:true})).toHaveValue('haircut');await expect(page.getByLabel('Maximum price (€)',{exact:true})).toHaveValue('15.25');
+});
+
+test('slow marketplace requests expose loading and preserve filters until recovery',async({page},info)=>{
+ const mobile=info.project.name==='mobile-preview';let release:()=>void=()=>{};const held=new Promise<void>(ok=>{release=ok;});let pending=false;
+ await setup(page,mobile,async(r,q)=>{if(q.city==='Limassol'){pending=true;await held;}return respond(r).catch(()=>{});});
+ await page.goto('/explore?preview=live');await expect(page.getByText(business.name,{exact:true}).first()).toBeVisible();
+ await page.getByLabel('City',{exact:true}).fill('Limassol');await page.getByLabel('Service name',{exact:true}).fill('haircut');await page.getByRole('button',{name:'Search',exact:true}).click();
+ await expect.poll(()=>pending).toBe(true);await expect(page.getByLabel('City',{exact:true})).toHaveValue('Limassol');
+ await expect(page.getByText('Loading businesses…',{exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Book an appointment',exact:true})).toHaveCount(0);
+ release();await expect(page.getByRole('link',{name:'Book an appointment',exact:true})).toBeVisible();await expect(page.getByLabel('Service name',{exact:true})).toHaveValue('haircut');
+});
+
 test('marketplace combined filters work with location denied, and clear explicitly resets constraints',async({page,context},info)=>{
  const mobile=info.project.name==='mobile-preview';await context.grantPermissions([]);expect(await page.evaluate(async()=>navigator.permissions?(await navigator.permissions.query({name:'geolocation'})).state:'denied')).toBe('denied');let last:Record<string,unknown>={};
  await setup(page,mobile,async(r,q)=>{last=q;return respond(r);});await page.goto('/explore?preview=live');

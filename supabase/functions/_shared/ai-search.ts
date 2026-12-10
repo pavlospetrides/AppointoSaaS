@@ -1,5 +1,6 @@
 import {z} from 'zod';
 import {aiFilterShape,aiFiltersSchema,aiSearchPageSchema,aiResultSchema,type AiRequest,type AiFilters,type AiSearchPage} from '../../../packages/contracts/src/ai-search.ts';
+import {parseDeterministicIntent} from './ai-intent.ts';
 
 const clearable=['service','category','city','district','maxPriceCents','businessId','staffId','serviceId','categoryId','timeFrom','timeTo'] as const;
 export const intentSchema=z.object({...aiFilterShape,relativeDay:z.enum(['today','tomorrow','day_after_tomorrow']).nullable(),weekday:z.number().int().min(0).max(6).nullable(),clarification:z.enum(['date','location','service','ambiguity','unsupported']).nullable(),clearFields:z.array(z.enum(clearable)).max(clearable.length)}).strict();
@@ -41,7 +42,7 @@ export function resolveIntent(raw:unknown,previous:AiFilters|null|undefined,now:
  }
  const words:string[]=message.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').match(/[\p{L}]+/gu)??[];
  const relativeWords=[['today','σημερα','simera'],['tomorrow','αυριο','avrio'],['μεθαυριο','methavrio']];
- const relative=relativeWords.flatMap((terms,offset)=>terms.some(t=>words.includes(t))?[offset]:[]);
+ const relative=normalized.includes('day after tomorrow')?[2]:relativeWords.flatMap((terms,offset)=>terms.some(t=>words.includes(t))?[offset]:[]);
  if(relative.length>1)return {filters:null,reason:'ambiguity'};
  if(relative.length){
   const expected=['today','tomorrow','day_after_tomorrow'][relative[0]!] as NonNullable<typeof p.relativeDay>;
@@ -52,7 +53,7 @@ export function resolveIntent(raw:unknown,previous:AiFilters|null|undefined,now:
  const weekdays=weekdayWords.flatMap((terms,day)=>terms.some(t=>words.includes(t))?[day]:[]);
  if(weekdays.length>1)return {filters:null,reason:'ambiguity'};
  if(weekdays.length){if(p.weekday!==null&&p.weekday!==weekdays[0])return {filters:null,reason:'ambiguity'};p.weekday=weekdays[0]!;}
- const dateOnly=relativeWords.some(terms=>terms.includes(normalized))||weekdayWords.some(terms=>terms.includes(normalized))||/^\d{4}-\d{2}-\d{2}$/.test(message.trim());
+ const dateOnly=normalized==='day after tomorrow'||relativeWords.some(terms=>terms.includes(normalized))||weekdayWords.some(terms=>terms.includes(normalized))||/^\d{4}-\d{2}-\d{2}$/.test(message.trim());
  if(previous&&dateOnly&&(p.clearFields.length||Object.keys(aiFilterShape).some(k=>{
   const key=k as keyof AiFilters;return p[key]!==null&&p[key]!==previous[key]&&!['dateFrom','dateTo'].includes(key);
  })))return {filters:null,reason:'ambiguity'};
@@ -103,6 +104,29 @@ export function result(requestId:string,locale:'en'|'el',status:'results'|'no_re
  return aiResultSchema.parse({requestId,status,appliedFilters:filters,message:messages[locale][(status==='clarification'?reason:status) as keyof typeof messages.en]??messages[locale].ambiguity,...page});
 }
 export type ModelAdapter=(request:AiRequest,now:Date,signal:AbortSignal)=>Promise<unknown>;
+function grammarIntent(parsed:ReturnType<typeof parseDeterministicIntent>,fallback:unknown=null){
+ const empty=Object.fromEntries(Object.keys(intentSchema.shape).map(k=>[k,k==='clearFields'?[]:null]));
+ const intent=intentSchema.safeParse({...empty,...parsed.patch,clarification:parsed.ambiguous?'ambiguity':parsed.complete?null:fallback??'ambiguity'});
+ return intent.success?intent.data:intentSchema.parse({...empty,clarification:'ambiguity'});
+}
+/** Offline replay enters after the provider boundary. Validate the recorded
+ * output first, then apply exactly the same provenance reconciliation. */
+export function reconcileHybridIntent(raw:unknown,request:AiRequest,now:Date){
+ const model=intentSchema.parse(raw);
+ return grammarIntent(parseDeterministicIntent(request.message,now),model.clarification);
+}
+/** Hybrid interpretation is used by the production adapter. Raw injectable
+ * adapters retain their contract so mock-provider guard regressions still run. */
+export function createHybridAdapter(model:ModelAdapter,onDeterministic?:()=>void):ModelAdapter{
+ return async(request,now,signal)=>{
+  const parsed=parseDeterministicIntent(request.message,now);
+  if(parsed.complete){signal.throwIfAborted();onDeterministic?.();return grammarIntent(parsed);}
+  const raw=intentSchema.parse(await model(request,now,signal));
+  // Only matched fields can change established state. Unrelated model copies,
+  // invented identifiers and removals are discarded, never trusted as patches.
+  return grammarIntent(parsed,raw.clarification);
+ };
+}
 export async function runSearch(request:AiRequest,now:Date,model:ModelAdapter,search:(filters:AiFilters,signal:AbortSignal)=>Promise<unknown>,signal:AbortSignal,requestId=crypto.randomUUID()){
  const intent=resolveIntent(await model(request,now,signal),request.previousFilters,now,request.message);
  signal.throwIfAborted();

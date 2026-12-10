@@ -1,5 +1,6 @@
 /** Pinned hosted acceptance. Only invocation-owned fixtures; explicit mock external providers. */
 import assert from 'node:assert/strict';
+import {cleanupOwnedAuxiliary} from './stage17-fixture-cleanup.ts';
 import {randomBytes,randomUUID,createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import console from 'node:console';
@@ -170,6 +171,7 @@ finally{
  await db.query('rollback');
  if(businesses.length){await db.query('begin');try{
   const owned=(await db.query('select created_by,name from public.businesses where id=any($1::uuid[]) for update',[businesses])).rows;assert.ok(owned.every(r=>users.some(u=>u.id===r.created_by)&&r.name===`Fictional Stage08 Notifications ${run}`));
+  await cleanupOwnedAuxiliary(db,users.map(u=>u.id),businesses);
   await db.query('alter table private.notification_delivery_evidence disable trigger notification_evidence_append_only');
   await db.query('delete from private.notification_delivery_evidence where outbox_id in(select id from private.notification_outbox where business_id=any($1::uuid[])) or delivery_id in(select d.id from private.notification_deliveries d join public.notifications n on n.id=d.notification_id where n.business_id=any($1::uuid[]))',[businesses]);
   await db.query('alter table private.notification_delivery_evidence enable trigger notification_evidence_append_only');

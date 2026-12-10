@@ -1,6 +1,6 @@
 /** Actual hosted Stage 1.1 acceptance. Invocation-owned synthetic data only. */
 import assert from 'node:assert/strict';
-import {randomBytes,randomUUID} from 'node:crypto';
+import {randomBytes,randomUUID,createHmac} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import console from 'node:console';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -8,7 +8,9 @@ import pg from 'pg';
 import {createClient} from '@supabase/supabase-js';
 import type {Database,Json} from '../packages/contracts/src/database.types.ts';
 import {accountProfileSchema,favoritePageSchema,publicReviewPageSchema} from '../packages/contracts/src/customer-account.ts';
+import {privacyPolicyVersion} from '../packages/contracts/src/privacy.ts';
 import {accountBrowserAcceptance} from './customer-account-browser.ts';
+import {cleanupOwnedAuxiliary} from './stage17-fixture-cleanup.ts';
 import {developmentCredentials,validateDatabaseUrl,assertSyntheticDatabase} from './db-cloud.ts';
 const env=developmentCredentials(),ref='pdraombytacqqseueuvf';
 if(env.SUPABASE_DEV_URL!==`https://${ref}.supabase.co`)throw Error('Target mismatch');
@@ -22,6 +24,22 @@ const check=(condition:unknown,label:string)=>{assert.ok(condition,label);consol
 async function call(index:number,operation:string,fields:Record<string,unknown>={}){return users[index]!.client.rpc('customer_account',{payload:{operation,expectedActorId:users[index]!.id,...fields} as Json});}
 async function ok(index:number,operation:string,fields:Record<string,unknown>={}){const r=await call(index,operation,fields);if(r.error)throw Error(`RPC ${operation}: ${r.error.message}`);return r.data;}
 const publicPage=async(b=businesses[0]!)=>{const r=await guest.rpc('get_public_reviews',{business:b});assert.equal(r.error,null);return r.data===null?null:publicReviewPageSchema.parse(r.data);};
+const privacy=(index:number,fields:Record<string,unknown>)=>users[index]!.client.rpc('privacy_account',{payload:{expectedActorId:users[index]!.id,...fields} as Json});
+let assuredAdmin=false;
+async function moderate(reviewId:string,reason:string){
+ // Stage1.5 intentionally retired customer_account moderation. Establish an
+ // actual verified factor/session and use the canonical administrative RPC.
+ const actor=users[5]!;
+ if(!assuredAdmin){
+  const enrollment=await actor.client.auth.mfa.enroll({factorType:'totp',friendlyName:`Synthetic account ${run}`});assert.ok(enrollment.data&&!enrollment.error);
+  let bits='';for(const ch of enrollment.data.totp.secret.replace(/=/g,'').toUpperCase())bits+='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(ch).toString(2).padStart(5,'0');
+  const key=Buffer.from((bits.match(/.{8}/g)??[]).map(b=>parseInt(b,2))),counter=Buffer.alloc(8);counter.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));
+  const digest=createHmac('sha1',key).update(counter).digest(),offset=digest[digest.length-1]!&15,code=((digest.readUInt32BE(offset)&0x7fffffff)%1000000).toString().padStart(6,'0');
+  assert.equal((await actor.client.auth.mfa.challengeAndVerify({factorId:enrollment.data.id,code})).error,null);assuredAdmin=true;
+ }
+ const result=await actor.client.rpc('admin_console',{payload:{operation:'reviewAction',id:reviewId,status:'hidden',expectedState:'visible',reason,requestId:randomUUID(),expectedActorId:actor.id}});
+ assert.equal(result.error,null,result.error?.message);
+}
 try{
  await db.connect();await assertSyntheticDatabase(db);
  for(let i=0;i<7;i++){
@@ -86,18 +104,20 @@ try{
  await Promise.all([ok(2,'report',{reviewId:review,reason:'abuse'}),ok(2,'report',{reviewId:review,reason:'abuse'})]);check((await db.query('select count(*) from public.review_reports where review_id=$1',[review])).rows[0].count==='1','Duplicate report protected');
  check((await call(2,'report',{reviewId:review,reason:'invented'})).error,'Invalid report reason denied');
  check((await call(2,'moderate',{reviewId:review,status:'hidden',reason:'Unauthorized'})).error,'Owner cannot moderate own review');
- await ok(5,'moderate',{reviewId:review,status:'hidden',reason:'Synthetic moderation acceptance'});
+ await moderate(review,'Synthetic moderation acceptance');
+ check((await call(5,'moderate',{reviewId:review,status:'hidden',reason:'Retired API'})).error,'Even an AAL2 administrator cannot bypass the canonical moderation boundary through the retired RPC');
  check((await publicPage())?.count===1&&(await publicPage())?.average===3&&!(await publicPage())?.reviews.some(r=>r.id===review),'Moderation immediately hides content and updates aggregates');
  check((await db.query('select actor_id,reason from private.review_moderation_events where review_id=$1',[review])).rows[0].actor_id===users[5]!.id,'Moderation actor/reason audit persisted');
  await ok(0,'saveProfile',profile);const prefs=await secondDevice.rpc('customer_account',{payload:{operation:'profile',expectedActorId:users[0]!.id}});check(!prefs.error&&accountProfileSchema.parse(prefs.data).locale==='el'&&accountProfileSchema.parse(prefs.data).preferences.city==='Nicosia','Preferences persist across independent devices');
  check((await call(1,'saveProfile',{...profile,expectedActorId:users[0]!.id})).error,'Foreign profile update denied');
- const retryKey=randomUUID();await Promise.all([ok(0,'request',{retryKey,kind:'export',body:'Synthetic export request'}),ok(0,'request',{retryKey,kind:'export',body:'Synthetic export request'})]);
+ const retryKey=randomUUID(),submission={operation:'submit',retryKey,kind:'export',confirmation:true,policyVersion:privacyPolicyVersion};
+ const requests=await Promise.all([privacy(0,submission),privacy(0,submission)]);for(const request of requests)assert.equal(request.error,null,request.error?.message);
  check((await db.query('select count(*) from public.customer_requests where user_id=$1',[users[0]!.id])).rows[0].count==='1','Support/privacy retry accepts one persisted request');
- check((await call(0,'request',{retryKey,kind:'deletion',body:''})).error,'Conflicting retry payload denied');
- check(JSON.stringify(await ok(1,'requests')).includes('"requests":[]'),'Support/privacy requests isolated by actor');
+ check((await privacy(0,{...submission,kind:'deletion'})).error,'Conflicting retry payload denied');
+ const isolated=await privacy(1,{operation:'requests'});assert.equal(isolated.error,null);check(JSON.stringify(isolated.data).includes('"requests":[]'),'Support/privacy requests isolated by actor');
  await users[1]!.client.auth.signOut({scope:'global'});check((await call(1,'favorites')).error,'Logged out session denied');
  }else{
- await ok(0,'review',{appointmentId:appointments[0],rating:5,body:'Synthetic verified review'});await ok(0,'review',{appointmentId:appointments[1],rating:3,body:'Synthetic second review'});const review=(await db.query('select id from public.reviews where appointment_id=$1',[appointments[0]])).rows[0].id as string;await ok(5,'moderate',{reviewId:review,status:'hidden',reason:'Synthetic browser setup'});
+ await ok(0,'review',{appointmentId:appointments[0],rating:5,body:'Synthetic verified review'});await ok(0,'review',{appointmentId:appointments[1],rating:3,body:'Synthetic second review'});const review=(await db.query('select id from public.reviews where appointment_id=$1',[appointments[0]])).rows[0].id as string;await moderate(review,'Synthetic browser setup');
  }
  if(process.argv.includes('--session-race')){
   const blocker=(await db.query('select pg_backend_pid() id')).rows[0].id as number;
@@ -117,6 +137,7 @@ finally{
  await db.query('rollback');
  if(businesses.length){await db.query('begin');try{
   const owned=await db.query('select created_by,name from public.businesses where id=any($1::uuid[]) for update',[businesses]);assert.ok(owned.rows.every(r=>users.some(u=>u.id===r.created_by)&&r.name===`Fictional Stage08 Account ${run}`));
+  await cleanupOwnedAuxiliary(db,users.map(u=>u.id),businesses);
   await db.query('alter table private.review_moderation_events disable trigger review_audit_append_only');
   await db.query('delete from private.review_moderation_events where review_id in(select id from public.reviews where business_id=any($1::uuid[]))',[businesses]);
   await db.query('alter table private.review_moderation_events enable trigger review_audit_append_only');
