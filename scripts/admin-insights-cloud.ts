@@ -12,6 +12,7 @@ import {adminPageSchema,adminDashboardSchema,insightsMetricsSchema,customerDirec
 import {publicReviewPageSchema} from '../packages/contracts/src/customer-account.ts';
 import {developmentCredentials,validateDatabaseUrl,assertSyntheticDatabase} from './db-cloud.ts';
 import {adminInsightsBrowser} from './admin-insights-browser.ts';
+import {cleanupOwnedAuxiliary} from './stage17-fixture-cleanup.ts';
 const e=developmentCredentials(),ref='pdraombytacqqseueuvf',url=`https://${ref}.supabase.co`;assert.equal(e.SUPABASE_DEV_URL,url);
 const config={connectionString:validateDatabaseUrl(e.SUPABASE_DEV_DATABASE_URL!,ref),ssl:{rejectUnauthorized:true,ca:readFileSync('supabase/certs/supabase-root-2021.crt','utf8')},statement_timeout:20000,lock_timeout:10000};
 const db=new pg.Client(config);const sdk=()=>createClient<Database>(url,e.SUPABASE_DEV_PUBLISHABLE_KEY!,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
@@ -158,6 +159,7 @@ finally{
  if(businesses.length){await db.query('begin');try{
   const owned=(await db.query('select created_by,name from public.businesses where id=any($1::uuid[]) for update',[businesses])).rows;assert.ok(owned.every(r=>users.some(u=>u.id===r.created_by)&&r.name===`Fictional Stage08 Admin ${run}`));
   const userIds=users.map(u=>u.id);
+  await cleanupOwnedAuxiliary(db,userIds,businesses);
   for(const [table,trigger,where,ids] of [
    ['private.admin_audit','admin_audit_append_only','actor_id',userIds],
    ['private.report_resolutions','report_resolution_append_only','actor_id',userIds],

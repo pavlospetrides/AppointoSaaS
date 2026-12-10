@@ -1,7 +1,7 @@
 import {FavoriteButton,Rating} from './customer-account';
 import {useEffect,useState} from 'react';
 import {ActivityIndicator,ScrollView} from 'react-native';
-import {useLocalSearchParams} from 'expo-router';
+import {useLocalSearchParams,useRouter} from 'expo-router';
 import {marketplaceQuerySchema} from '@rantelio/contracts';
 import type {MarketplaceQuery,MarketplaceResult} from '@rantelio/contracts';
 import {searchMarketplace,listMarketplaceCategories,marketplaceBookingPath,marketplaceTodayQuery,cyprusDate,formatCyprusInstant} from '@rantelio/api-client';
@@ -20,7 +20,7 @@ function Upcoming(){const {access}=useAuth();const {t,locale}=usePreview();const
 type CatalogueProps={home?:boolean;initialQuery?:string;initialCategory?:string};
 export function LiveCatalogue(props:CatalogueProps){const {discovery}=useLocalSearchParams<{discovery?:string}>();return <Marketplace key={discovery??'initial'} {...props}/>;}
 function Marketplace({home=false,initialQuery='',initialCategory=''}:CatalogueProps){
- const {t,locale}=usePreview();const c=marketplaceCopy[locale];const params=useLocalSearchParams<{discovery?:string}>();
+ const {t,locale}=usePreview();const c=marketplaceCopy[locale];const params=useLocalSearchParams<{discovery?:string}>();const router=useRouter();
  const initiallyInvalid=()=>{try{if(params.discovery)marketplaceQuerySchema.parse(JSON.parse(params.discovery));return false;}catch{return true;}};const [blocked,setBlocked]=useState(initiallyInvalid);
  const initial=()=>{try{return marketplaceQuerySchema.parse(params.discovery?JSON.parse(params.discovery):{search:initialQuery,category:initialCategory});}catch{return marketplaceQuerySchema.parse({});}};
  const [query,setQuery]=useState(initial);const [draft,setDraft]=useState(initial);const [budget,setBudget]=useState(()=>draft.maxPriceCents===null?'':String(draft.maxPriceCents/100));const [originLatitude,setOriginLatitude]=useState(()=>draft.originLatitude===null?'':String(draft.originLatitude));const [originLongitude,setOriginLongitude]=useState(()=>draft.originLongitude===null?'':String(draft.originLongitude));const [pageHistory,setPageHistory]=useState<(string|null)[]>([]);const [invalid,setInvalid]=useState(initiallyInvalid);
@@ -28,8 +28,11 @@ function Marketplace({home=false,initialQuery='',initialCategory=''}:CataloguePr
  const result=useMarketplace(load,query,!blocked);const discovery=JSON.stringify(query);
  const update=(q:typeof query)=>setQuery(q);
  useEffect(()=>{const abort=new AbortController();if(authClient)void listMarketplaceCategories(authClient,abort.signal).then(data=>{if(!abort.signal.aborted){setCategories(data);setCategoryError(false);}},()=>{if(!abort.signal.aborted)setCategoryError(true);});return()=>abort.abort();},[attempt]);
- const apply=()=>{try{const next=marketplaceQuerySchema.parse({...draft,maxPriceCents:budget===''?null:eurosToCents(budget),originLatitude:originLatitude.trim()===''?null:Number(originLatitude),originLongitude:originLongitude.trim()===''?null:Number(originLongitude),cursor:null});setPageHistory([]);update(next);setDraft(next);setInvalid(false);setBlocked(false);result.retry();}catch{setInvalid(true);}};
- const clear=()=>{const q=marketplaceQuerySchema.parse({});setDraft(q);update(q);setBudget('');setOriginLatitude('');setOriginLongitude('');setInvalid(false);setBlocked(false);setPageHistory([]);};
+ // Persist validated, explicitly applied public filters for reload recovery.
+ // Pagination remains local so a reload restarts at the first page with the
+ // same constraints; an unsubmitted or invalid draft never enters the route.
+ const apply=()=>{try{const next=marketplaceQuerySchema.parse({...draft,maxPriceCents:budget===''?null:eurosToCents(budget),originLatitude:originLatitude.trim()===''?null:Number(originLatitude),originLongitude:originLongitude.trim()===''?null:Number(originLongitude),cursor:null});setPageHistory([]);update(next);setDraft(next);setInvalid(false);setBlocked(false);router.setParams({discovery:JSON.stringify(next)});result.retry();}catch{setInvalid(true);}};
+ const clear=()=>{const q=marketplaceQuerySchema.parse({});setDraft(q);update(q);setBudget('');setOriginLatitude('');setOriginLongitude('');setInvalid(false);setBlocked(false);setPageHistory([]);router.setParams({discovery:JSON.stringify(q)});};
  const change=(key:keyof typeof draft,value:unknown)=>setDraft(d=>({...d,[key]:value,cursor:null}));
  return <Page title={home?t.home:t.explore} synthetic={false}><Label kind="headline">{home?t.hero:t.catalogueTitle}</Label><Label kind="muted">{t.catalogueIntro}</Label>
  {!authClient?<Notice>{t.catalogueUnavailable}</Notice>:<>

@@ -2,6 +2,7 @@ import {testBusinessCalendar} from './business-calendar-cloud.ts';
 import {testBookingRecovery} from './customer-booking-recovery-cloud.ts';
 /** Actual hosted Next/Expo-web journeys. Synthetic-only; never records Auth state. */
 import assert from 'node:assert/strict';
+import {cleanupOwnedAuxiliary} from './stage17-fixture-cleanup.ts';
 import {randomBytes} from 'node:crypto';
 import {readFileSync,openSync,closeSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -84,10 +85,11 @@ try{
  }
 }catch(error){console.error(`Customer booking acceptance failed during ${phase}: ${error instanceof assert.AssertionError?error.message:error instanceof Error?error.message.split('\n')[0]:'details suppressed'}`);if(phase.startsWith('snapshot')){console.log({dateFields:await web.locator('input[type=date]').evaluateAll(elements=>elements.map(element=>(element as HTMLInputElement).value)),alerts:await web.getByRole('main').getByRole('alert').allTextContents(),times:(await web.getByRole('button').allTextContents()).filter(text=>text.includes('GMT')).slice(0,3)});const row=(await db.query('select id,version from public.appointments where business_id=$1 and customer_user_id=$2 order by created_at limit 1',[business,users[1]?.id])).rows[0];if(row){const result=await users[1]!.client.rpc('search_reschedule_availability',{appointment:row.id,expected_version:row.version,filters:{dateFrom:date(9),dateTo:date(9),staffId:provider,limit:50}});console.log({snapshotSearchError:result.error?.message,offerCount:(result.data as {offers?:unknown[]})?.offers?.length});}}if(phase.startsWith('focused recovery')){console.log({webButtons:await web.getByRole('button').allTextContents(),mobilePath:new URL(mobile.url()).origin+new URL(mobile.url()).pathname,mobileButtons:await mobile.getByRole('button').allTextContents(),corruptEnvelopePresent:await mobile.evaluate(key=>localStorage.getItem(key)==='{corrupt-envelope','rantelio.booking.v1.'+users[1]?.id)});await mobile.screenshot({path:'.tools/stage09-recovery-mobile-failure.png',fullPage:true});}process.exitCode=1;}
 finally{
- await browser.close();for(const child of children){if(child.exitCode===null)child.kill();}for(const fd of logs)closeSync(fd);
+ await browser.close();for(const child of children){if(child.pid&&child.exitCode===null){if(process.platform==='win32')await new Promise<void>(ok=>{const task=spawn('taskkill',['/pid',String(child.pid),'/T','/F'],{windowsHide:true,stdio:'ignore'});task.once('exit',()=>ok());});else child.kill('SIGTERM');}}for(const fd of logs)closeSync(fd);
  if(business){await db.query('begin');try{
   const owned=(await db.query('select created_by,name from public.businesses where id=$1 for update',[business])).rows[0];assert.ok(owned?.created_by===users[0]?.id&&owned.name===`Fictional Stage08 ${run}`);
   assert.ok((await db.query('select id from public.appointments where business_id=$1 and not(created_by=any($2::uuid[]))',[business,users.map(u=>u.id)])).rows.length===0);
+  await cleanupOwnedAuxiliary(db,users.map(u=>u.id),[business]);
   await db.query('alter table public.appointments disable trigger appointment_guard');await db.query('alter table public.appointment_events disable trigger append_only_events');await db.query('alter table private.booking_requests disable trigger append_only_requests');
   for(const table of ['private.management_intents','private.notification_outbox','private.booking_requests','private.manual_booking_contacts','public.appointment_events','public.appointments'])await db.query(`delete from ${table} where business_id=$1`,[business]);await db.query('delete from public.businesses where id=$1',[business]);
   await db.query('alter table public.appointments enable trigger appointment_guard');await db.query('alter table public.appointment_events enable trigger append_only_events');await db.query('alter table private.booking_requests enable trigger append_only_requests');await db.query('commit');

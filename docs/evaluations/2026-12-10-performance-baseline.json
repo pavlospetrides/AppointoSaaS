@@ -1,0 +1,2063 @@
+{
+  "run": "879043352cf8271d",
+  "recordedAt": "2026-12-10T09:07:44.903Z",
+  "target": "pdraombytacqqseueuvf",
+  "environment": {
+    "client": "Windows, Node 24.22.3, TLS HTTPS over existing developer network; no shaping",
+    "region": "eu-west-1",
+    "cold": "First observed requests recorded; database/provider cold start and caches are not controllable",
+    "limits": "No quota changes, no privileged application reads, max three read requests and one write request in flight"
+  },
+  "dataset": {
+    "ownedBusinesses": 1,
+    "locations": 1,
+    "services": 1,
+    "staff": 1,
+    "users": 5,
+    "weeklyIntervals": 14,
+    "seedAppointments": 24,
+    "measuredMutationAppointments": 12,
+    "total_businesses": "3",
+    "total_appointments": "36",
+    "owned_notifications": "24",
+    "owned_audit": "12"
+  },
+  "report": [
+    {
+      "name": "marketplace",
+      "phase": "first observed request (server cache uncontrolled)",
+      "concurrency": 1,
+      "summary": {
+        "samples": 1,
+        "meanMs": 182.95730000000003,
+        "medianMs": 182.95730000000003,
+        "p95Ms": 182.95730000000003,
+        "maxMs": 182.95730000000003,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 182.95730000000003,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "marketplace",
+      "phase": "warm",
+      "concurrency": 1,
+      "summary": {
+        "samples": 12,
+        "meanMs": 157.1737999999999,
+        "medianMs": 148.0999499999998,
+        "p95Ms": 261.02080000000024,
+        "maxMs": 261.02080000000024,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 140.81540000000132,
+          "error": null
+        },
+        {
+          "ms": 170.8768999999993,
+          "error": null
+        },
+        {
+          "ms": 148.22350000000006,
+          "error": null
+        },
+        {
+          "ms": 149.8729999999996,
+          "error": null
+        },
+        {
+          "ms": 127.72170000000006,
+          "error": null
+        },
+        {
+          "ms": 147.97639999999956,
+          "error": null
+        },
+        {
+          "ms": 136.0648999999994,
+          "error": null
+        },
+        {
+          "ms": 158.22720000000118,
+          "error": null
+        },
+        {
+          "ms": 261.02080000000024,
+          "error": null
+        },
+        {
+          "ms": 169.05799999999908,
+          "error": null
+        },
+        {
+          "ms": 131.1810000000005,
+          "error": null
+        },
+        {
+          "ms": 145.04679999999826,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "marketplace",
+      "phase": "warm",
+      "concurrency": 3,
+      "summary": {
+        "samples": 12,
+        "meanMs": 176.06831666666676,
+        "medianMs": 140.3021000000008,
+        "p95Ms": 418.35459999999875,
+        "maxMs": 418.35459999999875,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 137.61709999999948,
+          "error": null
+        },
+        {
+          "ms": 314.045900000001,
+          "error": null
+        },
+        {
+          "ms": 418.35459999999875,
+          "error": null
+        },
+        {
+          "ms": 157.98199999999997,
+          "error": null
+        },
+        {
+          "ms": 158.46039999999994,
+          "error": null
+        },
+        {
+          "ms": 152.62669999999707,
+          "error": null
+        },
+        {
+          "ms": 122.0128999999979,
+          "error": null
+        },
+        {
+          "ms": 130.06270000000222,
+          "error": null
+        },
+        {
+          "ms": 139.5600000000013,
+          "error": null
+        },
+        {
+          "ms": 120.16860000000088,
+          "error": null
+        },
+        {
+          "ms": 141.04420000000027,
+          "error": null
+        },
+        {
+          "ms": 120.88470000000234,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "availability",
+      "phase": "first observed request (server cache uncontrolled)",
+      "concurrency": 1,
+      "summary": {
+        "samples": 1,
+        "meanMs": 192.9465999999993,
+        "medianMs": 192.9465999999993,
+        "p95Ms": 192.9465999999993,
+        "maxMs": 192.9465999999993,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 192.9465999999993,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "availability",
+      "phase": "warm",
+      "concurrency": 1,
+      "summary": {
+        "samples": 12,
+        "meanMs": 179.50894166666663,
+        "medianMs": 169.34139999999934,
+        "p95Ms": 243.19440000000031,
+        "maxMs": 243.19440000000031,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 243.19440000000031,
+          "error": null
+        },
+        {
+          "ms": 172.02469999999812,
+          "error": null
+        },
+        {
+          "ms": 168.99629999999888,
+          "error": null
+        },
+        {
+          "ms": 159.62920000000304,
+          "error": null
+        },
+        {
+          "ms": 219.8725000000013,
+          "error": null
+        },
+        {
+          "ms": 149.3847999999998,
+          "error": null
+        },
+        {
+          "ms": 211.3737000000001,
+          "error": null
+        },
+        {
+          "ms": 168.98529999999664,
+          "error": null
+        },
+        {
+          "ms": 161.55449999999837,
+          "error": null
+        },
+        {
+          "ms": 169.6864999999998,
+          "error": null
+        },
+        {
+          "ms": 141.07940000000235,
+          "error": null
+        },
+        {
+          "ms": 188.32600000000093,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "availability",
+      "phase": "warm",
+      "concurrency": 3,
+      "summary": {
+        "samples": 12,
+        "meanMs": 196.61233333333288,
+        "medianMs": 185.14129999999932,
+        "p95Ms": 323.1251999999986,
+        "maxMs": 323.1251999999986,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 229.0702999999994,
+          "error": null
+        },
+        {
+          "ms": 323.1251999999986,
+          "error": null
+        },
+        {
+          "ms": 137.10709999999744,
+          "error": null
+        },
+        {
+          "ms": 241.91930000000139,
+          "error": null
+        },
+        {
+          "ms": 189.83810000000085,
+          "error": null
+        },
+        {
+          "ms": 168.41679999999906,
+          "error": null
+        },
+        {
+          "ms": 180.4444999999978,
+          "error": null
+        },
+        {
+          "ms": 190.15120000000024,
+          "error": null
+        },
+        {
+          "ms": 156.3238999999994,
+          "error": null
+        },
+        {
+          "ms": 172.91769999999815,
+          "error": null
+        },
+        {
+          "ms": 162.23140000000058,
+          "error": null
+        },
+        {
+          "ms": 207.8025000000016,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "phase": "first observed request (server cache uncontrolled)",
+      "concurrency": 1,
+      "summary": {
+        "samples": 1,
+        "meanMs": 184.11409999999887,
+        "medianMs": 184.11409999999887,
+        "p95Ms": 184.11409999999887,
+        "maxMs": 184.11409999999887,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 184.11409999999887,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "phase": "warm",
+      "concurrency": 1,
+      "summary": {
+        "samples": 12,
+        "meanMs": 129.13201666666615,
+        "medianMs": 123.7705500000011,
+        "p95Ms": 169.35279999999693,
+        "maxMs": 169.35279999999693,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 119.3272999999972,
+          "error": null
+        },
+        {
+          "ms": 139.8520000000026,
+          "error": null
+        },
+        {
+          "ms": 127.64479999999821,
+          "error": null
+        },
+        {
+          "ms": 124.63190000000031,
+          "error": null
+        },
+        {
+          "ms": 117.81689999999799,
+          "error": null
+        },
+        {
+          "ms": 130.9168000000027,
+          "error": null
+        },
+        {
+          "ms": 150.19989999999962,
+          "error": null
+        },
+        {
+          "ms": 169.35279999999693,
+          "error": null
+        },
+        {
+          "ms": 121.09509999999864,
+          "error": null
+        },
+        {
+          "ms": 108.64779999999882,
+          "error": null
+        },
+        {
+          "ms": 122.90920000000187,
+          "error": null
+        },
+        {
+          "ms": 117.189699999999,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "phase": "warm",
+      "concurrency": 3,
+      "summary": {
+        "samples": 12,
+        "meanMs": 109.0656666666667,
+        "medianMs": 107.45544999999947,
+        "p95Ms": 125.53319999999803,
+        "maxMs": 125.53319999999803,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 119.66409999999814,
+          "error": null
+        },
+        {
+          "ms": 104.15040000000226,
+          "error": null
+        },
+        {
+          "ms": 125.53319999999803,
+          "error": null
+        },
+        {
+          "ms": 113.9364999999998,
+          "error": null
+        },
+        {
+          "ms": 99.52660000000105,
+          "error": null
+        },
+        {
+          "ms": 97.5544000000009,
+          "error": null
+        },
+        {
+          "ms": 101.11119999999937,
+          "error": null
+        },
+        {
+          "ms": 107.71759999999995,
+          "error": null
+        },
+        {
+          "ms": 105.78310000000056,
+          "error": null
+        },
+        {
+          "ms": 116.77549999999974,
+          "error": null
+        },
+        {
+          "ms": 109.84210000000166,
+          "error": null
+        },
+        {
+          "ms": 107.193299999999,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "phase": "first observed request (server cache uncontrolled)",
+      "concurrency": 1,
+      "summary": {
+        "samples": 1,
+        "meanMs": 132.71279999999751,
+        "medianMs": 132.71279999999751,
+        "p95Ms": 132.71279999999751,
+        "maxMs": 132.71279999999751,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 132.71279999999751,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "phase": "warm",
+      "concurrency": 1,
+      "summary": {
+        "samples": 12,
+        "meanMs": 124.75861666666636,
+        "medianMs": 118.25384999999915,
+        "p95Ms": 164.09660000000076,
+        "maxMs": 164.09660000000076,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 130.9940999999999,
+          "error": null
+        },
+        {
+          "ms": 118.53619999999864,
+          "error": null
+        },
+        {
+          "ms": 135.89930000000095,
+          "error": null
+        },
+        {
+          "ms": 164.09660000000076,
+          "error": null
+        },
+        {
+          "ms": 132.39589999999953,
+          "error": null
+        },
+        {
+          "ms": 128.79179999999906,
+          "error": null
+        },
+        {
+          "ms": 111.86109999999826,
+          "error": null
+        },
+        {
+          "ms": 117.97149999999965,
+          "error": null
+        },
+        {
+          "ms": 111.71020000000135,
+          "error": null
+        },
+        {
+          "ms": 117.34609999999884,
+          "error": null
+        },
+        {
+          "ms": 110.81649999999718,
+          "error": null
+        },
+        {
+          "ms": 116.68410000000222,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "phase": "warm",
+      "concurrency": 3,
+      "summary": {
+        "samples": 12,
+        "meanMs": 130.24307500000032,
+        "medianMs": 122.59040000000095,
+        "p95Ms": 230.93629999999757,
+        "maxMs": 230.93629999999757,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 230.93629999999757,
+          "error": null
+        },
+        {
+          "ms": 128.8099000000002,
+          "error": null
+        },
+        {
+          "ms": 117.56340000000273,
+          "error": null
+        },
+        {
+          "ms": 130.40840000000026,
+          "error": null
+        },
+        {
+          "ms": 108.28259999999864,
+          "error": null
+        },
+        {
+          "ms": 119.35350000000108,
+          "error": null
+        },
+        {
+          "ms": 105.81370000000243,
+          "error": null
+        },
+        {
+          "ms": 125.82730000000083,
+          "error": null
+        },
+        {
+          "ms": 112.08929999999964,
+          "error": null
+        },
+        {
+          "ms": 114.00350000000253,
+          "error": null
+        },
+        {
+          "ms": 131.1226999999999,
+          "error": null
+        },
+        {
+          "ms": 138.706299999998,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "insights",
+      "phase": "first observed request (server cache uncontrolled)",
+      "concurrency": 1,
+      "summary": {
+        "samples": 1,
+        "meanMs": 158.5056999999979,
+        "medianMs": 158.5056999999979,
+        "p95Ms": 158.5056999999979,
+        "maxMs": 158.5056999999979,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 158.5056999999979,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "insights",
+      "phase": "warm",
+      "concurrency": 1,
+      "summary": {
+        "samples": 12,
+        "meanMs": 159.2011249999996,
+        "medianMs": 159.02859999999964,
+        "p95Ms": 180.26490000000194,
+        "maxMs": 180.26490000000194,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 162.38609999999971,
+          "error": null
+        },
+        {
+          "ms": 157.4494999999988,
+          "error": null
+        },
+        {
+          "ms": 150.33719999999812,
+          "error": null
+        },
+        {
+          "ms": 169.69740000000093,
+          "error": null
+        },
+        {
+          "ms": 162.9536999999982,
+          "error": null
+        },
+        {
+          "ms": 148.68799999999828,
+          "error": null
+        },
+        {
+          "ms": 158.86479999999938,
+          "error": null
+        },
+        {
+          "ms": 180.26490000000194,
+          "error": null
+        },
+        {
+          "ms": 159.1923999999999,
+          "error": null
+        },
+        {
+          "ms": 149.91570000000138,
+          "error": null
+        },
+        {
+          "ms": 170.41089999999895,
+          "error": null
+        },
+        {
+          "ms": 140.2528999999995,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "insights",
+      "phase": "warm",
+      "concurrency": 3,
+      "summary": {
+        "samples": 12,
+        "meanMs": 158.36914166666642,
+        "medianMs": 158.87964999999895,
+        "p95Ms": 178.4425999999985,
+        "maxMs": 178.4425999999985,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 170.06719999999768,
+          "error": null
+        },
+        {
+          "ms": 171.4236000000019,
+          "error": null
+        },
+        {
+          "ms": 149.25019999999859,
+          "error": null
+        },
+        {
+          "ms": 162.69290000000183,
+          "error": null
+        },
+        {
+          "ms": 159.1372999999985,
+          "error": null
+        },
+        {
+          "ms": 146.98040000000037,
+          "error": null
+        },
+        {
+          "ms": 141.1334999999999,
+          "error": null
+        },
+        {
+          "ms": 140.1443999999974,
+          "error": null
+        },
+        {
+          "ms": 171.84020000000237,
+          "error": null
+        },
+        {
+          "ms": 178.4425999999985,
+          "error": null
+        },
+        {
+          "ms": 150.69540000000052,
+          "error": null
+        },
+        {
+          "ms": 158.6219999999994,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "customerHistory",
+      "phase": "first observed request (server cache uncontrolled)",
+      "concurrency": 1,
+      "summary": {
+        "samples": 1,
+        "meanMs": 139.50190000000293,
+        "medianMs": 139.50190000000293,
+        "p95Ms": 139.50190000000293,
+        "maxMs": 139.50190000000293,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 139.50190000000293,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "customerHistory",
+      "phase": "warm",
+      "concurrency": 1,
+      "summary": {
+        "samples": 12,
+        "meanMs": 121.87477500000053,
+        "medianMs": 120.73120000000017,
+        "p95Ms": 149.8065999999999,
+        "maxMs": 149.8065999999999,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 121.92030000000159,
+          "error": null
+        },
+        {
+          "ms": 120.06529999999839,
+          "error": null
+        },
+        {
+          "ms": 108.87519999999859,
+          "error": null
+        },
+        {
+          "ms": 119.38050000000294,
+          "error": null
+        },
+        {
+          "ms": 110.03090000000157,
+          "error": null
+        },
+        {
+          "ms": 121.23170000000027,
+          "error": null
+        },
+        {
+          "ms": 124.4451999999983,
+          "error": null
+        },
+        {
+          "ms": 107.8644000000022,
+          "error": null
+        },
+        {
+          "ms": 136.19740000000093,
+          "error": null
+        },
+        {
+          "ms": 120.23070000000007,
+          "error": null
+        },
+        {
+          "ms": 122.44910000000164,
+          "error": null
+        },
+        {
+          "ms": 149.8065999999999,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "customerHistory",
+      "phase": "warm",
+      "concurrency": 3,
+      "summary": {
+        "samples": 12,
+        "meanMs": 128.95748333333358,
+        "medianMs": 118.26620000000003,
+        "p95Ms": 186.40699999999924,
+        "maxMs": 186.40699999999924,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 185.3019000000022,
+          "error": null
+        },
+        {
+          "ms": 186.40699999999924,
+          "error": null
+        },
+        {
+          "ms": 115.44889999999941,
+          "error": null
+        },
+        {
+          "ms": 112.87900000000081,
+          "error": null
+        },
+        {
+          "ms": 143.59639999999854,
+          "error": null
+        },
+        {
+          "ms": 123.49090000000069,
+          "error": null
+        },
+        {
+          "ms": 109.80360000000292,
+          "error": null
+        },
+        {
+          "ms": 121.08350000000064,
+          "error": null
+        },
+        {
+          "ms": 109.1997999999985,
+          "error": null
+        },
+        {
+          "ms": 107.12749999999869,
+          "error": null
+        },
+        {
+          "ms": 127.08100000000195,
+          "error": null
+        },
+        {
+          "ms": 106.0702999999994,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "inbox",
+      "phase": "first observed request (server cache uncontrolled)",
+      "concurrency": 1,
+      "summary": {
+        "samples": 1,
+        "meanMs": 119.33699999999953,
+        "medianMs": 119.33699999999953,
+        "p95Ms": 119.33699999999953,
+        "maxMs": 119.33699999999953,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 119.33699999999953,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "inbox",
+      "phase": "warm",
+      "concurrency": 1,
+      "summary": {
+        "samples": 12,
+        "meanMs": 121.8020083333331,
+        "medianMs": 119.81630000000041,
+        "p95Ms": 143.72959999999875,
+        "maxMs": 143.72959999999875,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 122.92889999999898,
+          "error": null
+        },
+        {
+          "ms": 129.33620000000155,
+          "error": null
+        },
+        {
+          "ms": 118.28979999999865,
+          "error": null
+        },
+        {
+          "ms": 119.1826000000001,
+          "error": null
+        },
+        {
+          "ms": 120.21280000000115,
+          "error": null
+        },
+        {
+          "ms": 120.77880000000005,
+          "error": null
+        },
+        {
+          "ms": 111.9439999999995,
+          "error": null
+        },
+        {
+          "ms": 127.22320000000036,
+          "error": null
+        },
+        {
+          "ms": 109.22170000000187,
+          "error": null
+        },
+        {
+          "ms": 143.72959999999875,
+          "error": null
+        },
+        {
+          "ms": 119.41979999999967,
+          "error": null
+        },
+        {
+          "ms": 119.35669999999664,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "inbox",
+      "phase": "warm",
+      "concurrency": 3,
+      "summary": {
+        "samples": 12,
+        "meanMs": 113.98965000000074,
+        "medianMs": 111.85210000000006,
+        "p95Ms": 131.22190000000046,
+        "maxMs": 131.22190000000046,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 102.69149999999718,
+          "error": null
+        },
+        {
+          "ms": 128.6203999999998,
+          "error": null
+        },
+        {
+          "ms": 107.82940000000235,
+          "error": null
+        },
+        {
+          "ms": 105.44780000000173,
+          "error": null
+        },
+        {
+          "ms": 131.22190000000046,
+          "error": null
+        },
+        {
+          "ms": 119.20720000000074,
+          "error": null
+        },
+        {
+          "ms": 110.51520000000164,
+          "error": null
+        },
+        {
+          "ms": 116.35910000000149,
+          "error": null
+        },
+        {
+          "ms": 113.18899999999849,
+          "error": null
+        },
+        {
+          "ms": 119.20170000000144,
+          "error": null
+        },
+        {
+          "ms": 106.77020000000266,
+          "error": null
+        },
+        {
+          "ms": 106.82240000000093,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "adminQueue",
+      "phase": "first observed request (server cache uncontrolled)",
+      "concurrency": 1,
+      "summary": {
+        "samples": 1,
+        "meanMs": 200.35529999999926,
+        "medianMs": 200.35529999999926,
+        "p95Ms": 200.35529999999926,
+        "maxMs": 200.35529999999926,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 200.35529999999926,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "adminQueue",
+      "phase": "warm",
+      "concurrency": 1,
+      "summary": {
+        "samples": 12,
+        "meanMs": 168.55614999999975,
+        "medianMs": 163.07880000000114,
+        "p95Ms": 210.50390000000334,
+        "maxMs": 210.50390000000334,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 199.79290000000037,
+          "error": null
+        },
+        {
+          "ms": 149.73660000000018,
+          "error": null
+        },
+        {
+          "ms": 160.21440000000075,
+          "error": null
+        },
+        {
+          "ms": 160.5663999999997,
+          "error": null
+        },
+        {
+          "ms": 149.1110000000008,
+          "error": null
+        },
+        {
+          "ms": 151.0106999999989,
+          "error": null
+        },
+        {
+          "ms": 178.49779999999737,
+          "error": null
+        },
+        {
+          "ms": 210.50390000000334,
+          "error": null
+        },
+        {
+          "ms": 165.59120000000257,
+          "error": null
+        },
+        {
+          "ms": 154.4216000000015,
+          "error": null
+        },
+        {
+          "ms": 171.70759999999427,
+          "error": null
+        },
+        {
+          "ms": 171.5196999999971,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "adminQueue",
+      "phase": "warm",
+      "concurrency": 3,
+      "summary": {
+        "samples": 12,
+        "meanMs": 184.17131666666742,
+        "medianMs": 175.24905000000217,
+        "p95Ms": 256.80480000000534,
+        "maxMs": 256.80480000000534,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 167.05199999999604,
+          "error": null
+        },
+        {
+          "ms": 256.80480000000534,
+          "error": null
+        },
+        {
+          "ms": 206.84940000000643,
+          "error": null
+        },
+        {
+          "ms": 159.74809999999707,
+          "error": null
+        },
+        {
+          "ms": 172.51980000000185,
+          "error": null
+        },
+        {
+          "ms": 141.1507999999958,
+          "error": null
+        },
+        {
+          "ms": 204.5387000000046,
+          "error": null
+        },
+        {
+          "ms": 147.67919999999867,
+          "error": null
+        },
+        {
+          "ms": 177.9783000000025,
+          "error": null
+        },
+        {
+          "ms": 160.06620000000112,
+          "error": null
+        },
+        {
+          "ms": 224.68439999999828,
+          "error": null
+        },
+        {
+          "ms": 190.9841000000015,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "adminAudit",
+      "phase": "first observed request (server cache uncontrolled)",
+      "concurrency": 1,
+      "summary": {
+        "samples": 1,
+        "meanMs": 119.66079999999783,
+        "medianMs": 119.66079999999783,
+        "p95Ms": 119.66079999999783,
+        "maxMs": 119.66079999999783,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 119.66079999999783,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "adminAudit",
+      "phase": "warm",
+      "concurrency": 1,
+      "summary": {
+        "samples": 12,
+        "meanMs": 120.00240000000122,
+        "medianMs": 119.29055000000153,
+        "p95Ms": 145.75210000000516,
+        "maxMs": 145.75210000000516,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 110.12870000000112,
+          "error": null
+        },
+        {
+          "ms": 111.2335000000021,
+          "error": null
+        },
+        {
+          "ms": 119.18910000000324,
+          "error": null
+        },
+        {
+          "ms": 119.39199999999983,
+          "error": null
+        },
+        {
+          "ms": 109.99869999999646,
+          "error": null
+        },
+        {
+          "ms": 140.0483000000022,
+          "error": null
+        },
+        {
+          "ms": 111.31470000000263,
+          "error": null
+        },
+        {
+          "ms": 145.75210000000516,
+          "error": null
+        },
+        {
+          "ms": 108.83269999999902,
+          "error": null
+        },
+        {
+          "ms": 124.07869999999821,
+          "error": null
+        },
+        {
+          "ms": 120.00740000000224,
+          "error": null
+        },
+        {
+          "ms": 120.05290000000241,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "adminAudit",
+      "phase": "warm",
+      "concurrency": 3,
+      "summary": {
+        "samples": 12,
+        "meanMs": 111.49707499999992,
+        "medianMs": 110.54844999999841,
+        "p95Ms": 120.6385999999984,
+        "maxMs": 120.6385999999984,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 119.25099999999657,
+          "error": null
+        },
+        {
+          "ms": 102.45529999999417,
+          "error": null
+        },
+        {
+          "ms": 120.094600000004,
+          "error": null
+        },
+        {
+          "ms": 115.95059999999648,
+          "error": null
+        },
+        {
+          "ms": 100.59990000000107,
+          "error": null
+        },
+        {
+          "ms": 120.6385999999984,
+          "error": null
+        },
+        {
+          "ms": 105.50440000000526,
+          "error": null
+        },
+        {
+          "ms": 111.0309999999954,
+          "error": null
+        },
+        {
+          "ms": 110.06590000000142,
+          "error": null
+        },
+        {
+          "ms": 109.11240000000544,
+          "error": null
+        },
+        {
+          "ms": 114.06130000000121,
+          "error": null
+        },
+        {
+          "ms": 109.19989999999962,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "confirmation",
+      "phase": "warm",
+      "concurrency": 1,
+      "summary": {
+        "samples": 12,
+        "meanMs": 166.63851666666656,
+        "medianMs": 140.45204999999987,
+        "p95Ms": 380.2102999999988,
+        "maxMs": 380.2102999999988,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 162.22389999999723,
+          "error": null
+        },
+        {
+          "ms": 147.53340000000026,
+          "error": null
+        },
+        {
+          "ms": 380.2102999999988,
+          "error": null
+        },
+        {
+          "ms": 130.03839999999764,
+          "error": null
+        },
+        {
+          "ms": 140.77500000000146,
+          "error": null
+        },
+        {
+          "ms": 209.00600000000122,
+          "error": null
+        },
+        {
+          "ms": 134.6498999999967,
+          "error": null
+        },
+        {
+          "ms": 141.63580000000366,
+          "error": null
+        },
+        {
+          "ms": 135.93800000000192,
+          "error": null
+        },
+        {
+          "ms": 137.88420000000042,
+          "error": null
+        },
+        {
+          "ms": 140.1290999999983,
+          "error": null
+        },
+        {
+          "ms": 139.63820000000123,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "reschedule",
+      "phase": "warm",
+      "concurrency": 1,
+      "summary": {
+        "samples": 12,
+        "meanMs": 143.6711416666664,
+        "medianMs": 140.23305000000255,
+        "p95Ms": 167.20609999999579,
+        "maxMs": 167.20609999999579,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 140.19800000000396,
+          "error": null
+        },
+        {
+          "ms": 141.69770000000426,
+          "error": null
+        },
+        {
+          "ms": 138.25509999999485,
+          "error": null
+        },
+        {
+          "ms": 161.51579999999376,
+          "error": null
+        },
+        {
+          "ms": 139.31209999999555,
+          "error": null
+        },
+        {
+          "ms": 139.1721000000034,
+          "error": null
+        },
+        {
+          "ms": 141.3798999999999,
+          "error": null
+        },
+        {
+          "ms": 139.62159999999858,
+          "error": null
+        },
+        {
+          "ms": 142.84330000000045,
+          "error": null
+        },
+        {
+          "ms": 167.20609999999579,
+          "error": null
+        },
+        {
+          "ms": 140.26810000000114,
+          "error": null
+        },
+        {
+          "ms": 132.5839000000051,
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "cancellation",
+      "phase": "warm",
+      "concurrency": 1,
+      "summary": {
+        "samples": 12,
+        "meanMs": 193.93035833333366,
+        "medianMs": 153.65544999999838,
+        "p95Ms": 433.52820000000065,
+        "maxMs": 433.52820000000065,
+        "errors": 0,
+        "errorRate": 0,
+        "rateLimited": 0,
+        "rateLimitRate": 0
+      },
+      "raw": [
+        {
+          "ms": 127.5711999999985,
+          "error": null
+        },
+        {
+          "ms": 138.3185999999987,
+          "error": null
+        },
+        {
+          "ms": 239.6898000000001,
+          "error": null
+        },
+        {
+          "ms": 132.79650000000402,
+          "error": null
+        },
+        {
+          "ms": 117.19520000000193,
+          "error": null
+        },
+        {
+          "ms": 186.53600000000006,
+          "error": null
+        },
+        {
+          "ms": 433.52820000000065,
+          "error": null
+        },
+        {
+          "ms": 239.87159999999858,
+          "error": null
+        },
+        {
+          "ms": 136.17540000000008,
+          "error": null
+        },
+        {
+          "ms": 134.96639999999752,
+          "error": null
+        },
+        {
+          "ms": 168.99229999999807,
+          "error": null
+        },
+        {
+          "ms": 271.5231000000058,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "plans": {
+    "calendar": [
+      {
+        "QUERY PLAN": [
+          {
+            "Plan": {
+              "Node Type": "Limit",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1.75,
+              "Total Cost": 1.76,
+              "Plan Rows": 1,
+              "Plan Width": 34,
+              "Actual Startup Time": 10.694,
+              "Actual Total Time": 10.699,
+              "Actual Rows": 24,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 11,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 1.75,
+                  "Total Cost": 1.76,
+                  "Plan Rows": 1,
+                  "Plan Width": 34,
+                  "Actual Startup Time": 10.693,
+                  "Actual Total Time": 10.695,
+                  "Actual Rows": 24,
+                  "Actual Loops": 1,
+                  "Sort Key": [
+                    "starts_at",
+                    "id"
+                  ],
+                  "Sort Method": "quicksort",
+                  "Sort Space Used": 26,
+                  "Sort Space Type": "Memory",
+                  "Shared Hit Blocks": 11,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "appointments_business_customer",
+                      "Relation Name": "appointments",
+                      "Alias": "appointments",
+                      "Startup Cost": 0.14,
+                      "Total Cost": 1.74,
+                      "Plan Rows": 1,
+                      "Plan Width": 34,
+                      "Actual Startup Time": 0.023,
+                      "Actual Total Time": 0.037,
+                      "Actual Rows": 24,
+                      "Actual Loops": 1,
+                      "Index Cond": "((business_id = '64845efa-b453-4c60-8be8-6a31091d5e5f'::uuid) AND (starts_at >= '2026-12-13'::date) AND (starts_at < '2026-12-20'::date))",
+                      "Rows Removed by Index Recheck": 0,
+                      "Shared Hit Blocks": 5,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 16,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 64.063,
+            "Triggers": [],
+            "Execution Time": 18.673
+          }
+        ]
+      }
+    ],
+    "history": [
+      {
+        "QUERY PLAN": [
+          {
+            "Plan": {
+              "Node Type": "Limit",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 2.85,
+              "Total Cost": 2.89,
+              "Plan Rows": 2,
+              "Plan Width": 34,
+              "Actual Startup Time": 13.49,
+              "Actual Total Time": 13.494,
+              "Actual Rows": 20,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 7,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Incremental Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 2.85,
+                  "Total Cost": 2.89,
+                  "Plan Rows": 2,
+                  "Plan Width": 34,
+                  "Actual Startup Time": 13.488,
+                  "Actual Total Time": 13.489,
+                  "Actual Rows": 20,
+                  "Actual Loops": 1,
+                  "Sort Key": [
+                    "starts_at DESC",
+                    "id"
+                  ],
+                  "Presorted Key": [
+                    "starts_at"
+                  ],
+                  "Full-sort Groups": {
+                    "Group Count": 1,
+                    "Sort Methods Used": [
+                      "quicksort"
+                    ],
+                    "Sort Space Memory": {
+                      "Average Sort Space Used": 26,
+                      "Peak Sort Space Used": 26
+                    }
+                  },
+                  "Shared Hit Blocks": 7,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Backward",
+                      "Index Name": "appointments_customer_time",
+                      "Relation Name": "appointments",
+                      "Alias": "appointments",
+                      "Startup Cost": 0.14,
+                      "Total Cost": 2.84,
+                      "Plan Rows": 1,
+                      "Plan Width": 34,
+                      "Actual Startup Time": 6.358,
+                      "Actual Total Time": 6.378,
+                      "Actual Rows": 21,
+                      "Actual Loops": 1,
+                      "Index Cond": "(customer_user_id = '868d4923-5c6d-45b4-a387-db80e25acf17'::uuid)",
+                      "Rows Removed by Index Recheck": 0,
+                      "Shared Hit Blocks": 7,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 19.745,
+            "Triggers": [],
+            "Execution Time": 13.56
+          }
+        ]
+      }
+    ],
+    "inbox": [
+      {
+        "QUERY PLAN": [
+          {
+            "Plan": {
+              "Node Type": "Limit",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1.01,
+              "Total Cost": 1.01,
+              "Plan Rows": 1,
+              "Plan Width": 24,
+              "Actual Startup Time": 0.069,
+              "Actual Total Time": 0.071,
+              "Actual Rows": 12,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 1,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 1.01,
+                  "Total Cost": 1.01,
+                  "Plan Rows": 1,
+                  "Plan Width": 24,
+                  "Actual Startup Time": 0.067,
+                  "Actual Total Time": 0.069,
+                  "Actual Rows": 12,
+                  "Actual Loops": 1,
+                  "Sort Key": [
+                    "created_at DESC",
+                    "id DESC"
+                  ],
+                  "Sort Method": "quicksort",
+                  "Sort Space Used": 25,
+                  "Sort Space Type": "Memory",
+                  "Shared Hit Blocks": 1,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "notifications",
+                      "Alias": "notifications",
+                      "Startup Cost": 0,
+                      "Total Cost": 1,
+                      "Plan Rows": 1,
+                      "Plan Width": 24,
+                      "Actual Startup Time": 0.053,
+                      "Actual Total Time": 0.057,
+                      "Actual Rows": 12,
+                      "Actual Loops": 1,
+                      "Filter": "(user_id = '868d4923-5c6d-45b4-a387-db80e25acf17'::uuid)",
+                      "Rows Removed by Filter": 12,
+                      "Shared Hit Blocks": 1,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 6,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 49.567,
+            "Triggers": [],
+            "Execution Time": 0.11
+          }
+        ]
+      }
+    ],
+    "audit": [
+      {
+        "QUERY PLAN": [
+          {
+            "Plan": {
+              "Node Type": "Limit",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1.01,
+              "Total Cost": 1.01,
+              "Plan Rows": 1,
+              "Plan Width": 24,
+              "Actual Startup Time": 15.623,
+              "Actual Total Time": 15.626,
+              "Actual Rows": 12,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 1,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 1.01,
+                  "Total Cost": 1.01,
+                  "Plan Rows": 1,
+                  "Plan Width": 24,
+                  "Actual Startup Time": 15.621,
+                  "Actual Total Time": 15.623,
+                  "Actual Rows": 12,
+                  "Actual Loops": 1,
+                  "Sort Key": [
+                    "created_at DESC",
+                    "id DESC"
+                  ],
+                  "Sort Method": "quicksort",
+                  "Sort Space Used": 25,
+                  "Sort Space Type": "Memory",
+                  "Shared Hit Blocks": 1,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Relation Name": "admin_audit",
+                      "Alias": "admin_audit",
+                      "Startup Cost": 0,
+                      "Total Cost": 1,
+                      "Plan Rows": 1,
+                      "Plan Width": 24,
+                      "Actual Startup Time": 15.605,
+                      "Actual Total Time": 15.608,
+                      "Actual Rows": 12,
+                      "Actual Loops": 1,
+                      "Filter": "(target_id = '64845efa-b453-4c60-8be8-6a31091d5e5f'::uuid)",
+                      "Rows Removed by Filter": 0,
+                      "Shared Hit Blocks": 1,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 46.709,
+            "Triggers": [],
+            "Execution Time": 15.669
+          }
+        ]
+      }
+    ]
+  }
+}

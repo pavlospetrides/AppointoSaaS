@@ -9,8 +9,10 @@ import type {Database,Json} from '../packages/contracts/src/database.types.ts';
 import {bookingConfirmationSchema} from '../packages/contracts/src/booking.ts';
 import {developmentCredentials,validateDatabaseUrl,assertSyntheticDatabase} from './db-cloud.ts';
 import {testCompletedCleanup} from './booking-cleanup-cloud.ts';
+import {benchmarkHosted} from './qa-performance.ts';
+import {testStage17Booking} from './stage17-booking-cloud.ts';
 
-if(![undefined,'cleanup'].includes(process.argv[2])||process.argv.length>3)throw Error('Use no argument or cleanup');
+if(![undefined,'cleanup','performance','stage17'].includes(process.argv[2])||process.argv.length>3)throw Error('Use no argument, cleanup, performance or stage17');
 
 const env=developmentCredentials(),ref='pdraombytacqqseueuvf';
 if(env.SUPABASE_DEV_URL!==`https://${ref}.supabase.co`)throw Error('Pinned development credentials required');
@@ -73,7 +75,14 @@ try{
  const savedStaff=await owner.client.rpc('save_operational_staff',{business,staff_member:null!,definition:{...staffDef,userId:staff.id}});assert.ok(savedStaff.data&&!savedStaff.error);provider=savedStaff.data;
  const week=Array.from({length:7},(_,weekday)=>({weekday,start:'00:00',end:'24:00'}));
  for(const staff_member of [null,provider]){assert.ok(!(await owner.client.rpc('replace_weekly_hours',{business,location,staff_member:staff_member!,intervals:week})).error);}
- if(process.argv[2]==='cleanup'){
+ if(process.argv[2]==='stage17'){
+  phase='Stage17 hosted reliability';
+  await testStage17Booking({db,connection,owner,customer:customerA,business,location,service,provider,run,check});
+  console.log(`Stage17 hosted booking reliability: ${passed} checks passed.`);
+ }else if(process.argv[2]==='performance'){
+  phase='bounded performance';
+  await benchmarkHosted({db,owner,customer:customerA,otherCustomer:customerB,administrator:manager,business,location,service,provider,run});
+ }else if(process.argv[2]==='cleanup'){
   phase='completed cleanup races';
   await testCompletedCleanup({db,connection,owner,customer:customerA,business,location,service,provider,run,check});
   console.log(`Hosted completed-cleanup acceptance: ${passed} checks passed; synthetic invocation ${run}.`);
@@ -239,6 +248,15 @@ finally{
    const owned=await db.query('select id,created_by,name from public.businesses where id=any($1::uuid[]) for update',[businesses]);
    assert.ok(owned.rows.every(b=>b.created_by===users[0]?.id&&b.name===`Fictional Stage07 ${run}`));
    assert.ok((await db.query('select id from public.appointments where business_id=any($1::uuid[]) and not(created_by=any($2::uuid[]))',[businesses,users.map(u=>u.id)])).rows.length===0);
+   // The live in-app scheduler may have delivered this invocation's outbox.
+   await db.query('alter table private.notification_delivery_evidence disable trigger notification_evidence_append_only');
+   await db.query('delete from private.notification_delivery_evidence where outbox_id in(select id from private.notification_outbox where business_id=any($1::uuid[])) or delivery_id in(select d.id from private.notification_deliveries d join public.notifications n on n.id=d.notification_id where n.business_id=any($1::uuid[]))',[businesses]);
+   await db.query('alter table private.notification_delivery_evidence enable trigger notification_evidence_append_only');
+   await db.query('delete from private.notification_deliveries where notification_id in(select id from public.notifications where business_id=any($1::uuid[]))',[businesses]);
+   await db.query('delete from public.notifications where business_id=any($1::uuid[])',[businesses]);
+   await db.query('alter table private.admin_audit disable trigger admin_audit_append_only');
+   await db.query('delete from private.admin_audit where actor_id=any($1::uuid[]) and target_id=any($2::uuid[])',[users.map(u=>u.id),businesses]);
+   await db.query('alter table private.admin_audit enable trigger admin_audit_append_only');
    await db.query('alter table public.appointments disable trigger appointment_guard');
    await db.query('alter table public.appointment_events disable trigger append_only_events');
    await db.query('alter table private.booking_requests disable trigger append_only_requests');
@@ -250,6 +268,8 @@ finally{
    await db.query('commit');
   }catch{await db.query('rollback');console.error('Owned fixture cleanup blocked; records retained for inspection');process.exitCode=1;}
  }
+ await db.query('delete from private.abuse_windows where subject=any($1::text[])',[users.map(u=>u.id)]);
+ await db.query('delete from private.platform_admins where user_id=any($1::uuid[])',[users.map(u=>u.id)]);
  for(const user of users){const existing=await admin.auth.admin.getUserById(user.id);if(existing.data.user?.email!==user.email||existing.data.user.app_metadata.rantelio_stage_0_7_synthetic!==true){console.error('Auth cleanup ownership mismatch; account retained');process.exitCode=1;continue;}const removed=await admin.auth.admin.deleteUser(user.id);assert.ok(!removed.error);}
  await assertSyntheticDatabase(db);await db.end();
 }

@@ -1,6 +1,8 @@
 # Development status
 
-Stage 1.6 is **COMPLETE**, progress **17/21**, on `feat/stage-1.6-security-privacy`, based on merged PR #16 / main `243558e40109d643baa716fa0eb7f8854d979c4e`. Reviewed privacy export/deletion, consent history, abuse limits and security corrections pass technical acceptance. Stage 1.7 is next and has not started. AI remains disabled with database budget zero; real email/push and destructive retention remain disabled. All existing data and 51 AI reservations are preserved. See [SECURITY_AUDIT](SECURITY_AUDIT.md), [PRIVACY](PRIVACY.md), [RETENTION](RETENTION.md) and [draft legal documents](legal/README.md).
+Stage 1.7 is **IN_PROGRESS** on `feat/stage-1.7-qa-performance`, based on merged PR #17 / main `1cac00a85fbbe7304e275c97d2d8127144973c3a`. Progress remains **17/21**. Main CI47549792139 passed before implementation. Clean pinned npm ci and full baseline verify passed (308 shared/tool,42 native,Next build,Android/iOS/web exports,Doctor20/20). Initial890 SQL assertions,51 matching migrations,types/advisors and47-table preservation including all51 AI reservations passed. Current acceptance tracking: [QA](QA.md). No completion or production readiness is claimed; AI/budget0, real email/push and destructive retention remain disabled.
+
+Historical Stage1.6 handoff summary (before Stage1.7): Stage 1.6 is **COMPLETE**, progress **17/21**, on `feat/stage-1.6-security-privacy`, based on merged PR #16 / main `243558e40109d643baa716fa0eb7f8854d979c4e`. Reviewed privacy export/deletion, consent history, abuse limits and security corrections pass technical acceptance. Stage 1.7 is next and has not started. AI remains disabled with database budget zero; real email/push and destructive retention remain disabled. All existing data and 51 AI reservations are preserved. See [SECURITY_AUDIT](SECURITY_AUDIT.md), [PRIVACY](PRIVACY.md), [RETENTION](RETENTION.md) and [draft legal documents](legal/README.md).
 
 ## Stage 1.6 evidence - 2026-12-05
 
@@ -100,7 +102,7 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, COMPLETE. Complete only after requi
 | 1.4 | COMPLETE | Six forward development migrations; 779 SQL/41 matching history/types/advisors; 66 actual hosted worker/cron/UI checks; full verify 251 shared/35 native/builds/Doctor20/20; browser84/84; frozen Deno and exposure186 artifacts. Real push/email separately unverified and disabled. See NOTIFICATIONS. |
 | 1.5 | NOT_STARTED | — |
 | 1.6 | NOT_STARTED | — |
-| 1.7 | NOT_STARTED | — |
+| 1.7 | IN_PROGRESS | Founder authorized full QA/performance and offline AI improvement; prerequisites and clean build/database baseline pass. Final acceptance, benchmark, offline evaluation and independent review pending; see QA.md. |
 | 1.8 | NOT_STARTED | — |
 | 1.9 | NOT_STARTED | — |
 | 2.0 | NOT_STARTED | — |

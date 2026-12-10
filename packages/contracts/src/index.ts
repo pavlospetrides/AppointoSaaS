@@ -28,9 +28,9 @@ export type ApiErrorCode =
   | 'RATE_LIMITED'
   | 'TEMPORARY_FAILURE';
 export * from './availability.ts';
-export * from './marketplace';
+export * from './marketplace.ts';
 export * from './customer-account.ts';
 export * from './ai-search.ts';
 export * from './notifications.ts';
-export * from './admin-insights';
+export * from './admin-insights.ts';
 export * from './privacy.ts';

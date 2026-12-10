@@ -97,6 +97,13 @@ try{
   check((await outsider.request.get(`${origin}/dashboard/${business}`)).ok(),'Authorized manager can open the workspace');
   check(!(await api(outsider,{action:'save',businessId:business,profile})).ok(),'Manager membership does not grant owner profile edits');
   phase='publication workflow';
+  // Discovery now requires actual eligible service/location/provider inventory.
+  // Keep hours empty: this profile fixture still advertises no fabricated slots.
+  const place=(await db.query('select id from public.locations where business_id=$1 order by id limit 1',[business])).rows[0].id as string;
+  const catalogueService=await a.client.rpc('save_operational_service',{business,service:null!,definition:{name:'Fictional profile catalogue service',description:'Invocation-owned QA inventory',categoryId:profile.categoryId,priceCents:1500,durationMinutes:30,bufferBeforeMinutes:0,bufferAfterMinutes:0,active:true,locationIds:[place],staffIds:[]}});
+  assert.ok(catalogueService.data&&!catalogueService.error);
+  const catalogueStaff=await a.client.rpc('save_operational_staff',{business,staff_member:null!,definition:{publicName:'Fictional profile catalogue provider',active:true,locationIds:[place],serviceIds:[catalogueService.data]}});
+  assert.ok(catalogueStaff.data&&!catalogueStaff.error);
   check((await api(owner,{action:'request',businessId:business})).ok(),'Owner requests publication');
   check((await anon.rpc('get_public_business',{business_slug:slug})).data===null,'Pending profile excluded anonymously');
   check((await api(owner,{action:'save',businessId:business,profile})).status()>=400,'Owner cannot edit around pending moderation');
@@ -118,7 +125,8 @@ try{
   check(true,'Next.js renders genuine hosted public profile');
   check(!await web.locator('a[href*="/booking/"]').count(),'Published web profile never links to fabricated booking slots');
   await web.goto(`${origin}/explore`);
-  await web.getByRole('searchbox',{name:'Business name'}).fill(run);
+  await web.getByRole('searchbox',{name:'Search',exact:true}).fill(run);
+  await web.getByRole('button',{name:'Search',exact:true}).click();
   await web.getByRole('heading',{name:profile.name,exact:true}).waitFor({timeout:20000}).catch(()=>assert.fail('Next.js directory did not render the hosted search result'));
   check(true,'Next.js directory renders actual hosted catalogue');
   phase='Expo hosted profile';
@@ -154,6 +162,7 @@ finally{
       const paths=(objects.data??[]).map(o=>`${business}/${o.name}`);if(paths.length)assert.ok(!(await admin.storage.from('business-media').remove(paths)).error,'Invocation object cleanup');
       await db.query('delete from public.businesses where id=$1 and created_by=any($2::uuid[])',[business,users.map(u=>u.id)]);
     }
+    await db.query('delete from private.abuse_windows where subject=any($1::text[])',[users.map(u=>u.id)]);
     for(const user of users){await user.client.auth.signOut({scope:'local'});const current=await admin.auth.admin.getUserById(user.id);assert.ok(current.data.user?.app_metadata.rantelio_stage_0_4_synthetic===true&&current.data.user.email===user.email);assert.ok(!(await admin.auth.admin.deleteUser(user.id)).error);}
     console.log(`Cleaned ${users.length} invocation-owned Stage 0.4 accounts and ${businesses.length} business/object prefixes.`);
   }catch{console.error('Scoped Stage 0.4 cleanup failed; inspect only this invocation fixtures.');process.exitCode=1;}

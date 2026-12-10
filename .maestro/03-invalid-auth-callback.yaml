@@ -1,0 +1,9 @@
+appId: ${APP_ID}
+name: Reject an implicit-token callback without exchanging credentials
+tags:
+  - core
+  - security
+---
+- stopApp
+- openLink: "rantelio-dev://auth/callback#access_token=invalid-test-only&refresh_token=invalid-test-only"
+- assertVisible: "Check your credentials and email verification, then try again."
