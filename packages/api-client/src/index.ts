@@ -20,3 +20,4 @@ export {invalidateAccount,subscribeAccount} from './account-events.ts';
 export * from './ai-assistant';
 export * from './notifications.ts';
 export * from './privacy';
+export * from './deployment';

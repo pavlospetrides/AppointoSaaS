@@ -1,0 +1,17 @@
+# Rollback and release safeguards
+
+Prepared only; no rollback executed. Owner: founder until an incident operator is approved. No production operation is authorized by Stage1.8.
+
+Before each approved staging release retain the previous known-good immutable web deployment ID/source SHA, native build IDs/version/signing identity/artifact hashes, exact migration inventory, backup recovery point, integrity report and feature-state evidence. Confirm old and new clients remain compatible with the upgraded schema; mobile rollbacks cannot force an installed binary to downgrade. Prefer additive database changes and keep compatibility until installed clients have migrated.
+
+Triggers: wrong environment/worker target, cross-tenant access, unexpected real data, failing auth/booking integrity, credential leakage, sustained error/latency regression, broken installed preview or restore verification. Stop new distribution/deployment immediately. Keep AI disabled with budget0, email/push off and destructive retention off. Do not disable/change the existing development in-app scheduler as a staging incident response.
+
+For web, the authorized operator selects the exact retained **staging Preview** deployment and restores its approved staging alias through Vercel's supported rollback/alias controls. Verify project/environment/source first; do not promote a Preview to Production. Re-run health, auth callback, protected-route, tenant isolation and synthetic booking smoke over HTTPS. If no previous staging deployment exists, withdraw/disable the new staging alias under approved access rather than claiming rollback succeeded.
+
+For native previews, stop distributing the faulty link/build, remove it only from the authorized tester group if approved, and redistribute a verified previous compatible binary. iOS TestFlight and Android signing/version restrictions may require a new **higher-numbered corrective build** from the known-good source. Never replace/revoke signing keys, uninstall a personal app, erase device storage, change store track or release OTA code as an expedient rollback. EAS Update is disabled. Record which devices/versions remain affected and verify corrected installations separately.
+
+Database rollback uses a reviewed additive forward fix. Do not run reverse/drop/reset SQL or replay migrations over existing data. If a restore is necessary, obtain explicit source/destination/window/data-loss approval, restore to a separate disposable target and pass [BACKUP_RESTORE](BACKUP_RESTORE.md) before considering any cutover. Lost writes and pending idempotency/notification jobs require reconciliation; never silently resurrect cancelled/deleted records or duplicate deliveries. Development and its51 AI reservations are not a restore target.
+
+For credential exposure, isolate affected deployment/access, have the account owner rotate only the affected environment's key through official flows, redeploy approved configuration and confirm old key denial. Do not print secrets or revoke unrelated valid keys. Preserve redacted incident timeline, source/build/deployment/backup references, impact, decisions and recovery evidence. Founder handles any legal/user notification obligations. Close incident only after actual smoke/integrity checks and explicit owner acceptance.
+
+References: [Vercel rollback](https://vercel.com/docs/deployments/rollback-deployment), [Expo app versions](https://docs.expo.dev/build-reference/app-versions/). Store/device restrictions must be verified for the selected artifact.

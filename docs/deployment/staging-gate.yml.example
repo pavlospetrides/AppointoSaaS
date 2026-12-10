@@ -1,0 +1,25 @@
+# Template only, not loaded by Actions. Configure the protected environment BEFORE enabling.
+name: Approved staging release
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: rantelio-staging-release
+  cancel-in-progress: false
+jobs:
+  readiness:
+    if: github.ref == 'refs/heads/main'
+    environment: staging
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+      - run: npm run test:e2e
+      # Stop here. Credentialed provider operations require a separately reviewed job,
+      # exact successful CI SHA, approved targets and founder authorization.
+      # Never use pull_request_target, untrusted PR artifacts or mutable build selection.

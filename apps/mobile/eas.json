@@ -1,0 +1,75 @@
+{
+  "cli": {
+    "version": ">= 24.12.1",
+    "appVersionSource": "local",
+    "requireCommit": true
+  },
+  "build": {
+    "development": {
+      "distribution": "internal",
+      "environment": "development",
+      "node": "24.22.3",
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "development",
+        "EXPO_NO_DOTENV": "1",
+        "EXPO_NO_TELEMETRY": "1",
+        "EXPO_PUBLIC_PUSH_REGISTRATION_ENABLED": "false"
+      },
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "simulator": false
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "environment": "preview",
+      "node": "24.22.3",
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "staging",
+        "EXPO_NO_DOTENV": "1",
+        "EXPO_NO_TELEMETRY": "1",
+        "EXPO_PUBLIC_PUSH_REGISTRATION_ENABLED": "false"
+      },
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "simulator": false
+      }
+    },
+    "testflight": {
+      "extends": "preview",
+      "distribution": "store",
+      "android": {
+        "buildType": "app-bundle"
+      }
+    },
+    "production": {
+      "distribution": "store",
+      "environment": "production",
+      "node": "24.22.3",
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "production",
+        "EXPO_NO_DOTENV": "1",
+        "EXPO_NO_TELEMETRY": "1",
+        "EXPO_PUBLIC_PUSH_REGISTRATION_ENABLED": "false"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "ios": {
+        "simulator": false
+      }
+    }
+  },
+  "submit": {
+    "internal": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "draft"
+      }
+    }
+  }
+}
