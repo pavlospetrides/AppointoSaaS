@@ -1,14 +1,16 @@
 # Stage 1.7 release candidate QA
 
-Stage 1.7 local technical acceptance has passed; branch CI is pending before marking the stage COMPLETE. This document distinguishes technical QA from production and Stage1.8 authorization.
+Stage 1.7 is **COMPLETE at 18/21**: canonical technical acceptance and implementation CI passed. Implementation `ff19c44f75538344ff083eac4cc2b6f48ba89061`: [push CI](https://github.com/pavlospetrides/AppointoSaaS/actions/runs/48604414183) and [PR CI](https://github.com/pavlospetrides/AppointoSaaS/actions/runs/48604485756). Delivery: [PR #18](https://github.com/pavlospetrides/AppointoSaaS/pull/18); subsequent documentation-only head CI is reported on the PR. This document distinguishes technical QA from production and Stage1.8 authorization.
 
 ## Prerequisites and environment
 
 PR [17](https://github.com/pavlospetrides/AppointoSaaS/pull/17) is merged, including reviewed head `0f6b01e583620d929f80828b2d5fa2fcc23166c2`. Dedicated branch `feat/stage-1.7-qa-performance` starts from main `1cac00a85fbbe7304e275c97d2d8127144973c3a`. PR CI47534663904 and push CI47534632911 passed; current main [CI47549792139](https://github.com/pavlospetrides/AppointoSaaS/actions/runs/47549792139) passed before implementation.
 
-Local verification uses Windows/PowerShell and repository-local Node24.22.3/npm11.19.1, prepended to each command's PATH. Default global Node24.11.1/npm11.6.2 is not used for acceptance. `npm ci` passed against the committed lockfile (1502 installed packages,1517 audited;22 moderate findings). Existing untracked skill files remain excluded.
+Local verification uses Windows/PowerShell and repository-local Node24.22.3/npm11.19.1, prepended to each command's PATH. Default global Node24.11.1/npm11.6.2 is not used for acceptance. Initial baseline `npm ci` passed (1502 installed packages,1517 audited;22 moderate findings). Final clean installation after required SDK alignment installed1504/audited1519; audit25 moderate, zero high/critical (23 moderate omit-dev). Existing untracked skill files remain excluded.
 
 Only founder-authorized CPU Clinic/rantelio development `pdraombytacqqseueuvf` is in scope. No reset, Docker, production deployment, paid provider calls, real delivery or destructive retention is authorized. Historical AI evaluations remain unchanged.
+
+Final handoff read-only preservation also passed (`.tools/stage17-preservation-handoff.log`): original47 plus separately recorded six durable privacy hashes, all51 AI reservations and disabled flags unchanged; scheduler active with successful execution2026-12-10T17:36:00.017Z. The six-table baseline starts2026-12-10T09:29:48.520Z and does not attest to earlier state.
 
 ## Acceptance matrix
 

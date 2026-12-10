@@ -6,7 +6,7 @@ Historical expanded live evaluation (2026-12-04): progress at that gate was **14
 
 ## Implementation checklist
 
-**Progress: 17/21 completed.** Stage 1.6 is COMPLETE on `feat/stage-1.6-security-privacy`: reviewed privacy lifecycle/consent, bounded exports, recoverable soft deletion, disabled retention, abuse/security hardening. Six forward migrations;890 SQL assertions/51 matching migrations/types/advisors; hosted80 retained plus focused13 and25 browser/setup; full verify308 shared/42 native/builds/Doctor20/20; browser89/89 retains all87 originals. Independent critical/high findings corrected;47 baseline tables and51 AI reservations preserved. Dependency22 moderate tooling advisories and legal/device/provider pilot gates remain documented. Next incomplete stage: **1.7 - Full system QA & performance**, IN_PROGRESS on `feat/stage-1.7-qa-performance`; clean build/database baseline passes, final acceptance pending (see QA.md). AI disabled/budget0; real email/push and destructive retention off. See [SECURITY_AUDIT](SECURITY_AUDIT.md) and [STATUS](STATUS.md).
+**Progress: 18/21 completed.** Stage 1.7 is **COMPLETE** on `feat/stage-1.7-qa-performance`: full verify369 shared/42 native, browser95/95, hosted699 checks, database890 assertions/51 matching migrations/types/advisors and green push/PR CI. Original47 plus separately recorded six privacy table hashes and all51 AI reservations are preserved. Performance baseline/final evidence and independent review are complete. AI remains disabled/budget0; frozen offline holdout22/25 (88%) is a separate unmet activation gate. Physical-device, provider, legal and production gates remain explicit. Next incomplete stage: **1.8 — Staging & distribution setup**, **NOT_STARTED**; do not start without authorization. See [QA](QA.md), [PERFORMANCE](PERFORMANCE.md) and [STATUS](STATUS.md).
 
 Historical initial live evaluation (superseded by expanded findings above): PR#12 is verified merged at`2271254`, including`02445f6`; PR#13 merged at`0b1474f` with successful CI. Subsequent controlled GPT-5.4 mini validation made10 live calls:strict intent5/10, canonical inventory6/6,16,091 input/1,360 output tokens, estimated EUR0.0168 cost; EUR0.92 reservations retained. Date/time defects corrected with63 focused tests; post-fix live quality not retested within the consumed ceiling. Development version15/JWT enabled is deployed; live AI disabled/zero budget/original quotas confirmed. Details:[AI](AI.md),[STATUS](STATUS.md). Progress remains14/21. No production, automatic merge or Stage1.4 work.
 
@@ -39,7 +39,7 @@ This checklist must match docs/STATUS.md, the evidence ledger. Check a box only 
 - [x] **1.4 — Notifications & reliable delivery** — verified complete; 779 SQL/41 migrations, 66 hosted checks, full verify 251 shared/35 native, browser84/84. Real push/email disabled and separately unverified; see NOTIFICATIONS/STATUS.
 - [x] **1.5 — Platform administration & business insights** — verified complete; 822 SQL/45 migrations, hosted78 with actual MFA, full verify257 shared/35 native, final browser87/87. Historical occupancy/unsupported analytics unavailable; no real-account promotion. See ADMIN/BUSINESS_INSIGHTS/STATUS.
 - [x] **1.6 — Privacy, security & abuse hardening**
-- [ ] **1.7 — Full system QA & performance**
+- [x] **1.7 — Full system QA & performance**
 - [ ] **1.8 — Staging & distribution setup**
 - [ ] **1.9 — Controlled business pilot**
 - [ ] **2.0 — Release readiness & handoff**
