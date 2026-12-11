@@ -1,4 +1,5 @@
 import { catalogueEnglish,catalogueGreek } from './catalogue-messages';
+export {homeCopy} from './home';
 export {assistantCopy} from './assistant';
 import {bookingEnglish,bookingGreek} from './booking-messages';
 export type Locale = 'en' | 'el';
