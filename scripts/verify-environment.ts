@@ -8,6 +8,7 @@ type Values=Record<string,string|undefined>;
 export function verifyEnvironment(platform:'web'|'mobile',env:Values,targets:DeploymentTargets=deploymentTargets){
  const prefix=platform==='web'?'NEXT_PUBLIC_':'EXPO_PUBLIC_';
  const name=appEnvironment(env[`${prefix}APP_ENV`]),target=requireTarget(name,targets);
+ if(env[`${prefix}BACKEND_MODE`]!==(target.backendMode??'isolated'))throw Error('EXPLICIT_BACKEND_MODE_REQUIRED');
  if(env.VERCEL){
   if(platform!=='web'||name==='development'||(env.VERCEL_ENV==='preview'&&name!=='staging')||(env.VERCEL_ENV==='production'&&name!=='production')||!['preview','production'].includes(env.VERCEL_ENV??''))throw Error('HOSTED_ENVIRONMENT_MISMATCH');
  }

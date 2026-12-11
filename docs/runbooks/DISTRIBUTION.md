@@ -2,6 +2,10 @@
 
 Status: configuration prepared; no signed build, upload, tester invitation or device execution performed. [Founder actions](../STAGING.md) are required first. EAS build success, store processing, tester availability and physical execution are four separate gates.
 
+## Shared backend decision - 2026-12-11
+
+Preview and development binaries both use existing `pdraombytacqqseueuvf`, explicitly with shared-development-preview mode; distinct app IDs/schemes/EAS identities do not isolate database records or quotas. EAS preview/testflight keep APP_ENV=staging and must never select Production or another backend. Do not create Supabase resources, replay/seed the shared database, reconfigure its workers or change existing sessions. Use the existing public key only; no server key in EAS. The essential actions now are hosting/origin and Auth allowlist approval, actual preview app/EAS identity, existing signing/account access, selected testers/devices and explicit named build/distribution approval. Production identifiers/infrastructure and separate staging/restore rehearsal are deferred pre-production work. See the reduced list in STAGING.md.
+
 ## Identity and build preparation
 
 Proposed Android package / iOS bundle IDs: development `com.rantelio.app.dev`, staging `com.rantelio.app.staging`, production `com.rantelio.app`. Founder must confirm brand ownership/availability and final IDs. No ID is configured in the registry yet. Production is a future setup only. Use separate EAS project UUIDs and the registry's corresponding callback schemes to prevent co-installed apps sharing sessions or links.
@@ -19,8 +23,8 @@ Inspect the provider upload archive's **file names** before building, including 
 | Profile | App/backend | Android | iOS |
 |---|---|---|---|
 | development | Development isolated identity, existing development backend | Signed standalone internal APK | Internal ad hoc device IPA |
-| preview | Staging | Signed internal APK | Ad hoc IPA, registered device UDIDs/profile required |
-| testflight | Staging | Store AAB if separately requested for Play internal | Store-distribution IPA for App Store Connect/TestFlight |
+| preview | Controlled preview/shared backend | Signed internal APK | Ad hoc IPA, registered device UDIDs/profile required |
+| testflight | Controlled preview/shared backend | Store AAB if separately requested for Play internal | Store-distribution IPA for App Store Connect/TestFlight |
 | production | Future production, blocked | Store AAB | Store IPA; no submission configured |
 
 Development intentionally does not set `developmentClient:true`; this repository has no `expo-dev-client`. It runs standalone without Metro. Add a dev-client only if an actual development-client requirement is separately chosen and verified. OTA updates are disabled; changes require a new reviewed binary.

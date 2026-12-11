@@ -18,3 +18,5 @@ Review focus: missing/unknown environment, dev credentials in previews, cross-pr
 Prerequisite evidence: PR18 merged, reviewed087588c ancestor of main3a605fb; final-head CI48606637225/48606654886 and main CI48619634917 succeeded. Existing untracked `.agents/` and `skills-lock.json` excluded.
 
 Local verification: final382 shared/tool,42 native,43 web plus36/17 mobile browser partitions, production web/three Expo exports, Doctor20/20, frozen Edge checks,187 public artifact scan. Initial combined browser run failed local memory and was stopped; assertions/timeouts/retries unchanged.53 preservation hashes/51 AI reservations match. Mandatory remote acceptance remains blocked18/21; delivery is the dedicated unmerged PR.
+
+Founder revision2026-12-11: continue this completed local plan on the same branch/PR19; shared development/controlled-preview backend pdraombytacqqseueuvf is now explicit, production isolated, separate staging/restore infrastructure deferred pre-production. No stage restart or unrelated full test rerun. Focused81/81 tests plus lint/tools/API-client types/frozen Edge checks pass; remaining actual hosting/distribution gates are in STAGING.md.

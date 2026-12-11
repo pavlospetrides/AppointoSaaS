@@ -13,7 +13,8 @@
         "EXPO_PUBLIC_APP_ENV": "development",
         "EXPO_NO_DOTENV": "1",
         "EXPO_NO_TELEMETRY": "1",
-        "EXPO_PUBLIC_PUSH_REGISTRATION_ENABLED": "false"
+        "EXPO_PUBLIC_PUSH_REGISTRATION_ENABLED": "false",
+        "EXPO_PUBLIC_BACKEND_MODE": "shared-development-preview"
       },
       "android": {
         "buildType": "apk"
@@ -30,7 +31,8 @@
         "EXPO_PUBLIC_APP_ENV": "staging",
         "EXPO_NO_DOTENV": "1",
         "EXPO_NO_TELEMETRY": "1",
-        "EXPO_PUBLIC_PUSH_REGISTRATION_ENABLED": "false"
+        "EXPO_PUBLIC_PUSH_REGISTRATION_ENABLED": "false",
+        "EXPO_PUBLIC_BACKEND_MODE": "shared-development-preview"
       },
       "android": {
         "buildType": "apk"
@@ -54,7 +56,8 @@
         "EXPO_PUBLIC_APP_ENV": "production",
         "EXPO_NO_DOTENV": "1",
         "EXPO_NO_TELEMETRY": "1",
-        "EXPO_PUBLIC_PUSH_REGISTRATION_ENABLED": "false"
+        "EXPO_PUBLIC_PUSH_REGISTRATION_ENABLED": "false",
+        "EXPO_PUBLIC_BACKEND_MODE": "isolated"
       },
       "android": {
         "buildType": "app-bundle"

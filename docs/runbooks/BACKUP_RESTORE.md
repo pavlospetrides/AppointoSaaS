@@ -1,6 +1,6 @@
 # Database backup, migration rehearsal and restore
 
-Status: prepared only. No backup export or restoration was executed. Restore is a mandatory blocked Stage1.8 acceptance gate. Never restore over, reset or clone records from the existing development project. Its accounts/bookings/businesses and51 AI reservations remain protected. No Docker/local Postgres/WSL is required or permitted.
+Status: **founder-deferred pre-production gate** as of2026-12-11, not a current Stage1.8 hosting/distribution prerequisite and not a passed test. No backup export, isolated migration rehearsal or restoration was executed. Do not create another Supabase project now. The future procedure below applies only after separate authorization of an isolated disposable target; it must never be attempted on the current shared development/preview project `pdraombytacqqseueuvf`. Preserve all existing users, sessions, businesses, bookings, Storage objects and51 AI reservations. No Docker/local Postgres/WSL. Existing managed backup settings/coverage are not established by this document.
 
 ## Scope and ownership
 
