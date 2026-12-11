@@ -1,3 +1,4 @@
+import {validatePublicTarget,requireTarget} from './deployment.ts';
 export function authNextPath(value:unknown, fallback = '/account'):string {
     if(value==='/assistant'||value==='/notifications')return value;
   if (typeof value !== 'string' || value.length>2048 || value.includes('\\') || value.split('/').includes('..') || Array.from(value).some(char=>char.charCodeAt(0) <= 32)) return fallback;
@@ -27,9 +28,9 @@ export function parseAuthCallback(value:string, expected = ['rantelio-dev://auth
   return null;
 }
 export const developmentAuthUrl = 'https://pdraombytacqqseueuvf.supabase.co';
-export function publicAuthConfig(url:string | undefined,key:string | undefined):{ url:string; key:string } | null {
-  if (url !== developmentAuthUrl || !key || key.startsWith('sb_secret_')) return null;
-  if (key.startsWith('sb_publishable_')) return { url,key };
-  try { if (typeof globalThis.atob === 'function' && JSON.parse(globalThis.atob(key.split('.')[1] ?? '')).role === 'anon') return { url,key }; } catch { /* Invalid public configuration stays closed. */ }
+export function publicAuthConfig(url:string | undefined,key:string | undefined,environment:unknown='development'):{ url:string; key:string } | null {
+  if (!validatePublicTarget(environment,url) || !url || !key || key.startsWith('sb_secret_')) return null;
+  if (/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) return { url,key };
+  try { if (typeof globalThis.atob === 'function') { const payload=JSON.parse(globalThis.atob((key.split('.')[1] ?? '').replace(/-/g,'+').replace(/_/g,'/'))); if(payload.role==='anon'&&payload.ref===requireTarget(environment).projectRef)return {url,key}; } } catch { /* Invalid public configuration stays closed. */ }
   return null;
 }

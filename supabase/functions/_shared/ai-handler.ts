@@ -1,13 +1,14 @@
 import {z} from 'zod';
 import {aiRequestSchema,type AiRequest,type AiResult} from '../../../packages/contracts/src/ai-search.ts';
 import {boundedJson,createResponsesAdapter,createHybridAdapter,result,runSearch,type ModelAdapter} from './ai-search.ts';
+import {edgeEndpoint} from './environment.ts';
 
-const endpoint='https://pdraombytacqqseueuvf.supabase.co';
 const contextSchema=z.object({actor:z.uuid(),session:z.uuid(),now:z.iso.datetime({offset:true})}).strict();
-export type AiEnvironment={SUPABASE_URL?:string;SUPABASE_ANON_KEY?:string;SUPABASE_SERVICE_ROLE_KEY?:string;OPENAI_API_KEY?:string;AI_SEARCH_MODEL?:string;AI_SEARCH_ENABLED?:string;AI_SEARCH_ALLOWED_ORIGINS?:string};
+export type AiEnvironment={RANTELIO_APP_ENV?:string;SUPABASE_URL?:string;SUPABASE_ANON_KEY?:string;SUPABASE_SERVICE_ROLE_KEY?:string;OPENAI_API_KEY?:string;AI_SEARCH_MODEL?:string;AI_SEARCH_ENABLED?:string;AI_SEARCH_ALLOWED_ORIGINS?:string};
 // Test injection is a code-level dependency only. There is no mock environment
 // variable, HTTP switch, or production fallback adapter.
 export function createAiHandler(env:AiEnvironment,deps:{fetcher?:typeof fetch;model?:ModelAdapter;timeoutMs?:number;providerOnly?:boolean}={}){
+ const endpoint=edgeEndpoint(env.RANTELIO_APP_ENV);
  const fetcher=deps.fetcher??fetch;
  return async(req:Request):Promise<Response>=>{
   const requestId=crypto.randomUUID(),started=Date.now();

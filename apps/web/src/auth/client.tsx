@@ -5,7 +5,7 @@ import { authAccessSchema } from '@rantelio/contracts';
 import type { AuthAccess } from '@rantelio/contracts';
 import { publicAuthConfig } from '@rantelio/api-client';
 import type { MessageKey } from '@rantelio/i18n';
-export const authConfigured = Boolean(publicAuthConfig(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY));
+export const authConfigured = Boolean(publicAuthConfig(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,process.env.NEXT_PUBLIC_APP_ENV??'development'));
 export async function authAction(action:string,fields:Record<string,unknown> = {}):Promise<{ data?:unknown; message?:MessageKey; recovery?:boolean }> {
   try {
     const response = await fetch('/auth/actions',{ method:'POST',headers:{ 'Content-Type':'application/json' },body:JSON.stringify({ ...fields,action }),cache:'no-store' });

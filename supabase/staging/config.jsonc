@@ -1,0 +1,9 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "rantelio-cloud-staging",
+  "functions": {
+    "ai-search": {"verify_jwt": true, "entrypoint": "./functions/ai-search/index.ts", "import_map": "./functions/ai-search/deno.json"},
+    "notification-worker": {"verify_jwt": false, "entrypoint": "./functions/notification-worker/index.ts", "import_map": "./functions/notification-worker/deno.json"}
+  },
+  "db": {"migrations": {"enabled": true, "schema_paths": []}, "seed": {"enabled": false, "sql_paths": []}}
+}

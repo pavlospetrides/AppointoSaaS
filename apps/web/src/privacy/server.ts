@@ -6,6 +6,7 @@ import {publicAuthConfig,privacyAccount,privacyAdmin,privacyError} from '@rantel
 import {authOrigin,serverAuth} from '../auth/server';
 import {readBoundedJson} from '../http/read-json';
 import {executeReviewedDeletion} from './deletion';
+import {environmentServerKey} from '../security/environment';
 const reply=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','Vary':'Cookie, Origin','X-Content-Type-Options':'nosniff'}});
 export async function privacyRoute(request:Request,admin=false){
  if(request.headers.get('origin')!==authOrigin()||request.headers.get('content-type')?.split(';')[0]!=='application/json')return reply({error:'FORBIDDEN'},403);
@@ -18,4 +19,4 @@ export async function privacyRoute(request:Request,admin=false){
  return reply({data:await privacyAccount(client,privacyCommandSchema.parse(payload.data))});
  }catch(error){const message=error instanceof Error?error.message:'';return reply({error:privacyError(message)},message==='TOO_LARGE'?413:message==='FORBIDDEN'?403:409);}
 }
-function service(){const config=publicAuthConfig(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);const secret=process.env.SUPABASE_DEV_SECRET_KEY;if(!config||new URL(config.url).hostname!=='pdraombytacqqseueuvf.supabase.co'||!secret)throw Error('PRIVACY_UNAVAILABLE');return createClient<Database>(config.url,secret,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:'no-store'})}});}
+function service(){const config=publicAuthConfig(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,process.env.NEXT_PUBLIC_APP_ENV??'development');const secret=environmentServerKey();if(!config||!secret)throw Error('PRIVACY_UNAVAILABLE');return createClient<Database>(config.url,secret,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:'no-store'})}});}

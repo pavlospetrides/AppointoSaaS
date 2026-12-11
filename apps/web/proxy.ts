@@ -6,7 +6,7 @@ import {contentSecurityPolicy} from './src/security/headers';
 
 export async function proxy(request:NextRequest) {
   const nonce=Buffer.from(crypto.randomUUID()).toString('base64');
-  const csp=contentSecurityPolicy(nonce,process.env.NODE_ENV==='development');
+  const csp=contentSecurityPolicy(nonce,process.env.NODE_ENV==='development',process.env.NEXT_PUBLIC_APP_ENV??'development');
   const next=()=>{
     const requestHeaders=new Headers(request.headers);
     requestHeaders.set('x-nonce',nonce);requestHeaders.set('Content-Security-Policy',csp);
@@ -16,7 +16,7 @@ export async function proxy(request:NextRequest) {
     return value;
   };
   let response = next();
-  const config = publicAuthConfig(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+  const config = publicAuthConfig(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,process.env.NEXT_PUBLIC_APP_ENV??'development');
   if (!config) return response;
   const client = createServerClient(config.url,config.key,{
     cookieOptions:{ httpOnly:true,secure:request.nextUrl.protocol === 'https:',sameSite:'lax',path:'/' },

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "cd ../.. && npm ci",
+  "buildCommand": "cd ../.. && node scripts/verify-environment.ts web && npm run build:web",
+  "git": {"deploymentEnabled": false}
+}

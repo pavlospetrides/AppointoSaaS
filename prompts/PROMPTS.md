@@ -273,6 +273,10 @@ Clean install/build and non-destructive development DB verification, automated C
 
 Prerequisite: 1.7.
 
+**Founder override - 2026-12-11:** continue the existing Stage1.8 branch/PR19 using `pdraombytacqqseueuvf` as the explicitly approved shared development/controlled-preview backend; no new Supabase projects. Retain strict exact-target checks and isolated production safeguards. Separate staging infrastructure and isolated migration/backup restore rehearsal are deferred outstanding pre-production gates, not passed tests or immediate founder actions. Actual web preview, native distribution/device smoke and operational verification remain unperformed acceptance gates. This overrides the original isolated-staging instruction below for current Stage1.8 execution.
+
+**Subsequent founder decision - retain Hobby/no purchases:** defer Vercel deployment until commercially eligible hosting is approved; no upgrade, paid team, subscription or charges. Continue independent local/native configuration with Android direct internal APK testing (no Play registration) first, and iOS preparation without buying Apple membership. Preserve the shared Supabase backend. Deferred hosting/distribution/recovery gates remain outstanding, not passed. Continue existing branch/PR19; no Stage1.9 or production.
+
 **Implementation prompt:**
 
 Prepare isolated Supabase staging, Vercel web config, EAS profiles and app IDs (founder confirms final brand/IDs), CI deployment runbooks, feature flags, observability, backups/restore. Only create/deploy remote resources with explicit approval; otherwise produce local config and list blocker. No store release.

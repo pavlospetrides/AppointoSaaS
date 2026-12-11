@@ -4,6 +4,7 @@
     "private": true,
     "main": "expo-router/entry",
     "scripts": {
+        "eas-build-post-install": "node ../../scripts/verify-environment.ts mobile",
         "dev": "expo start --lan",
         "dev:web": "expo start --web --port 8081",
         "export": "expo export --platform all",

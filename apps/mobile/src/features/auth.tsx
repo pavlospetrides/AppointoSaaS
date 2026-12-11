@@ -35,7 +35,7 @@ export function AuthCallback() {
   const url = Linking.useURL();const started = useRef(false);const { t } = usePreview();const { refresh,setRecovery } = useAuth();const router = useRouter();const [failed,setFailed] = useState(false);
   useEffect(()=>{
     if (!url || started.current) return;started.current = true;
-    const parsed = parseAuthCallback(url,[Linking.createURL('auth/callback'),'rantelio-dev://auth/callback']);
+    const parsed = parseAuthCallback(url,[Linking.createURL('auth/callback')]);
     if (Platform.OS === 'web') history.replaceState(null,'','/auth/callback');
     if (!parsed || !authClient) { queueMicrotask(()=>setFailed(true));return; }
     void (async()=>{

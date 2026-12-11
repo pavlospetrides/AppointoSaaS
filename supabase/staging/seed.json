@@ -1,0 +1,36 @@
+{
+  "environment": "staging",
+  "syntheticOnly": true,
+  "deliveryEnabled": false,
+  "accounts": [
+    {
+      "role": "owner",
+      "email": "stage18-owner@rantelio.invalid",
+      "displayName": "Fictional Staging Owner"
+    },
+    {
+      "role": "customer",
+      "email": "stage18-customer@rantelio.invalid",
+      "displayName": "Fictional Staging Customer"
+    },
+    {
+      "role": "staff",
+      "email": "stage18-staff@rantelio.invalid",
+      "displayName": "Fictional Staging Staff"
+    }
+  ],
+  "business": {
+    "name": "Fictional Rantelio Staging Studio",
+    "slug": "fictional-staging-studio",
+    "city": "Limassol",
+    "timezone": "Europe/Nicosia"
+  },
+  "service": {
+    "name": "Fictional Staging Appointment",
+    "durationMinutes": 30,
+    "priceCents": 1500
+  },
+  "notes": "Unexecuted recipe only; requires explicit owned-fixture mutation scope on the shared development/preview backend. Preserve all existing accounts/sessions/tenants/bookings/Storage and51 AI reservations. Never replay fixed-ID seeds, reset or broadly clean the shared project. Use supported Auth Admin creation and existing RPCs only after approval; record random fixture IDs before mutation.",
+  "backendMode": "shared-development-preview",
+  "projectRef": "pdraombytacqqseueuvf"
+}

@@ -1,11 +1,12 @@
 import {runWorker,ExpoProvider,ResendProvider} from './worker.ts';
 import type {WorkerRpc} from './worker.ts';
+import {edgeEndpoint} from '../_shared/environment.ts';
 export type WorkerEnvironment=Record<string,string|undefined>;
-const target='https://pdraombytacqqseueuvf.supabase.co';
 export async function workerSignature(key:string,timestamp:string,nonce:string){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(key),{name:'HMAC',hash:'SHA-256'},false,['sign']);const signature=await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(`rantelio-notification-worker:${timestamp}:${nonce}`));return Array.from(new Uint8Array(signature),v=>v.toString(16).padStart(2,'0')).join('');}
 /** Fixed-size digest comparison avoids early-return secret comparisons. */
 async function sameSecret(a:string,b:string){const digest=async(s:string)=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));const [x,y]=await Promise.all([digest(a),digest(b)]);let different=0;for(let i=0;i<x.length;i++)different|=x[i]!^y[i]!;return different===0;}
 export function createNotificationHandler(env:WorkerEnvironment,injectedRpc?:WorkerRpc){
+ const target=edgeEndpoint(env.RANTELIO_APP_ENV);
  return async(request:Request)=>{
   const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
   if(request.method!=='POST')return reply({error:'METHOD_NOT_ALLOWED'},405);

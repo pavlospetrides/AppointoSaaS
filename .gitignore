@@ -19,3 +19,11 @@ Thumbs.db
 *.log
 apps/mobile/android/
 apps/mobile/ios/
+.vercel/
+*.p8
+*.p12
+*.mobileprovision
+*.jks
+*.keystore
+credentials.json
+service-account*.json
