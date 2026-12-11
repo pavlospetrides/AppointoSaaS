@@ -2,6 +2,15 @@
 
 Stage 1.8 continues **PARTIAL / BLOCKED,18/21** on the existing branch and draft PR19. Founder revision2026-12-11 explicitly approves CPU Clinic / rantelio `pdraombytacqqseueuvf` for shared development and controlled previews; no additional Supabase project. Local guards/configuration are revised without changing hosted data/settings. Actual web preview, signed Android/iOS installation/device smoke and hosted operational checks remain unperformed. Separate staging infrastructure and isolated migration/restore rehearsal are deferred outstanding pre-production gates, not passed. AI/budget0, email/push/retention off and existing data/51 reservations remain protected. See [STAGING](STAGING.md) for the remaining essential hosting/distribution actions.
 
+## Stage 1.8 authenticated Vercel account inspection - 2026-12-11
+
+- Founder confirmed CLI authentication complete. Official CLI reports69.0.0, user pavlospetrides, Owner of sole accessible team luxefinds/Pavlos' projects. Team details confirm active Hobby, no trial. Complete listings show1 team and6 existing projects, none dedicated to Rantelio. No account/project/permission/billing setting was mutated.
+- Commercial plan gate: current Vercel Terms section4 restricts Hobby to personal/non-commercial use. No eligible Pro/Enterprise scope is accessible for this SaaS preview. Pro currently startsUSD20/month plus taxes, with usage overages/add-ons additional; no upgrade, trial, subscription, extra seat or paid feature authorized or initiated. Prepared Rantelio/Next monorepo/protected Preview proposal is in STAGING. Need an existing eligible no-new-charge scope or explicit specified Pro cost/scope approval; do not silently upgrade the six-project team.
+- Preview URL unavailable; dedicated project/settings/env/Auth callbacks/deploy/fixture creation not performed. Remote auth/marketplace/booking/business dashboard/security-header/health smoke remains NOT_RUN. No Supabase connection/mutation or fixture changes in this inspection; existing data/51 AI reservations and off/zero safety settings remain protected, without claiming a fresh preservation check.
+- Read-only CLI/API inspection and documentation only. Existing source/config and prior verification evidence reused; no unrelated test rerun. Diff and staged credential checks run before commit. Remain PARTIAL/BLOCKED18/21; native distribution and deferred pre-production isolation/recovery gates unchanged.
+
+Historical initial Vercel access check below is resolved by the authenticated inspection above:
+
 ## Stage 1.8 authorized web preview attempt - 2026-12-11
 
 - Founder authorizes the controlled Vercel Preview setup/deploy and invocation-owned synthetic web smoke, retaining the shared pinned Supabase backend and all production/paid-plan boundaries. No new Supabase project or native build authorization.
