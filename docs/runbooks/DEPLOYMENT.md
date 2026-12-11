@@ -1,5 +1,7 @@
 # Controlled preview deployment runbook
 
+**Founder decision: keep Hobby unchanged and DEFER Vercel deployment until commercially eligible hosting is approved. No paid team, upgrade, trial or charges. The future procedure below is not current deployment authorization.**
+
 Revised2026-12-11: use existing CPU Clinic / rantelio `pdraombytacqqseueuvf` for development and controlled previews. No new Supabase project, migration replay or isolated restore is required/requested now. Those rehearsals remain pre-production gates. No remote deployment has been executed by this branch.
 
 1. Select the reviewed exact source SHA and verify its CI. Use a protected release checkout, main-only deployment branches, founder approval where supported and environment-scoped credentials; no privileged PR jobs or pull_request_target. The inert `docs/deployment/staging-gate.yml.example` remains a template, not an enabled deployment. If repository plan protection is unavailable, keep deployment automation off and use founder-operated releases.

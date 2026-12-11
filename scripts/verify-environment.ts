@@ -8,16 +8,21 @@ type Values=Record<string,string|undefined>;
 export function verifyEnvironment(platform:'web'|'mobile',env:Values,targets:DeploymentTargets=deploymentTargets){
  const prefix=platform==='web'?'NEXT_PUBLIC_':'EXPO_PUBLIC_';
  const name=appEnvironment(env[`${prefix}APP_ENV`]),target=requireTarget(name,targets);
+ const localNative=env.RANTELIO_LOCAL_NATIVE_TARGET;
+ if(localNative&&(platform!=='mobile'||name!=='development'||!['android','ios-simulator'].includes(localNative)||env.EAS_BUILD||env.EAS_BUILD_PROFILE))throw Error('LOCAL_NATIVE_TARGET_MISMATCH');
  if(env[`${prefix}BACKEND_MODE`]!==(target.backendMode??'isolated'))throw Error('EXPLICIT_BACKEND_MODE_REQUIRED');
  if(env.VERCEL){
   if(platform!=='web'||name==='development'||(env.VERCEL_ENV==='preview'&&name!=='staging')||(env.VERCEL_ENV==='production'&&name!=='production')||!['preview','production'].includes(env.VERCEL_ENV??''))throw Error('HOSTED_ENVIRONMENT_MISMATCH');
  }
  if(env.EAS_BUILD_PROFILE){
-  const expected:Record<string,string>={development:'development',preview:'staging',testflight:'staging',production:'production'};
+  const expected:Record<string,string>={development:'development','android-internal':'development','ios-simulator':'development',preview:'staging',testflight:'staging',production:'production'};
   if(platform!=='mobile'||expected[env.EAS_BUILD_PROFILE]!==name)throw Error('NATIVE_ENVIRONMENT_MISMATCH');
+  if(env.EAS_BUILD_PLATFORM&&((env.EAS_BUILD_PROFILE==='android-internal'&&env.EAS_BUILD_PLATFORM!=='android')||(env.EAS_BUILD_PROFILE==='ios-simulator'&&env.EAS_BUILD_PLATFORM!=='ios')))throw Error('NATIVE_PLATFORM_MISMATCH');
  }
  if(!validatePublicTarget(name,env[`${prefix}SUPABASE_URL`],targets)||env[`${prefix}SITE_URL`]!==target.siteOrigin)throw Error('PUBLIC_ENVIRONMENT_MISMATCH');
- if(platform==='mobile'&&['localhost','127.0.0.1','[::1]','0.0.0.0'].includes(new URL(target.siteOrigin).hostname))throw Error('DEVICE_REACHABLE_ORIGIN_REQUIRED');
+ // iOS Simulator can reach the Mac host loopback. Physical-device/APK profiles cannot.
+ const host=new URL(target.siteOrigin).hostname,simulator=env.EAS_BUILD_PROFILE==='ios-simulator'||localNative==='ios-simulator';
+ if(platform==='mobile'&&(host==='0.0.0.0'||!simulator&&['localhost','127.0.0.1','[::1]'].includes(host)))throw Error('DEVICE_REACHABLE_ORIGIN_REQUIRED');
  const key=env[`${prefix}SUPABASE_PUBLISHABLE_KEY`];
  if(!key||!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))throw Error('PUBLISHABLE_KEY_REQUIRED');
  for(const [key,value] of Object.entries(env)){
@@ -35,6 +40,8 @@ export function verifyEnvironment(platform:'web'|'mobile',env:Values,targets:Dep
   if(!/^[a-f0-9]{64}$/i.test(env.RANTELIO_AUTH_COOKIE_SECRET??''))throw Error('COOKIE_SECRET_REQUIRED');
   const scope=name==='development'?'DEV':name.toUpperCase();
   if(!env[`SUPABASE_${scope}_SECRET_KEY`]?.startsWith('sb_secret_'))throw Error('SCOPED_SERVER_KEY_REQUIRED');
+ }else if(localNative){
+  if(!target.appId||env.EXPO_PUBLIC_EAS_PROJECT_ID&&env.EXPO_PUBLIC_EAS_PROJECT_ID!==target.easProjectId)throw Error('LOCAL_APP_ID_REQUIRED');
  }else if(!target.appId||!target.easProjectId||env.EXPO_PUBLIC_EAS_PROJECT_ID!==target.easProjectId||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(target.easProjectId))throw Error('APP_ID_AND_EAS_PROJECT_REQUIRED');
  return name;
 }

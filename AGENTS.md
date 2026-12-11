@@ -8,6 +8,8 @@ Development uses Supabase Cloud only: the founder-designated **CPU Clinic / rant
 
 **Stage 1.8 founder revision (2026-12-11):** the same CPU Clinic / rantelio project `pdraombytacqqseueuvf` now explicitly serves development and controlled previews. No additional Supabase project now. Preserve all existing data/sessions and51 AI reservations; no reset/replay/restore or shared Auth/worker reconfiguration as preview setup. Production remains isolated and separately gated. Separate staging infrastructure and isolated backup restoration rehearsal are deferred outstanding pre-production gates, never claimed passed. See docs/STAGING.md.
 
+**Stage 1.8 no-purchase priority:** retain Vercel Hobby unchanged and defer hosting until commercially eligible hosting is approved. No paid team, upgrade, charge or Apple membership purchase. Continue local/native preparation, prioritizing direct Android internal APK testing without Google Play; prepare unsigned iOS Simulator/personal testing paths. Actual signing/install/device tests and deferred hosting/recovery gates must remain unclaimed until executed.
+
 ## Source of truth
 Read docs/STATUS.md, the authorized stage in prompts/PROMPTS.md, and docs/SKILLS.md routing first. In a fresh session establish the README and architecture baseline; consult the relevant product, database, AI, security and research sections needed for the stage. Do not repeatedly load unchanged full files. The product specification defines the intended user experience, roles, constraints, MVP and deferred enhancements. Treat it as a proposed founder baseline. Do not silently change product scope, stack or business model; record significant proposals and obtain founder approval for scope changes.
 

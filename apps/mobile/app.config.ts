@@ -5,7 +5,7 @@ export default ({config}:ConfigContext):ExpoConfig=>{
  const environment=appEnvironment(process.env.EXPO_PUBLIC_APP_ENV??'development');
  const target=deploymentTargets[environment];
  // Local synthetic exports remain possible. Every EAS build requires approved identities.
- if(process.env.EAS_BUILD_PROFILE||environment!=='development'){
+ if(process.env.EAS_BUILD_PROFILE||process.env.RANTELIO_LOCAL_NATIVE_TARGET||environment!=='development'){
   requireTarget(environment);verifyEnvironment('mobile',process.env);
  }
  const projectId=process.env.EXPO_PUBLIC_EAS_PROJECT_ID;

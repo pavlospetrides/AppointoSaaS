@@ -41,6 +41,14 @@
         "simulator": false
       }
     },
+    "android-internal": {
+      "extends": "development",
+      "android": {"buildType": "apk"}
+    },
+    "ios-simulator": {
+      "extends": "development",
+      "ios": {"simulator": true}
+    },
     "testflight": {
       "extends": "preview",
       "distribution": "store",
