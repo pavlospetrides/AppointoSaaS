@@ -11,6 +11,15 @@ export const tokens = {
   touch: 48,
 } as const;
 
+// Home composition extends the existing system without changing other screens.
+export const homeTokens = {
+  inset:20, gap:12, section:28, cardRadius:20, controlRadius:16,
+  heroSize:34, sectionSize:22, nameSize:18, captionSize:13,
+  cardWidth:280, maxWidth:720, photoRatio:1.55, categoryWidth:84,
+  assistant:palettes.light.accent, onAssistant:palettes.light.onAccent,
+  assistantSoft:'#dfe5ff',
+} as const;
+
 export const iconPaths = {
   home: 'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',
   search: 'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
