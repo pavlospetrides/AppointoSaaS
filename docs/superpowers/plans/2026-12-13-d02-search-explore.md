@@ -26,7 +26,8 @@
 - [x] Explore screen and cards: add native tests for ordered permanent grid, submitted bilingual search, local category suggestions, genuine result/offer data and navigation. Implement responsive grid, compact search, quick filters, virtualized feed and distinct states.
 - [x] Native filter route: test Apply/Cancel/Reset, city/district, price, dates/time and sorts; implement Router formSheet with accessible web dialog fallback, range calendar, price slider and disabled distance without origin.
 - [x] Run affected native/shared tests, TypeScript, lint and browser regression checks; capture labeled actual application screenshots. Preserve prior valid Home/profile/calendar evidence.
-- [ ] Review complete diff, document actual results/limitations in D02 report and synchronize STATUS/ROADMAP; commit, push dedicated branch, open draft PR and confirm CI. Stop for founder visual approval.
+- [x] Review complete diff, document actual results/limitations in D02 report and synchronize STATUS/ROADMAP; commit, push dedicated branch and open draft PR21.
+- [ ] Confirm final GitHub CI and stop for founder visual approval (no automatic merge).
 
 ## Baseline evidence
 

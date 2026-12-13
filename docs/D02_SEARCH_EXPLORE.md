@@ -30,6 +30,10 @@ Mobile browser marketplace scenarios now live in `tests/e2e/explore-mobile.spec.
 
 The initial full native attempt ran out of disk while writing one Jest transform cache (23suites/109tests passed; Home could not transform). A fresh scoped cache completed the full120tests. A stale Metro module after route edits required restarting the existing local preview. The first browser run after restart began before the server listened, so the first five connection failures were rerun once ready. A deeply nested Explore SSR list also overflowed the server renderer; Explore now follows Home's stable server shell and mounts interactive lists after hydration. The synthetic error/retry check explicitly submits search from the new discovery grid, retaining shared DataState recovery. The retained demo tab regression also exposed a second navigation before hydration; it now waits for the existing hydrated Home city control, preserving all favorites/reload/appointments/assistant assertions. Route assertions wait for actual URL commitment, without arbitrary sleeps or increased timeouts.
 
+## Delivery
+
+Implementation commit: `cbd237a421af34889437b2268a22438813b2d1dd`. [Draft PR21](https://github.com/pavlospetrides/AppointoSaaS/pull/21) targets main and carries the final GitHub CI results. [Initial push workflow](https://github.com/pavlospetrides/AppointoSaaS/actions/runs/49112791672) was started automatically. Founder visual approval remains open.
+
 ## Boundaries and approval
 
 No migrations, database mutations, hosted fixture seeding, AI/provider activation, dependency installation, Vercel deployment or app-store publication. Existing database/AI preservation evidence, including51AI reservations, is retained; no new hash audit is claimed. AI stays disabled and budget zero. Full exports/Doctor/builds are delegated to existing GitHub CI because of local disk limits.
