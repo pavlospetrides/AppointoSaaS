@@ -659,6 +659,9 @@ isOneToOne: false
 "finish_privacy_deletion":
 { Args: { "execution": string,"request": string }; Returns: Json
                            },
+"get_availability_days":
+{ Args: { "filters": Json }; Returns: Json
+                           },
 "get_booking_inventory":
 { Args: { "business": string }; Returns: Json
                            },
@@ -709,6 +712,9 @@ isOneToOne: false
                            },
 "list_media_cleanup":
 { Args: { "page_limit"?: number }; Returns: Json
+                           },
+"list_platform_categories":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "list_public_businesses":
 { Args: { "category_filter"?: string,"city_filter"?: string,"page_limit"?: number,"page_offset"?: number,"search_text"?: string }; Returns: Json

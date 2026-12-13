@@ -1,0 +1,2 @@
+# Preserve reviewed SQL bytes/checksum on Windows checkouts.
+supabase/migrations/20261213080000_public_availability_days.sql text eol=lf

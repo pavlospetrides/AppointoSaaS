@@ -1,6 +1,24 @@
 # Development status
 
-Stage 1.7 is **COMPLETE**, progress **18/21**, on `feat/stage-1.7-qa-performance`. Canonical technical QA passed: clean installation, full verification, 95/95 browser tests, hosted acceptance, preservation and green branch CI. AI remains disabled with database budget zero; real email/push and destructive retention remain disabled. Offline AI quality **22/25 (88%)** is a separate unmet activation gate. Physical-device, staging, provider and legal/pilot gates remain open. Next incomplete stage: **1.8 — Staging & distribution setup**, NOT_STARTED and not authorized by this completion. See [QA](QA.md), [PERFORMANCE](PERFORMANCE.md), [AI](AI.md) and [SECURITY_AUDIT](SECURITY_AUDIT.md).
+**Final gate update (2026-12-13):** the exact corrected migration is now approved, installed once and verified; history53, actual public RPC smoke and generated-type drift/advisors pass. Both identified browser regressions are corrected and pass focused checks. See [D011_FINAL_GATES](D011_FINAL_GATES.md). Prior pending/stopped notes below are historical and superseded.
+
+**Recovery update (2026-12-13):** corrected SQL has passed rollback-only calendar and booking verification; it remains unapplied pending approval of the new checksum. Expo58.1.3/Router58.1.0 compatibility updates pass the SDK check. See [D011_MIGRATION_RECOVERY](D011_MIGRATION_RECOVERY.md) for root cause,254SQL assertions, preservation, versions and CI handoff. Historical stopped-attempt notes below are retained.
+
+## D0.1.1 finalization stopped - 2026-12-13
+
+Founder-approved calendar migration failed its rollback-only SQL preflight with PostgreSQL42601 before application or its38assertions. Read-only rollback verification preserves all56protected hashes,12current users,51AI reservations, existing functions/RLS/ACL/policies and52history entries; AIoff/budget0. The migration is not applied or verified. Per the explicit stop instruction, Expo/Router CI updates and further finalization were not attempted. Details: [D011_AVAILABILITY_DAYS](D011_AVAILABILITY_DAYS.md). No new commit, push, merge, deployment, Stage1.8 or D0.2 work.
+
+## D0.1.1 profile and calendar review - 2026-12-13
+
+The preserved design worktree now includes permanent categories, the Business Profile/service sheet and the additionally authorized native booking calendar. See [D011_IMPLEMENTATION](D011_IMPLEMENTATION.md). Taxonomy migration verification is preserved; the new day-summary migration remains prepared only, awaiting separate founder approval and hosted tests. Live closed/fully-booked classifications remain unsupported until that gate passes. Draft PR20 remains for visual review. No D0.2, merge, deployment or stage-checklist advancement.
+
+## D0.1 customer Home design review — 2026-12-11
+
+Founder-authorized Home redesign is isolated on `design/d0.1-customer-home`, based on verified Stage 1.7 merge `3a605fb`. See [D01_HOME](D01_HOME.md) for implementation, screenshots, preview commands and verification limits. It awaits founder visual approval; no other screen redesign, merge or deployment is authorized by this work. The separate active Stage 1.8 branch/draft PR #19 remains **PARTIAL / BLOCKED**; Stages 1.8–2.0 remain unchecked and progress stays **18/21**. AI/budget zero and existing historical reservation evidence remain unchanged.
+
+## Verified branch baseline
+
+Stage 1.7 is **COMPLETE**, progress **18/21**, on `feat/stage-1.7-qa-performance`. Canonical technical QA passed: clean installation, full verification, 95/95 browser tests, hosted acceptance, preservation and green branch CI. AI remains disabled with database budget zero; real email/push and destructive retention remain disabled. Offline AI quality **22/25 (88%)** is a separate unmet activation gate. Physical-device, staging, provider and legal/pilot gates remain open. Next incomplete stage: **1.8 — Staging & distribution setup**, PARTIAL / BLOCKED on the separate Stage 1.8 branch; its current gates are not passed by this design work. See [QA](QA.md), [PERFORMANCE](PERFORMANCE.md), [AI](AI.md) and [SECURITY_AUDIT](SECURITY_AUDIT.md).
 
 ## Stage 1.7 technical acceptance — 2026-12-10
 

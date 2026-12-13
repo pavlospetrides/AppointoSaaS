@@ -1,0 +1,4 @@
+export const taxonomyCopy={
+ en:{heading:'Explore services',swipe:'Swipe to explore',other:'Explore other services',invalid:'This category link is unavailable. Explore services to choose a category.',emptyTitle:(name:string)=>`No ${name.toLowerCase()} yet`,emptyBody:(name:string,city:string)=>`We’re welcoming ${name.toLowerCase()}${city?` in ${city}`:''}. Check back soon, or explore other services nearby.`,allCities:'All cities in Cyprus'},
+ el:{heading:'Ανακάλυψε υπηρεσίες',swipe:'Σύρε για περισσότερα',other:'Δες άλλες υπηρεσίες',invalid:'Αυτός ο σύνδεσμος κατηγορίας δεν είναι διαθέσιμος. Διάλεξε κατηγορία από την εξερεύνηση.',emptyTitle:(name:string)=>`Δεν υπάρχουν ακόμη ${name.toLocaleLowerCase('el')}`,emptyBody:(name:string,city:string)=>`Σύντομα θα βρεις ${name.toLocaleLowerCase('el')}${city?` στην πόλη ${city}`:''}. Επίστρεψε αργότερα ή δες άλλες υπηρεσίες κοντά σου.`,allCities:'Όλες οι πόλεις της Κύπρου'},
+} as const;

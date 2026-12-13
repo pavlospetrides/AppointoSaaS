@@ -8,7 +8,7 @@ update public.businesses set status='draft',active=true,public_contact='{}' wher
 set local role anon;
 select is(public.get_public_business('fictional-cedar-studio'),null::jsonb,'Anonymous draft is hidden');
 select throws_ok($$select public.get_owner_business('30000000-0000-4000-8000-000000000001')$$,'42501',null,'Anonymous owner API is forbidden');
-select is(jsonb_array_length(public.list_public_categories()),2,'Anonymous category projection is available');
+select is(jsonb_array_length(public.list_public_categories()),15,'Anonymous category projection includes the permanent taxonomy and legacy categories');
 select throws_ok($$select public.list_public_businesses('', '', '',101,0)$$,'22023',null,'Catalogue page bound enforced');
 select throws_ok($$select public.list_public_businesses(repeat('x',101),'','',24,0)$$,'22023',null,'Catalogue input bound enforced');
 reset role;

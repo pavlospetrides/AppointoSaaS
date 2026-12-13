@@ -35,7 +35,7 @@ describe('hosted customer catalogue',()=>{
     jest.mocked(getPublicBusiness).mockResolvedValue(listing);
     await render(<PreviewProvider><LiveBusiness slug={listing.slug} /></PreviewProvider>);
     expect(await screen.findByText(listing.name)).toBeOnTheScreen();
-    expect(screen.getByRole('link',{name:'Book an appointment'})).toBeOnTheScreen();
+    expect(screen.queryByRole('link',{name:'Book appointment'})).toBeNull();
     expect(screen.getByText('Not verified')).toBeOnTheScreen();
     expect(screen.queryByText('Choose a service')).toBeNull();
     expect(screen.queryByText('No reviews in this preview')).toBeNull();
@@ -51,7 +51,8 @@ describe('hosted customer catalogue',()=>{
     await render(<PreviewProvider><LiveBusiness slug={listing.slug}/></PreviewProvider>);
     expect(await screen.findByText('Fictional actual service')).toBeOnTheScreen();
     expect(screen.getByText('Fictional eligible provider')).toBeOnTheScreen();
-    expect(screen.getByText(/19\.99.*45 minutes/)).toBeOnTheScreen();
-    expect(screen.getByRole('link',{name:'Book an appointment'})).toBeOnTheScreen();
+    expect(screen.getAllByText(/19\.99/)).not.toHaveLength(0);
+    expect(screen.getByText('45 min')).toBeOnTheScreen();
+    expect(screen.getByRole('link',{name:'Book appointment'})).toBeOnTheScreen();
   });
 });

@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { businessSlugSchema,catalogueQuerySchema,publicBusinessSchema,publicCategorySchema } from '@rantelio/contracts';
+import { businessSlugSchema,catalogueQuerySchema,publicBusinessSchema } from '@rantelio/contracts';
 import type { Database,CatalogueQuery } from '@rantelio/contracts';
+import {listPlatformCategories} from './platform-taxonomy';
 
 export async function listPublicBusinesses(client:SupabaseClient<Database>,query:CatalogueQuery={},signal?:AbortSignal){
   const q=catalogueQuerySchema.parse(query);
@@ -16,7 +17,5 @@ export async function getPublicBusiness(client:SupabaseClient<Database>,slug:str
   return result.data===null?null:publicBusinessSchema.parse(result.data);
 }
 export async function listPublicCategories(client:SupabaseClient<Database>,signal?:AbortSignal){
-  let request=client.rpc('list_public_categories');if(signal)request=request.abortSignal(signal);
-  const result=await request;if(result.error)throw new Error('CATALOGUE_UNAVAILABLE');
-  return publicCategorySchema.array().parse(result.data);
+  return (await listPlatformCategories(client,signal)).map(({id,slug,name})=>({id,slug,name}));
 }

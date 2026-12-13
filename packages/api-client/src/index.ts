@@ -1,5 +1,6 @@
 import type { ApiErrorCode } from '@rantelio/contracts';
 export { listPublicBusinesses,getPublicBusiness,listPublicCategories } from './catalogue';
+export {listPlatformCategories} from './platform-taxonomy';
 
 export { createSecureSessionStorage } from './secure-session-storage';
 export type { SecureKeyValue } from './secure-session-storage';
@@ -8,6 +9,7 @@ export type ApiResult<T> =
   | { ok: true; data: T }
   | { ok: false; error: { code: ApiErrorCode; requestId: string } };
 export { searchAvailableAppointments } from './availability';
+export {getAvailabilityDays,AvailabilityDaysError} from './availability-days';
 export * from './booking';
 export * from './customer-booking';
 export {businessCalendarRequest,getBusinessCalendar,getBusinessAppointment,getBusinessCustomers,getManagementAvailability,getManagementRecovery} from './business-calendar';

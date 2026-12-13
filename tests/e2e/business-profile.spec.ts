@@ -1,0 +1,53 @@
+import AxeBuilder from '@axe-core/playwright';
+import {test,expect} from '@playwright/test';
+import type {Page} from '@playwright/test';
+import {mkdir} from 'node:fs/promises';
+import {fixtureBusiness,fixtureOption as o,fixtureInventory} from './customer-booking-fixture';
+const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization, apikey, x-client-info, content-type','access-control-allow-methods':'GET, POST, OPTIONS'};
+const service={id:o.serviceId,name:'Fictional haircut',description:'Exact current service',categoryId:fixtureBusiness.categoryId,priceCents:o.priceCents,durationMinutes:o.durationMinutes,locationIds:[o.locationId],staffIds:[o.staffId]};
+const business={...fixtureBusiness,services:[service],staff:[{id:o.staffId,name:'Fictional provider',serviceIds:[o.serviceId],locationIds:[o.locationId]}]};
+async function setup(page:Page){
+ const calls:string[]=[];
+ await page.route('https://pdraombytacqqseueuvf.supabase.co/**',r=>r.abort('blockedbyclient'));
+ await page.route('**/rest/v1/rpc/**',r=>{if(r.request().method()==='OPTIONS')return r.fulfill({headers,status:204});const name=new URL(r.request().url()).pathname.split('/').pop()!;calls.push(name);let data:unknown=null;
+ if(name==='get_public_business')data=business;
+ if(name==='get_booking_inventory')data=fixtureInventory;
+ if(name==='search_available_appointments')data={offers:[],nextCursor:null};
+ if(name==='get_public_reviews')data={average:null,count:0,reviews:[],nextOffset:null};
+ return r.fulfill({headers,json:data});});
+ return calls;
+}
+test('public profile opens exact service sheet, traps focus, dismisses and continues to existing booking',async({page})=>{
+ const calls=await setup(page);await mkdir('docs/evidence/d011-profile',{recursive:true});
+ await page.goto(`/business/${business.slug}?preview=live`);
+ await expect(page.getByRole('heading',{name:business.name,exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Book appointment',exact:true})).toBeVisible();
+ const accessibility=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(accessibility.violations).toEqual([]);
+ await page.screenshot({path:'docs/evidence/d011-profile/public-fixture-upper.png'});
+ await page.getByRole('link',{name:'View availability: Fictional haircut',exact:true}).click();
+ await expect(page.getByRole('dialog',{name:'Service details',exact:true})).toBeVisible();
+ await expect(page.getByText('Exact current service',{exact:true}).last()).toBeVisible();
+ const before=calls.filter(x=>x==='search_available_appointments').length;
+ await page.screenshot({path:'docs/evidence/d011-profile/service-sheet-fixture.png'});
+ await page.getByRole('link',{name:'Continue to booking',exact:true}).focus();await page.keyboard.press('Tab');
+ await expect(page.getByRole('button',{name:'Close service details',exact:true}).last()).toBeFocused();
+ await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);
+ await page.getByRole('link',{name:'View availability: Fictional haircut',exact:true}).click();
+ await page.getByRole('link',{name:'Continue to booking',exact:true}).click();
+ await expect(page).toHaveURL(new RegExp(`/booking/${business.slug}/service`));
+ expect(new URL(page.url()).searchParams.get('serviceId')).toBe(o.serviceId);expect(new URL(page.url()).searchParams.get('locationId')).toBe(o.locationId);
+ expect(before).toBe(1);expect(calls).not.toContain('create_booking');
+});
+test('synthetic profile retains honest demo label, sections and sticky action on a small screen',async({page})=>{
+ const calls=await setup(page);await mkdir('docs/evidence/d011-profile',{recursive:true});
+ await page.goto('/business/forma?preview=synthetic');
+ await expect(page.getByRole('link',{name:'Book appointment',exact:true})).toBeVisible();
+ await page.screenshot({path:'docs/evidence/d011-profile/synthetic-upper.png'});
+ await page.getByRole('tab',{name:'Team',exact:true}).click();
+ await page.screenshot({path:'docs/evidence/d011-profile/synthetic-team.png'});
+ await expect(page.getByRole('link',{name:'Book appointment',exact:true})).toBeVisible();
+ await page.getByRole('tab',{name:'About',exact:true}).click();
+ await page.setViewportSize({width:320,height:740});await page.screenshot({path:'docs/evidence/d011-profile/synthetic-small-about.png'});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+ expect(calls).toHaveLength(0);
+});
