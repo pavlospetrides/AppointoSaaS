@@ -1,5 +1,7 @@
 # D0.1.1 profile and native booking calendar
 
+Current recovery/compatibility evidence: [D011_MIGRATION_RECOVERY](D011_MIGRATION_RECOVERY.md). Expo58.1.3/Router58.1.0 are now explicitly authorized and installed. The calendar SQL is corrected/rollback-tested, still pending hosted approval. Prior implementation evidence below is preserved.
+
 Status: implementation prepared for founder visual review on `design/d0.1-customer-home`, draftPR20. The additional day-summary migration is **prepared only**, pending separate founder approval and hosted verification. Live closed/fully-booked reason classification is not complete. D0.2 has not started; no merge or deployment.
 
 ## Delivered UI

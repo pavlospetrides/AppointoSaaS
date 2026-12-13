@@ -8,7 +8,7 @@ it('guards the installed elapsed-minute horizon and keeps summary preclassificat
 });
 it('retains the single canonical candidate CTE and existing public seven-day projection',()=>{
  expect(migration).toContain('from candidates c where day_summary');
- expect(migration).toContain('last_day-first_day>case when day_summary then 30 else 6 end');
+ expect(migration).toContain('last_day-first_day>(case when day_summary then 30 else 6 end)');
  expect(migration).toContain('private.search_scoped_booking_availability(filters,server_now,snapshot,management_business,discovery,false)');
  expect(migration).toContain("private.booking_schedule_interval(tenant,place,provider,occupied,openings,working)");
  expect(migration).toContain("perform private.consume_abuse('availability'");

@@ -1,5 +1,41 @@
 # D0.1.1 calendar day summary — prepared, not installed
 
+**Recovery update (2026-12-13):** corrected SQL has passed rollback-only calendar and booking verification; it remains unapplied pending approval of the new checksum. Expo58.1.3/Router58.1.0 compatibility updates pass the SDK check. See [D011_MIGRATION_RECOVERY](D011_MIGRATION_RECOVERY.md) for root cause,254SQL assertions, preservation, versions and CI handoff. Historical stopped-attempt notes below are retained.
+
+## Founder-approved preflight stopped - 2026-12-13
+
+The founder approved only `20261213080000_public_availability_days.sql` on
+`pdraombytacqqseueuvf`. Read-only preflight verified the healthy exact target,
+reviewed SHA256 `A381B9594C65339D0D726282759B37EF26CBEDF20027B1F16BEFCAB9C8EDC53A`,
+52 installed migrations and unchanged installed canonical function definitions.
+The current baseline contains12 existing users; all12 were protected.
+
+The exact reviewed SQL was attempted inside a rollback-only transaction before
+any committed application. It failed during the SQL body with PostgreSQL
+`42601: syntax error at end of input`. The38 assertions were therefore not
+reached. Per the founder's explicit stop-on-important-failure instruction, no
+migration was committed, no correction was silently applied and CI package
+updates were not started. The migration is **NOT VERIFIED**.
+
+Independent read-only verification after rollback confirms all56 protected-table
+hashes unchanged, all12 current users and51 AI reservations preserved, all
+existing function definitions/grants and table RLS/ACL/policies unchanged,
+history still52, new RPC absent, AI disabled/budgetzero. The previous taxonomy
+migration was not rerun. No type regeneration, schema drift/advisor completion,
+hosted calendar integration success, new commit/push or greenCI is claimed.
+
+The acceptance SQL now creates an isolated invocation-owned tenant before its
+38 unchanged assertions; its mutations target only those transaction-owned
+rows. This test refinement remains local/uncommitted. Ignored server-only
+runners and evidence: `.tools/d011-calendar-reviewed.ts`,
+`.tools/d011-calendar-before.json`, `.tools/d011-calendar-confirm-rollback.ts`
+and `.tools/d011-calendar-stopped.json`. No secret values or user rows are
+printed or committed. Next work requires correcting/reviewing the SQL and
+rerunning the rollback check before application.
+
+Historical proposal follows; its approval-pending wording describes the prior
+state and is superseded by this stopped preflight evidence.
+
 The existing offer-only public contract cannot distinguish a fully occupied day
 from staff absence, a closed location, a service that cannot fit, or a lead-time
 restriction. An exhausted first offer page is also not a complete month summary.

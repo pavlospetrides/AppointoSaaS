@@ -34,7 +34,7 @@ $$;
 do $migration$
 declare definition text; summary_ctes text=$summary$
  ), summary_candidates as materialized (
-  select (c.starts_at at time zone 'Europe/Nicosia')::date day,
+  select (c.starts_at at time zone 'Europe/Nicosia')::date as candidate_day,
    bool_or(private.booking_inventory(business_id,location_id,service_id,staff_id,true) and private.booking_interval(business_id,location_id,staff_id,occupied,openings,working)) available,
    bool_or(private.booking_inventory(business_id,location_id,service_id,staff_id,true) and private.booking_schedule_interval(business_id,location_id,staff_id,occupied,openings,working)) otherwise_eligible
   from candidates c where day_summary group by 1
@@ -49,7 +49,7 @@ declare definition text; summary_ctes text=$summary$
     when coalesce(c.otherwise_eligible,false) then 'fully_booked'
     else 'unavailable' end state
   from generate_series(0,last_day-first_day) i cross join summary_policy
-  left join summary_candidates c on c.day=first_day+i
+  left join summary_candidates c on c.candidate_day=first_day+i
  ), raw_offers as ($summary$;
 begin
  definition=pg_get_functiondef('private.search_scoped_booking_availability(jsonb,timestamptz,public.appointments,uuid,jsonb)'::regprocedure);
@@ -60,7 +60,7 @@ begin
  or strpos(definition,'server_now+make_interval(mins=>i.horizon_days*1440)')=0
  then raise exception 'Canonical availability baseline mismatch';end if;
  definition=replace(definition,'management_business uuid, discovery jsonb)','management_business uuid, discovery jsonb, day_summary boolean)');
- definition=replace(definition,'last_day-first_day>6','last_day-first_day>case when day_summary then 30 else 6 end');
+ definition=replace(definition,'last_day-first_day>6','last_day-first_day>(case when day_summary then 30 else 6 end)');
  definition=replace(definition,'if last_day<(server_now','if not day_summary and last_day<(server_now');
  definition=replace(definition,'if last_day>((server_now+interval ''8760 hours'') at time zone ''Europe/Nicosia'')::date then',
   'if (case when day_summary then first_day else last_day end)>((server_now+interval ''8760 hours'') at time zone ''Europe/Nicosia'')::date then');

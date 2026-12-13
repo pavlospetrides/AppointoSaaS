@@ -1,8 +1,12 @@
 # Roadmap — 0.0 to 2.0
 
+**Recovery update (2026-12-13):** corrected SQL has passed rollback-only calendar and booking verification; it remains unapplied pending approval of the new checksum. Expo58.1.3/Router58.1.0 compatibility updates pass the SDK check. See [D011_MIGRATION_RECOVERY](D011_MIGRATION_RECOVERY.md) for root cause,254SQL assertions, preservation, versions and CI handoff. Historical stopped-attempt notes below are retained.
+
 21 ordered stages; numbers are identifiers, not dates or semantic versions. Each depends on its predecessor being complete. 0.0–0.9 core product, 1.0–1.5 marketplace/AI/operations, 1.6–2.0 hardening and launch gate. Do not skip a failed gate. No production authorization implicit. See prompts/PROMPTS.md for full instructions.
 
 Historical expanded live evaluation (2026-12-04): progress at that gate was **14/21**, Stage1.3 COMPLETE. Additional41 GPT-5.4 mini calls yielded strict24/41 (58.5%) and frozen holdout12/16 (75%), below95%. Canonical19/19 observed offers matched; two diagnostics failures limit coverage. New reservations EUR1.9844 plus retained EUR0.92, zero uncertain; estimated new token cost EUR0.0706. General prompt and explicit-budget fixes pass70 focused/236 shared tests, lint/types/frozen Deno/scans; final budget fix is offline-only. Development v19/JWT, AI disabled/budget0, original quotas restored and fixtures cleaned with ledgers retained. Dedicated evaluation PR authorized; no merge, production or Stage1.4. Details and preserved raw/scored evidence: [AI](AI.md), [STATUS](STATUS.md).
+
+**D0.1.1 finalization stopped (2026-12-13):** approved calendar migration failed rollback-only SQL preflight42601; no hosted application. Preservation confirmed; CI package updates not started under the explicit stop instruction. See [D011_AVAILABILITY_DAYS](D011_AVAILABILITY_DAYS.md). Checklist progress remains18/21; Stage1.8/D0.2 unchanged.
 
 ## Implementation checklist
 

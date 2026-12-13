@@ -1,5 +1,11 @@
 # Development status
 
+**Recovery update (2026-12-13):** corrected SQL has passed rollback-only calendar and booking verification; it remains unapplied pending approval of the new checksum. Expo58.1.3/Router58.1.0 compatibility updates pass the SDK check. See [D011_MIGRATION_RECOVERY](D011_MIGRATION_RECOVERY.md) for root cause,254SQL assertions, preservation, versions and CI handoff. Historical stopped-attempt notes below are retained.
+
+## D0.1.1 finalization stopped - 2026-12-13
+
+Founder-approved calendar migration failed its rollback-only SQL preflight with PostgreSQL42601 before application or its38assertions. Read-only rollback verification preserves all56protected hashes,12current users,51AI reservations, existing functions/RLS/ACL/policies and52history entries; AIoff/budget0. The migration is not applied or verified. Per the explicit stop instruction, Expo/Router CI updates and further finalization were not attempted. Details: [D011_AVAILABILITY_DAYS](D011_AVAILABILITY_DAYS.md). No new commit, push, merge, deployment, Stage1.8 or D0.2 work.
+
 ## D0.1.1 profile and calendar review - 2026-12-13
 
 The preserved design worktree now includes permanent categories, the Business Profile/service sheet and the additionally authorized native booking calendar. See [D011_IMPLEMENTATION](D011_IMPLEMENTATION.md). Taxonomy migration verification is preserved; the new day-summary migration remains prepared only, awaiting separate founder approval and hosted tests. Live closed/fully-booked classifications remain unsupported until that gate passes. Draft PR20 remains for visual review. No D0.2, merge, deployment or stage-checklist advancement.
