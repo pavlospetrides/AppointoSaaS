@@ -83,7 +83,7 @@ test('all supported sorts remain canonical and no-offer cards never invent times
 test('Explore Greek dark and narrow layouts keep accessible controls, focus trapping and no overflow',async({page})=>{
  await setup(page);await page.goto(href({city:'Limassol'}));await expect(page.getByText(business.name,{exact:true})).toBeVisible();await page.getByRole('tab',{name:'Profile',exact:true}).click();await page.getByRole('button',{name:'Language',exact:true}).click();await page.getByRole('button',{name:'Σκοτεινή',exact:true}).click();await page.getByRole('tab',{name:/Αναζήτηση|Εξερεύνηση/}).click();await expect(page.getByLabel('Υπηρεσίες ή επιχειρήσεις',{exact:true})).toBeVisible();await shot(page,'greek-dark');
  for(const width of [320,390,768]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);}const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();expect(audit.violations).toEqual([]);
- await page.getByRole('button',{name:/^Φίλτρα/}).click();const dialog=page.getByRole('dialog',{name:'Φίλτρα',exact:true});await expect(dialog).toBeVisible();await shot(page,'greek-dark-filters');await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
+ await page.getByRole('button',{name:/^Φίλτρα/}).click();const dialog=page.getByRole('dialog',{name:'Φίλτρα',exact:true});await expect(dialog).toBeVisible();await shot(page,'greek-dark-filters');await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);await expect(page.getByRole('button',{name:/^\u03a6\u03af\u03bb\u03c4\u03c1\u03b1/})).toBeFocused();
 });
 
 test('live Home uses marketplace categories and actual today queries',async({page})=>{
