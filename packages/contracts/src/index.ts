@@ -1,5 +1,6 @@
 import { z } from 'zod';
 export * from './business.ts';
+export * from './platform-taxonomy.ts';
 export * from './operations.ts';
 export * from './booking.ts';
 export * from './customer-booking.ts';
@@ -28,6 +29,7 @@ export type ApiErrorCode =
   | 'RATE_LIMITED'
   | 'TEMPORARY_FAILURE';
 export * from './availability.ts';
+export * from './availability-days.ts';
 export * from './marketplace.ts';
 export * from './customer-account.ts';
 export * from './ai-search.ts';

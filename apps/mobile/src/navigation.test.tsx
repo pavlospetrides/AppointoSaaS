@@ -12,14 +12,14 @@ describe('actual Expo routes', () => {
     await userEvent.press(screen.getByRole('radio',{ name:/Any qualified professional/ }));
     await userEvent.press(screen.getByRole('link',{ name:'Continue' }));
     expect(screen).toHavePathname('/booking/forma/time');
-    await userEvent.press(screen.getByRole('button',{ name:'2 Dec' }));
-    await userEvent.press(screen.getByRole('button',{ name:'10:00' }));
-    await userEvent.press(screen.getByRole('link',{ name:'Review selection' }));
+    await userEvent.press(screen.getByTestId('calendar-day-2026-12-02'));
+    await userEvent.press(screen.getByRole('radio',{ name:'10:00' }));
+    await userEvent.press(screen.getByRole('button',{ name:'Review appointment' }));
     expect(screen).toHavePathname('/booking/forma/review');
     expect(screen.getByRole('button',{ name:'Booking is unavailable in this demo' })).toBeDisabled();
     expect(screen.getByText('Nothing has been reserved. Your selection is a preview only.')).toBeOnTheScreen();
     await testRouter.back('/booking/forma/time?preview=synthetic');
-    expect(screen.getByRole('link',{ name:'Review selection' })).toBeOnTheScreen();
+    expect(screen.getByRole('button',{ name:'Review appointment' })).toBeOnTheScreen();
   },30000);
   it('does not invent a selection for a direct review deep link', async () => {
     await renderRouter('app',{ initialUrl:'/booking/forma/review?preview=synthetic' });

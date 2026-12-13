@@ -1,20 +1,21 @@
 import {screen,userEvent,waitFor,fireEvent} from '@testing-library/react-native';
 import {renderRouter} from 'expo-router/testing-library';
-import {searchMarketplace,listMarketplaceCategories} from '@rantelio/api-client';
+import {searchMarketplace,listPlatformCategories,listMarketplaceCategories} from '@rantelio/api-client';
+import {previewPlatformCategories} from '@rantelio/preview';
 import {LiveHome} from './features/home';
 import {PreviewProvider} from './lib/preview-context';
 import {Text} from 'react-native';
 
 jest.mock('./lib/auth-context',()=>({useAuth:()=>({access:null,loading:false})}));
 jest.mock('./lib/auth-client',()=>({authClient:{}}));
-jest.mock('@rantelio/api-client',()=>({...jest.requireActual('@rantelio/api-client'),searchMarketplace:jest.fn(),listMarketplaceCategories:jest.fn()}));
+jest.mock('@rantelio/api-client',()=>({...jest.requireActual('@rantelio/api-client'),searchMarketplace:jest.fn(),listMarketplaceCategories:jest.fn(),listPlatformCategories:jest.fn()}));
 const business={id:'30000000-0000-4000-8000-000000000001',slug:'fictional-home-fixture',name:'Fictional home fixture',categoryName:{en:'Hair',el:'Μαλλιά'},media:[],reviewCount:0,averageRating:null};
 const listing={business,service:{id:'50000000-0000-4000-8000-000000000001',name:'Haircut',priceCents:1500,durationMinutes:30},location:{id:'40000000-0000-4000-8000-000000000001',address:'Fixture only',city:'Limassol',district:'Limassol'},offer:null,distanceMeters:null};
 const response={results:[listing],nextCursor:null,state:'results' as const};
 async function render(url='/'){
   return renderRouter({index:()=> <PreviewProvider><LiveHome/></PreviewProvider>,explore:()=> <Text>Search destination</Text>,assistant:()=> <Text>Disabled assistant destination</Text>,notifications:()=> <Text>Notifications destination</Text>,'business/[slug]':()=> <Text>Profile destination</Text>,login:()=> <Text>Login destination</Text>},{initialUrl:url});
 }
-beforeEach(()=>{jest.clearAllMocks();jest.mocked(searchMarketplace).mockResolvedValue(response as never);jest.mocked(listMarketplaceCategories).mockResolvedValue([{id:'20000000-0000-4000-8000-000000000001',slug:'hair',name:{en:'Hair salons',el:'Κομμωτήρια'}}]);});
+beforeEach(()=>{jest.clearAllMocks();jest.mocked(searchMarketplace).mockResolvedValue(response as never);jest.mocked(listPlatformCategories).mockResolvedValue([...previewPlatformCategories]);});
 
 describe('redesigned live Home',()=>{
   it('renders actual catalogue fields without fabricated reviews or photography',async()=>{
@@ -35,7 +36,16 @@ describe('redesigned live Home',()=>{
   });
   it('uses only supported category slugs and opens filtered discovery',async()=>{
     await render();await userEvent.press(await screen.findByRole('link',{name:'Hair salons'}));
-    expect(screen).toHavePathname('/explore');expect(screen).toHaveSearchParams({discovery:expect.stringContaining('"category":"hair"')});
+    expect(screen).toHavePathname('/explore');expect(screen).toHaveSearchParams({categoryEntry:'hair-salons',discovery:expect.stringContaining('"category":"hair-salons"')});
+  });
+  it('keeps all fifteen permanent categories visible with no inventory',async()=>{
+    jest.mocked(searchMarketplace).mockResolvedValue({results:[],nextCursor:null,state:'no_businesses'});
+    await render();expect(await screen.findByRole('link',{name:'Nutritionists'})).toBeOnTheScreen();
+    expect(screen.getByRole('link',{name:'Learning'})).toBeOnTheScreen();
+    expect(screen.getByRole('link',{name:'Other services'})).toBeOnTheScreen();
+    expect(listMarketplaceCategories).not.toHaveBeenCalled();
+    await userEvent.press(screen.getByRole('link',{name:'Nutritionists'}));
+    expect(screen).toHaveSearchParams({categoryEntry:'nutritionists',discovery:expect.stringContaining('"category":"nutritionists"')});
   });
   it('selects a city using the existing shared city state',async()=>{
     await render();await screen.findAllByText(business.name);

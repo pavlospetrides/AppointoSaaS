@@ -1,5 +1,6 @@
 import { catalogueEnglish,catalogueGreek } from './catalogue-messages';
 export {homeCopy} from './home';
+export {profileCopy} from './business-profile';
 export {assistantCopy} from './assistant';
 import {bookingEnglish,bookingGreek} from './booking-messages';
 export type Locale = 'en' | 'el';
@@ -169,6 +170,9 @@ export const messages: Record<Locale, Record<MessageKey, string>> = { en, el };
 export const money = (cents: number, locale: Locale) => new Intl.NumberFormat(locale === 'el' ? 'el-CY' : 'en-CY', { style: 'currency', currency: 'EUR', maximumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
 export const localDate = (value: string, locale: Locale, withTime = false) => new Intl.DateTimeFormat(locale === 'el' ? 'el-CY' : 'en-CY', { timeZone: 'Europe/Nicosia', day: 'numeric', month: 'short', ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}) }).format(new Date(value.length === 10 ? `${value}T12:00:00Z` : value));
 export {marketplaceCopy} from './marketplace';
+export {taxonomyCopy} from './taxonomy';
 export {accountCopy} from './customer-account.ts';
 export {notificationCopy} from './notifications.ts';
 export {privacyLabels,privacyMessage} from './privacy';
+
+export {calendarCopy} from './booking-calendar';

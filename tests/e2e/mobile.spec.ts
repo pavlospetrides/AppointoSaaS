@@ -48,7 +48,7 @@ test('mobile demo booking survives a service link clicked before hydration',asyn
   // its real bundle, just as a link followed before hydration would.
   await page.route('**/node_modules/expo-router/entry.bundle?*',route => route.fulfill({ contentType:'application/javascript',body:'' }),{ times:1 });
   await page.goto('/business/forma?preview=synthetic');
-  await page.getByRole('link',{ name:'Choose a service',exact:true }).click();
+  await page.getByRole('link',{ name:'Book appointment',exact:true }).click();
   await expect(page).toHaveURL(/\/booking\/forma\/service\?preview=synthetic$/);
   await expect(page.getByRole('button',{ name:'Continue',exact:true })).toBeDisabled();
   await page.getByRole('radio',{ name:/Haircut/ }).click();
@@ -66,18 +66,18 @@ test('mobile preview provider links retain their mode before hydration',async({p
 
 test('mobile routes connect discovery to an uncommitted review and back',async ({ page }) => {
   await page.goto('/business/forma?preview=synthetic');
-  await page.getByRole('link',{ name:'Choose a service',exact:true }).click();
+  await page.getByRole('link',{ name:'Book appointment',exact:true }).click();
   await expect(page.getByRole('button',{ name:'Continue',exact:true })).toBeDisabled();
   await page.getByRole('radio',{ name:/Haircut/ }).click();
   await page.getByRole('link',{ name:'Continue',exact:true }).click();
   await page.getByRole('radio',{ name:/Any qualified professional/ }).click();
   await page.getByRole('link',{ name:'Continue',exact:true }).click();
-  await page.getByRole('button',{ name:'2 Dec',exact:true }).click();
-  await page.getByRole('button',{ name:'10:00',exact:true }).click();
-  await page.getByRole('link',{ name:'Review selection' }).click();
+  await page.getByTestId('calendar-day-2026-12-02').click();
+  await page.getByRole('radio',{ name:'10:00',exact:true }).click();
+  await page.getByRole('button',{ name:'Review appointment',exact:true }).click();
   await expect(page.getByRole('button',{ name:'Booking is unavailable in this demo' })).toBeDisabled();
   await page.goBack();
-  await expect(page.getByRole('link',{ name:'Review selection' })).toBeVisible();
+  await expect(page.getByRole('button',{ name:'Review appointment',exact:true })).toBeVisible();
 });
 
 test('mobile favorites, tabs, demo appointments and AI preview behave honestly',async ({ page }) => {

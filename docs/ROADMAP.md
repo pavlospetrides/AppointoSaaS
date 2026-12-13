@@ -6,6 +6,8 @@ Historical expanded live evaluation (2026-12-04): progress at that gate was **14
 
 ## Implementation checklist
 
+**D0.1.1 follow-up (2026-12-13):** profile/service-sheet and the authorized native booking calendar are prepared for visual review in existing draft PR20. Additional public day-summary SQL remains unapplied pending separate approval; live closed/fully-booked classification is not complete. See [D011_IMPLEMENTATION](D011_IMPLEMENTATION.md). No checklist advancement or D0.2.
+
 **D0.1 design review (2026-12-11):** the founder separately authorized the customer Home redesign on `design/d0.1-customer-home`, based on the verified Stage 1.7 merge. See [D01_HOME](D01_HOME.md). This does not advance the checklist: progress remains **18/21**; active Stage 1.8 remains **PARTIAL / BLOCKED** on its separate branch/draft PR #19. Visual approval and native-device checks are not claimed.
 
 **Progress: 18/21 completed.** Stage 1.7 is **COMPLETE** on `feat/stage-1.7-qa-performance`: full verify369 shared/42 native, browser95/95, hosted699 checks, database890 assertions/51 matching migrations/types/advisors and green push/PR CI. Original47 plus separately recorded six privacy table hashes and all51 AI reservations are preserved. Performance baseline/final evidence and independent review are complete. AI remains disabled/budget0; frozen offline holdout22/25 (88%) is a separate unmet activation gate. Physical-device, provider, legal and production gates remain explicit. Next incomplete stage: **1.8 — Staging & distribution setup**, **PARTIAL / BLOCKED** on the separate Stage 1.8 branch; its remaining gates stay open. See [QA](QA.md), [PERFORMANCE](PERFORMANCE.md) and [STATUS](STATUS.md).

@@ -1,6 +1,7 @@
 import { providers, sampleDates, sampleTimes } from './data';
 import type { Provider, Category } from './data';
 export * from './data';
+export {previewPlatformCategories} from './platform-taxonomy';
 export type PreviewState = 'content' | 'loading' | 'empty' | 'error';
 export type Filters = { query?: string; category?: Category | 'all'; city?: string; maxPriceCents?: number };
 export type Draft = { providerId: string; serviceId: string; staffId: string; date: string; time: string };

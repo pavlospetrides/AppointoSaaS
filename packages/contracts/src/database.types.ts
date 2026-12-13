@@ -710,6 +710,9 @@ isOneToOne: false
 "list_media_cleanup":
 { Args: { "page_limit"?: number }; Returns: Json
                            },
+"list_platform_categories":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "list_public_businesses":
 { Args: { "category_filter"?: string,"city_filter"?: string,"page_limit"?: number,"page_offset"?: number,"search_text"?: string }; Returns: Json
                            },

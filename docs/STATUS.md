@@ -1,5 +1,9 @@
 # Development status
 
+## D0.1.1 profile and calendar review - 2026-12-13
+
+The preserved design worktree now includes permanent categories, the Business Profile/service sheet and the additionally authorized native booking calendar. See [D011_IMPLEMENTATION](D011_IMPLEMENTATION.md). Taxonomy migration verification is preserved; the new day-summary migration remains prepared only, awaiting separate founder approval and hosted tests. Live closed/fully-booked classifications remain unsupported until that gate passes. Draft PR20 remains for visual review. No D0.2, merge, deployment or stage-checklist advancement.
+
 ## D0.1 customer Home design review — 2026-12-11
 
 Founder-authorized Home redesign is isolated on `design/d0.1-customer-home`, based on verified Stage 1.7 merge `3a605fb`. See [D01_HOME](D01_HOME.md) for implementation, screenshots, preview commands and verification limits. It awaits founder visual approval; no other screen redesign, merge or deployment is authorized by this work. The separate active Stage 1.8 branch/draft PR #19 remains **PARTIAL / BLOCKED**; Stages 1.8–2.0 remain unchecked and progress stays **18/21**. AI/budget zero and existing historical reservation evidence remain unchanged.
