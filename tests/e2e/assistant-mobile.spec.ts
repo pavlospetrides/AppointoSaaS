@@ -3,6 +3,7 @@ import type {Page,Route} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {customerId,fixtureAccess,fixtureBusiness,fixtureInventory,fixtureOffer,fixtureRecovery,fixtureConfirmation} from './customer-booking-fixture';
 import {emptyAiFilters} from '../../packages/api-client/src/ai-assistant';
+import {previewPlatformCategories} from '../../packages/preview/src/platform-taxonomy';
 const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization, apikey, x-client-info, content-type','access-control-allow-methods':'GET, POST, OPTIONS'};
 const filters={...emptyAiFilters(),service:'haircut',city:'Limassol',maxPriceCents:1500};
 const result=(patch:Record<string,unknown>={})=>({requestId:customerId,status:'results',message:'Available appointments matching your filters.',appliedFilters:{...filters,dateFrom:'2026-12-10',dateTo:'2026-12-10'},offers:[{offer:fixtureOffer,averageRating:4.5,reviewCount:2}],nextCursor:null,...patch});
@@ -17,6 +18,7 @@ async function setup(page:Page,handler:(route:Route)=>Promise<unknown>,options:{
  await page.route('**/rest/v1/rpc/**',r=>{
   if(r.request().method()==='OPTIONS')return r.fulfill({headers,status:204});const name=new URL(r.request().url()).pathname.split('/').pop();let data:unknown=null;
   if(name==='get_my_access')data=fixtureAccess;
+  if(name==='list_platform_categories')data=previewPlatformCategories;
   if(name==='get_public_business')data=fixtureBusiness;
   if(name==='get_booking_inventory')data={...fixtureInventory,options:fixtureInventory.options.map(o=>({...o,priceCents:options.price??o.priceCents}))};
   if(name==='search_available_appointments')data={offers:options.stale?[]:[{...fixtureOffer,priceCents:options.price??fixtureOffer.priceCents}],nextCursor:null};
@@ -63,17 +65,17 @@ test('assistant guest login continuation is safe and contains no conversation',a
 test('assistant network fallback opens ordinary search with the validated constraints',async({page})=>{
  let calls=0;await setup(page,r=>++calls===1?r.fulfill({headers,json:result({status:'clarification',message:'Which date?',appliedFilters:filters,offers:[]})}):r.abort('failed'));
  await page.goto('/assistant');await send(page,'Kourema Lemeso mexri 15 euro');await expect(page.getByText('Which date?',{exact:true})).toBeVisible();await send(page,'Tomorrow');await expect(page.getByText('Unable to connect. Check your connection and try again.',{exact:true})).toBeVisible();
- await page.getByRole('link',{name:'Ordinary search',exact:true}).click();await expect(page).toHaveURL(/\/explore\?discovery=/);await expect(page.getByRole('textbox',{name:'City',exact:true})).toHaveValue('Limassol');await expect(page.getByRole('textbox',{name:'Service name',exact:true})).toHaveValue('haircut');await expect(page.getByRole('textbox',{name:'Maximum price (€)',exact:true})).toHaveValue('15');
+ await page.getByRole('link',{name:'Ordinary search',exact:true}).click();await expect(page).toHaveURL(/\/explore\?discovery=/);expect(JSON.parse(new URL(page.url()).searchParams.get('discovery')!)).toMatchObject({city:'Limassol',service:'haircut',maxPriceCents:1500});await page.getByRole('button',{name:/^Filters/}).click();await expect(page.getByRole('textbox',{name:'City',exact:true})).toHaveValue('Limassol');await expect(page.getByRole('textbox',{name:'Service name',exact:true})).toHaveValue('haircut');await expect(page.getByRole('textbox',{name:'Custom maximum (€)',exact:true})).toHaveValue('15');
 });
 test('ordinary-search reset waits for hydration before clearing invalid saved filters',async({page})=>{
  let calls=0;await setup(page,r=>r.abort(),{guest:true});await page.route('**/rest/v1/rpc/search_marketplace',r=>{calls++;return r.fulfill({headers,json:{results:[],state:'no_businesses',nextCursor:null}});});
  await page.route('**/node_modules/expo-router/entry.bundle?*',r=>r.fulfill({contentType:'application/javascript',body:''}),{times:1});
- await page.goto(`/explore?discovery=${encodeURIComponent(JSON.stringify({dateFrom:'2026-12-10',maxPriceCents:1500}))}`);await expect(page.getByRole('button',{name:'Reset filters',exact:true})).toBeDisabled();expect(calls).toBe(0);
- await page.reload();await page.getByRole('button',{name:'Reset filters',exact:true}).click();await expect.poll(()=>calls).toBe(1);
+ await page.goto(`/explore?discovery=${encodeURIComponent(JSON.stringify({dateFrom:'2026-12-10',maxPriceCents:1500}))}`);await expect(page.getByRole('button',{name:'Back to categories',exact:true})).toHaveCount(0);await expect(page.getByLabel('Services or businesses',{exact:true})).toHaveCount(0);expect(calls).toBe(0);
+ await page.reload();await expect(page.getByRole('button',{name:'Filters',exact:true})).toBeDisabled();expect(calls).toBe(0);await page.getByRole('button',{name:'Back to categories',exact:true}).last().click();await expect(page.getByTestId('explore-category-grid')).toBeVisible();expect(calls).toBe(0);await page.getByLabel('Services or businesses',{exact:true}).press('Enter');await expect.poll(()=>calls).toBe(1);await expect.poll(()=>JSON.parse(new URL(page.url()).searchParams.get('discovery')!)).toMatchObject({dateFrom:null,maxPriceCents:null,cursor:null});
 });
 test('synthetic search input waits for hydration instead of losing the first edit',async({page})=>{
- await page.route('**/node_modules/expo-router/entry.bundle?*',r=>r.fulfill({contentType:'application/javascript',body:''}),{times:1});await page.goto('/explore?preview=synthetic');await expect(page.getByRole('textbox',{name:'Search',exact:true})).not.toBeEditable();
- await page.reload();await page.getByRole('textbox',{name:'Search',exact:true}).fill('colour');await expect(page.getByRole('link',{name:/^View business:/})).toHaveCount(1);await expect(page.getByRole('link',{name:'View business: Forma Studio',exact:true})).toContainText('€65');
+ await page.route('**/node_modules/expo-router/entry.bundle?*',r=>r.fulfill({contentType:'application/javascript',body:''}),{times:1});await page.goto('/explore?preview=synthetic');await expect(page.getByRole('textbox',{name:'Services or businesses',exact:true})).toHaveCount(0);
+ await page.reload();await page.getByRole('textbox',{name:'Services or businesses',exact:true}).fill('colour');await page.getByRole('textbox',{name:'Services or businesses',exact:true}).press('Enter');await expect(page.getByRole('link',{name:/^View business:/})).toHaveCount(1);await expect(page.getByRole('link',{name:'View business: Forma Studio',exact:true})).toContainText('€65');
 });
 test('assistant login, logout and account switch erase private messages and filters',async({page})=>{
  await setup(page,r=>r.fulfill({headers,json:result()}),{guest:true});
