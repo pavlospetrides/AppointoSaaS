@@ -1,6 +1,7 @@
 import { expect,test } from '@playwright/test';
 import type { PublicBusiness } from '@rantelio/contracts';
 import {profileCopy} from '../../packages/i18n/src/business-profile';
+import {previewPlatformCategories} from '../../packages/preview/src/platform-taxonomy';
 
 const fictional:PublicBusiness={reviewCount:0,averageRating:null,
   id:'30000000-0000-4000-8000-000000000099',slug:'fictional-mobile-browser',name:'Fictional Mobile Browser Studio',description:'An explicitly fictional browser test fixture.',
@@ -18,24 +19,27 @@ test.beforeEach(async({page})=>{
 
 test('mobile live catalogue retries network failures and hides stale results when new filters fail',async({page})=>{
   let fail=true;const queries:Record<string,unknown>[]=[];
+  await page.route('**/rest/v1/rpc/list_platform_categories',route=>route.fulfill({headers,json:previewPlatformCategories}));
   await page.route('**/rest/v1/rpc/list_marketplace_categories',route=>route.fulfill({headers,json:[{id:fictional.categoryId,slug:fictional.categorySlug,name:fictional.categoryName}]}));
   await page.route('**/rest/v1/rpc/search_marketplace',route=>{
     if(route.request().method()==='OPTIONS')return route.fulfill({headers,status:204});
     queries.push(route.request().postDataJSON() as Record<string,unknown>);
     return fail?route.abort('failed'):route.fulfill({headers,json:{results:[result],nextCursor:null,state:'results'}});
   });
-  await page.goto('/explore?preview=live');
+  await page.goto('/explore?preview=live&query=');
   await expect(page.getByRole('alert')).toContainText('We could not load businesses.');
   await expect(page.getByText('Forma Studio',{exact:true})).toHaveCount(0);
   fail=false;await page.getByRole('button',{name:'Try again',exact:true}).click();
   await expect(page.getByRole('link',{name:`View business: ${fictional.name}`,exact:true})).toBeVisible();
   await expect(page.getByText('Demo preview',{exact:true})).toHaveCount(0);
-  await page.getByRole('textbox',{name:'Search',exact:true}).fill('Different');
+  await page.getByRole('textbox',{name:'Services or businesses',exact:true}).fill('Different');
+  await page.getByRole('textbox',{name:'Services or businesses',exact:true}).press('Enter');
+  await page.getByRole('button',{name:/^Filters/}).click();
   await page.getByRole('textbox',{name:'City',exact:true}).fill('Nicosia');
-  fail=true;await page.getByRole('button',{name:'Search',exact:true}).click();
+  fail=true;await page.getByRole('button',{name:'Apply filters',exact:true}).click();
   await expect(page.getByRole('alert')).toContainText('We could not load businesses.');
   await expect(page.getByText(fictional.name,{exact:true})).toHaveCount(0);
-  expect(queries.at(-1)).toMatchObject({filters:{search:'Different',city:'Nicosia',limit:24,cursor:null}});
+  expect(queries.at(-1)).toMatchObject({filters:{search:'Different',city:'Nicosia',limit:12,cursor:null}});
 });
 
 test('mobile live profile uses canonical slugs and offers no fabricated booking availability',async({page})=>{

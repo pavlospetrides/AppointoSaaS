@@ -21,6 +21,7 @@ export const homeTokens = {
 } as const;
 
 export const profileTokens = {inset:20,gap:12,section:28,radius:20,smallRadius:12,heroSize:30,titleSize:22,bodySize:16,captionSize:13,maxWidth:720,photoRatio:1.55,avatar:64,scrim:"rgba(0,0,0,0.28)"} as const;
+export const exploreTokens={inset:20,gap:12,section:24,radius:18,controlRadius:14,titleSize:24,nameSize:18,captionSize:13,maxWidth:640,photoRatio:1.65,categoryRatio:1.55} as const;
 export const iconPaths = {
   star:'m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z',
   share:'M12 16V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2',
