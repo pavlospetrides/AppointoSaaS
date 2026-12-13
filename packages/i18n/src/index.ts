@@ -1,5 +1,6 @@
 import { catalogueEnglish,catalogueGreek } from './catalogue-messages';
 export {homeCopy} from './home';
+export {exploreCopy} from './explore';
 export {profileCopy} from './business-profile';
 export {assistantCopy} from './assistant';
 import {bookingEnglish,bookingGreek} from './booking-messages';

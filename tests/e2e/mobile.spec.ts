@@ -25,20 +25,20 @@ test('mobile login accepts input only after its handlers hydrate',async({page})=
 });
 
 test('mobile search cards display and sort matching prices, then restore provider starting prices',async ({ page }) => {
-  await page.goto('/explore?preview=synthetic');
+  await page.goto('/explore?preview=synthetic&query=');
   await page.waitForLoadState('networkidle');
   const businessLinks = page.getByRole('link',{ name:/^View business:/ });
   const forma = page.getByRole('link',{ name:'View business: Forma Studio',exact:true });
   await expect(forma).toContainText('€15');
-  await page.getByRole('textbox',{ name:'Search',exact:true }).fill('colour');
+  await page.getByRole('textbox',{ name:'Services or businesses',exact:true }).fill('colour');await page.getByLabel('Services or businesses',{exact:true}).press('Enter');
   await expect(businessLinks).toHaveCount(1);
   await expect(forma).toContainText('€65');
   await expect(forma).not.toContainText('€15');
-  await page.getByRole('textbox',{ name:'Search',exact:true }).fill('co');
-  await page.getByRole('button',{ name:'Recommended',exact:true }).click();
+  await page.getByRole('textbox',{ name:'Services or businesses',exact:true }).fill('co');await page.getByLabel('Services or businesses',{exact:true}).press('Enter');
+  await page.getByRole('button',{ name:'Sort by',exact:true }).click();await page.getByRole('radio',{name:'Lowest price',exact:true}).click();await page.getByRole('button',{name:'Apply filters',exact:true}).click();
   await expect(businessLinks).toHaveText([/Paws & Company/, /Luma Learning/, /Forma Studio/]);
   await expect(forma).toContainText('€65');
-  await page.getByRole('textbox',{ name:'Search',exact:true }).fill('');
+  await page.getByRole('textbox',{ name:'Services or businesses',exact:true }).fill('');await page.getByLabel('Services or businesses',{exact:true}).press('Enter');
   await expect(businessLinks).toHaveText([/Paws & Company/, /Forma Studio/, /Motion House/, /Luma Learning/]);
   await expect(forma).toContainText('€15');
 });
@@ -98,6 +98,7 @@ test('mobile favorites, tabs, demo appointments and AI preview behave honestly',
   await page.reload();
   await expect(page.getByText('Your favourites start here')).toBeVisible();
   await page.goto('/?preview=synthetic');
+  await expect(page.getByRole('button',{name:'Choose your city: Limassol',exact:true})).toBeVisible();
   await page.getByRole('tab',{ name:/Appointments/ }).click();
   await page.getByRole('button',{ name:'Past',exact:true }).click();
   await expect(page.getByText('Completed · sample')).toBeVisible();
@@ -109,6 +110,7 @@ test('mobile favorites, tabs, demo appointments and AI preview behave honestly',
   await page.getByRole('link',{ name:'Settings',exact:true }).click();
   await page.getByRole('button',{ name:'Error',exact:true }).click();
   await page.getByRole('link',{ name:'Explore services',exact:true }).click();
+  await page.getByLabel('Services or businesses',{exact:true}).press('Enter');
   await expect(page.getByRole('alert')).toContainText('A small interruption');
   await page.getByRole('button',{ name:'Try again',exact:true }).click();
   await expect(page.getByRole('link',{ name:'View business: Forma Studio' })).toBeVisible();
@@ -142,11 +144,11 @@ test('direct review links never fabricate a completed selection',async ({ page }
 });
 
 test('mobile decimal filters and Home respect the chosen city',async ({ page }) => {
-  await page.goto('/explore?preview=synthetic');
+  await page.goto('/explore?preview=synthetic&query=');
   await page.getByRole('button',{ name:'Filters',exact:true }).click();
-  await page.getByRole('textbox',{ name:'Maximum price (€)',exact:true }).fill('18,90');
+  await page.getByRole('textbox',{ name:'Custom maximum (€)',exact:true }).fill('18,90');await page.getByRole('button',{name:'Apply filters',exact:true}).click();
   await expect(page.getByRole('link',{ name:/View business:/ })).toHaveCount(2);
-  await page.getByRole('button',{ name:'Nicosia',exact:true }).click();
+  await page.getByRole('button',{name:/^Filters/}).click();await page.getByRole('button',{ name:'Nicosia',exact:true }).click();await page.getByRole('button',{name:'Apply filters',exact:true}).click();
   // Expo retains inactive tabs in inert containers; text locators include them.
   const activeEmptyState = page.getByText('No matches just yet',{ exact:true }).and(page.locator(':not([inert] *)'));
   await expect(activeEmptyState).toBeVisible();

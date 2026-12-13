@@ -67,7 +67,7 @@ test('Permanent rail scrolls all categories and empty Nutritionists preserves th
   await page.screenshot({path:'docs/evidence/d011-taxonomy/home-category-scroll-fixture.png'});
   await page.getByRole('link',{name:'Nutritionists',exact:true}).click();
   await expect(page.getByText('No nutritionists yet',{exact:true})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Nutritionists',exact:true}).locator('..').locator('..').getByText('Limassol, Cyprus',{exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Nutritionists',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Location: Limassol',exact:true})).toBeVisible();
   await expect.poll(()=>queries.some(q=>q.category==='nutritionists'&&q.city==='Limassol')).toBe(true);
   await page.screenshot({path:'docs/evidence/d011-taxonomy/nutritionists-empty-fixture.png'});
   await page.getByRole('link',{name:'Explore other services',exact:true}).click();
