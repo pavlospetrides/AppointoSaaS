@@ -1,5 +1,7 @@
 # D0.1.1 migration recovery and Expo compatibility
 
+**Final gate update (2026-12-13):** the exact corrected migration is now approved, installed once and verified; history53, actual public RPC smoke and generated-type drift/advisors pass. Both identified browser regressions are corrected and pass focused checks. See [D011_FINAL_GATES](D011_FINAL_GATES.md). Prior pending/stopped notes below are historical and superseded.
+
 The corrected migration is **rollback-tested, not installed**. Founder approval is required before committing the corrected SQL to hosted project `pdraombytacqqseueuvf`. No migration history entry or hosted function change is retained. The taxonomy migration is not rerun.
 
 ## Confirmed SQL failures and correction

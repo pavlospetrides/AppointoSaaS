@@ -1,5 +1,7 @@
 # Roadmap — 0.0 to 2.0
 
+**Final gate update (2026-12-13):** the exact corrected migration is now approved, installed once and verified; history53, actual public RPC smoke and generated-type drift/advisors pass. Both identified browser regressions are corrected and pass focused checks. See [D011_FINAL_GATES](D011_FINAL_GATES.md). Prior pending/stopped notes below are historical and superseded.
+
 **Recovery update (2026-12-13):** corrected SQL has passed rollback-only calendar and booking verification; it remains unapplied pending approval of the new checksum. Expo58.1.3/Router58.1.0 compatibility updates pass the SDK check. See [D011_MIGRATION_RECOVERY](D011_MIGRATION_RECOVERY.md) for root cause,254SQL assertions, preservation, versions and CI handoff. Historical stopped-attempt notes below are retained.
 
 21 ordered stages; numbers are identifiers, not dates or semantic versions. Each depends on its predecessor being complete. 0.0–0.9 core product, 1.0–1.5 marketplace/AI/operations, 1.6–2.0 hardening and launch gate. Do not skip a failed gate. No production authorization implicit. See prompts/PROMPTS.md for full instructions.

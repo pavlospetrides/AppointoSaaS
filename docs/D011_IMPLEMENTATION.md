@@ -1,5 +1,7 @@
 # D0.1.1 profile and native booking calendar
 
+**Final gate update (2026-12-13):** the exact corrected migration is now approved, installed once and verified; history53, actual public RPC smoke and generated-type drift/advisors pass. Both identified browser regressions are corrected and pass focused checks. See [D011_FINAL_GATES](D011_FINAL_GATES.md). Prior pending/stopped notes below are historical and superseded.
+
 Current recovery/compatibility evidence: [D011_MIGRATION_RECOVERY](D011_MIGRATION_RECOVERY.md). Expo58.1.3/Router58.1.0 are now explicitly authorized and installed. The calendar SQL is corrected/rollback-tested, still pending hosted approval. Prior implementation evidence below is preserved.
 
 Status: implementation prepared for founder visual review on `design/d0.1-customer-home`, draftPR20. The additional day-summary migration is **prepared only**, pending separate founder approval and hosted verification. Live closed/fully-booked reason classification is not complete. D0.2 has not started; no merge or deployment.

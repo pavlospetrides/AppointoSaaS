@@ -1,5 +1,7 @@
 # D0.1.1 calendar day summary — prepared, not installed
 
+**Final gate update (2026-12-13):** the exact corrected migration is now approved, installed once and verified; history53, actual public RPC smoke and generated-type drift/advisors pass. Both identified browser regressions are corrected and pass focused checks. See [D011_FINAL_GATES](D011_FINAL_GATES.md). Prior pending/stopped notes below are historical and superseded.
+
 **Recovery update (2026-12-13):** corrected SQL has passed rollback-only calendar and booking verification; it remains unapplied pending approval of the new checksum. Expo58.1.3/Router58.1.0 compatibility updates pass the SDK check. See [D011_MIGRATION_RECOVERY](D011_MIGRATION_RECOVERY.md) for root cause,254SQL assertions, preservation, versions and CI handoff. Historical stopped-attempt notes below are retained.
 
 ## Founder-approved preflight stopped - 2026-12-13

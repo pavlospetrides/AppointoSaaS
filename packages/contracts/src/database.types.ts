@@ -659,6 +659,9 @@ isOneToOne: false
 "finish_privacy_deletion":
 { Args: { "execution": string,"request": string }; Returns: Json
                            },
+"get_availability_days":
+{ Args: { "filters": Json }; Returns: Json
+                           },
 "get_booking_inventory":
 { Args: { "business": string }; Returns: Json
                            },

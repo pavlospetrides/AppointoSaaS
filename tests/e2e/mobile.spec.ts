@@ -82,8 +82,12 @@ test('mobile routes connect discovery to an uncommitted review and back',async (
 
 test('mobile favorites, tabs, demo appointments and AI preview behave honestly',async ({ page }) => {
   await page.goto('/?preview=synthetic');
+  // The SSR shell deliberately supports document links before hydration. This
+  // case exercises in-memory demo state across client navigation, not reloads.
+  await expect(page.getByRole('button',{name:'Choose your city: Limassol',exact:true})).toBeVisible();
   await page.getByRole('link',{ name:'View business: Forma Studio',exact:true }).first().click();
   await page.getByRole('button',{ name:'Save business',exact:true }).click();
+  await expect(page.getByRole('button',{name:'Saved',exact:true})).toBeVisible();
   await page.goBack();
   await page.getByRole('link',{ name:'Favorites',exact:true }).click();
   // Expo can render the destination before committing its browser history URL.
