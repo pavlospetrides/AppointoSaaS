@@ -1,0 +1,57 @@
+{
+  "kind": "hybrid-generated-link-browser-acceptance",
+  "origin": "http://localhost:3101",
+  "registration": "UI selection + generated-link verification; no real SMTP/signup delivery",
+  "fixtureTransport": "/api/onboarding only; in-memory receipts and fixture readiness; canonical operational writes real",
+  "checks": [
+    "Actual baseline retains all 51 AI reservations",
+    "AI remains disabled with budget zero",
+    "Proposed onboarding migration is not permanently installed",
+    "Unconfirmed synthetic professional cannot sign in",
+    "Actual web verification removes the token fragment and automatically opens onboarding",
+    "Tokenless callback restart resumes the existing verified session without replaying verification",
+    "Professional intent grants no business membership before explicit draft creation",
+    "Professional UX intent survives actual generated-link verification",
+    "Web onboarding exposes all 15 permanent categories",
+    "Actual secure creation RPC creates one authorized draft",
+    "Actual profile/location persistence retains supplied address and uninvented coordinates",
+    "Fixture lost-response retry reconciles one actual hosted service without duplication",
+    "Canonical hosted service retains integer EUR cents, duration and both buffers",
+    "Solo owner explicitly becomes a qualified bookable profile through canonical staff persistence",
+    "Actual sign-out/login and reload resume the correct authoritative unfinished draft",
+    "Actual location schedules retain six split-shift days and a closed Sunday",
+    "Explicit location-to-staff copy persists actual individual staff hours",
+    "Canonical exception RPC saves staff time off separately from business closure",
+    "Canonical hosted booking settings retain explicitly confirmed policy",
+    "Actual publication request remains pending and unverified",
+    "Invocation business remains absent from public discovery before moderation",
+    "Owner hub opens receipt-safe service management and updates the same canonical record after submission",
+    "Post-onboarding team management edits one existing qualified staff record",
+    "Greek dark onboarding fits the narrow viewport",
+    "Actual recovery callback takes precedence over professional workspace routing",
+    "Tokenless recovery callback restart retains the session-bound server recovery proof",
+    "Server-validated recovery updates only the invocation synthetic account and signs it out",
+    "An already confirmed customer explicitly starts setup without registering again"
+  ],
+  "persistence": {
+    "initialServicePriceCents": 3500,
+    "editedServicePriceCents": 3650,
+    "durationMinutes": 45,
+    "buffersMinutes": [
+      5,
+      10
+    ],
+    "staff": 1,
+    "locationIntervals": 12,
+    "staffIntervals": 12,
+    "closedWeekdays": [
+      "Sunday"
+    ],
+    "staffTimeOff": 1,
+    "leadMinutes": 120,
+    "horizonDays": 45,
+    "publication": "pending",
+    "verification": "unverified"
+  },
+  "physicalDevice": false
+}

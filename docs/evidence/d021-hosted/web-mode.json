@@ -1,0 +1,8 @@
+{
+  "kind": "unmocked-web-mode-switch",
+  "checks": [
+    "Actual verified owner login resumes authorized draft",
+    "Customer switch navigates to Account and persists customer UX mode",
+    "Return to business hub persists business UX mode without changing accounts or roles"
+  ]
+}

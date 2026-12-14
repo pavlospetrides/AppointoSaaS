@@ -692,6 +692,9 @@ isOneToOne: false
 "get_my_access":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"get_onboarding_readiness":
+{ Args: { "business": string }; Returns: Json
+                           },
 "get_operational_workspace":
 { Args: { "business": string }; Returns: Json
                            },
@@ -778,6 +781,9 @@ isOneToOne: false
                            },
 "save_business_profile":
 { Args: { "business": string,"profile": Json }; Returns: Json
+                           },
+"save_onboarding_operation":
+{ Args: { "business": string,"definition": Json,"entity_id": string,"expected_actor": string,"operation": string,"request_id": string }; Returns: Json
                            },
 "save_operational_exception":
 { Args: { "business": string,"definition": Json,"exception": string }; Returns: string

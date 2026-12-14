@@ -1,0 +1,33 @@
+{
+  "kind": "unmocked-installed-expo-seven-step",
+  "physicalDevice": false,
+  "mocked": [],
+  "hosted": [
+    "generated-link verification",
+    "password login",
+    "get_my_access",
+    "canonical taxonomy",
+    "begin_business_onboarding",
+    "save_business_profile",
+    "get_owner_business",
+    "get_operational_workspace",
+    "save_onboarding_operation",
+    "get_onboarding_readiness",
+    "replace_weekly_hours",
+    "request_business_publication"
+  ],
+  "checks": [
+    "Actual native-browser preflight preserves 51 AI reservations",
+    "Actual Expo verification strips its token and enters professional setup",
+    "Actual Expo taxonomy has all 15 categories",
+    "Existing confirmed account with discarded professional intent explicitly starts setup without re-registration",
+    "Expo saves actual profile/location through canonical hosted RPCs without invented coordinates",
+    "Expo browser reload restores the saved authoritative draft and current incomplete step",
+    "Actual Expo authorized business hub exposes saved draft status, setup and management actions",
+    "Actual Expo later login resumes the correct owner draft instead of customer Account",
+    "Actual native schedules persist three Monday intervals, two breaks and an independent staff start",
+    "All seven native steps use actual installed RPCs and submit for approval without publishing",
+    "Native customer/business switch persists an actor-bound UX choice",
+    "Native owner returns to business management through the same confirmed account"
+  ]
+}

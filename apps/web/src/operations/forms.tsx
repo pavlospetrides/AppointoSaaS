@@ -16,7 +16,7 @@ export function ServiceForm({data,c,busy,save,categories,locale}:{categories:{id
  <fieldset disabled={busy||data.role==='staff'}><legend>{record?`${c.edit}: ${record.name}`:c.newService}</legend>
  <label>{c.name}<input name="name" required maxLength={160} defaultValue={record?.name}/></label><label>{c.description}<textarea name="description" maxLength={4000} defaultValue={record?.description}/></label>
  <label>{c.category}<select aria-label={c.category} name="category" required defaultValue={record?.category_id}>{categories.map(cat=><option key={cat.id} value={cat.id}>{cat.name[locale]}</option>)}</select></label>
- <label>{c.price}<input name="price" inputMode="decimal" required defaultValue={record?(record.price_cents/100).toFixed(2):'0.00'}/></label>
+ <label>{c.price}<input name="price" inputMode="decimal" required defaultValue={record?(record.price_cents/100).toFixed(2):''}/></label>
  <label>{c.duration}<input name="duration" type="number" min={1} max={720} required defaultValue={record?.duration_minutes??30}/></label><label>{c.before}<input name="before" type="number" min={0} max={240} required defaultValue={record?.buffer_before_minutes??0}/></label><label>{c.after}<input name="after" type="number" min={0} max={240} required defaultValue={record?.buffer_after_minutes??0}/></label>
  <label><input name="active" type="checkbox" defaultChecked={record?.active??true}/>{c.active}</label>
  <fieldset><legend>{c.locations}</legend>{data.locations.filter(l=>l.active).map(l=><label key={l.id}><input name="locations" type="checkbox" value={l.id} defaultChecked={data.serviceLocations.some(a=>a.service_id===id&&a.location_id===l.id)}/>{l.address}, {l.city}</label>)}</fieldset>

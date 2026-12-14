@@ -1,5 +1,7 @@
 import { describe,expect,it } from 'vitest';
-import { authNextPath,parseAuthCallback } from './auth';
+import type { AuthAccess,Database } from '@rantelio/contracts';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { authNextPath,parseAuthCallback,registrationMetadata,resolvePostAuthDestination,getPostAuthDestination } from './auth';
 import { createSecureSessionStorage } from './secure-session-storage';
 describe('authentication boundaries',()=>{
   it('retains the assistant login destination without accepting conversation or external redirects',()=>{
@@ -44,5 +46,54 @@ describe('authentication boundaries',()=>{
     const values=new Map<string,string>();const kv={get:async(k:string)=>values.get(k)??null,set:async(k:string,v:string)=>{values.set(k,v);},remove:async(k:string)=>{values.delete(k);}};
     const storage=createSecureSessionStorage(kv,'parallel-test');await Promise.all([storage.setItem('session','first'),storage.setItem('session','second')]);
     expect(await storage.getItem('session')).toBe('second');values.delete('parallel-test.session.b.0');expect(await storage.getItem('session')).toBeNull();
+  });
+});
+
+const actor='10000000-0000-4000-8000-000000000003',business='30000000-0000-4000-8000-000000000001';
+const customer:AuthAccess={profile:{id:actor,displayName:'Fictional professional',locale:'en'},memberships:[],platformAdmin:false};
+const owner:AuthAccess={...customer,memberships:[{businessId:business,businessName:'Fictional business',role:'owner'}]};
+describe('professional signup and post-authentication destination',()=>{
+  it('persists professional intent in registration metadata without granting a role',()=>{
+    expect(registrationMetadata('professional','  Fictional professional  ','el')).toEqual({display_name:'Fictional professional',locale:'el',onboarding_intent:'professional'});
+    expect(registrationMetadata('customer','Fictional customer','en').onboarding_intent).toBe('customer');
+    expect(()=>registrationMetadata('owner','Fictional owner','en')).toThrow('authInvalid');
+    expect(()=>registrationMetadata('professional','','en')).toThrow('authInvalid');
+  });
+  it('sends a verified professional without membership to setup, retaining customer behavior',()=>{
+    expect(resolvePostAuthDestination({access:customer,expectedActorId:actor,professionalIntent:true})).toBe('/onboarding');
+    expect(resolvePostAuthDestination({access:customer,expectedActorId:actor,professionalIntent:false})).toBe('/account');
+  });
+  it('resumes only the authorized owner draft and sends completed owners to the business hub',()=>{
+    expect(resolvePostAuthDestination({access:owner,expectedActorId:actor,ownerBusinesses:[{id:business,status:'draft'}]})).toBe(`/onboarding?businessId=${business}`);
+    for(const status of ['pending','published','suspended'] as const)expect(resolvePostAuthDestination({access:owner,expectedActorId:actor,ownerBusinesses:[{id:business,status}]})).toBe('/business-hub');
+    expect(()=>resolvePostAuthDestination({access:owner,expectedActorId:actor,ownerBusinesses:[]})).toThrow('authNetwork');
+  });
+  it('preserves actual invited staff/manager roles and lets multiple-business members choose',()=>{
+    for(const role of ['staff','manager'] as const)expect(resolvePostAuthDestination({access:{...owner,memberships:[{...owner.memberships[0]!,role}]},expectedActorId:actor,professionalIntent:true})).toBe('/business-hub');
+    expect(resolvePostAuthDestination({access:{...owner,memberships:[...owner.memberships,{businessId:'30000000-0000-4000-8000-000000000002',businessName:'Second business',role:'owner'}]},expectedActorId:actor})).toBe('/business-hub');
+  });
+  it('gives recovery precedence and keeps explicit booking/invitation returns ahead of setup',()=>{
+    expect(resolvePostAuthDestination({access:owner,expectedActorId:actor,recovery:true,next:'/book/fictional-studio'})).toBe('/auth/update-password');
+    for(const next of ['/book/fictional-studio','/invitations/accept?token=abc','/privacy','/assistant'])expect(resolvePostAuthDestination({access:owner,expectedActorId:actor,next})).toBe(next);
+    expect(resolvePostAuthDestination({access:customer,expectedActorId:actor,professionalIntent:true,next:'/account'})).toBe('/onboarding');
+    expect(resolvePostAuthDestination({access:customer,expectedActorId:actor,professionalIntent:true,next:'https://evil.invalid'})).toBe('/onboarding');
+  });
+  it('never routes using unresolved or another actor access',()=>{
+    expect(()=>resolvePostAuthDestination({access:null,expectedActorId:actor,professionalIntent:true})).toThrow('authNetwork');
+    expect(()=>resolvePostAuthDestination({access:customer,expectedActorId:'10000000-0000-4000-8000-000000000004',next:'/book/fictional'})).toThrow('authSessionExpired');
+    expect(authNextPath('/business-hub')).toBe('/business-hub');
+    expect(authNextPath('/business-hub/forged')).toBe('/account');
+  });
+  function client({access=customer,intent='professional',failAccess=false,changeActor=false}:{access?:AuthAccess;intent?:string;failAccess?:boolean;changeActor?:boolean}={}){
+    let reads=0;
+    return {auth:{getUser:async()=>({data:{user:{id:changeActor&&++reads>1?'10000000-0000-4000-8000-000000000004':actor,email_confirmed_at:'2026-12-01',user_metadata:{onboarding_intent:intent}}},error:null})},rpc:async(name:string)=>name==='get_my_access'?{data:failAccess?null:access,error:failAccess?{code:'network'}:null}:{data:{id:business,status:'draft'},error:null}} as unknown as SupabaseClient<Database>;
+  }
+  it('uses restored verified metadata and fresh membership records after later login',async()=>{
+    expect(await getPostAuthDestination(client(),{expectedActorId:actor})).toBe('/onboarding');
+    expect(await getPostAuthDestination(client({access:owner}),{expectedActorId:actor})).toBe(`/onboarding?businessId=${business}`);
+  });
+  it('does not redirect after an access failure or an actor change during resolution',async()=>{
+    await expect(getPostAuthDestination(client({failAccess:true}),{expectedActorId:actor})).rejects.toThrow('authNetwork');
+    await expect(getPostAuthDestination(client({changeActor:true}),{expectedActorId:actor})).rejects.toThrow('authSessionExpired');
   });
 });

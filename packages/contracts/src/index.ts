@@ -36,3 +36,4 @@ export * from './ai-search.ts';
 export * from './notifications.ts';
 export * from './admin-insights.ts';
 export * from './privacy.ts';
+export * from './onboarding.ts';
