@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
-import { authFailure } from '@rantelio/api-client';
+import { authFailure,registrationMetadata,getPostAuthDestination } from '@rantelio/api-client';
 import { authOrigin,serverAuth } from '../../../src/auth/server';
 
 const ticketName = 'rantelio-recovery';
@@ -39,12 +39,12 @@ export async function POST(request:Request) {
     if (['login','register','updatePassword'].includes(String(action)) && (password.length < 8 || password.length > 128)) return reply({ error:'authInvalid' },400);
     const callback = `${authOrigin()}/auth/callback`;
     if (action === 'login') {
-      const { error } = await client.auth.signInWithPassword({ email,password });
-      return error ? reply({ error:authFailure(error) },400):reply({ ok:true });
+      const { data,error } = await client.auth.signInWithPassword({ email,password });
+      return error ? reply({ error:authFailure(error) },400):reply({ ok:true,actorId:data.user.id });
     }
     if (action === 'register') {
-      const name = typeof body.name === 'string' ? body.name.trim().slice(0,100):'';
-      const { error } = await client.auth.signUp({ email,password,options:{ emailRedirectTo:callback,data:{ display_name:name,locale:body.locale === 'el' ? 'el':'en' } } });
+      let metadata;try{metadata=registrationMetadata(body.accountType,body.name,body.locale);}catch{return reply({error:'authInvalid'},400);}
+      const { error } = await client.auth.signUp({ email,password,options:{ emailRedirectTo:callback,data:metadata } });
       return error ? reply({ error:authFailure(error) },400):reply({ message:'authCheckVerification' });
     }
     if (action === 'recovery') {
@@ -64,10 +64,23 @@ export async function POST(request:Request) {
         recovery = body.type === 'recovery'; userId = data.user?.id;
       } else return reply({ error:'authInvalid' },400);
       if (recovery && userId) { const { data:{ session } } = await client.auth.getSession();if (session) await recoveryTicket(userId,session.access_token); }
-      return reply({ ok:true,recovery });
+      return reply({ ok:true,recovery,actorId:userId });
     }
     const { data:{ user },error:authError } = await client.auth.getUser();
     if (authError || !user?.email_confirmed_at) return reply({ error:'authSessionExpired' },401);
+    if(action==='resumeCallback'){
+      const {data:{session}}=await client.auth.getSession();
+      return reply({ok:true,actorId:user.id,recovery:Boolean(session&&await checkRecoveryTicket(user.id,session.access_token))});
+    }
+    if(action==='destination'){
+      if(typeof body.expectedActorId!=='string'||body.expectedActorId!==user.id)return reply({error:'authSessionExpired'},401);
+      if(body.recovery===true){
+        const {data:{session}}=await client.auth.getSession();
+        if(!session||!await checkRecoveryTicket(user.id,session.access_token))return reply({error:'authForbidden'},403);
+      }
+      const destination=await getPostAuthDestination(client,{expectedActorId:user.id,next:body.next,recovery:body.recovery===true});
+      return reply({ok:true,destination});
+    }
     if (action === 'logout') {
       const { error } = await client.auth.signOut({ scope:'local' });await clearRecoveryTicket();
       return error ? reply({ error:authFailure(error) },400):reply({ ok:true });

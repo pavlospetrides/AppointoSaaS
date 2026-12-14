@@ -1,0 +1,26 @@
+{
+  "kind": "expo-browser-hosted-auth-profile",
+  "physicalDevice": false,
+  "mocked": [
+    "get_onboarding_readiness only"
+  ],
+  "hosted": [
+    "generated-link verification",
+    "password login",
+    "get_my_access",
+    "canonical taxonomy",
+    "begin_business_onboarding",
+    "save_business_profile",
+    "get_owner_business",
+    "get_operational_workspace"
+  ],
+  "checks": [
+    "Actual native-browser preflight preserves 51 AI reservations",
+    "Actual Expo verification strips its token and enters professional setup",
+    "Actual Expo taxonomy has all 15 categories",
+    "Expo saves actual profile/location through canonical hosted RPCs without invented coordinates",
+    "Expo browser reload restores the saved authoritative draft and current incomplete step",
+    "Actual Expo authorized business hub exposes saved draft status, setup and management actions",
+    "Actual Expo later login resumes the correct owner draft instead of customer Account"
+  ]
+}

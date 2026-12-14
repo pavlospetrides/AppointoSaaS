@@ -4,7 +4,7 @@ export {listPlatformCategories} from './platform-taxonomy';
 
 export { createSecureSessionStorage } from './secure-session-storage';
 export type { SecureKeyValue } from './secure-session-storage';
-export { authNextPath, authFailure, parseAuthCallback, publicAuthConfig, developmentAuthUrl } from './auth';
+export { authNextPath, authFailure, parseAuthCallback, publicAuthConfig, developmentAuthUrl, registrationMetadata, resolvePostAuthDestination, getPostAuthDestination } from './auth';
 export type ApiResult<T> =
   | { ok: true; data: T }
   | { ok: false; error: { code: ApiErrorCode; requestId: string } };
@@ -22,3 +22,4 @@ export {invalidateAccount,subscribeAccount} from './account-events.ts';
 export * from './ai-assistant';
 export * from './notifications.ts';
 export * from './privacy';
+export * from './onboarding';

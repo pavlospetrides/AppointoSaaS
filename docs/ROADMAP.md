@@ -1,5 +1,7 @@
 # Roadmap — 0.0 to 2.0
 
+**D0.2.1 critical professional onboarding (2026-12-14): local implementation prepared; hosted installation and founder acceptance pending.** Auth intent/routing, seven-step web/native setup, safe retries and management hubs are on their dedicated main-based branch.49 rollback SQL assertions and explicit mocked/hosted evidence are recorded in [D021_PROFESSIONAL_ONBOARDING](D021_PROFESSIONAL_ONBOARDING.md). No permanent migration, merge, deploy or D0.3. Ordered-stage checkboxes/progress18/21 and separate Stage1.8 status remain unchanged.
+
 **D0.2 Search & Explore (2026-12-13):** authorized UI implementation is prepared on `design/d0.2-search-explore` from verified main88c4c4d. See [D02_SEARCH_EXPLORE](D02_SEARCH_EXPLORE.md) for canonical filtering, native sheet behavior, checks and live/fixture screenshots. Draft PR/CI and founder visual approval remain final gates; no automatic merge or D0.3. Ordered-stage progress stays18/21; Stage1.8 remains PARTIAL/BLOCKED on its separate branch.
 
 **Final gate update (2026-12-13):** the exact corrected migration is now approved, installed once and verified; history53, actual public RPC smoke and generated-type drift/advisors pass. Both identified browser regressions are corrected and pass focused checks. See [D011_FINAL_GATES](D011_FINAL_GATES.md). Prior pending/stopped notes below are historical and superseded.

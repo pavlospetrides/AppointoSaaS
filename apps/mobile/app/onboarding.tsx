@@ -1,1 +1,1 @@
-export { OnboardingScreen as default } from '../src/features/auth';
+export { OnboardingScreen as default } from '../src/features/business-onboarding';

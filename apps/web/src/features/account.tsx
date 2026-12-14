@@ -18,12 +18,17 @@ export function AuthForm({ mode,onAuthenticated }:{ mode:AuthMode; onAuthenticat
       const current=new URLSearchParams(location.search).get('next')??(location.pathname.startsWith('/book/')?`${location.pathname}${location.search}`:null);
       if(current)sessionStorage.setItem('rantelio.booking.return',authNextPath(current));
       const result = await authAction(mode,{ ...fields,locale });setMessage(result.message ?? null);await refresh();
-      if (mode === 'login') { if (onAuthenticated) onAuthenticated();else {router.replace(authNextPath(new URLSearchParams(location.search).get('next')??sessionStorage.getItem('rantelio.booking.return')));router.refresh();}sessionStorage.removeItem('rantelio.booking.return'); }
+      if (mode === 'login') {
+        const resolved=await authAction('destination',{expectedActorId:result.actorId,next:current??sessionStorage.getItem('rantelio.booking.return')});
+        if(!resolved.destination)throw Error('authNetwork');
+        if(onAuthenticated)onAuthenticated();else {router.replace(authNextPath(resolved.destination));router.refresh();}
+        sessionStorage.removeItem('rantelio.booking.return');
+      }
       if (mode === 'updatePassword') router.replace('/login');
     } catch (error) { setMessage(error instanceof Error && error.message in t ? error.message as MessageKey:'authNetwork'); } finally { setBusy(false); }
   }
   return <><p>{t.authIntro}</p>{!authConfigured && <p role="status">{t.authConfigMissing}</p>}<form onSubmit={submit}>
-    {mode === 'register' && <><label>{t.name}<input name="name" autoComplete="name" required maxLength={100} /></label><label>{t.authAccountType}<select value={owner ? 'owner':'customer'} onChange={event=>setOwner(event.target.value === 'owner')}><option value="customer">{t.authCustomerSignup}</option><option value="owner">{t.authOwnerSignup}</option></select></label>{owner && <p>{t.authDraftExplanation}</p>}</>}
+    {mode === 'register' && <><label>{t.name}<input name="name" autoComplete="name" required maxLength={100} /></label><label>{t.authAccountType}<select name="accountType" value={owner ? 'professional':'customer'} onChange={event=>setOwner(event.target.value === 'professional')}><option value="customer">{t.authCustomerSignup}</option><option value="professional">{t.authOwnerSignup}</option></select></label>{owner && <p>{t.authDraftExplanation}</p>}</>}
     {mode !== 'updatePassword' && <label>{t.email}<input type="email" name="email" autoComplete="email" required maxLength={254} /></label>}
     {mode !== 'recovery' && <label>{mode === 'updatePassword' ? t.authNewPassword:t.password}<input type="password" name="password" autoComplete={mode === 'login' ? 'current-password':'new-password'} required minLength={8} maxLength={128} /></label>}
     <button className="button full" disabled={!authConfigured || busy}>{busy ? t.authWorking:!authConfigured ? t.authDisabled:mode === 'login' ? t.login:mode === 'register' ? t.register:mode === 'recovery' ? t.forgot:t.authUpdatePassword}</button>

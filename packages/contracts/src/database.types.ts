@@ -617,6 +617,8 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
+            "get_onboarding_readiness": { Args: { "business": string }; Returns: Json },
+            "save_onboarding_operation": { Args: { "business": string,"expected_actor": string,"request_id": string,"operation": string,"entity_id": string,"definition": Json }; Returns: Json },
             "acknowledge_management_intent":
 { Args: { "business": string,"expected_actor": string,"intent": string }; Returns: boolean
                            },

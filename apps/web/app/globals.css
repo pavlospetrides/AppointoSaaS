@@ -277,3 +277,15 @@ input,select,textarea { border-color: var(--controlBorder); }
 .notification-list .panel { padding:20px; }
 .notification-navigation { position:relative; }
 .notification-badge { position:absolute; top:0; right:0; padding:0 3px; border-radius:12px; font-size:11px; background:var(--text); color:var(--background); }
+/* Guided business setup uses the existing semantic theme in both color modes. */
+.onboarding-shell { max-width: 860px; padding-bottom: 110px; }
+.onboarding-shell progress { width: 100%; height: 5px; accent-color: var(--accent); }
+.onboarding-shell progress::-webkit-progress-bar { background: var(--soft); border-radius: 4px; }
+.onboarding-shell progress::-webkit-progress-value { background: var(--accent); border-radius: 4px; }
+.onboarding-shell progress::-moz-progress-bar { background: var(--accent); border-radius: 4px; }
+.onboarding-steps { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px; }
+.onboarding-steps .button { font-size: 13px; padding: 8px 12px; }
+.onboarding-steps [aria-current="step"] { border-color: var(--accent); color: var(--accent); }
+.onboarding-editor { border: 0; padding: 0; margin: 0; min-width: 0; }
+.onboarding-actions { position: sticky; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; background: var(--surface); padding: 12px; border: 1px solid var(--border); border-radius: 14px; margin-top: 24px; z-index: 4; }
+.business-hub-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 12px; }

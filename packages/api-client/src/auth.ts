@@ -1,5 +1,9 @@
+import { authAccessSchema } from '@rantelio/contracts';
+import type { AuthAccess,Database } from '@rantelio/contracts';
+import type { SupabaseClient } from '@supabase/supabase-js';
+
 export function authNextPath(value:unknown, fallback = '/account'):string {
-    if(value==='/assistant'||value==='/notifications')return value;
+    if(value==='/assistant'||value==='/notifications'||value==='/business-hub')return value;
   if (typeof value !== 'string' || value.length>2048 || value.includes('\\') || value.split('/').includes('..') || Array.from(value).some(char=>char.charCodeAt(0) <= 32)) return fallback;
   if(value.includes('%')){
     const [path,query]=value.split('?');
@@ -8,6 +12,56 @@ export function authNextPath(value:unknown, fallback = '/account'):string {
     if([...params].some(([key,entry])=>!['locationId','serviceId','staffId','date','startsAt'].includes(key)||!/^[a-zA-Z0-9:.-]+$/.test(entry)))return fallback;
   }
   return /^\/(?:account|favorites|settings|support|privacy|onboarding|dashboard|admin|invitations\/accept|book\/[a-z0-9-]+|booking\/[a-z0-9-]+\/(?:service|staff|time|review)|appointments|appointment\/[a-f0-9-]+)(?:[/?#]|$)/.test(value) && !value.startsWith('//') ? value : fallback;
+}
+
+/** Durable UX intent only. Business privileges always come from get_my_access. */
+export function registrationMetadata(accountType:unknown,displayName:unknown,locale:unknown) {
+  if((accountType!=='customer'&&accountType!=='professional')||typeof displayName!=='string'||displayName.trim().length<1||displayName.trim().length>100||(locale!=='en'&&locale!=='el'))throw Error('authInvalid');
+  return {display_name:displayName.trim(),locale,onboarding_intent:accountType};
+}
+type OwnerSetup={id:string;status:'draft'|'pending'|'published'|'suspended'};
+export type PostAuthDestinationInput={access:AuthAccess|null;expectedActorId:string;professionalIntent?:boolean;ownerBusinesses?:OwnerSetup[];next?:unknown;recovery?:boolean};
+export function resolvePostAuthDestination({access,expectedActorId,professionalIntent=false,ownerBusinesses=[],next,recovery=false}:PostAuthDestinationInput):string {
+  if(recovery)return '/auth/update-password';
+  if(!access)throw Error('authNetwork');
+  if(access.profile.id!==expectedActorId)throw Error('authSessionExpired');
+  // An intentional booking/invitation/other supported deep link wins. A default
+  // account destination is not an explicit customer-mode switch during sign-in.
+  const explicit=authNextPath(next,'');
+  if(explicit&&explicit!=='/account')return explicit;
+  if(access.memberships.length>1)return '/business-hub';
+  const membership=access.memberships[0];
+  if(membership){
+    if(membership.role!=='owner')return '/business-hub';
+    const business=ownerBusinesses.find(item=>item.id===membership.businessId);
+    if(!business)throw Error('authNetwork');
+    return business.status==='draft'?`/onboarding?businessId=${business.id}`:'/business-hub';
+  }
+  return professionalIntent?'/onboarding':'/account';
+}
+
+/** Fresh verified identity + authoritative access; never resolve from cached context. */
+export async function getPostAuthDestination(client:SupabaseClient<Database>,options:{expectedActorId?:string;next?:unknown;recovery?:boolean}={}):Promise<string>{
+  const {data:{user},error}=await client.auth.getUser();
+  if(error||!user?.email_confirmed_at||(options.expectedActorId&&user.id!==options.expectedActorId))throw Error('authSessionExpired');
+  if(options.recovery)return '/auth/update-password';
+  const result=await client.rpc('get_my_access');const parsed=authAccessSchema.safeParse(result.data);
+  if(result.error||!parsed.success)throw Error('authNetwork');
+  if(parsed.data.profile.id!==user.id)throw Error('authSessionExpired');
+  const ownerBusinesses:OwnerSetup[]=[];
+  const explicit=authNextPath(options.next,'');
+  if((!explicit||explicit==='/account')&&parsed.data.memberships.length===1&&parsed.data.memberships[0]?.role==='owner'){
+    const businessId=parsed.data.memberships[0].businessId;
+    const saved=await client.rpc('get_owner_business',{business:businessId});
+    const business=saved.data as unknown as Partial<OwnerSetup>|null;
+    if(saved.error||business?.id!==businessId||!['draft','pending','published','suspended'].includes(business.status??''))throw Error('authNetwork');
+    ownerBusinesses.push({id:businessId,status:business.status!});
+  }
+  // A logout/account switch while fetching memberships or the owner draft must
+  // not route the new session using the previous actor's response.
+  const latest=await client.auth.getUser();
+  if(latest.error||latest.data.user?.id!==user.id||!latest.data.user.email_confirmed_at)throw Error('authSessionExpired');
+  return resolvePostAuthDestination({access:parsed.data,expectedActorId:user.id,professionalIntent:latest.data.user.user_metadata?.onboarding_intent==='professional',ownerBusinesses,next:options.next});
 }
 export function authFailure(error:{ code?:string; status?:number } | null):'authInvalid' | 'authRateLimited' | 'authNetwork' | 'authForbidden' {
   if (error?.status === 429 || error?.code?.includes('rate_limit')) return 'authRateLimited';
