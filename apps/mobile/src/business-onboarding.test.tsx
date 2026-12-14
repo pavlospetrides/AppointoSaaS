@@ -9,21 +9,23 @@ import {OnboardingScreen} from './features/business-onboarding';
 import {PreviewProvider} from './lib/preview-context';
 import {fixtureBusiness} from '../../../tests/e2e/customer-booking-fixture';
 
+let mockAuthLoading=false,mockHasAccess=true,mockOwner=true;
+const mockAuthListeners=new Set<()=>void>();
 const mockActor='10000000-0000-4000-8000-000000000003';
 const mockRpc=jest.fn(),mockGetUser=jest.fn();const mockStorage=new Map<string,string>();
 jest.mock('./lib/auth-client',()=>({authClient:{rpc:(...args:unknown[])=>mockRpc(...args),auth:{getUser:()=>mockGetUser(),getSession:async()=>({data:{session:null}})}}}));
-jest.mock('./lib/auth-context',()=>({useAuth:()=>({loading:false,networkError:false,refresh:async()=>{},access:{profile:{id:mockActor},memberships:[{businessId:'30000000-0000-4000-8000-000000000099',role:'owner'}]}})}));
+jest.mock('./lib/auth-context',()=>({useAuth:()=>{jest.requireActual('react').useSyncExternalStore((listener:()=>void)=>{mockAuthListeners.add(listener);return()=>mockAuthListeners.delete(listener);},()=>String([mockAuthLoading,mockHasAccess,mockOwner]));return {loading:mockAuthLoading,networkError:false,refresh:async()=>{},access:mockHasAccess?{profile:{id:mockActor},memberships:[{businessId:'30000000-0000-4000-8000-000000000099',role:mockOwner?'owner':'staff'}]}:null};}}));
 jest.mock('./lib/booking-client',()=>({bookingRequestKey:()=> '90000000-0000-4000-8000-000000000001',bookingStorage:{getItem:async(key:string)=>mockStorage.get(key)??null,setItem:async(key:string,value:string)=>{mockStorage.set(key,value);},removeItem:async(key:string)=>{mockStorage.delete(key);}}}));
 jest.mock('@rantelio/api-client',()=>({...jest.requireActual('@rantelio/api-client'),listPlatformCategories:jest.fn(),loadOnboarding:jest.fn(),saveOnboardingOperation:jest.fn(),getBusinessSetupPreferences:jest.fn(),saveBusinessSetupPreferences:jest.fn()}));
 jest.mock('./features/setup-location',()=>({detectBusinessLocation:jest.fn()}));
 jest.mock('./components/setup-picker',()=>({SetupPicker:({label,value,onChange}:{label:string;value:string;onChange:(value:string)=>void})=>{const RN=jest.requireActual('react-native');return <RN.TextInput accessibilityLabel={label} value={value} onChangeText={onChange}/>;}}));
 const fixture:OnboardingSnapshot={business:{...fixtureBusiness,status:'draft',publicContact:{phone:'22000000',email:'',website:''}},workspace:{role:'owner',services:[],staff:[],locations:[{id:fixtureBusiness.location!.id,business_id:fixtureBusiness.id,address:'1 Fictional Road',city:'Limassol',active:true}],staffServices:[],staffLocations:[],serviceLocations:[],locationHours:[],staffHours:[],closures:[],timeOff:[],settings:null,members:[{userId:mockActor,name:'Fictional owner',role:'owner'}]},readiness:{profileReady:true,configurationReady:false,missing:['services','staff','assignments','locationHours','staffHours','settings']}};
-beforeEach(()=>{jest.clearAllMocks();mockStorage.clear();jest.mocked(getBusinessSetupPreferences).mockResolvedValue({teamMode:null,cardStyle:defaultCardStyle});jest.mocked(saveBusinessSetupPreferences).mockResolvedValue({teamMode:'team',cardStyle:defaultCardStyle});jest.mocked(saveOnboardingOperation).mockResolvedValue({id:'90000000-0000-4000-8000-000000000098'});mockGetUser.mockResolvedValue({data:{user:{id:mockActor,email_confirmed_at:'confirmed'}},error:null});mockRpc.mockResolvedValue({data:null,error:null});jest.mocked(loadOnboarding).mockResolvedValue(fixture);jest.mocked(listPlatformCategories).mockResolvedValue([{id:fixtureBusiness.categoryId,slug:'hair',icon:'hair',displayOrder:1,legacy:false,name:{en:'Hair',el:'Μαλλιά'}}]);});
+beforeEach(()=>{mockAuthLoading=false;mockHasAccess=true;mockOwner=true;jest.clearAllMocks();mockStorage.clear();jest.mocked(getBusinessSetupPreferences).mockResolvedValue({teamMode:null,cardStyle:defaultCardStyle});jest.mocked(saveBusinessSetupPreferences).mockResolvedValue({teamMode:'team',cardStyle:defaultCardStyle});jest.mocked(saveOnboardingOperation).mockResolvedValue({id:'90000000-0000-4000-8000-000000000098'});mockGetUser.mockResolvedValue({data:{user:{id:mockActor,email_confirmed_at:'confirmed'}},error:null});mockRpc.mockResolvedValue({data:null,error:null});jest.mocked(loadOnboarding).mockResolvedValue(fixture);jest.mocked(listPlatformCategories).mockResolvedValue([{id:fixtureBusiness.categoryId,slug:'hair',icon:'hair',displayOrder:1,legacy:false,name:{en:'Hair',el:'Μαλλιά'}}]);});
 it('explains published profile moderation instead of offering a failing save form',async()=>{
  jest.mocked(loadOnboarding).mockResolvedValue({...fixture,business:{...fixture.business,status:'published'}});await render(1);
  expect(screen.queryByLabelText('Business name')).toBeNull();expect(screen.queryByRole('button',{name:/^Save$/})).toBeNull();expect(await screen.findByText(/Unpublish from the web profile editor/)).toBeTruthy();expect(mockRpc).not.toHaveBeenCalledWith('save_business_profile',expect.anything());
 });
-async function render(step:number){await renderRouter({index:()=> <PreviewProvider><OnboardingScreen/></PreviewProvider>,'business-hub':()=> <Text>Business hub destination</Text>},{initialUrl:`/?businessId=${fixtureBusiness.id}&step=${step}`});await screen.findByText(`Step ${step} of 7`);}
+async function render(step:number){await renderRouter({index:()=> <PreviewProvider><OnboardingScreen/></PreviewProvider>,'business-hub':()=> <Text>Business hub destination</Text>,login:()=> <Text>Login destination</Text>},{initialUrl:`/?businessId=${fixtureBusiness.id}&step=${step}`});await screen.findByText(`Step ${step} of 7`);}
 
 it('waits for complete initialization before exposing an editable form',async()=>{
  let finish!:(value:{teamMode:null;cardStyle:typeof defaultCardStyle})=>void;
@@ -121,4 +123,25 @@ it.each(['service','staff'] as const)('settles an uncertain %s retry without lea
 
 it('keeps review readable and optional logo/card actions separate from submission',async()=>{
  await render(7);expect(await screen.findByText('Business logo (optional)')).toBeTruthy();expect(screen.getByText('My Rantelio Card')).toBeTruthy();expect(screen.queryByText(fixtureBusiness.id)).toBeNull();expect(screen.getAllByRole('button',{name:'Edit'}).length).toBeGreaterThanOrEqual(6);expect(screen.getByRole('button',{name:'Submit for approval'}).props.accessibilityState.disabled).toBe(true);
+});
+
+it('keeps schedule save and Continue alive when the same authenticated session revalidates',async()=>{
+ let finish!:(value:{id:string})=>void;
+ jest.mocked(saveOnboardingOperation).mockImplementation(()=>new Promise(resolve=>{finish=resolve;}));
+ await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);
+ await user.press(screen.getByRole('button',{name:'Save & continue'}));await waitFor(()=>expect(saveOnboardingOperation).toHaveBeenCalledTimes(1));
+ await act(async()=>{mockAuthLoading=true;mockAuthListeners.forEach(listener=>listener());});
+ await act(async()=>finish({id:'90000000-0000-4000-8000-000000000098'}));
+ await act(async()=>{mockAuthLoading=false;mockAuthListeners.forEach(listener=>listener());});
+ await screen.findByText('Step 6 of 7');expect(saveOnboardingOperation).toHaveBeenCalledTimes(1);
+});
+it.each(['signout','membership revoked'])('discards late Continue after %s during a schedule save',async reason=>{
+ let finish!:(value:{id:string})=>void;
+ jest.mocked(saveOnboardingOperation).mockImplementation(()=>new Promise(resolve=>{finish=resolve;}));
+ await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);
+ await user.press(screen.getByRole('button',{name:'Save & continue'}));await waitFor(()=>expect(saveOnboardingOperation).toHaveBeenCalledTimes(1));
+ await act(async()=>{if(reason==='signout')mockHasAccess=false;else mockOwner=false;mockAuthListeners.forEach(listener=>listener());});
+ if(reason==='signout')await screen.findByText('Login destination');else await screen.findByText('Your role can use the existing web management tools. Owner setup is restricted to owners.');
+ await act(async()=>finish({id:'90000000-0000-4000-8000-000000000098'}));
+ expect(screen.queryByText('Step 6 of 7')).toBeNull();
 });
