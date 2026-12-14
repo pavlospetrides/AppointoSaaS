@@ -1,5 +1,7 @@
 # D0.2.1 professional signup and business onboarding
 
+**Historical implementation report.** The exact migration was subsequently approved and installed once on 2026-12-14. Its final unmocked hosted acceptance, preservation delta, installed types/advisors and remaining limitations are in [D021_FINAL_HOSTED](D021_FINAL_HOSTED.md). Pending-installation statements and hybrid results below describe the earlier pre-installation checkpoint.
+
 Local implementation on `fix/professional-onboarding`; permanent hosted installation and founder acceptance remain pending. No merge, deployment or D0.3. Stage 1.8 is preserved on its separate checkout. The branch starts from merged PR #21/main `b32cf8eb962aed006bdc48627bba8c04348199a0`, containing verified D0.2 `3fca364`.
 
 ## Root causes and corrected journey

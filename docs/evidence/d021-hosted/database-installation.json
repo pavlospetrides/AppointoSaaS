@@ -1,0 +1,330 @@
+{
+  "project": "pdraombytacqqseueuvf",
+  "checksum": "2b7a109e468a2c0b408778ea183ee4b17b2edd032407b41201af9453107eb56b",
+  "historyBefore": 53,
+  "historyAfter": 54,
+  "onlyMigration": "20261213220000_professional_onboarding.sql",
+  "protectedData": {
+    "auth.identities": {
+      "count": 12,
+      "hash": "0d200ebadaef4b7889771c3903604bb9"
+    },
+    "auth.sessions": {
+      "count": 3,
+      "hash": "33211b3bc07cad282118776396416c50"
+    },
+    "auth.users": {
+      "count": 12,
+      "hash": "02952162434004e85c7f86561e063d3a"
+    },
+    "private.abuse_windows": {
+      "count": 118,
+      "hash": "ee429f6a1e6fa1dfe01b51454a306830"
+    },
+    "private.admin_audit": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.ai_requests": {
+      "count": 51,
+      "hash": "53dbc4a6af210228ff76c77bebc72360"
+    },
+    "private.ai_settings": {
+      "count": 1,
+      "hash": "2923e6be67692afa78a2d6e9f8b0c772"
+    },
+    "private.booking_recovery_fences": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.booking_requests": {
+      "count": 3,
+      "hash": "8056cb594455aeb5303e57426a9d7f06"
+    },
+    "private.consent_history": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.management_intents": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.manual_booking_contacts": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.media_cleanup": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.notification_deliveries": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.notification_delivery_evidence": {
+      "count": 7,
+      "hash": "71dc8680c3e64158d284ffd2be94747f"
+    },
+    "private.notification_outbox": {
+      "count": 8,
+      "hash": "0d16a219021bf006cd306eeb18d4e1e7"
+    },
+    "private.notification_settings": {
+      "count": 1,
+      "hash": "3e6537c4a5ab056e6782ecdb2c22f37c"
+    },
+    "private.platform_admins": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.platform_category_metadata": {
+      "count": 15,
+      "hash": "0312786e3a74cad9a788ce635ddb6bf7"
+    },
+    "private.privacy_audit": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.privacy_deletions": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.privacy_retention_settings": {
+      "count": 1,
+      "hash": "d535de693eec6c4f67c9e25b52f9c9c5"
+    },
+    "private.privacy_workflows": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.publication_decisions": {
+      "count": 2,
+      "hash": "ef8d574c33f875adb460e2bd41f749bf"
+    },
+    "private.push_devices": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.report_resolutions": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.retention_runs": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "private.review_moderation_events": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "public.appointment_events": {
+      "count": 3,
+      "hash": "e0c0f08c6b49b2701aee7c2c19405f9c"
+    },
+    "public.appointments": {
+      "count": 3,
+      "hash": "e41b14bac96838c146ce682579f4b825"
+    },
+    "public.booking_settings": {
+      "count": 2,
+      "hash": "cde0ddc5bca534d432a966512331b174"
+    },
+    "public.business_media": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "public.business_members": {
+      "count": 4,
+      "hash": "bb719f583657c4752831831af06212ce"
+    },
+    "public.businesses": {
+      "count": 2,
+      "hash": "83285ebb03b09cf4305b1baa6de20280"
+    },
+    "public.categories": {
+      "count": 15,
+      "hash": "9b70274bfc5871da45ef8b07e9323f95"
+    },
+    "public.closures": {
+      "count": 1,
+      "hash": "5789c3813b04ef0af925466a2bd7b65f"
+    },
+    "public.customer_requests": {
+      "count": 1,
+      "hash": "b92588d8be3019b8dddcf74f5d27db32"
+    },
+    "public.favorites": {
+      "count": 2,
+      "hash": "b53701939af966ffe5f82a050c34af38"
+    },
+    "public.invitations": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "public.location_hours": {
+      "count": 3,
+      "hash": "d43a9d430674490066846f153de8b5fd"
+    },
+    "public.locations": {
+      "count": 2,
+      "hash": "5911337baa95a05ac104bf6ecaae5f20"
+    },
+    "public.notifications": {
+      "count": 10,
+      "hash": "a5a46556781a7efd9ef72157eceff486"
+    },
+    "public.profiles": {
+      "count": 12,
+      "hash": "d5906ceaf2066b0da6e6ff4bf1c3793b"
+    },
+    "public.review_reports": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "public.reviews": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "public.service_locations": {
+      "count": 4,
+      "hash": "6501bc2522c1fba7bd1d42e3720fdb78"
+    },
+    "public.services": {
+      "count": 4,
+      "hash": "959ac0c2e7e202e81a1340dc2518d5db"
+    },
+    "public.staff": {
+      "count": 4,
+      "hash": "0074d509f51f0de7cfecfa6b465108b0"
+    },
+    "public.staff_hours": {
+      "count": 4,
+      "hash": "c326f92706ff17f3d7fc49f27063f5a7"
+    },
+    "public.staff_locations": {
+      "count": 4,
+      "hash": "3ad2c90008f72114dd11807702193294"
+    },
+    "public.staff_services": {
+      "count": 4,
+      "hash": "8fc23adb0fc95c5270f4bda9e615e54d"
+    },
+    "public.staff_time_off": {
+      "count": 1,
+      "hash": "047fdb75cafae497f8ef5c1a5665af89"
+    },
+    "storage.buckets": {
+      "count": 1,
+      "hash": "19c0179ec89181d18980a552bf00b3db"
+    },
+    "storage.objects": {
+      "count": 0,
+      "hash": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "canonicalUnchanged": [
+    {
+      "signature": "begin_business_onboarding(text,uuid)",
+      "hash": "b815a79f3d61853a9ac100548f10fea1"
+    },
+    {
+      "signature": "get_operational_workspace(uuid)",
+      "hash": "25c6e79692697fa99a1e773f54cd60f2"
+    },
+    {
+      "signature": "get_owner_business(uuid)",
+      "hash": "7fe5132dfe945531ab36c1ddeb5ffa38"
+    },
+    {
+      "signature": "private.availability_working_windows(uuid,uuid,uuid,date,date)",
+      "hash": "fa8008e7b98432d60fedad4785ba9761"
+    },
+    {
+      "signature": "private.begin_onboarding(text,uuid)",
+      "hash": "a54f672044d046050a05f4bc653caeb5"
+    },
+    {
+      "signature": "private.booking_inventory(uuid,uuid,uuid,uuid,boolean)",
+      "hash": "53e4f07927616c97fa985ce359782d5b"
+    },
+    {
+      "signature": "private.has_business_role(uuid,text[])",
+      "hash": "00f51f27513b10c29594d69440acbfb3"
+    },
+    {
+      "signature": "private.profile_ready(uuid)",
+      "hash": "9d2cd528386fa4556f38ee4bc83305e9"
+    },
+    {
+      "signature": "private.remove_operational_exception(uuid,uuid,text)",
+      "hash": "5d8273d7ae232915db4daf3ad79040e3"
+    },
+    {
+      "signature": "private.replace_weekly_hours(uuid,uuid,uuid,jsonb)",
+      "hash": "c6a17473307bb28218442764a6949c19"
+    },
+    {
+      "signature": "private.save_booking_settings(uuid,jsonb)",
+      "hash": "b55be312e7adbe951b41407d6e32480d"
+    },
+    {
+      "signature": "private.save_operational_exception(uuid,uuid,jsonb)",
+      "hash": "ff8aca6f9823b73b2e0e1364aadbaae6"
+    },
+    {
+      "signature": "private.save_operational_service(uuid,uuid,jsonb)",
+      "hash": "cbf29827f040bc719972d71033a35a2e"
+    },
+    {
+      "signature": "private.save_operational_staff(uuid,uuid,jsonb)",
+      "hash": "6c61ce48e0ea91c4ca4f5b663955e1db"
+    },
+    {
+      "signature": "private.validate_booking_reservations(uuid)",
+      "hash": "0024687c196320331591bd5802c3beba"
+    },
+    {
+      "signature": "private.verified_actor()",
+      "hash": "c17946b25aa88f42627229fdc2a7a26a"
+    },
+    {
+      "signature": "remove_operational_exception(uuid,uuid,text)",
+      "hash": "e0a9efa6b9f5375a3841cbf038bd28dd"
+    },
+    {
+      "signature": "replace_weekly_hours(uuid,uuid,uuid,jsonb)",
+      "hash": "d71706d7b1e6ba377af084ba73c53a5f"
+    },
+    {
+      "signature": "request_business_publication(uuid)",
+      "hash": "f1c1be440387528741bb92399cf84a4a"
+    },
+    {
+      "signature": "save_booking_settings(uuid,jsonb)",
+      "hash": "8bd6128c88cfe0617e53b8b734c4339a"
+    },
+    {
+      "signature": "save_business_profile(uuid,jsonb)",
+      "hash": "716b5ffcc6e7d58f9719e0108c240d98"
+    },
+    {
+      "signature": "save_operational_exception(uuid,uuid,jsonb)",
+      "hash": "b1f0368f81873a3ee2d0edb016ac421e"
+    },
+    {
+      "signature": "save_operational_service(uuid,uuid,jsonb)",
+      "hash": "001b2daaa8f59dda7683db87af474f2a"
+    },
+    {
+      "signature": "save_operational_staff(uuid,uuid,jsonb)",
+      "hash": "25ff410f29cfcd49053bb6db21f882b8"
+    }
+  ],
+  "permissions": {
+    "rls": true,
+    "forced": true,
+    "direct_read": false,
+    "anon_execute": false
+  },
+  "appliedOnce": true
+}

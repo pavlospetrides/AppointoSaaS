@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import {useEffect} from 'react';
 import type {AuthAccess} from '@rantelio/contracts';
 import {Header,Footer} from '../components/ui';
 import {usePreview} from '../components/preview-context';
@@ -8,6 +9,7 @@ import {onboardingCopy} from './onboarding-copy';
 import {businessCopy} from './copy';
 export function BusinessHub({access,summaries}:{access:AuthAccess;summaries:Record<string,{status:'draft'|'pending'|'published'|'suspended';step:number}>}){
  const {locale}=usePreview(),c=onboardingCopy[locale],o=operationCopy[locale];
+ useEffect(()=>{try{localStorage.setItem(`rantelio.mode:${access.profile.id}`,'business');}catch{/* Mode is a UX preference, never authorization. */}},[access.profile.id]);
  return <><Header/><main id="main" className="page-container"><h1>{c.hub}</h1>{!access.memberships.length&&<Link className="button" href="/onboarding">{c.start}</Link>}
  {access.memberships.map(m=><section className="workspace-panel" key={m.businessId}><h2>{m.businessName}</h2><p>{m.role}</p>{summaries[m.businessId]&&<p>{businessCopy[locale][summaries[m.businessId]!.status]} · {c.step} {summaries[m.businessId]!.step} {c.of} 7</p>}<div className="business-hub-grid">
  <Link className="button secondary" href={`/dashboard/${m.businessId}/calendar`}>{c.calendar}</Link>

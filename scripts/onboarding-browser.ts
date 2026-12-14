@@ -1,7 +1,7 @@
 /**
- * D0.2.1 hybrid browser acceptance. Hosted Auth, cookies, existing profile/hour
- * APIs and canonical operational RPCs are real. ONLY /api/onboarding is a
- * labelled fixture transport: the proposed migration remains unapplied.
+ * D0.2.1 browser acceptance. --hosted calls the installed onboarding RPCs,
+ * including a deliberately lost actual response. The legacy fixture flag
+ * reproduces historical hybrid evidence only; it is not installed-RPC proof.
  * Generated links send no email. No traces, videos, passwords or tokens saved.
  */
 import assert from 'node:assert/strict';
@@ -20,7 +20,8 @@ import {ownerBusinessSchema,operationalWorkspaceSchema,onboardingOperationSchema
 import {registrationMetadata} from '../packages/api-client/src/auth.ts';
 import {developmentCredentials,validateDatabaseUrl} from './db-cloud.ts';
 
-if(process.argv.slice(2).join(' ')!=='--generated-links-and-fixture-approved')throw Error('Use --generated-links-and-fixture-approved for this explicit hybrid acceptance.');
+const hosted=process.argv.slice(2).join(' ')==='--hosted';
+if(!hosted&&process.argv.slice(2).join(' ')!=='--generated-links-and-fixture-approved')throw Error('Use --hosted or --generated-links-and-fixture-approved');
 const ref='pdraombytacqqseueuvf',origin=process.env.RANTELIO_BROWSER_ORIGIN??'http://localhost:3101';
 assert.ok(['http://localhost:3101','http://127.0.0.1:3101'].includes(origin),'Only local review origin permitted');
 const supplied=process.env.RANTELIO_DEVELOPMENT_ENV_FILE;
@@ -31,7 +32,7 @@ const db=new pg.Client({connectionString:validateDatabaseUrl(env.database,ref),s
 const sdk=()=>createClient<Database>(env.url!,env.key!,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 const admin=createClient<Database>(env.url,env.secret,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 const users:{id:string;email:string;password:string;client:ReturnType<typeof sdk>}[]=[],businesses=new Set<string>();
-const run=randomBytes(8).toString('hex'),marker=`d021-browser-${run}`,directory='docs/evidence/d021-onboarding';
+const run=randomBytes(8).toString('hex'),marker=`d021-browser-${run}`,directory=hosted?'docs/evidence/d021-hosted':'docs/evidence/d021-onboarding';
 const businessName=`Fictional D021 review ${run}`,slug=`d021-review-${run}`;
 const tableNames=['auth.users','auth.sessions','public.profiles','public.businesses','public.business_members','public.locations','public.services','public.staff','public.service_locations','public.staff_locations','public.staff_services','public.location_hours','public.staff_hours','public.closures','public.staff_time_off','public.booking_settings','public.appointments','private.publication_decisions','private.ai_requests','private.ai_settings','supabase_migrations.schema_migrations'];
 const checks:string[]=[];let phase='preflight',page:Page|undefined;
@@ -86,7 +87,7 @@ async function fixtureRoute(route:Route,account:typeof users[number]){
     await route.fulfill({json:response,headers:{'Cache-Control':'private, no-store'}});
   }catch{await route.fulfill({status:503,json:{error:'FIXTURE_BRIDGE_FAILED'}}).catch(()=>{});}
 }
-async function capture(name:string){assert.ok(page);assert.equal(new URL(page.url()).hash,'','Never capture a callback token');await page.screenshot({path:`${directory}/${name}.png`,fullPage:true});}
+async function capture(name:string){assert.ok(page);assert.equal(new URL(page.url()).hash,'','Never capture a callback token');await page.screenshot({path:`${directory}/${hosted?name.replace(/-fixture-transport|-fixture-readiness/g,''):name}.png`,fullPage:true});}
 const heading=(name:string)=>page!.getByRole('heading',{name,exact:true});
 async function step(number:number,name:string){await page!.locator('.onboarding-steps').getByRole('button',{name:`${number}. ${name}`,exact:true}).click();await expect(heading(name)).toBeVisible();}
 async function saveChanges(){await page!.locator('.onboarding-body form').getByRole('button',{name:'Save changes',exact:true}).click();await expect(page!.getByRole('status')).toHaveText('Saved');}
@@ -103,12 +104,17 @@ try{
   await db.connect();initial=await baseline();
   check(initial['private.ai_requests']?.count===51,'Actual baseline retains all 51 AI reservations');
   const ai=(await db.query('select enabled,daily_budget_microeur::text from private.ai_settings where singleton')).rows[0];check(ai?.enabled===false&&ai.daily_budget_microeur==='0','AI remains disabled with budget zero');
-  check((await db.query("select to_regprocedure('public.save_onboarding_operation(uuid,uuid,uuid,text,uuid,jsonb)') object")).rows[0].object===null,'Proposed onboarding migration is not permanently installed');
+  check(Boolean((await db.query("select to_regprocedure('public.save_onboarding_operation(uuid,uuid,uuid,text,uuid,jsonb)') object")).rows[0].object)===hosted,hosted?'Approved onboarding RPC is actually installed':'Proposed onboarding migration is not permanently installed');
   mkdirSync(directory,{recursive:true});
   const {account,token}=await generatedAccount('professional');
   check((await account.client.auth.signInWithPassword({email:account.email,password:account.password})).error?.code==='email_not_confirmed','Unconfirmed synthetic professional cannot sign in');
   const context=await browser.newContext({viewport:{width:1100,height:900}});context.setDefaultTimeout(20000);context.setDefaultNavigationTimeout(60000);page=await context.newPage();
-  await page.route(`${origin}/api/onboarding**`,route=>fixtureRoute(route,account));
+  if(!hosted)await page.route(`${origin}/api/onboarding**`,route=>fixtureRoute(route,account));
+  else await page.route(`${origin}/api/onboarding**`,async route=>{
+    const request=route.request();if(request.method()==='POST'&&request.postDataJSON().action==='service'&&!injectedLoss){
+      const actual=await route.fetch();assert.ok(actual.ok(),'Actual installed save must succeed before simulating a lost HTTP response');injectedLoss=true;await route.abort('failed');
+    }else await route.continue();
+  });
   phase='professional registration UI';await page.goto(`${origin}/register`);
   await page.getByLabel('Your name',{exact:true}).fill('Fictional D021 professional');await page.getByLabel('Email address',{exact:true}).fill(account.email);
   await page.getByLabel('Password',{exact:true}).fill(account.password);await page.locator('select[name=accountType]').selectOption('professional');
@@ -140,7 +146,7 @@ try{
   await capture('04-step3-service-pricing-fixture-transport');await serviceForm.getByRole('button',{name:'Save changes',exact:true}).click();
   const pendingPanel=page.locator('.onboarding-shell section[role=alert]');await expect(pendingPanel).toContainText('uncertain result');await capture('05-lost-response-retry-fixture-transport');
   await pendingPanel.getByRole('button',{name:'Retry',exact:true}).click();await expect(page.locator('.onboarding-shell [role=status]')).toHaveText('Saved');
-  saved=await snapshot(account.client,business);check(injectedLoss&&saved.workspace.services.length===1,'Fixture lost-response retry reconciles one actual hosted service without duplication');
+  saved=await snapshot(account.client,business);check(injectedLoss&&saved.workspace.services.length===1,hosted?'Actual installed receipt recovers a lost HTTP response without duplicate service creation':'Fixture lost-response retry reconciles one actual hosted service without duplication');
   const offer=saved.workspace.services[0]!;check(offer.price_cents===3500&&offer.duration_minutes===45&&offer.buffer_before_minutes===5&&offer.buffer_after_minutes===10,'Canonical hosted service retains integer EUR cents, duration and both buffers');
   phase='solo staff';await step(4,'Your team');await page.getByRole('button',{name:'I work alone',exact:true}).click();
   const staffForm=page.locator('.onboarding-body form');await staffForm.locator('[name=name]').fill('Fictional review professional');await staffForm.locator('select[name=user]').selectOption(account.id);await staffForm.locator('input[name=locations]').check();await staffForm.locator('input[name=services]').check();await saveChanges();
@@ -166,8 +172,8 @@ try{
   phase='recovery precedence';const recovery=await admin.auth.admin.generateLink({type:'recovery',email:account.email});assert.ok(!recovery.error&&recovery.data.properties.hashed_token);await page.goto(`${origin}/auth/callback#token_hash=${recovery.data.properties.hashed_token}&type=recovery`);await page.waitForURL(url=>url.pathname==='/auth/update-password');check(true,'Actual recovery callback takes precedence over professional workspace routing');await page.goto(`${origin}/auth/callback`);await page.waitForURL(url=>url.pathname==='/auth/update-password');check(true,'Tokenless recovery callback restart retains the session-bound server recovery proof');
   const newPassword=randomBytes(24).toString('base64url');await page.getByLabel('New password',{exact:true}).fill(newPassword);await page.getByRole('button',{name:'Update password',exact:true}).click();await page.waitForURL(url=>url.pathname==='/login');account.password=newPassword;check(true,'Server-validated recovery updates only the invocation synthetic account and signs it out');
   phase='existing confirmed customer explicit setup';const customer=await generatedAccount('customer');const other=await browser.newContext({viewport:{width:1100,height:900}});const customerPage=await other.newPage();await customerPage.goto(`${origin}/auth/callback#token_hash=${customer.token}&type=signup`);await customerPage.waitForURL(url=>url.pathname==='/account');await customerPage.getByRole('link',{name:'Set up my business',exact:true}).click();await customerPage.waitForURL(url=>url.pathname==='/onboarding');await expect(customerPage.getByRole('heading',{name:'Business information',exact:true})).toBeVisible();check(true,'An already confirmed customer explicitly starts setup without registering again');await other.close();
-  writeFileSync(`${directory}/browser-results.json`,JSON.stringify({kind:'hybrid-generated-link-browser-acceptance',origin,registration:'UI selection + generated-link verification; no real SMTP/signup delivery',fixtureTransport:'/api/onboarding only; in-memory receipts and fixture readiness; canonical operational writes real',checks,persistence:{initialServicePriceCents:3500,editedServicePriceCents:3650,durationMinutes:45,buffersMinutes:[5,10],staff:1,locationIntervals:12,staffIntervals:12,closedWeekdays:['Sunday'],staffTimeOff:1,leadMinutes:120,horizonDays:45,publication:'pending',verification:'unverified'},physicalDevice:false},null,2)+'\n');
-  console.log(`D0.2.1 hybrid browser acceptance passed ${checks.length} checks. New endpoint remains a labelled fixture, not hosted migration verification.`);
+  writeFileSync(`${directory}/browser-results.json`,JSON.stringify({kind:hosted?'unmocked-installed-rpc-browser-acceptance':'hybrid-generated-link-browser-acceptance',origin,registration:'UI selection + generated-link verification; no real SMTP/signup delivery',fixtureTransport:hosted?'none; actual installed endpoints, with one deliberately dropped successful HTTP response':'/api/onboarding only; in-memory receipts and fixture readiness; canonical operational writes real',checks,persistence:{initialServicePriceCents:3500,editedServicePriceCents:3650,durationMinutes:45,buffersMinutes:[5,10],staff:1,locationIntervals:12,staffIntervals:12,closedWeekdays:['Sunday'],staffTimeOff:1,leadMinutes:120,horizonDays:45,publication:'pending',verification:'unverified'},physicalDevice:false},null,2)+'\n');
+  console.log(`D0.2.1 ${hosted?'unmocked installed-RPC':'hybrid'} browser acceptance passed ${checks.length} checks.`);
 }catch(error){
   console.error(`D0.2.1 browser acceptance failed during ${phase}: ${error instanceof assert.AssertionError?error.message:'operation failed; sensitive details suppressed'}`);
   if(error instanceof Error)console.error(error.message.split('\n').slice(0,5).join('\n').replace(/https?:\/\/\S+/g,'[local URL]').replace(/[A-Za-z0-9_-]{32,}/g,'[redacted]'));

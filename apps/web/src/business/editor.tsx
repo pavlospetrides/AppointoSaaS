@@ -59,7 +59,7 @@ export function BusinessEditor({businessId}:{businessId:string}){
           <label>{copy.latitude}<input name="latitude" type="number" step="any" min={-90} max={90} defaultValue={draft?.location?.latitude??''} /></label>
           <label>{copy.longitude}<input name="longitude" type="number" step="any" min={-180} max={180} defaultValue={draft?.location?.longitude??''} /></label>
           <label>{copy.timezone}<input readOnly value="Europe/Nicosia" /></label>
-          <button className="button" type="submit">{copy.save}</button>
+          {editable&&<button className="button" type="submit">{copy.save}</button>}
         </fieldset>
       </form>
       <section className="workspace-panel"><h2>{copy.gallery}</h2><p>{copy.imageRules}</p><div className="business-gallery">{business.media.map(media=><figure key={media.id}><Image unoptimized src={`/api/business-media/${media.id}`} alt={copy[media.kind]} width={300} height={200} /><figcaption>{copy[media.kind]}</figcaption><button className="button secondary" disabled={!editable||busy} onClick={()=>void imageAction(undefined,media.id)}>{copy.remove}</button></figure>)}</div>

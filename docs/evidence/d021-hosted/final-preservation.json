@@ -1,0 +1,94 @@
+{
+  "checksum": "2b7a109e468a2c0b408778ea183ee4b17b2edd032407b41201af9453107eb56b",
+  "historyBefore": 53,
+  "historyAfter": 54,
+  "strictlyUnchangedTables": [
+    "auth.identities",
+    "auth.sessions",
+    "auth.users",
+    "private.admin_audit",
+    "private.ai_requests",
+    "private.ai_settings",
+    "private.booking_recovery_fences",
+    "private.booking_requests",
+    "private.consent_history",
+    "private.management_intents",
+    "private.manual_booking_contacts",
+    "private.media_cleanup",
+    "private.notification_deliveries",
+    "private.notification_delivery_evidence",
+    "private.notification_outbox",
+    "private.notification_settings",
+    "private.platform_admins",
+    "private.platform_category_metadata",
+    "private.privacy_audit",
+    "private.privacy_deletions",
+    "private.privacy_retention_settings",
+    "private.privacy_workflows",
+    "private.publication_decisions",
+    "private.push_devices",
+    "private.report_resolutions",
+    "private.retention_runs",
+    "private.review_moderation_events",
+    "public.appointment_events",
+    "public.appointments",
+    "public.booking_settings",
+    "public.business_media",
+    "public.business_members",
+    "public.businesses",
+    "public.categories",
+    "public.closures",
+    "public.customer_requests",
+    "public.favorites",
+    "public.invitations",
+    "public.location_hours",
+    "public.locations",
+    "public.notifications",
+    "public.profiles",
+    "public.review_reports",
+    "public.reviews",
+    "public.service_locations",
+    "public.services",
+    "public.staff",
+    "public.staff_hours",
+    "public.staff_locations",
+    "public.staff_services",
+    "public.staff_time_off",
+    "storage.buckets",
+    "storage.objects"
+  ],
+  "canonicalDefinitionsUnchanged": 24,
+  "abuseWindows": {
+    "before": {
+      "count": 118,
+      "hash": "ee429f6a1e6fa1dfe01b51454a306830"
+    },
+    "after": {
+      "count": 120,
+      "hash": "4a67d6de6e77691c39ae621b42bfcb57"
+    },
+    "originalRowsUnchanged": {
+      "count": 118,
+      "hash": "ee429f6a1e6fa1dfe01b51454a306830"
+    },
+    "additions": [
+      {
+        "scope": "marketplace",
+        "subject": "anonymous",
+        "window_start": "29953887",
+        "units": 2,
+        "expires_at": "2026-12-16T07:27:53.005Z"
+      },
+      {
+        "scope": "marketplace",
+        "subject": "anonymous",
+        "window_start": "29953891",
+        "units": 2,
+        "expires_at": "2026-12-16T07:31:36.424Z"
+      }
+    ],
+    "deleted": false
+  },
+  "excludedOperationalTable": "private.notification_invocations (scheduler nonces)",
+  "syntheticCleanup": "Captured invocation-owned accounts/businesses only; original Auth, tenant, booking and AI tables unchanged"
+}
