@@ -1,0 +1,51 @@
+{
+  "kind": "actual-installed-hosted-rpc-ui-acceptance",
+  "platform": "web",
+  "checks": [
+    "Step 1 retains canonical profile persistence and advances once",
+    "Manual address entry persists through the actual owner endpoint with no invented coordinates",
+    "Actual optional geocoding endpoint remains disabled without a Google key; manual onboarding remains usable",
+    "Two Add actions immediately show two authoritative services; actual lost-response replay creates no duplicate",
+    "Step 3 Continue advances once without resubmitting an empty service form",
+    "Actual service Edit preserves the record and saves price plus both buffers",
+    "Solo profile is owner-linked and automatically assigned to both saved services/location",
+    "Team Add appends real profiles without creating employee accounts",
+    "Selected team UI survives reload through actual installed per-business preferences",
+    "Save & Exit plus actual logout/login resumes the authoritative incomplete step",
+    "Web complete-week copying preserves breaks and independently editable destination schedules",
+    "Actual atomic batch lost-response replay survives restart and retains exactly one receipt",
+    "Continue persists all hidden and visible professionals with Monday/Tuesday breaks and Sunday off",
+    "Booking preferences use the actual receipt-safe canonical endpoint",
+    "Optional logo uploads through the actual authorized media endpoint/storage",
+    "Actual logo replacement retains exactly one authoritative logo",
+    "Original lanyard flips, displays authoritative business metadata and reloads independent colors from actual installed preferences",
+    "All four actual per-business colors survive logout/login and an entirely fresh browser context",
+    "Greek/dark card controls and reduced-motion flipping remain usable at 320px",
+    "Card metadata refreshes from the actual owner profile; clean palette refresh uses actual installed preferences",
+    "Actual submission requests moderation without publishing or verifying",
+    "Actual logo removal persists and absence does not block submission"
+  ],
+  "mocked": [],
+  "faultInjection": [
+    "drop service reply after actual commit",
+    "drop atomic batch reply after actual commit"
+  ],
+  "actual": [
+    "installed D022 preference read/write RPCs",
+    "installed D022 atomic batch/receipt RPC",
+    "hosted Auth login",
+    "installed D021 service/staff/policy receipts",
+    "profile/location RPCs",
+    "weekly interval persistence",
+    "media validation/owner authorization/storage",
+    "publication request"
+  ],
+  "permanentlyAppliedD022": true,
+  "physicalDevice": false,
+  "realGoogleRequest": false,
+  "browserControlsOnly": [
+    "HTML date/time inputs",
+    "browser file chooser",
+    "DOM lanyard"
+  ]
+}

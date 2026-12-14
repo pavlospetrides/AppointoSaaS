@@ -36,6 +36,12 @@ it('waits for complete initialization before exposing an editable form',async()=
  expect(screen.getByLabelText('Address').props.value).toBe('Confirmed address');
 });
 
+it('resumes an uncertain schedule save in its original step before following a later saved step hint',async()=>{
+ mockStorage.set(`rantelio.booking.v1.onboarding.${mockActor}.${fixtureBusiness.id}`,JSON.stringify({actor:mockActor,business:fixtureBusiness.id,requestId:'90000000-0000-4000-8000-000000000001',action:'schedules',id:null,definition:{targets:[{locationId:fixtureBusiness.location!.id,staffId:null,intervals:[{weekday:1,start:'09:00',end:'18:00'}]}]}}));
+ await renderRouter({index:()=> <PreviewProvider><OnboardingScreen/></PreviewProvider>},{initialUrl:`/?businessId=${fixtureBusiness.id}&step=6`});
+ await screen.findByRole('button',{name:'Recover pending save'});expect(screen.getByText('Step 5 of 7')).toBeTruthy();expect(saveOnboardingOperation).not.toHaveBeenCalled();
+});
+
 it('allows a founder to continue with six service fields and no technical assignments',async()=>{
  jest.mocked(saveOnboardingOperation).mockResolvedValue({id:'90000000-0000-4000-8000-000000000098'});
  await render(3);const user=userEvent.setup();await user.type(screen.getByLabelText('Service name'),'Haircut');await user.type(screen.getByLabelText('Price (€)'),'25');

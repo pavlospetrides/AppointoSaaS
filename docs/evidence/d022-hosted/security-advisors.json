@@ -1,0 +1,934 @@
+{
+  "before": {
+    "rlsNoPolicyInfo": 33,
+    "anonymousDefinerWarnings": 12,
+    "authenticatedDefinerWarnings": 38,
+    "leakedPasswordProtectionWarnings": 1
+  },
+  "after": {
+    "result": {
+      "lints": [
+        {
+          "name": "rls_enabled_no_policy",
+          "title": "RLS Enabled No Policy",
+          "level": "INFO",
+          "facing": "EXTERNAL",
+          "categories": [
+            "SECURITY"
+          ],
+          "description": "Detects cases where row level security (RLS) has been enabled on a table but no RLS policies have been created.",
+          "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy",
+          "count": 34,
+          "findings": [
+            {
+              "detail": "Table \\`private.abuse_windows\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "abuse_windows",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.admin_audit\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "admin_audit",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.ai_requests\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "ai_requests",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.ai_settings\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "ai_settings",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.booking_recovery_fences\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "booking_recovery_fences",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.booking_requests\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "booking_requests",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.business_setup_preferences\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "business_setup_preferences",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.consent_history\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "consent_history",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.management_intents\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "management_intents",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.manual_booking_contacts\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "manual_booking_contacts",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.media_cleanup\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "media_cleanup",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.notification_deliveries\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "notification_deliveries",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.notification_delivery_evidence\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "notification_delivery_evidence",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.notification_invocations\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "notification_invocations",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.notification_outbox\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "notification_outbox",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.notification_settings\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "notification_settings",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.onboarding_operation_receipts\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "onboarding_operation_receipts",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.platform_admins\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "platform_admins",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.platform_category_metadata\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "platform_category_metadata",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.privacy_audit\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "privacy_audit",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.privacy_deletions\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "privacy_deletions",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.privacy_retention_settings\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "privacy_retention_settings",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.privacy_workflows\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "privacy_workflows",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.publication_decisions\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "publication_decisions",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.push_devices\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "push_devices",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.report_resolutions\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "report_resolutions",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.retention_runs\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "retention_runs",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`private.review_moderation_events\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "review_moderation_events",
+                "type": "table",
+                "schema": "private"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`public.customer_requests\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "customer_requests",
+                "type": "table",
+                "schema": "public"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`public.favorites\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "favorites",
+                "type": "table",
+                "schema": "public"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`public.invitations\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "invitations",
+                "type": "table",
+                "schema": "public"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`public.notifications\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "notifications",
+                "type": "table",
+                "schema": "public"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`public.review_reports\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "review_reports",
+                "type": "table",
+                "schema": "public"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Table \\`public.reviews\\` has RLS enabled, but no policies exist",
+              "metadata": {
+                "name": "reviews",
+                "type": "table",
+                "schema": "public"
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            }
+          ]
+        },
+        {
+          "name": "anon_security_definer_function_executable",
+          "title": "Public Can Execute SECURITY DEFINER Function",
+          "level": "WARN",
+          "facing": "EXTERNAL",
+          "categories": [
+            "SECURITY"
+          ],
+          "description": "Detects `SECURITY DEFINER` functions that are callable without signing in. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if it is not meant to be public.",
+          "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable",
+          "count": 12,
+          "findings": [
+            {
+              "detail": "Function `public.get_availability_days(filters jsonb)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_availability_days`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_availability_days",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "filters jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_booking_inventory(business uuid)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_booking_inventory`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_booking_inventory",
+                "schema": "public",
+                "language": "sql",
+                "arguments": "business uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_business_media(media uuid)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_business_media`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_business_media",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "media uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_marketplace_profile(business_slug text)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_marketplace_profile`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_marketplace_profile",
+                "schema": "public",
+                "language": "sql",
+                "arguments": "business_slug text",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_public_business(business_slug text)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_public_business`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_public_business",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business_slug text",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.list_marketplace_categories()` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/list_marketplace_categories`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "list_marketplace_categories",
+                "schema": "public",
+                "language": "sql",
+                "arguments": "",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.list_platform_categories()` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/list_platform_categories`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "list_platform_categories",
+                "schema": "public",
+                "language": "sql",
+                "arguments": "",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.list_public_businesses(search_text text, city_filter text, category_filter text, page_limit integer, page_offset integer)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/list_public_businesses`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "list_public_businesses",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "search_text text, city_filter text, category_filter text, page_limit integer, page_offset integer",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.list_public_categories()` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/list_public_categories`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "list_public_categories",
+                "schema": "public",
+                "language": "sql",
+                "arguments": "",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.rls_auto_enable()` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/rls_auto_enable`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "rls_auto_enable",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.search_available_appointments(filters jsonb)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/search_available_appointments`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "search_available_appointments",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "filters jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.search_marketplace(filters jsonb)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/search_marketplace`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "search_marketplace",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "filters jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            }
+          ]
+        },
+        {
+          "name": "authenticated_security_definer_function_executable",
+          "title": "Signed-In Users Can Execute SECURITY DEFINER Function",
+          "level": "WARN",
+          "facing": "EXTERNAL",
+          "categories": [
+            "SECURITY"
+          ],
+          "description": "Detects `SECURITY DEFINER` functions that are callable by signed-in users. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if signed-in users should not call it.",
+          "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable",
+          "count": 38,
+          "findings": [
+            {
+              "detail": "Function `public.acknowledge_management_intent(business uuid, intent uuid, expected_actor uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/acknowledge_management_intent`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "acknowledge_management_intent",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, intent uuid, expected_actor uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.ai_search_context()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/ai_search_context`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "ai_search_context",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_availability_days(filters jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_availability_days`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_availability_days",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "filters jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_booking_inventory(business uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_booking_inventory`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_booking_inventory",
+                "schema": "public",
+                "language": "sql",
+                "arguments": "business uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_business_appointment(business uuid, appointment uuid, expected_actor uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_business_appointment`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_business_appointment",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, appointment uuid, expected_actor uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_business_calendar(filters jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_business_calendar`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_business_calendar",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "filters jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_business_customers(filters jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_business_customers`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_business_customers",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "filters jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_business_media(media uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_business_media`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_business_media",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "media uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_customer_appointments(filters jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_customer_appointments`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_customer_appointments",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "filters jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_management_inventory(business uuid, expected_actor uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_management_inventory`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_management_inventory",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, expected_actor uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_manual_booking_contact(appointment uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_manual_booking_contact`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_manual_booking_contact",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "appointment uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_marketplace_profile(business_slug text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_marketplace_profile`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_marketplace_profile",
+                "schema": "public",
+                "language": "sql",
+                "arguments": "business_slug text",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_operational_workspace(business uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_operational_workspace`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_operational_workspace",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_owner_business(business uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_owner_business`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_owner_business",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.get_public_business(business_slug text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_public_business`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "get_public_business",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business_slug text",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.inspect_management_recovery(business uuid, expected_actor uuid, expected_intent uuid, expected_token uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/inspect_management_recovery`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "inspect_management_recovery",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, expected_actor uuid, expected_intent uuid, expected_token uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.list_marketplace_categories()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/list_marketplace_categories`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "list_marketplace_categories",
+                "schema": "public",
+                "language": "sql",
+                "arguments": "",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.list_platform_categories()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/list_platform_categories`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "list_platform_categories",
+                "schema": "public",
+                "language": "sql",
+                "arguments": "",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.list_public_businesses(search_text text, city_filter text, category_filter text, page_limit integer, page_offset integer)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/list_public_businesses`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "list_public_businesses",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "search_text text, city_filter text, category_filter text, page_limit integer, page_offset integer",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.list_public_categories()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/list_public_categories`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "list_public_categories",
+                "schema": "public",
+                "language": "sql",
+                "arguments": "",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.prepare_management_intent(input jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/prepare_management_intent`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "prepare_management_intent",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "input jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.reconcile_booking_recovery(payload jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/reconcile_booking_recovery`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "reconcile_booking_recovery",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "payload jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.remove_operational_exception(business uuid, exception uuid, kind text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/remove_operational_exception`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "remove_operational_exception",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, exception uuid, kind text",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.replace_weekly_hours(business uuid, location uuid, staff_member uuid, intervals jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/replace_weekly_hours`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "replace_weekly_hours",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, location uuid, staff_member uuid, intervals jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.request_business_publication(business uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/request_business_publication`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "request_business_publication",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.rls_auto_enable()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/rls_auto_enable`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "rls_auto_enable",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.run_management_intent(business uuid, intent uuid, expected_actor uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/run_management_intent`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "run_management_intent",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, intent uuid, expected_actor uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.save_booking_settings(business uuid, settings jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/save_booking_settings`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "save_booking_settings",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, settings jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.save_business_profile(business uuid, profile jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/save_business_profile`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "save_business_profile",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, profile jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.save_operational_exception(business uuid, exception uuid, definition jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/save_operational_exception`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "save_operational_exception",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, exception uuid, definition jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.save_operational_service(business uuid, service uuid, definition jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/save_operational_service`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "save_operational_service",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, service uuid, definition jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.save_operational_staff(business uuid, staff_member uuid, definition jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/save_operational_staff`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "save_operational_staff",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, staff_member uuid, definition jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.search_ai_appointments(request_id uuid, filters jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/search_ai_appointments`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "search_ai_appointments",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "request_id uuid, filters jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.search_available_appointments(filters jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/search_available_appointments`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "search_available_appointments",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "filters jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.search_management_availability(business uuid, expected_actor uuid, filters jsonb, appointment uuid, expected_version integer)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/search_management_availability`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "search_management_availability",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid, expected_actor uuid, filters jsonb, appointment uuid, expected_version integer",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.search_marketplace(filters jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/search_marketplace`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "search_marketplace",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "filters jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.search_reschedule_availability(appointment uuid, expected_version integer, filters jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/search_reschedule_availability`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "search_reschedule_availability",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "appointment uuid, expected_version integer, filters jsonb",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            },
+            {
+              "detail": "Function `public.unpublish_business(business uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/unpublish_business`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+              "metadata": {
+                "name": "unpublish_business",
+                "schema": "public",
+                "language": "plpgsql",
+                "arguments": "business uuid",
+                "security_definer": true
+              },
+              "observed_at": "2026-12-14T12:38:50.344Z"
+            }
+          ]
+        },
+        {
+          "name": "auth_leaked_password_protection",
+          "title": "Leaked Password Protection Disabled",
+          "level": "WARN",
+          "facing": "EXTERNAL",
+          "categories": [
+            "SECURITY"
+          ],
+          "description": "Leaked password protection is currently disabled.",
+          "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection",
+          "count": 1,
+          "findings": [
+            {
+              "detail": "Supabase Auth prevents the use of compromised passwords by checking against HaveIBeenPwned.org. Enable this feature to enhance security.",
+              "metadata": {
+                "type": "auth",
+                "entity": "Auth"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "interpretation": "The new private forced-RLS table adds one deny-by-default/no-policy INFO. All security WARN categories/counts predate this migration. No existing grants/policies/function definitions were changed. Auth leaked-password protection remains an existing founder configuration gate; no paid/config change authorized here."
+}

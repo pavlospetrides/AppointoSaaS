@@ -1,5 +1,7 @@
 # D0.2.2 professional onboarding
 
+**Superseded installation gate:** the exact founder-approved migration is now installed and verified. See [D022_FINAL_HOSTED](D022_FINAL_HOSTED.md) for actual installed RPC acceptance and [phone instructions](D022_PHONE_ACCEPTANCE.md). Pending-installation statements below are historical.
+
 Prepared on `fix/d022-professional-onboarding-ux` from merged PR22/main `261a233`. This is a draft implementation for founder review. Hosted migration installation and physical-device acceptance remain separate gates. No merge, deployment, D0.3 or Stage1.8 changes are authorized by this work.
 
 ## Root causes and corrections
