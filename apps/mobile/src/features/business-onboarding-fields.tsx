@@ -6,7 +6,7 @@ import {Action,Chip,Field,Label,Notice,Panel,Row} from '../components/ui';
 import {detectBusinessLocation} from './setup-location';
 import type {OnboardingCopy} from './business-onboarding-copy';
 
-export type SaveRef=MutableRefObject<()=>Promise<void>>;
+export type SaveRef=MutableRefObject<(requireComplete?:boolean)=>Promise<void>>;
 export type Mutate=(action:'service'|'staff'|'exception'|'settings'|'schedules',id:string|null,definition:Record<string,unknown>)=>Promise<void>;
 type Base={c:OnboardingCopy;busy:boolean;saveRef:SaveRef};
 type Operations=Base&{data:OperationalWorkspace;mutate:Mutate};

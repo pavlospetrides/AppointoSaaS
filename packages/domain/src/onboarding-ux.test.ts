@@ -1,9 +1,17 @@
 import {describe,it,expect} from 'vitest';
 import {dayToIntervals,intervalsToDay,weekToIntervals,copyWeek,serviceDefinition,staffDefinition} from './onboarding-ux';
 import type {OperationalWorkspace,OwnerBusiness} from '@rantelio/contracts';
+import {onboardingStep} from './onboarding';
 const location='10000000-0000-4000-8000-000000000001',category='20000000-0000-4000-8000-000000000001',service='30000000-0000-4000-8000-000000000001',staff='40000000-0000-4000-8000-000000000001',actor='50000000-0000-4000-8000-000000000001';
 const business={categoryId:category,location:{id:location}} as OwnerBusiness;
 const workspace={services:[{id:service,active:true,category_id:category}],staff:[{id:staff,active:true,user_id:actor}],locations:[{id:location,active:true}],serviceLocations:[],staffLocations:[],staffServices:[]} as unknown as OperationalWorkspace;
+
+it('resumes Step5 when only one of two professionals has saved hours',()=>{
+ const other='40000000-0000-4000-8000-000000000002',profile={...business,name:'Studio',slug:'studio',description:'Complete saved business description',publicContact:{phone:'22000000'}} as OwnerBusiness;
+ const saved={...workspace,staff:[{id:staff,active:true},{id:other,active:true}],serviceLocations:[{service_id:service,location_id:location}],staffLocations:[{staff_id:staff,location_id:location},{staff_id:other,location_id:location}],staffServices:[{staff_id:staff,service_id:service},{staff_id:other,service_id:service}],locationHours:[{location_id:location}],staffHours:[{staff_id:staff,location_id:location}],settings:{}} as unknown as OperationalWorkspace;
+ expect(onboardingStep(profile,saved)).toBe(5);
+ expect(onboardingStep(profile,{...saved,staffHours:[...saved.staffHours,{...saved.staffHours[0]!,staff_id:other}]})).toBe(7);
+});
 describe('friendly onboarding preserves canonical meaning',()=>{
  it('converts two breaks into exactly three canonical intervals',()=>expect(dayToIntervals(1,{working:true,start:'09:00',end:'19:00',breaks:[{start:'12:00',end:'13:00'},{start:'15:00',end:'16:00'}]})).toEqual([{weekday:1,start:'09:00',end:'12:00'},{weekday:1,start:'13:00',end:'15:00'},{weekday:1,start:'16:00',end:'19:00'}]));
  it('roundtrips overnight schedules and midnight without filling breaks',()=>{

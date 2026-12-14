@@ -21,6 +21,8 @@ import * as React from "react"
 
 export interface LanyardBadgeProps {
   accessibleLabel?: string
+  onReady?: ()=>void
+  controlColors?: {background:string;text:string;border:string}
   flipLabels?: [string,string]
   active?: boolean
   /** Card front. Replaces the built-in front entirely. */
@@ -277,6 +279,8 @@ export default function LanyardBadge({
   strapColor = "#141312",
   inkColor = "#b59a6c",
   cardColor = "#e8dfcc",
+  onReady,
+  controlColors,
   flipButton = true,
   cardWidth = 240,
   height = "100svh",
@@ -616,6 +620,7 @@ export default function LanyardBadge({
       place()
     })
     observer.observe(root)
+    onReady?.()
 
     return () => {
       cancelAnimationFrame(raf)
@@ -627,7 +632,7 @@ export default function LanyardBadge({
       card.removeEventListener("pointerup", onUp)
       card.removeEventListener("pointercancel", onUp)
     }
-  }, [active,reduced, cw, ch, ringR, clipH, strapText, strapLabel, strapColor, inkColor])
+  }, [onReady,active,reduced, cw, ch, ringR, clipH, strapText, strapLabel, strapColor, inkColor])
 
   const face: React.CSSProperties = {
     position: "absolute",
@@ -761,7 +766,7 @@ export default function LanyardBadge({
       {flipButton && (
         <button
           type="button"
-          style={{position:"absolute",right:12,top:12,zIndex:10,borderRadius:24,padding:"10px 16px",border:"1px solid #9399a8",background:"#ffffff",color:"#171b26",display:"flex",alignItems:"center",gap:8,cursor:"pointer"}}
+          style={{position:"absolute",right:12,top:12,zIndex:10,borderRadius:24,padding:"10px 16px",border:`1px solid ${controlColors?.border??"var(--controlBorder,#9399a8)"}`,background:controlColors?.background??"var(--soft,#ffffff)",color:controlColors?.text??"var(--text,#171b26)",display:"flex",alignItems:"center",gap:8,cursor:"pointer"}}
           onClick={() => flipRef.current()}
           aria-pressed={showBack}
           className="absolute right-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-background)]/80 px-4 py-2 text-sm font-medium text-[var(--color-foreground)] shadow-sm backdrop-blur transition-colors hover:bg-[var(--color-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"

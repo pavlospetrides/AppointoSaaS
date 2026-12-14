@@ -1,0 +1,145 @@
+{
+  "kind": "direct-hosted-sql-after-real-ui",
+  "location": [
+    {
+      "weekday": 1,
+      "start": "09:00",
+      "end": "12:00"
+    },
+    {
+      "weekday": 1,
+      "start": "13:00",
+      "end": "15:00"
+    },
+    {
+      "weekday": 1,
+      "start": "16:00",
+      "end": "19:00"
+    },
+    {
+      "weekday": 2,
+      "start": "09:00",
+      "end": "12:00"
+    },
+    {
+      "weekday": 2,
+      "start": "13:00",
+      "end": "15:00"
+    },
+    {
+      "weekday": 2,
+      "start": "16:00",
+      "end": "19:00"
+    }
+  ],
+  "staff": [
+    {
+      "staff": "synthetic-professional-2",
+      "weekday": 1,
+      "start": "11:00",
+      "end": "12:00"
+    },
+    {
+      "staff": "synthetic-professional-2",
+      "weekday": 1,
+      "start": "13:00",
+      "end": "15:00"
+    },
+    {
+      "staff": "synthetic-professional-2",
+      "weekday": 1,
+      "start": "16:00",
+      "end": "19:00"
+    },
+    {
+      "staff": "synthetic-professional-2",
+      "weekday": 2,
+      "start": "09:00",
+      "end": "12:00"
+    },
+    {
+      "staff": "synthetic-professional-2",
+      "weekday": 2,
+      "start": "13:00",
+      "end": "15:00"
+    },
+    {
+      "staff": "synthetic-professional-2",
+      "weekday": 2,
+      "start": "16:00",
+      "end": "19:00"
+    },
+    {
+      "staff": "synthetic-professional-0",
+      "weekday": 1,
+      "start": "09:30",
+      "end": "12:00"
+    },
+    {
+      "staff": "synthetic-professional-0",
+      "weekday": 1,
+      "start": "13:00",
+      "end": "15:00"
+    },
+    {
+      "staff": "synthetic-professional-0",
+      "weekday": 1,
+      "start": "16:00",
+      "end": "19:00"
+    },
+    {
+      "staff": "synthetic-professional-0",
+      "weekday": 2,
+      "start": "09:00",
+      "end": "12:00"
+    },
+    {
+      "staff": "synthetic-professional-0",
+      "weekday": 2,
+      "start": "13:00",
+      "end": "15:00"
+    },
+    {
+      "staff": "synthetic-professional-0",
+      "weekday": 2,
+      "start": "16:00",
+      "end": "19:00"
+    },
+    {
+      "staff": "synthetic-professional-1",
+      "weekday": 1,
+      "start": "10:00",
+      "end": "12:00"
+    },
+    {
+      "staff": "synthetic-professional-1",
+      "weekday": 1,
+      "start": "13:00",
+      "end": "15:00"
+    },
+    {
+      "staff": "synthetic-professional-1",
+      "weekday": 1,
+      "start": "16:00",
+      "end": "19:00"
+    },
+    {
+      "staff": "synthetic-professional-1",
+      "weekday": 2,
+      "start": "09:00",
+      "end": "12:00"
+    },
+    {
+      "staff": "synthetic-professional-1",
+      "weekday": 2,
+      "start": "13:00",
+      "end": "15:00"
+    },
+    {
+      "staff": "synthetic-professional-1",
+      "weekday": 2,
+      "start": "16:00",
+      "end": "19:00"
+    }
+  ]
+}

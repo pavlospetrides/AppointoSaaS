@@ -30,7 +30,7 @@ if (!(Test-Path -LiteralPath $rantelioAdb)) { throw 'Install Android SDK Platfor
 & $rantelioAdb reverse tcp:3101 tcp:3101
 & $rantelioAdb reverse tcp:8183 tcp:8183
 $env:EXPO_PUBLIC_SITE_URL = 'http://localhost:3101'
-npm exec --workspace=@rantelio/mobile -- expo start --localhost --port 8183 --go
+npm exec --workspace=@rantelio/mobile -- expo start --localhost --port 8183 --clear --go
 ```
 
 Open `exp://127.0.0.1:8183` in Expo Go on the USB-connected Android phone. Alternatively, in a third terminal after Metro starts:
@@ -53,7 +53,7 @@ Set-Location 'C:\Users\Pavlos\Documents\appointoSaaS\AppointoSaaS\.tools\d022-on
 $env:PATH = 'C:\Users\Pavlos\Documents\appointoSaaS\AppointoSaaS\.tools\node-v24.22.3-win-x64;' + $env:PATH
 $env:EXPO_PUBLIC_SITE_URL = Read-Host 'Existing approved HTTPS development web/API origin'
 if ([uri]::new($env:EXPO_PUBLIC_SITE_URL).Scheme -ne 'https') { throw 'Use an approved HTTPS origin.' }
-npm exec --workspace=@rantelio/mobile -- expo start --lan --port 8183 --go
+npm exec --workspace=@rantelio/mobile -- expo start --lan --port 8183 --clear --go
 ```
 
 Connect the phone and computer to the same Wi-Fi and scan Metro's QR code with Expo Go. Allow the local development connection through the private-network firewall if prompted. This task did not provision an HTTPS origin or start a public tunnel/deployment. Without that API connection, Supabase-backed setup can be explored, but iPhone/private-media acceptance is incomplete. Native OS geocoding does not require the disabled Google web key.
@@ -76,3 +76,26 @@ When a matching development client is already installed/configured, replace `--g
 4. Use native pickers for days off, split/overnight shifts, two breaks, week/day copying and individual schedules. Add full/multiple/partial-day and individual leave. Check booking exclusions and explicit refusal of a conflicting confirmed-booking edit.
 5. Upload/replace/remove a supported logo. Drag/swing/flip the full native lanyard, change all four colors, restart and verify server persistence. Edit business metadata and revisit. Test background/foreground, reduced motion, narrow widths, English/Greek and both themes.
 6. Review all seven steps, submit without an optional logo/card customization and confirm pending approval rather than publication or verification. Record the device, OS, binary/build and any failed scenario before founder acceptance.
+
+## Retest the Step5 and card corrections
+
+Use this exact worktree and the latest draft PR23 branch above. These fixes add no native packages: reload a matching SDK58 Expo Go/development binary after restarting Metro with `--clear`. A stale JS session is not an acceptance test of the new revision.
+
+For Step5-only testing on the same Wi-Fi network:
+
+```powershell
+Set-Location 'C:\Users\Pavlos\Documents\appointoSaaS\AppointoSaaS\.tools\d022-onboarding'
+$env:PATH = 'C:\Users\Pavlos\Documents\appointoSaaS\AppointoSaaS\.tools\node-v24.22.3-win-x64;' + $env:PATH
+npm exec --workspace=@rantelio/mobile -- expo start --lan --port 8183 --clear --go
+```
+
+Scan this worktree's QR code with the iPhone. The schedule RPCs use Supabase directly; full private-logo and web-management testing still needs the approved reachable HTTPS API origin described above. Desktop `localhost` is not reachable as desktop localhost from an iPhone. Google Geocoding stays disabled.
+
+- [ ] Give two professionals different working weeks/breaks. Switch repeatedly; each week must remain unchanged.
+- [ ] Press only Save & continue once. It must open Step6. Back/reload/restart must retain every professional's exact hours.
+- [ ] With an incomplete/invalid professional, Continue must name the person/day; Save & exit should retain partial progress.
+- [ ] Open the card cold and reopen it warm. Collect the development-only `Card timing` line/Metro timing entries. They report stage timing, not a pre-asserted target.
+- [ ] Switch Light/Dark while the card is open. The surroundings must match the app; the four saved card colors must remain identical after restart.
+- [ ] Confirm the optional logo, original rope/buckle/ring, dragging, swinging, flipping and background/foreground/reduced-motion behavior on the iPhone.
+
+The founder reported the original device failures. The agent's corrected-code verification is component/Expo-browser/hosted only; physical iPhone acceptance remains unchecked. See [exact results and timing limitations](D022_PHONE_BLOCKERS.md).

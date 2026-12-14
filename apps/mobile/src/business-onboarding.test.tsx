@@ -20,12 +20,18 @@ jest.mock('@rantelio/api-client',()=>({...jest.requireActual('@rantelio/api-clie
 jest.mock('./features/setup-location',()=>({detectBusinessLocation:jest.fn()}));
 jest.mock('./components/setup-picker',()=>({SetupPicker:({label,value,onChange}:{label:string;value:string;onChange:(value:string)=>void})=>{const RN=jest.requireActual('react-native');return <RN.TextInput accessibilityLabel={label} value={value} onChangeText={onChange}/>;}}));
 const fixture:OnboardingSnapshot={business:{...fixtureBusiness,status:'draft',publicContact:{phone:'22000000',email:'',website:''}},workspace:{role:'owner',services:[],staff:[],locations:[{id:fixtureBusiness.location!.id,business_id:fixtureBusiness.id,address:'1 Fictional Road',city:'Limassol',active:true}],staffServices:[],staffLocations:[],serviceLocations:[],locationHours:[],staffHours:[],closures:[],timeOff:[],settings:null,members:[{userId:mockActor,name:'Fictional owner',role:'owner'}]},readiness:{profileReady:true,configurationReady:false,missing:['services','staff','assignments','locationHours','staffHours','settings']}};
-beforeEach(()=>{mockAuthLoading=false;mockHasAccess=true;mockOwner=true;jest.clearAllMocks();mockStorage.clear();jest.mocked(getBusinessSetupPreferences).mockResolvedValue({teamMode:null,cardStyle:defaultCardStyle});jest.mocked(saveBusinessSetupPreferences).mockResolvedValue({teamMode:'team',cardStyle:defaultCardStyle});jest.mocked(saveOnboardingOperation).mockResolvedValue({id:'90000000-0000-4000-8000-000000000098'});mockGetUser.mockResolvedValue({data:{user:{id:mockActor,email_confirmed_at:'confirmed'}},error:null});mockRpc.mockResolvedValue({data:null,error:null});jest.mocked(loadOnboarding).mockResolvedValue(fixture);jest.mocked(listPlatformCategories).mockResolvedValue([{id:fixtureBusiness.categoryId,slug:'hair',icon:'hair',displayOrder:1,legacy:false,name:{en:'Hair',el:'Μαλλιά'}}]);});
+beforeEach(()=>{mockAuthLoading=false;mockHasAccess=true;mockOwner=true;jest.clearAllMocks();mockStorage.clear();jest.mocked(getBusinessSetupPreferences).mockResolvedValue({teamMode:null,cardStyle:defaultCardStyle});jest.mocked(saveBusinessSetupPreferences).mockResolvedValue({teamMode:'team',cardStyle:defaultCardStyle});jest.mocked(saveOnboardingOperation).mockImplementation(async(_client,input)=>{await persistScheduleFixture(input);return {id:'90000000-0000-4000-8000-000000000098'};});mockGetUser.mockResolvedValue({data:{user:{id:mockActor,email_confirmed_at:'confirmed'}},error:null});mockRpc.mockResolvedValue({data:null,error:null});jest.mocked(loadOnboarding).mockResolvedValue(fixture);jest.mocked(listPlatformCategories).mockResolvedValue([{id:fixtureBusiness.categoryId,slug:'hair',icon:'hair',displayOrder:1,legacy:false,name:{en:'Hair',el:'Μαλλιά'}}]);});
 it('explains published profile moderation instead of offering a failing save form',async()=>{
  jest.mocked(loadOnboarding).mockResolvedValue({...fixture,business:{...fixture.business,status:'published'}});await render(1);
  expect(screen.queryByLabelText('Business name')).toBeNull();expect(screen.queryByRole('button',{name:/^Save$/})).toBeNull();expect(await screen.findByText(/Unpublish from the web profile editor/)).toBeTruthy();expect(mockRpc).not.toHaveBeenCalledWith('save_business_profile',expect.anything());
 });
-async function render(step:number){await renderRouter({index:()=> <PreviewProvider><OnboardingScreen/></PreviewProvider>,'business-hub':()=> <Text>Business hub destination</Text>,login:()=> <Text>Login destination</Text>},{initialUrl:`/?businessId=${fixtureBusiness.id}&step=${step}`});await screen.findByText(`Step ${step} of 7`);}
+async function persistScheduleFixture(input:Parameters<typeof saveOnboardingOperation>[1]){
+ if(input.action!=='schedules')return;
+ const previous=await loadOnboarding(null!,fixtureBusiness.id),workspace=structuredClone(previous.workspace);
+ for(const target of input.definition.targets){const rows=target.intervals.map((row,index)=>({id:`80000000-0000-4000-8000-${String(index).padStart(12,'0')}`,business_id:fixtureBusiness.id,location_id:target.locationId,weekday:row.weekday,local_start:row.start+':00',local_end:row.end+':00'}));if(target.staffId)workspace.staffHours=[...workspace.staffHours.filter(h=>h.staff_id!==target.staffId||h.location_id!==target.locationId),...rows.map(row=>({...row,staff_id:target.staffId!}))];else workspace.locationHours=[...workspace.locationHours.filter(h=>h.location_id!==target.locationId),...rows];}
+ jest.mocked(loadOnboarding).mockResolvedValue({...previous,workspace,readiness:{...previous.readiness,missing:previous.readiness.missing.filter(key=>key!=='locationHours'&&key!=='staffHours')}});
+}
+async function render(step:number){if(step===5){const value=await loadOnboarding(null!,fixtureBusiness.id);if(!value.workspace.staff.length)jest.mocked(loadOnboarding).mockResolvedValue({...value,workspace:{...value.workspace,staff:[{id:'60000000-0000-4000-8000-000000000099',business_id:fixtureBusiness.id,public_name:'Solo owner',active:true,user_id:mockActor}],staffLocations:[{staff_id:'60000000-0000-4000-8000-000000000099',location_id:fixtureBusiness.location!.id}]}});}await renderRouter({index:()=> <PreviewProvider><OnboardingScreen/></PreviewProvider>,'business-hub':()=> <Text>Business hub destination</Text>,login:()=> <Text>Login destination</Text>},{initialUrl:`/?businessId=${fixtureBusiness.id}&step=${step}`});await screen.findByText(`Step ${step} of 7`);}
 
 it('waits for complete initialization before exposing an editable form',async()=>{
  let finish!:(value:{teamMode:null;cardStyle:typeof defaultCardStyle})=>void;
@@ -72,7 +78,7 @@ it('keeps multiple breaks and copies days without filling either break',async()=
  await user.press(screen.getAllByRole('button',{name:'Add a break'})[0]!);await user.clear(screen.getByLabelText('Monday Break start 1'));await user.type(screen.getByLabelText('Monday Break start 1'),'12:00');await user.clear(screen.getByLabelText('Monday Break finish 1'));await user.type(screen.getByLabelText('Monday Break finish 1'),'13:00');
  await user.press(screen.getByRole('button',{name:'Add another break'}));await user.clear(screen.getByLabelText('Monday Break start 2'));await user.type(screen.getByLabelText('Monday Break start 2'),'15:00');await user.clear(screen.getByLabelText('Monday Break finish 2'));await user.type(screen.getByLabelText('Monday Break finish 2'),'16:00');
  await user.press(screen.getByRole('button',{name:'Copy Monday'}));await user.press(screen.getByRole('button',{name:'Tuesday'}));await user.press(screen.getByRole('button',{name:'Copy to selected days'}));await user.press(screen.getByRole('button',{name:'Save & continue'}));await screen.findByText('Step 6 of 7');
- expect(saveOnboardingOperation).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({action:'schedules',definition:{targets:[{locationId:fixtureBusiness.location!.id,staffId:null,intervals:[{weekday:1,start:'09:00',end:'12:00'},{weekday:1,start:'13:00',end:'15:00'},{weekday:1,start:'16:00',end:'19:00'},{weekday:2,start:'09:00',end:'12:00'},{weekday:2,start:'13:00',end:'15:00'},{weekday:2,start:'16:00',end:'19:00'}]}]}}));
+ expect(saveOnboardingOperation).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({action:'schedules',definition:{targets:[{locationId:fixtureBusiness.location!.id,staffId:null,intervals:[{weekday:1,start:'09:00',end:'12:00'},{weekday:1,start:'13:00',end:'15:00'},{weekday:1,start:'16:00',end:'19:00'},{weekday:2,start:'09:00',end:'12:00'},{weekday:2,start:'13:00',end:'15:00'},{weekday:2,start:'16:00',end:'19:00'}]},{locationId:fixtureBusiness.location!.id,staffId:'60000000-0000-4000-8000-000000000099',intervals:[{weekday:1,start:'09:00',end:'12:00'},{weekday:1,start:'13:00',end:'15:00'},{weekday:1,start:'16:00',end:'19:00'},{weekday:2,start:'09:00',end:'12:00'},{weekday:2,start:'13:00',end:'15:00'},{weekday:2,start:'16:00',end:'19:00'}]}]}}));
 });
 it('copies a staff schedule explicitly and saves both visible and hidden edited targets atomically',async()=>{
  const staffId='60000000-0000-4000-8000-000000000099';jest.mocked(getBusinessSetupPreferences).mockResolvedValue({teamMode:'team',cardStyle:defaultCardStyle});jest.mocked(loadOnboarding).mockResolvedValue({...fixture,workspace:{...fixture.workspace,staff:[{id:staffId,business_id:fixtureBusiness.id,public_name:'Fictional professional',active:true}],staffLocations:[{staff_id:staffId,location_id:fixtureBusiness.location!.id}],locationHours:[{id:'80000000-0000-4000-8000-000000000001',business_id:fixtureBusiness.id,location_id:fixtureBusiness.location!.id,weekday:1,local_start:'09:00:00',local_end:'18:00:00'}]}});
@@ -127,7 +133,7 @@ it('keeps review readable and optional logo/card actions separate from submissio
 
 it('keeps schedule save and Continue alive when the same authenticated session revalidates',async()=>{
  let finish!:(value:{id:string})=>void;
- jest.mocked(saveOnboardingOperation).mockImplementation(()=>new Promise(resolve=>{finish=resolve;}));
+ jest.mocked(saveOnboardingOperation).mockImplementation((_client,input)=>new Promise(resolve=>{finish=value=>{void persistScheduleFixture(input).then(()=>resolve(value));};}));
  await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);
  await user.press(screen.getByRole('button',{name:'Save & continue'}));await waitFor(()=>expect(saveOnboardingOperation).toHaveBeenCalledTimes(1));
  await act(async()=>{mockAuthLoading=true;mockAuthListeners.forEach(listener=>listener());});
@@ -137,11 +143,26 @@ it('keeps schedule save and Continue alive when the same authenticated session r
 });
 it.each(['signout','membership revoked'])('discards late Continue after %s during a schedule save',async reason=>{
  let finish!:(value:{id:string})=>void;
- jest.mocked(saveOnboardingOperation).mockImplementation(()=>new Promise(resolve=>{finish=resolve;}));
+ jest.mocked(saveOnboardingOperation).mockImplementation((_client,input)=>new Promise(resolve=>{finish=value=>{void persistScheduleFixture(input).then(()=>resolve(value));};}));
  await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);
  await user.press(screen.getByRole('button',{name:'Save & continue'}));await waitFor(()=>expect(saveOnboardingOperation).toHaveBeenCalledTimes(1));
  await act(async()=>{if(reason==='signout')mockHasAccess=false;else mockOwner=false;mockAuthListeners.forEach(listener=>listener());});
  if(reason==='signout')await screen.findByText('Login destination');else await screen.findByText('Your role can use the existing web management tools. Owner setup is restricted to owners.');
  await act(async()=>finish({id:'90000000-0000-4000-8000-000000000098'}));
  expect(screen.queryByText('Step 6 of 7')).toBeNull();
+});
+it('does not announce Saved or advance when a successful transport response has no matching persisted hours',async()=>{
+ jest.mocked(saveOnboardingOperation).mockResolvedValue({id:'90000000-0000-4000-8000-000000000098'});
+ await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);await user.press(screen.getByRole('button',{name:'Save & continue'}));
+ await screen.findByRole('button',{name:'Recover pending save'});expect(screen.getByText('Step 5 of 7')).toBeTruthy();expect(screen.queryByText('Saved')).toBeNull();expect(screen.getByLabelText('Monday Start working').props.value).toBe('09:00');
+});
+
+it('returns from Step6 to authoritative staff hours and can continue again without another batch',async()=>{
+ await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);await user.press(screen.getByRole('button',{name:'Save & continue'}));await screen.findByText('Step 6 of 7');await user.press(screen.getByRole('button',{name:'Back'}));await screen.findByText('Step 5 of 7');expect(screen.getByLabelText('Monday Start working').props.value).toBe('09:00');await user.press(screen.getByRole('button',{name:'Save & continue'}));await screen.findByText('Step 6 of 7');expect(saveOnboardingOperation).toHaveBeenCalledTimes(1);
+});
+
+it('allows Save & exit to persist partial hours while Continue requires every professional',async()=>{
+ jest.mocked(getBusinessSetupPreferences).mockResolvedValue({teamMode:'team',cardStyle:defaultCardStyle});
+ await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);await user.press(screen.getByRole('button',{name:'Save & exit'}));await screen.findByText('Business hub destination');
+ const persisted=await loadOnboarding(null!,fixtureBusiness.id);expect(persisted.workspace.locationHours).toHaveLength(1);expect(persisted.workspace.staffHours).toHaveLength(0);
 });

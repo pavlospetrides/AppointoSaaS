@@ -2,6 +2,9 @@ import { act,render,screen,waitFor } from '@testing-library/react-native';
 import { Text,AppState } from 'react-native';
 import type { AppStateStatus } from 'react-native';
 import { AuthProvider,useAuth } from './lib/auth-context';
+import {cacheBusinessCard,getCachedBusinessCard} from './lib/business-card-cache';
+import {fixtureBusiness} from '../../../tests/e2e/customer-booking-fixture';
+import {defaultCardStyle} from '@rantelio/contracts';
 import { authClient } from './lib/auth-client';
 jest.mock('./lib/auth-client',()=>({authClient:{auth:{getUser:jest.fn(),onAuthStateChange:jest.fn(),startAutoRefresh:jest.fn(),stopAutoRefresh:jest.fn()},rpc:jest.fn()}}));
 function State() {const {access,loading,networkError}=useAuth();return <Text>{loading ? 'restoring':networkError ? 'network':access?.profile.displayName ?? 'signed-out'}</Text>;}
@@ -23,7 +26,8 @@ test('restores a validated session, refreshes only while active and clears live 
   await render(<AuthProvider><State /></AuthProvider>);await act(async()=>stateListener('active'));
   await waitFor(()=>expect(screen.getByText('Fictional customer')).toBeOnTheScreen());expect(client.auth.startAutoRefresh).toHaveBeenCalled();
   await act(async()=>stateListener('background'));expect(client.auth.stopAutoRefresh).toHaveBeenCalled();
-  await act(async()=>eventCallback('SIGNED_OUT'));expect(screen.getByText('signed-out')).toBeOnTheScreen();listener.mockRestore();
+  cacheBusinessCard({actor:'10000000-0000-4000-8000-000000000003',business:fixtureBusiness,preferences:{teamMode:'solo',cardStyle:defaultCardStyle},at:Date.now()});
+  await act(async()=>eventCallback('SIGNED_OUT'));expect(getCachedBusinessCard('10000000-0000-4000-8000-000000000003',fixtureBusiness.id)).toBeNull();expect(screen.getByText('signed-out')).toBeOnTheScreen();listener.mockRestore();
 });
 test('fails closed when the hosted live-access check rejects a stale or revoked membership',async()=>{
   mockRpc.mockResolvedValue({data:null,error:{code:'42501'}});
