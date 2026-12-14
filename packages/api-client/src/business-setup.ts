@@ -1,0 +1,8 @@
+import type {SupabaseClient} from '@supabase/supabase-js';
+import {businessSetupPreferencesSchema,cardStyleSchema,scheduleBatchSchema} from '@rantelio/contracts';
+import type {CardStyle,Database,ScheduleTarget} from '@rantelio/contracts';
+export async function getBusinessSetupPreferences(client:SupabaseClient<Database>,business:string){const result=await client.rpc('get_business_setup_preferences',{business});if(result.error)throw Error('SETUP_PREFERENCES_UNAVAILABLE');return businessSetupPreferencesSchema.parse(result.data);}
+export async function saveBusinessSetupPreferences(client:SupabaseClient<Database>,business:string,actor:string,input:{teamMode?:'solo'|'team';cardStyle?:CardStyle}){
+ const result=await client.rpc('save_business_setup_preferences',{business,expected_actor:actor,...(input.teamMode?{team_mode:input.teamMode}:{}),...(input.cardStyle?{card_style:cardStyleSchema.parse(input.cardStyle)}:{})});if(result.error)throw Error(result.error.message==='TEAM_EXISTS'?'TEAM_EXISTS':'SETUP_PREFERENCES_UNAVAILABLE');return businessSetupPreferencesSchema.parse(result.data);
+}
+export async function saveOnboardingSchedules(client:SupabaseClient<Database>,business:string,actor:string,requestId:string,targets:ScheduleTarget[]){const result=await client.rpc('save_onboarding_schedules',{business,expected_actor:actor,request_id:requestId,definition:scheduleBatchSchema.parse(targets)});if(result.error)throw Error(result.error.message==='RESERVATION_CONFLICT'?'RESERVATION_CONFLICT':result.error.code==='42501'?'ONBOARDING_FORBIDDEN':result.error.code?.startsWith('22')||result.error.code?.startsWith('23')?'ONBOARDING_VALIDATION':'ONBOARDING_SAVE_FAILED');return result.data;}

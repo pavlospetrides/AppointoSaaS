@@ -8,7 +8,7 @@ export async function loadOnboarding(client:SupabaseClient<Database>,businessId:
 }
 export async function saveOnboardingOperation(client:SupabaseClient<Database>,input:OnboardingOperation){
  const command=onboardingOperationSchema.parse(input);
- const {data,error}=await client.rpc('save_onboarding_operation',{business:command.businessId,expected_actor:command.expectedActorId,request_id:command.requestId,operation:command.action,entity_id:command.id!,definition:command.definition});
- if(error)throw Error(error.message==='IDEMPOTENCY_CONFLICT'?'IDEMPOTENCY_CONFLICT':error.code?.startsWith('22')||error.code?.startsWith('23')?'ONBOARDING_VALIDATION':error.code==='42501'?'ONBOARDING_FORBIDDEN':'ONBOARDING_SAVE_FAILED');
+ const {data,error}=command.action==='schedules'?await client.rpc('save_onboarding_schedules',{business:command.businessId,expected_actor:command.expectedActorId,request_id:command.requestId,definition:command.definition.targets}):await client.rpc('save_onboarding_operation',{business:command.businessId,expected_actor:command.expectedActorId,request_id:command.requestId,operation:command.action,entity_id:command.id!,definition:command.definition});
+ if(error)throw Error(error.message==='RESERVATION_CONFLICT'?'RESERVATION_CONFLICT':error.message==='IDEMPOTENCY_CONFLICT'?'IDEMPOTENCY_CONFLICT':error.code?.startsWith('22')||error.code?.startsWith('23')?'ONBOARDING_VALIDATION':error.code==='42501'?'ONBOARDING_FORBIDDEN':'ONBOARDING_SAVE_FAILED');
  return onboardingResultSchema.parse(data);
 }

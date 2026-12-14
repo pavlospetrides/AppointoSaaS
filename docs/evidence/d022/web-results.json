@@ -1,0 +1,37 @@
+{
+  "kind": "hybrid-ui-with-real-hosted-canonical-persistence",
+  "platform": "web",
+  "checks": [
+    "Step 1 retains canonical profile persistence and advances once",
+    "Simulated browser GPS/mocked Google address is correctable; manual fallback saves without invented coordinates",
+    "Two Add actions immediately show two authoritative services; actual lost-response replay creates no duplicate",
+    "Step 3 Continue advances once without resubmitting an empty service form",
+    "Solo profile is owner-linked and automatically assigned to both saved services/location",
+    "Team Add appends real profiles without creating employee accounts",
+    "Selected team UI survives reload through the explicitly mocked proposed preference transport",
+    "Save & Exit plus actual logout/login resumes the authoritative incomplete step",
+    "Continue persists all hidden and visible professionals with Monday/Tuesday breaks and Sunday off",
+    "Booking preferences use the actual receipt-safe canonical endpoint",
+    "Optional logo uploads through the actual authorized media endpoint/storage",
+    "Original lanyard flips, displays authoritative business metadata and reloads independent colors from labelled preference fixtures",
+    "Greek/dark card controls and reduced-motion flipping remain usable at 320px",
+    "Card metadata refreshes from the actual owner profile; clean palette refresh uses explicitly mocked preference transport",
+    "Actual submission requests moderation without publishing or verifying"
+  ],
+  "mocked": [
+    "new preference reads/writes (per-business fixture map)",
+    "new atomic schedule batch/receipt transport (forwards real canonical schedule writes)",
+    "Google reverse-geocoding response; simulated browser coordinates"
+  ],
+  "actual": [
+    "hosted Auth login",
+    "installed D021 service/staff/policy receipts",
+    "profile/location RPCs",
+    "weekly interval persistence",
+    "media validation/owner authorization/storage",
+    "publication request"
+  ],
+  "permanentlyAppliedD022": false,
+  "physicalDevice": false,
+  "realGoogleRequest": false
+}

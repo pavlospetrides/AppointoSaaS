@@ -617,6 +617,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
+            // D0.2.2 reviewed forward migration; regenerate after founder-approved installation.
+            get_business_setup_preferences: {Args:{business:string};Returns:Json}
+            save_business_setup_preferences: {Args:{business:string;expected_actor:string;team_mode?:string;card_style?:Json};Returns:Json}
+            save_onboarding_schedules: {Args:{business:string;expected_actor:string;request_id:string;definition:Json};Returns:Json}
             "acknowledge_management_intent":
 { Args: { "business": string,"expected_actor": string,"intent": string }; Returns: boolean
                            },

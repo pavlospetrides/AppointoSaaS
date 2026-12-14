@@ -1,0 +1,56 @@
+{
+  "node": "24.22.3",
+  "npm": "11.19.1",
+  "sharedToolTests": 416,
+  "native": {
+    "fullBaselinePassed": 152,
+    "suites": 29,
+    "affectedWizardPassed": 15,
+    "additionalSamePageRecoveryPassed": 2,
+    "mocked": true,
+    "physicalDevice": false
+  },
+  "browserRegression": {
+    "total": 104,
+    "initialPassed": 102,
+    "initialHarnessFailures": [
+      "inlined local test origin3101 versus expected3000",
+      "trace teardown artifact collision from overlapping local runner"
+    ],
+    "correctedFocusedPassed": 3,
+    "assertionsWeakened": false,
+    "testsRemoved": false,
+    "localExpoPort": 8183,
+    "existingMainExpo8081Preserved": true
+  },
+  "hybrid": {
+    "web": 15,
+    "expoBrowser": 21,
+    "focusedCardVisual": 3
+  },
+  "migration": {
+    "rollbackAssertions": 19,
+    "permanentlyApplied": false,
+    "checksum": "63ae243bc4dbed0d86ecc0f61b76c79c427f592b27809c6f30389c082679e796"
+  },
+  "checks": {
+    "lint": "passed; affected-file rechecks passed",
+    "typecheck": "all workspaces passed; affected rechecks passed",
+    "nextProductionBuild": "passed",
+    "nativeExport": [
+      "android",
+      "ios",
+      "web",
+      "bundled DOM sub-pages"
+    ],
+    "expoCompatibility": "passed",
+    "expoDoctor": "20/20",
+    "credentialScan": "204 public artifacts passed"
+  },
+  "dependencyAudit": {
+    "moderate": 25,
+    "high": 0,
+    "critical": 0
+  },
+  "ci": "Canonical Linux workflow runs on the dedicated push/PR; consult live PR checks"
+}

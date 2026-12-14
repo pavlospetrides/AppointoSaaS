@@ -1,0 +1,4 @@
+import {it,expect,vi} from 'vitest';
+import {googleBusinessAddress} from '../apps/web/src/business/geocoding';
+it('maps Google address components and never requires a map or Places',async()=>{const fetcher=vi.fn().mockResolvedValue(Response.json({status:'OK',results:[{address_components:[{long_name:'12',types:['street_number']},{long_name:'Example Road',types:['route']},{long_name:'Limassol',types:['locality']},{long_name:'Limassol District',types:['administrative_area_level_1']}]}]}));expect(await googleBusinessAddress(34.6,33,'en','test-key',fetcher)).toEqual({address:'12 Example Road',city:'Limassol',district:'Limassol District'});expect(fetcher.mock.calls[0]![0].hostname).toBe('maps.googleapis.com');});
+it('does not make a provider request without configured credentials',async()=>{const fetcher=vi.fn();await expect(googleBusinessAddress(34,33,'en','',fetcher)).rejects.toThrow('GEOCODER_UNAVAILABLE');expect(fetcher).not.toHaveBeenCalled();});

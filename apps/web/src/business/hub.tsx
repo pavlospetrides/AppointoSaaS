@@ -15,6 +15,8 @@ export function BusinessHub({access,summaries}:{access:AuthAccess;summaries:Reco
  <Link className="button secondary" href={`/dashboard/${m.businessId}/calendar`}>{c.calendar}</Link>
  {m.role==='owner'&&<Link className="button" href={`/onboarding?businessId=${m.businessId}`}>{c.resume}</Link>}
  {(['services','staff','schedules','exceptions','settings'] as const).map(section=><Link className="button secondary" key={section} href={m.role==='owner'?`/onboarding?businessId=${m.businessId}&step=${({services:3,staff:4,schedules:5,exceptions:5,settings:6})[section]}`:`/dashboard/${m.businessId}/${section}`}>{o[section]}</Link>)}
+ {m.role==='owner'&&<Link className="button secondary" href={`/dashboard/${m.businessId}/staff`}>{locale==='el'?'Υπηρεσίες επαγγελματιών':'Manage professional services'}</Link>}
+ {m.role==='owner'&&<Link className="button secondary" href={`/business-card/${m.businessId}`}>My Rantelio Card</Link>}
  {m.role==='owner'&&<Link className="button secondary" href={`/dashboard/${m.businessId}/profile`}>{c.steps[0]}</Link>}
  </div></section>)}<p><Link className="button secondary" href="/account" onClick={()=>localStorage.setItem(`rantelio.mode:${access.profile.id}`,'customer')}>{c.customer}</Link></p>
  </main><Footer/></>;
