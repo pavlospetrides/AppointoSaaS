@@ -1,6 +1,11 @@
 import {describe,it,expect} from 'vitest';
-import {dayToIntervals,intervalsToDay,weekToIntervals,copyWeek,serviceDefinition,staffDefinition} from './onboarding-ux';
+import {dayToIntervals,intervalsToDay,weekToIntervals,copyWeek,serviceDefinition,staffDefinition,onboardingError} from './onboarding-ux';
 import type {OperationalWorkspace,OwnerBusiness} from '@rantelio/contracts';
+it('keeps the exact RPC reason and supplies an actionable remedy when the database has no hint',()=>{
+ const failure=Object.assign(new Error('ONBOARDING_VALIDATION'),{name:'OnboardingRpcError',reason:'RESERVATION_CONFLICT',details:'Maria: Monday',hint:''});
+ expect(onboardingError(failure,'en')).toContain('RESERVATION_CONFLICT');expect(onboardingError(failure,'en')).toContain('confirmed appointment');
+ expect(onboardingError(new Error('Secure session exceeds the supported size.'),'en')).toContain('Secure session exceeds the supported size.');
+});
 import {onboardingStep} from './onboarding';
 const location='10000000-0000-4000-8000-000000000001',category='20000000-0000-4000-8000-000000000001',service='30000000-0000-4000-8000-000000000001',staff='40000000-0000-4000-8000-000000000001',actor='50000000-0000-4000-8000-000000000001';
 const business={categoryId:category,location:{id:location}} as OwnerBusiness;

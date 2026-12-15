@@ -28,8 +28,10 @@ it('retains independent A and B weeks through repeated switching and saves both 
  await choose('Maria');await fireEvent.press(screen.getAllByRole('button',{name:'Working day'})[1]!);await edit('Tuesday Start working','10:00');await edit('Tuesday Finish working','19:00');await fireEvent.press(screen.getAllByRole('button',{name:'Add a break'})[0]!);await edit('Tuesday Break start 1','15:00');await edit('Tuesday Break finish 1','16:00');
  await fireEvent.press(screen.getByRole('button',{name:'Copy Tuesday'}));for(const day of ['Wednesday','Thursday','Friday','Saturday'])await fireEvent.press(screen.getByRole('button',{name:day}));await fireEvent.press(screen.getByRole('button',{name:'Copy to selected days'}));
  for(let i=0;i<2;i++){await choose('Andreas');expect(screen.getByLabelText('Monday Finish working').props.value).toBe('17:00');expect(screen.getByLabelText('Monday Break start 1').props.value).toBe('13:00');await choose('Maria');expect(screen.getByLabelText('Tuesday Start working').props.value).toBe('10:00');expect(screen.queryByLabelText('Monday Start working')).toBeNull();}
+ await choose('Andreas');await fireEvent.press(screen.getByRole('button',{name:'Approve extended hours and customer booking'}));
+ await choose('Maria');await fireEvent.press(screen.getByRole('button',{name:'Approve extended hours and customer booking'}));
  await act(async()=>saveRef.current());
- expect(mutate).toHaveBeenCalledTimes(1);expect(mutate).toHaveBeenCalledWith('schedules',null,{targets:[{locationId:location,staffId:person,intervals:[1,2,3,4,5].flatMap(weekday=>[{weekday,start:'09:00',end:'13:00'},{weekday,start:'14:00',end:'17:00'}])},{locationId:location,staffId:other,intervals:[2,3,4,5,6].flatMap(weekday=>[{weekday,start:'10:00',end:'15:00'},{weekday,start:'16:00',end:'19:00'}])}]});
+ expect(mutate).toHaveBeenCalledTimes(1);expect(mutate).toHaveBeenCalledWith('schedules',null,{targets:[{locationId:location,staffId:person,extendedHours:'bookable',intervals:[1,2,3,4,5].flatMap(weekday=>[{weekday,start:'09:00',end:'13:00'},{weekday,start:'14:00',end:'17:00'}])},{locationId:location,staffId:other,extendedHours:'bookable',intervals:[2,3,4,5,6].flatMap(weekday=>[{weekday,start:'10:00',end:'15:00'},{weekday,start:'16:00',end:'19:00'}])}]});
  expect(screen.queryByRole('button',{name:'Save schedule'})).toBeNull();
 });
 

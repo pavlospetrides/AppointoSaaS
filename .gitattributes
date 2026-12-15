@@ -2,3 +2,4 @@
 supabase/migrations/20261213080000_public_availability_days.sql text eol=lf
 supabase/migrations/20261213220000_professional_onboarding.sql text eol=lf
 supabase/migrations/20261214120000_business_setup_preferences.sql text eol=lf
+supabase/migrations/20261215072705_owner_extended_professional_hours.sql text eol=lf

@@ -1,5 +1,7 @@
 # D0.2.2 phone acceptance
 
+**15 December release blocker:** extended hours need a new, separately approved migration before installed-transport/iPhone acceptance can pass. See [critical Step 5 report, checksum and rollback evidence](D022_CRITICAL_STEP5.md). Earlier inside-hours browser checks do not prove this scenario. After approved installation, use the latest PR23 bundle: enter Maria09:00–17:00, Giorgos09:00–19:00 and Kostas10:00–16:00 against normal Monday09:00–17:00; explicitly approve Giorgos's extended customer bookings, press Save & Continue once, verify all authoritative rows and automatic Step6, then Back and Continue again. Repeat rejection/network recovery while checking preserved inputs and exact errors. Physical acceptance remains pending; keep PR23 draft.
+
 PR23 remains draft. These are instructions for founder execution, not evidence that a phone was tested. Hosted verification and screenshots are in [D022_FINAL_HOSTED](D022_FINAL_HOSTED.md).
 
 Worktree: `C:\Users\Pavlos\Documents\appointoSaaS\AppointoSaaS\.tools\d022-onboarding`

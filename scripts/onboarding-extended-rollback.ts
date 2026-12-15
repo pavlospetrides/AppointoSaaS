@@ -1,0 +1,82 @@
+/** Actual pinned hosted SQL; proposed migration and every fixture end in ROLLBACK. */
+import assert from 'node:assert/strict';
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
+import {createHash,randomUUID} from 'node:crypto';
+import process from 'node:process';
+import {hostedDb,protectedSnapshot,canonicalSnapshot} from './onboarding-hosted-support.ts';
+import {extendedHoursBrowser} from './onboarding-extended-browser.ts';
+const baseline=process.argv[2]==='--baseline';
+if(!baseline&&process.argv[2]!=='--rollback-only')throw Error('Use --rollback-only (or --baseline to prove the regression).');
+const migration='20261215072705_owner_extended_professional_hours.sql',sql=readFileSync('supabase/migrations/'+migration,'utf8'),db=hostedDb(),checks:string[]=[];
+assert.equal((sql.match(/^begin;$/gm)??[]).length,1,'Proposal must have exactly one outer transaction');
+assert.equal((sql.match(/^commit;$/gm)??[]).length,1,'Proposal must have exactly one final commit to strip for rollback verification');
+const check=(condition:unknown,label:string)=>{assert.ok(condition,label);checks.push(label);process.stdout.write(`ok ${checks.length} - ${label}\n`);};
+let before:Awaited<ReturnType<typeof protectedSnapshot>>|undefined;
+const actor=randomUUID(),session=randomUUID();
+async function rejected(query:string,args:unknown[],reason:string){await db.query('savepoint rejection');let message='';try{await db.query(query,args);}catch(error){message=(error as Error).message;}await db.query('rollback to savepoint rejection');assert.equal(message,reason);}
+try{
+ await db.connect();before=await protectedSnapshot(db);const canonical=await canonicalSnapshot(db),history=(await db.query('select * from supabase_migrations.schema_migrations order by version')).rows;
+ check(history.at(-1).version==='20261214120000','Installed baseline is the original approved D022 migration');
+ await db.query('begin');await db.query("set local statement_timeout='60s'");
+ if(!baseline)await db.query(sql.replace(/^begin;$/m,'').replace(/^commit;$/m,''));
+ await db.query("insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values($1,$2,clock_timestamp(),'{\"display_name\":\"Fictional extended-hours rollback owner\"}')",[actor,`extended-${actor}@rantelio.invalid`]);
+ await db.query('insert into auth.sessions(id,user_id,created_at,updated_at) values($1,$2,clock_timestamp(),clock_timestamp())',[session,actor]);
+ const category=(await db.query('select id from public.categories order by id limit 1')).rows[0].id;
+ await db.query("select set_config('request.jwt.claims',$1,true)",[JSON.stringify({sub:actor,role:'authenticated',session_id:session})]);await db.query('set local role authenticated');
+ const business=(await db.query('select public.begin_business_onboarding($1,$2) id',['Fictional extended rollback',category])).rows[0].id;
+ await db.query('select public.save_business_profile($1,$2)',[business,{name:'Fictional extended rollback',slug:`extended-${actor}`,categoryId:category,description:'Fictional extended-hours rollback-only verification.',phone:'22000000',email:'',website:'',location:{address:'Fictional street 12',city:'Limassol',district:'Limassol',latitude:null,longitude:null,timezone:'Europe/Nicosia'}}]);
+ const location=(await db.query('select public.get_owner_business($1) data',[business])).rows[0].data.location.id;
+ const service=(await db.query('select public.save_operational_service($1,null,$2) id',[business,{name:'Fictional haircut',description:'',categoryId:category,priceCents:2500,durationMinutes:30,bufferBeforeMinutes:5,bufferAfterMinutes:5,active:true,locationIds:[location],staffIds:[]}])).rows[0].id;
+ const staff:string[]=[];for(const publicName of ['Maria','Giorgos','Kostas'])staff.push((await db.query('select public.save_operational_staff($1,null,$2) id',[business,{publicName,active:true,locationIds:[location],serviceIds:[service],userId:null}])).rows[0].id);
+ const hours=(start:string,end:string,weekday=1)=>[{weekday,start,end}];
+ const targets=[{locationId:location,staffId:null,intervals:hours('09:00','17:00')},{locationId:location,staffId:staff[0],intervals:hours('09:00','17:00')},{locationId:location,staffId:staff[1],intervals:[...hours('08:00','12:00'),...hours('13:00','19:00'),...hours('10:00','14:00',0)],extendedHours:'bookable'},{locationId:location,staffId:staff[2],intervals:hours('10:00','16:00')}];
+ const batch=async(input:unknown,key=randomUUID())=>(await db.query('select public.save_onboarding_schedules($1,$2,$3,$4) data',[business,actor,key,JSON.stringify(input)])).rows[0].data;
+ const workspace=async()=>(await db.query('select public.get_operational_workspace($1) data',[business])).rows[0].data;
+ if(process.argv[3]==='--browser'){
+  await db.query('savepoint before_browser');
+  await db.query('select public.save_business_setup_preferences($1,$2,$3,null)',[business,actor,'team']);
+  await extendedHoursBrowser(db,actor,session,business,location,staff);
+  check(true,'Expo browser enters three weeks, approves extension, persists exact SQL rows and reaches Step 6 from one press');
+  await db.query('rollback to savepoint before_browser');
+ }
+ const key=randomUUID();check((await batch(baseline?targets.map(({extendedHours,...target})=>{void extendedHours;return target;}):targets,key)).saved===4,'One atomic save accepts three different professional schedules and explicit extended-hours approval');
+ const saved=await workspace();check(saved.locationHours.length===1&&saved.staffHours.length===5&&saved.scheduleAuthorizations.length===1,'Authoritative rows and exact owner decision reload; normal public hours stay 09–17');
+ await db.query('reset role');const evidence=(await db.query('select authorized_by,mode,intervals from private.staff_schedule_authorizations where business_id=$1',[business])).rows;
+ check(evidence.length===1&&evidence[0].authorized_by===actor&&evidence[0].mode==='bookable','Approval is durably actor-bound in private storage');await db.query('set local role authenticated');
+ check((await batch(targets,key)).saved===4,'Lost-response retry returns the original receipt');
+ const prior=await workspace();await rejected('select public.save_onboarding_schedules($1,$2,$3,$4)',[business,actor,randomUUID(),JSON.stringify([{...targets[0],intervals:hours('09:00','18:00')},{...targets[3],intervals:hours('07:00','20:00')}])],'OUTSIDE_OPENING_HOURS');assert.deepEqual(await workspace(),prior);check(true,'Unapproved early/late hours reject the whole batch and preserve every existing schedule');
+ await rejected('select public.save_onboarding_schedules($1,$2,$3,$4)',[business,actor,randomUUID(),JSON.stringify([{...targets[2],extendedHours:undefined,intervals:hours('07:00','20:00')}])],'OUTSIDE_OPENING_HOURS');check(true,'Approval cannot be reused for a different professional interval');
+ await db.query('reset role');await db.query("update public.businesses set status='published' where id=$1",[business]);await db.query('set local role authenticated');
+ // Fixed next Sunday/Monday based on the database clock, within default horizon.
+ const date=(await db.query("select (date_trunc('week',now() at time zone 'Europe/Nicosia')::date+7)::text value")).rows[0].value;
+ const filters={businessId:business,locationId:location,serviceId:service,dateFrom:date,dateTo:date,limit:50};
+ const search=async(provider:string,day=date)=>(await db.query('select public.search_available_appointments($1) data',[{...filters,staffId:provider,dateFrom:day,dateTo:day}])).rows[0].data.offers as {localStart:string;startsAt:string;priceCents:number}[];
+ const offers=await search(staff[1]!);check(offers.some(o=>o.localStart.slice(11,16)>='17:00')&&offers.some(o=>o.localStart.slice(11,16)<'09:00'),'Canonical public search includes owner-approved early/late availability');
+ check(offers.every(o=>o.localStart.slice(11,16)<'11:30'||o.localStart.slice(11,16)>='13:05'),'Extended availability preserves the break and service buffers');
+ const maria=await search(staff[0]!),kostas=await search(staff[2]!);check(maria.length>0&&maria.every(o=>o.localStart.slice(11,16)<'17:00')&&kostas.length>0&&kostas.every(o=>o.localStart.slice(11,16)>='10:00'&&o.localStart.slice(11,16)<'16:00'),'Other professionals remain limited to their own unapproved schedules');
+ const sunday=(await db.query("select ($1::date-1)::text value",[date])).rows[0].value;
+ check((await search(staff[1]!,sunday)).length>0&&(await search(staff[0]!,sunday)).length===0,'Approved normally closed Sunday is provider-specific');
+ const days=(await db.query('select public.get_availability_days($1) data',[{businessId:business,locationId:location,serviceId:service,staffId:staff[1],dateFrom:sunday,dateTo:sunday}])).rows[0].data;
+ check(days.days[0].state==='available','Calendar classification agrees with the canonical offer engine on the approved closed day');
+ const late=offers.find(o=>o.localStart.slice(11,16)>='17:00')!;
+ const booking=(await db.query('select public.create_booking($1) data',[{serviceId:service,locationId:location,staffId:staff[1],startsAt:late.startsAt,expectedPriceCents:late.priceCents,idempotencyKey:randomUUID(),expectedActorId:actor}])).rows[0].data;
+ check(Boolean(booking.id),'Canonical booking accepts an approved extended slot');
+ await rejected('select public.save_onboarding_schedules($1,$2,$3,$4)',[business,actor,randomUUID(),JSON.stringify([{...targets[2],extendedHours:'revoke'}])],'RESERVATION_CONFLICT');check(true,'Revocation cannot invalidate a confirmed extended appointment');
+ check(!(await search(staff[1]!)).some(o=>o.startsAt===late.startsAt),'Confirmed appointment occupancy remains protected');
+ await db.query('select public.cancel_booking($1)',[{id:booking.id,expectedVersion:booking.version,expectedActorId:actor,idempotencyKey:randomUUID()}]);
+ await batch([{...targets[2],extendedHours:'schedule-only'}]);check((await search(staff[1]!)).every(o=>o.localStart.slice(11,16)>='09:00'&&o.localStart.slice(11,16)<'17:00'),'Schedule-only approval persists extended hours without opening extended customer bookings');
+ await batch([{...targets[2],extendedHours:'bookable'}]);
+ await db.query('select public.save_operational_exception($1,null,$2)',[business,{kind:'location',targetId:location,startsLocal:date+'T00:00',endsLocal:date+'T23:59',startOffset:null,endOffset:null,reason:'Fictional closure'}]);
+ check((await search(staff[1]!)).length===0,'Explicit business closure still blocks approved extended hours');
+ const closure=(await workspace()).closures[0].id;await db.query("select public.remove_operational_exception($1,$2,'location')",[business,closure]);
+ await db.query('select public.save_operational_exception($1,null,$2)',[business,{kind:'staff',targetId:staff[1],startsLocal:date+'T00:00',endsLocal:date+'T23:59',startOffset:null,endOffset:null,reason:'Fictional leave'}]);
+ check((await search(staff[1]!)).length===0,'Staff leave still blocks all extended availability');
+ await batch([{...targets[2],extendedHours:'revoke'}]);check((await search(staff[1]!,sunday)).length===0,'Owner revocation closes extended availability without erasing the entered schedule');
+ await db.query('reset role');await db.query("update public.business_members set role='manager' where business_id=$1 and user_id=$2",[business,actor]);await db.query('set local role authenticated');
+ await rejected('select public.save_onboarding_schedules($1,$2,$3,$4)',[business,actor,randomUUID(),JSON.stringify([targets[2]])],'FORBIDDEN');
+ check(true,'Manager membership cannot approve extended hours or acquire owner permissions');
+ await rejected('select * from private.staff_schedule_authorizations',[],'permission denied for table staff_schedule_authorizations');check(true,'Private approval evidence is unavailable to direct client queries');
+ await db.query('rollback');assert.deepEqual(await protectedSnapshot(db),before);assert.deepEqual(await canonicalSnapshot(db),canonical);assert.deepEqual((await db.query('select * from supabase_migrations.schema_migrations order by version')).rows,history);
+ check((await db.query("select to_regclass('private.staff_schedule_authorizations') object")).rows[0].object===null,'Rollback removes the proposed schema and all fixtures; existing data/functions/history preserved');
+ mkdirSync('docs/evidence/d022-extended',{recursive:true});writeFileSync('docs/evidence/d022-extended/rollback.json',JSON.stringify({migration,checksum:createHash('sha256').update(sql).digest('hex'),project:'pdraombytacqqseueuvf',checks,permanentlyApplied:false,protectedTables:Object.keys(before).length},null,2)+'\n');
+}catch(error){await db.query('rollback').catch(()=>{});if(before)assert.deepEqual(await protectedSnapshot(db),before);process.stderr.write(`Extended-hours rollback test failed: ${(error as Error).message}\n`);process.exitCode=1;}finally{await db.end();}

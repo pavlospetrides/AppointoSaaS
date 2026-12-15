@@ -21,7 +21,18 @@ export function requiredSchedules(data:OperationalWorkspace,locale:'en'|'el',com
  if(complete)for(const person of data.staff.filter(s=>s.active))if(!targets.some(t=>t.staffId===person.id))throw new ScheduleValidationError(`${person.public_name}: ${locale==='el'?'Επιλέξτε τοποθεσία στο Βήμα 4.':'Assign a business location in Step 4.'}`);
  return targets;
 }
-const signature=(intervals:ScheduleTarget['intervals'])=>JSON.stringify(intervals.map(i=>`${i.weekday}:${i.start}:${i.end}`).sort());
+const signature=(intervals:ScheduleTarget['intervals'])=>JSON.stringify(intervals.flatMap(i=>i.end<i.start?[`${i.weekday}:${i.start}:24:00`,...(i.end==='00:00'?[]:[`${(i.weekday+1)%7}:00:00:${i.end}`])]:[`${i.weekday}:${i.start}:${i.end}`]).sort());
+export function outsideIntervals(intervals:ScheduleTarget['intervals'],opening:ScheduleTarget['intervals']){
+ const minutes=(time:string)=>Number(time.slice(0,2))*60+Number(time.slice(3));
+ const windows=(rows:ScheduleTarget['intervals'])=>rows.flatMap(row=>{const a=row.weekday*1440+minutes(row.start),end=minutes(row.end);return [-10080,0,10080].map(shift=>({a:a+shift,z:row.weekday*1440+end+(end<minutes(row.start)?1440:0)+shift}));});
+ const normal=windows(opening).sort((a,b)=>a.a-b.a);
+ return intervals.filter(row=>{const a=row.weekday*1440+minutes(row.start),end=minutes(row.end),z=row.weekday*1440+end+(end<minutes(row.start)?1440:0);let cursor=a;for(const w of normal){if(w.a>cursor)break;if(w.z>cursor)cursor=w.z;if(cursor>=z)return false;}return true;});
+}
+export const scheduleSignature=signature;
 export function assertPersistedSchedules(targets:ScheduleTarget[],data:OperationalWorkspace){
  for(const target of targets)if(signature(target.intervals)!==signature(scheduleRows(data,target.locationId,target.staffId)))throw Error('SCHEDULE_RECONCILIATION');
+ for(const target of targets.filter(t=>t.extendedHours)){
+  const approval=data.scheduleAuthorizations?.find(a=>a.locationId===target.locationId&&a.staffId===target.staffId);
+  if(!approval||approval.mode!==target.extendedHours||signature(approval.intervals)!==signature(target.intervals))throw new ScheduleValidationError('Owner authorization was not persisted. Your schedule is preserved; retry the save.');
+ }
 }

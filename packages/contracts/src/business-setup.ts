@@ -8,6 +8,6 @@ export const cardStyleSchema=z.object({background:color,text:color,pattern:color
 export type CardStyle=z.infer<typeof cardStyleSchema>;
 export const businessSetupPreferencesSchema=z.object({teamMode:z.enum(['solo','team']).nullable(),cardStyle:cardStyleSchema}).strict();
 export type BusinessSetupPreferences=z.infer<typeof businessSetupPreferencesSchema>;
-export const scheduleTargetSchema=z.object({locationId:z.uuid(),staffId:z.uuid().nullable(),intervals:weeklyIntervalSchema.array().max(98)}).strict();
+export const scheduleTargetSchema=z.object({locationId:z.uuid(),staffId:z.uuid().nullable(),intervals:weeklyIntervalSchema.array().max(98),extendedHours:z.enum(['bookable','schedule-only','revoke']).optional()}).strict().refine(t=>!t.extendedHours||t.staffId!==null);
 export const scheduleBatchSchema=scheduleTargetSchema.array().min(1).max(100).refine(rows=>new Set(rows.map(r=>`${r.locationId}:${r.staffId}`)).size===rows.length);
 export type ScheduleTarget=z.infer<typeof scheduleTargetSchema>;
