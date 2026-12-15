@@ -1,0 +1,65 @@
+{
+  "kind": "local-expo-browser-actual-hosted-rpcs",
+  "physicalIPhone": false,
+  "cold": [
+    {
+      "stage": "auth-ready",
+      "millisecondsSinceSampleStart": 502
+    },
+    {
+      "stage": "metadata",
+      "millisecondsSinceSampleStart": 649
+    },
+    {
+      "stage": "preferences",
+      "millisecondsSinceSampleStart": 725
+    },
+    {
+      "stage": "native-preview",
+      "millisecondsSinceSampleStart": 725
+    },
+    {
+      "stage": "logo-session",
+      "millisecondsSinceSampleStart": 725
+    },
+    {
+      "stage": "physics-ready",
+      "millisecondsSinceSampleStart": 731
+    },
+    {
+      "stage": "dom-mounted",
+      "millisecondsSinceSampleStart": 731
+    },
+    {
+      "stage": "physics-ready",
+      "millisecondsSinceSampleStart": 738
+    },
+    {
+      "stage": "first-frame",
+      "millisecondsSinceSampleStart": 748
+    }
+  ],
+  "warm": [
+    {
+      "stage": "auth-ready",
+      "millisecondsSinceSampleStart": 857
+    },
+    {
+      "stage": "warm-preview",
+      "millisecondsSinceSampleStart": 861
+    },
+    {
+      "stage": "physics-ready",
+      "millisecondsSinceSampleStart": 866
+    },
+    {
+      "stage": "first-frame",
+      "millisecondsSinceSampleStart": 877
+    },
+    {
+      "stage": "physics-ready",
+      "millisecondsSinceSampleStart": 879
+    }
+  ],
+  "limitations": "Browser DOM timing only; excludes native WebView initialization and physical iPhone performance. Cold marks are relative to document navigation; warm marks are relative to the client navigation click."
+}

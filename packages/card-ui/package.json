@@ -1,0 +1,1 @@
+{"name":"@rantelio/card-ui","version":"0.0.0","private":true,"type":"module","exports":{".":"./src/card-preview.tsx","./editor":"./src/card-editor.tsx","./lanyard":"./src/lanyard-badge.tsx"},"peerDependencies":{"react":"19.3.0"},"scripts":{"typecheck":"tsc --noEmit","lint":"eslint src --max-warnings=0"}}

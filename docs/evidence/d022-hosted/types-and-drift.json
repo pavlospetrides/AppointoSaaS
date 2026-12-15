@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node scripts/db-cloud.ts types",
+    "node scripts/db-cloud.ts types-check"
+  ],
+  "project": "pdraombytacqqseueuvf",
+  "generatedFromInstalledSchema": true,
+  "driftCheck": "passed",
+  "file": "packages/contracts/src/database.types.ts",
+  "sha256": "f49e050afa35373fa50da2bd122d68c40c9b92bf808fa1a4e14fb4af955f6bbe"
+}

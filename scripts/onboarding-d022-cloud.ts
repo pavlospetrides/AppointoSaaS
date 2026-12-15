@@ -1,0 +1,57 @@
+/** Exact D0.2.2 SQL verification: one transaction always ends in ROLLBACK. */
+import assert from 'node:assert/strict';
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
+import {createHash,randomUUID} from 'node:crypto';
+import process from 'node:process';
+import {hostedDb,protectedSnapshot,canonicalSnapshot} from './onboarding-hosted-support.ts';
+if(process.argv.slice(2).join(' ')!=='--rollback-only')throw Error('Only --rollback-only is allowed; never applies a hosted migration');
+const migration='20261214120000_business_setup_preferences.sql',sql=readFileSync(`supabase/migrations/${migration}`,'utf8'),checksum=createHash('sha256').update(sql).digest('hex'),db=hostedDb(),checks:string[]=[];
+let before:Awaited<ReturnType<typeof protectedSnapshot>>|undefined;
+const check=(condition:unknown,label:string)=>{assert.ok(condition,label);checks.push(label);process.stdout.write(`ok ${checks.length} - ${label}\n`);};
+const actor=randomUUID(),other=randomUUID(),session=randomUUID();
+async function forbidden(text:string,args:unknown[],codes=['42501']){await db.query('savepoint denial');let code='';try{await db.query(text,args);}catch(error){code=(error as {code:string}).code;}await db.query('rollback to savepoint denial');assert.ok(codes.includes(code),`Expected rejection, got ${code||'success'}`);}
+try{
+ await db.connect();before=await protectedSnapshot(db);const canonical=await canonicalSnapshot(db),history=(await db.query('select version,name from supabase_migrations.schema_migrations order by version')).rows;
+ check(history.length===54&&history.at(-1).version==='20261213220000','Installed D0.2.1 baseline remains history54');
+ check((await db.query("select to_regclass('private.business_setup_preferences') object")).rows[0].object===null,'D0.2.2 remains unapplied before probe');
+ assert.equal((sql.match(/^begin;$/gm)??[]).length,1);assert.equal((sql.match(/^commit;$/gm)??[]).length,1);
+ await db.query('begin');await db.query("set local statement_timeout='60s'");await db.query(sql.replace(/^begin;$/m,'').replace(/^commit;$/m,''));
+ await db.query("insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data) values($1,$2,clock_timestamp(),'{\"display_name\":\"Fictional D022 rollback owner\"}'),($3,$4,clock_timestamp(),'{\"display_name\":\"Fictional D022 outsider\"}')",[actor,`d022-${actor}@rantelio.invalid`,other,`d022-${other}@rantelio.invalid`]);
+ await db.query('insert into auth.sessions(id,user_id,created_at,updated_at) values($1,$2,clock_timestamp(),clock_timestamp())',[session,actor]);
+ const category=(await db.query('select id from public.categories order by id limit 1')).rows[0].id;
+ await db.query("select set_config('request.jwt.claims',$1,true)",[JSON.stringify({sub:actor,role:'authenticated',session_id:session})]);await db.query('set local role authenticated');
+ const business=(await db.query('select public.begin_business_onboarding($1,$2) id',['Fictional D022 rollback business',category])).rows[0].id;
+ await db.query('select public.save_business_profile($1,$2)',[business,{name:'Fictional D022 rollback business',slug:`d022-${actor}`,categoryId:category,description:'Fictional rollback-only configuration.',phone:'22000000',email:'',website:'',location:{address:'Fictional street 12',city:'Limassol',district:'Limassol',latitude:null,longitude:null,timezone:'Europe/Nicosia'}}]);
+ const location=(await db.query('select public.get_owner_business($1) value',[business])).rows[0].value.location.id;
+ const service=(await db.query('select public.save_operational_service($1,null,$2) id',[business,{name:'Fictional service',description:'',categoryId:category,priceCents:2500,durationMinutes:30,bufferBeforeMinutes:10,bufferAfterMinutes:10,active:true,locationIds:[location],staffIds:[]}])).rows[0].id;
+ const staff=(await db.query('select public.save_operational_staff($1,null,$2) id',[business,{publicName:'Fictional solo professional',active:true,locationIds:[location],serviceIds:[service],userId:actor}])).rows[0].id;
+ const get=async()=> (await db.query('select public.get_business_setup_preferences($1) value',[business])).rows[0].value;
+ check((await get()).teamMode===null,'Absent preferences have explicit defaults, no fabricated saved mode');
+ const style={background:'#ffffff',text:'#111111',pattern:'#abcdef',strap:'#345678'};
+ await db.query('select public.save_business_setup_preferences($1,$2,$3,$4)',[business,actor,'team',style]);
+ const cached=(await get()).cardStyle;check(Object.entries(style).every(([key,value])=>cached[key]===value),'Four independent colors reload from canonical private preferences');
+ await db.query('select public.save_business_setup_preferences($1,$2,$3,null)',[business,actor,'solo']);check((await get()).teamMode==='solo'&&(await get()).cardStyle.pattern===style.pattern,'Mode-only update preserves custom card colors');
+ await forbidden('select public.save_business_setup_preferences($1,$2,null,$3)',[business,actor,{...style,text:'#eeeeee'}],['22023']);check((await get()).cardStyle.text==='#111111','Unreadable text contrast is rejected without changing saved colors');
+ await forbidden('select public.save_business_setup_preferences($1,$2,null,$3)',[business,actor,{...style,pattern:null}],['22023']);check((await get()).cardStyle.pattern==='#abcdef','Null/invalid colors cannot bypass SQL validation');
+ await forbidden('select * from private.business_setup_preferences',[]);check(true,'Authenticated users cannot directly read private preferences');
+ await forbidden('select public.save_business_setup_preferences($1,$2,null,$3)',[business,other,style]);check(true,'Forged expected actor cannot change card settings');
+ const intervals=[{weekday:1,start:'09:00',end:'12:00'},{weekday:1,start:'13:00',end:'15:00'},{weekday:1,start:'16:00',end:'19:00'}],targets=[{locationId:location,staffId:null,intervals},{locationId:location,staffId:staff,intervals:[{weekday:1,start:'09:30',end:'11:30'},{weekday:1,start:'13:00',end:'14:30'},{weekday:1,start:'16:30',end:'18:00'}]}],request=randomUUID();
+ const batch=async(key:string,input:unknown)=> (await db.query('select public.save_onboarding_schedules($1,$2,$3,$4) value',[business,actor,key,JSON.stringify(input)])).rows[0].value;
+ check((await batch(request,targets)).saved===2,'Location and solo professional schedules save atomically');
+ check((await batch(request,targets)).saved===2,'Lost response replays the original batch receipt');
+ await forbidden('select public.save_onboarding_schedules($1,$2,$3,$4)',[business,actor,request,JSON.stringify([{...targets[0],intervals:[]}])],['22023']);check(true,'Changed schedule payload cannot reuse an existing receipt key');
+ const hoursBefore=(await db.query('select public.get_operational_workspace($1) value',[business])).rows[0].value;
+ const failed=randomUUID();await forbidden('select public.save_onboarding_schedules($1,$2,$3,$4)',[business,actor,failed,JSON.stringify([{...targets[0],intervals:[{weekday:2,start:'09:00',end:'17:00'}]},{locationId:randomUUID(),staffId:staff,intervals}])],['22023','42501','23503']);
+ const after=(await db.query('select public.get_operational_workspace($1) value',[business])).rows[0].value;
+ assert.deepEqual(after.locationHours,hoursBefore.locationHours);assert.deepEqual(after.staffHours,hoursBefore.staffHours);check(true,'Invalid second target rolls back the first target; hidden schedules stay unchanged');
+ await db.query('reset role');check((await db.query('select count(*)::integer n from private.onboarding_operation_receipts where business_id=$1 and request_id=$2',[business,failed])).rows[0].n===0,'Failed batch leaves no successful receipt');
+ await db.query("select set_config('request.jwt.claims',$1,true)",[JSON.stringify({sub:other,role:'authenticated'})]);await db.query('set local role authenticated');
+ await forbidden('select public.get_business_setup_preferences($1)',[business]);await forbidden('select public.save_business_setup_preferences($1,$2,null,$3)',[business,other,style]);check(true,'Cross-tenant card read/write are rejected');
+ await db.query('reset role');await db.query("update public.business_members set status='inactive' where business_id=$1 and user_id=$2",[business,actor]);await db.query("select set_config('request.jwt.claims',$1,true)",[JSON.stringify({sub:actor,role:'authenticated',session_id:session})]);await db.query('set local role authenticated');
+ await forbidden('select public.save_onboarding_schedules($1,$2,$3,$4)',[business,actor,request,JSON.stringify(targets)]);check(true,'Revoked owner cannot replay a saved batch');
+ await db.query('reset role');await db.query("update public.business_members set status='active' where business_id=$1 and user_id=$2",[business,actor]);await db.query('delete from auth.sessions where id=$1',[session]);await db.query('set local role authenticated');await forbidden('select public.save_business_setup_preferences($1,$2,null,$3)',[business,actor,style]);check(true,'Revoked actual Auth session cannot customize a card');
+ await db.query('reset role');await db.query('set local role anon');await forbidden('select public.get_business_setup_preferences($1)',[business]);check(true,'Anonymous users cannot execute private card reads');
+ await db.query('rollback');assert.deepEqual(await protectedSnapshot(db),before);assert.deepEqual(await canonicalSnapshot(db),canonical);assert.deepEqual((await db.query('select version,name from supabase_migrations.schema_migrations order by version')).rows,history);
+ check((await db.query("select to_regclass('private.business_setup_preferences') object")).rows[0].object===null,'ROLLBACK removes all proposed objects and synthetic fixtures');
+ mkdirSync('docs/evidence/d022',{recursive:true});writeFileSync('docs/evidence/d022/rollback-sql.json',JSON.stringify({project:'pdraombytacqqseueuvf',migration,checksum,kind:'actual-hosted-sql-inside-rollback-only-transaction',checks,protectedTables:Object.keys(before).length,canonicalDefinitionsUnchanged:canonical.length,historyUnchanged:54,permanentlyApplied:false},null,2)+'\n');
+}catch(error){await db.query('rollback').catch(()=>{});if(before)assert.deepEqual(await protectedSnapshot(db),before);process.stderr.write(`D022 rollback verification failed: ${(error as Error).message?.split('\n')[0]}\n`);process.exitCode=1;}finally{await db.end();}

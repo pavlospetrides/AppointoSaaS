@@ -2,17 +2,20 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
-import {businessDraftSchema,onboardingOperationSchema,onboardingSnapshotSchema} from '@rantelio/contracts';
+import {businessDraftSchema,onboardingOperationSchema,onboardingSnapshotSchema,businessSetupPreferencesSchema} from '@rantelio/contracts';
 import type {BusinessDraft,OnboardingOperation,OnboardingSnapshot} from '@rantelio/contracts';
-import {onboardingStep} from '@rantelio/domain';
+import {onboardingStep,onboardingError,reconstructTeamMode} from '@rantelio/domain';
+import {WizardServices,WizardTeam} from './wizard-records';
+import type {OperationInput} from '../operations/forms';
 import {Header,Footer} from '../components/ui';
 import {usePreview} from '../components/preview-context';
 import {authAction,useAuth} from '../auth/client';
 import {bookingStorage} from '../booking/transport';
-import {ServiceForm,StaffForm,SettingsForm} from '../operations/forms';
+import {SettingsForm} from '../operations/forms';
 import type {SaveOperation} from '../operations/forms';
-import {HoursEditor} from '../operations/hours-editor';
-import {ExceptionsEditor} from '../operations/exceptions-editor';
+import {WizardSchedules} from './wizard-schedules';
+import type {ScheduleTarget} from '@rantelio/contracts';
+
 import {operationCopy} from '../operations/copy';
 import {onboardingCopy} from './onboarding-copy';
 import {draftFromBusiness} from './form';
@@ -28,8 +31,10 @@ export function BusinessOnboarding(props:WizardProps){
 function BusinessWizard({categories,initialBusinessId='',initialStep}:WizardProps){
  const {locale,t}=usePreview(),c=onboardingCopy[locale],o=operationCopy[locale];
  const {access,refresh}=useAuth();const router=useRouter();const actor=access?.profile.id;
- const [businessId,setBusinessId]=useState(initialBusinessId),[snapshot,setSnapshot]=useState<OnboardingSnapshot|null>(null),[step,setStep]=useState(initialStep??1),[busy,setBusy]=useState(false),[loading,setLoading]=useState(Boolean(initialBusinessId)),[message,setMessage]=useState(''),[version,setVersion]=useState(0),[dirty,setDirty]=useState(false),[solo,setSolo]=useState(false),[pending,setPending]=useState<OnboardingOperation|null>(null);
- const [scheduleView,setScheduleView]=useState<'hours'|'exceptions'>('hours');
+ const [businessId,setBusinessId]=useState(initialBusinessId),[snapshot,setSnapshot]=useState<OnboardingSnapshot|null>(null),[step,setStep]=useState(initialStep??1),[busy,setBusy]=useState(false),[loading,setLoading]=useState(Boolean(initialBusinessId)),[message,setMessage]=useState(''),[version,setVersion]=useState(0),[dirty,setDirty]=useState(false),[mode,setMode]=useState<'solo'|'team'>('solo'),[pending,setPending]=useState<OnboardingOperation|null>(null);
+
+ const [scheduleVersion,setScheduleVersion]=useState(0);
+ const completed=useRef(0);
  const mutex=useRef(false),body=useRef<HTMLDivElement>(null),intent=useRef<'stay'|'continue'|'exit'>('stay'),currentActor=useRef(actor),generation=useRef(0);
  useEffect(()=>{currentActor.current=actor;if(actor)try{localStorage.setItem(`rantelio.mode:${actor}`,'business');}catch{/* Saving remains disabled if durable storage is unavailable. */}},[actor]);
  const key=actor&&businessId?`rantelio.onboarding.v1:${actor}:${businessId}`:null;
@@ -38,14 +43,15 @@ function BusinessWizard({categories,initialBusinessId='',initialStep}:WizardProp
   const response=await fetch(`/api/onboarding?businessId=${encodeURIComponent(id)}`,{cache:'no-store'});if(!response.ok)throw Error('LOAD');
   const data=onboardingSnapshotSchema.parse(await response.json());
   if(currentActor.current!==actor||request!==generation.current)return;
-  setSnapshot(data);setVersion(v=>v+1);setLoading(false);return data;
+  setSnapshot(data);let mode=reconstructTeamMode(data.workspace,actor);try{const preferences=await fetch('/api/business-setup?businessId='+encodeURIComponent(id),{cache:'no-store'});if(preferences.ok)mode=businessSetupPreferencesSchema.parse(await preferences.json()).teamMode??mode;}catch{/* No fabricated preference persistence. */}if(currentActor.current!==actor||request!==generation.current)return;setMode(mode);setVersion(v=>v+1);setLoading(false);return data;
  },[actor,businessId]);
  useEffect(()=>{if(!actor)return;let active=true;const requests=generation;queueMicrotask(()=>{
   if(!active)return;setSnapshot(null);setLoading(Boolean(businessId));
   if(key){try{const raw=localStorage.getItem(key);const data=raw?onboardingOperationSchema.parse(JSON.parse(raw)):null;if(data&&(data.expectedActorId!==actor||data.businessId!==businessId))throw Error('ACTOR');setPending(data);}catch{setMessage(c.error);}}
   if(businessId)void load().then(data=>{if(active&&data&&!initialStep)setStep(onboardingStep(data.business,data.workspace));}).catch(()=>{if(active){setMessage(c.error);setLoading(false);}});
  });return()=>{active=false;requests.current++;};},[actor,businessId,key,load,initialStep,c.error]);
- function settled(){setDirty(false);const next=intent.current;intent.current='stay';if(next==='exit')router.push('/business-hub');else if(next==='continue')setStep(s=>Math.min(7,s+1));}
+ useEffect(()=>{if(businessId&&snapshot&&!loading){const url=new URL(window.location.href);if(url.pathname!=='/onboarding'||url.searchParams.get('businessId')===businessId&&url.searchParams.get('step')===String(step))return;url.searchParams.set('businessId',businessId);url.searchParams.set('step',String(step));window.history.replaceState(window.history.state,'',url);}},[businessId,snapshot,loading,step]);
+ function settled(preserveSchedules=false){completed.current++;if(!preserveSchedules)setDirty(false);const next=preserveSchedules?'stay':intent.current;intent.current='stay';if(next==='exit')router.push('/business-hub');else if(next==='continue')setStep(s=>Math.min(7,s+1));}
  async function post(url:string,input:unknown){const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify(input)});const result=await response.json();if(!response.ok)throw Error(result.error??'SAVE');return result;}
  async function perform(command:OnboardingOperation){return bookingStorage.withLock!(command.expectedActorId,async()=>{
   if(currentActor.current!==command.expectedActorId)throw Error('ACTOR');
@@ -55,13 +61,13 @@ function BusinessWizard({categories,initialBusinessId='',initialStep}:WizardProp
   const clearOwn=()=>{const value=localStorage.getItem(storageKey);if(value&&onboardingOperationSchema.parse(JSON.parse(value)).requestId===command.requestId)localStorage.removeItem(storageKey);};
   localStorage.setItem(storageKey,JSON.stringify(command));setPending(command);
   try{await post('/api/onboarding',command);}catch(error){
-   if(error instanceof Error&&['ONBOARDING_VALIDATION','ONBOARDING_FORBIDDEN','VALIDATION','FORBIDDEN'].includes(error.message)){
+   if(error instanceof Error&&['ONBOARDING_VALIDATION','ONBOARDING_FORBIDDEN','VALIDATION','FORBIDDEN','RESERVATION_CONFLICT'].includes(error.message)){
     clearOwn();setPending(null);
    }
    throw error;
   }
   if(currentActor.current!==command.expectedActorId)return;
-  await load(command.businessId);clearOwn();setPending(null);setMessage(c.saved);settled();
+  await load(command.businessId);if(command.action==='schedules')setScheduleVersion(v=>v+1);clearOwn();setPending(null);setMessage(c.saved);settled(step===5&&command.action!=='schedules');
  });}
  const save:SaveOperation=async build=>{
   if(mutex.current||!actor||!businessId||pending)return;mutex.current=true;setBusy(true);setMessage('');
@@ -73,9 +79,12 @@ function BusinessWizard({categories,initialBusinessId='',initialStep}:WizardProp
   }else{try{await post('/api/operations',{...input,businessId});}catch(error){
     if(input.action!=='removeException')throw error;
     const reconciled=await load();if(!reconciled||[...reconciled.workspace.closures,...reconciled.workspace.timeOff].some(row=>row.id===input.id))throw error;
-   }await load();setMessage(c.saved);settled();}}
-  catch{setMessage(c.error);intent.current='stay';}finally{mutex.current=false;setBusy(false);}
+   }await load();setMessage(c.saved);settled(step===5);}}
+  catch(error){setMessage(onboardingError(error,locale));intent.current='stay';}finally{mutex.current=false;setBusy(false);}
  };
+ const saveRecord=async(build:()=>OperationInput)=>{const previous=completed.current;await save(build);return completed.current>previous;};
+ async function chooseMode(next:'solo'|'team'){if(!actor||mutex.current)throw Error('BUSY');mutex.current=true;setBusy(true);try{await post('/api/business-setup',{action:'preferences',businessId,expectedActorId:actor,teamMode:next});setMode(next);}catch(error){setMessage(onboardingError(error,locale));throw error;}finally{mutex.current=false;setBusy(false);}}
+ async function saveBatch(build:()=>ScheduleTarget[]){if(mutex.current||!actor||!businessId||pending)return false;mutex.current=true;setBusy(true);setMessage('');try{const targets=build();if(targets.length)await perform(onboardingOperationSchema.parse({businessId,expectedActorId:actor,requestId:crypto.randomUUID(),id:null,action:'schedules',definition:{targets}}));else settled();return true;}catch(error){setMessage(onboardingError(error,locale));intent.current='stay';return false;}finally{mutex.current=false;setBusy(false);}}
  async function saveProfile(form:FormData){
   if(mutex.current||!actor||pending)return;mutex.current=true;setBusy(true);setMessage('');
   try{const text=(name:string)=>String(form.get(name)??'').trim();const prior=snapshot?draftFromBusiness(snapshot.business):null;
@@ -89,8 +98,8 @@ function BusinessWizard({categories,initialBusinessId='',initialStep}:WizardProp
  const ready=step===1?Boolean(b&&!b.slug.startsWith('pending-')&&b.description.length>=20&&b.publicContact.phone.length>=6):step===2?Boolean(b?.location):step===3?Boolean(w?.services.some(s=>s.active&&w.serviceLocations.some(a=>a.service_id===s.id))):step===4?Boolean(w?.staff.some(s=>s.active&&w.staffServices.some(a=>a.staff_id===s.id)&&w.staffLocations.some(a=>a.staff_id===s.id))):step===5?Boolean(w?.locationHours.length&&w.staffHours.length):step===6?Boolean(w?.settings):true;
  function move(next:number){if(!dirty||window.confirm(c.dirty)){setStep(next);setDirty(false);setMessage('');}}
  function finish(next:'continue'|'exit'){
-  if(!dirty&&ready){if(next==='exit')router.push('/business-hub');else setStep(s=>Math.min(7,s+1));return;}
- const form=body.current?.querySelector('form');if(form){intent.current=next;form.requestSubmit();}else setMessage(c.required);
+  if(step!==5&&!dirty&&ready){if(next==='exit')router.push('/business-hub');else setStep(s=>Math.min(7,s+1));return;}
+ const form=body.current?.querySelector('form');if(form){if(!form.reportValidity()){intent.current='stay';return;}intent.current=next;form.requestSubmit();}else setMessage(c.required);
  }
  async function retry(){if(!pending||mutex.current)return;mutex.current=true;setBusy(true);try{await perform(pending);}catch{setMessage(c.error);}finally{mutex.current=false;setBusy(false);}}
  async function submit(){if(!b||mutex.current)return;mutex.current=true;setBusy(true);try{await post('/api/business-profile',{businessId:b.id,action:'request'});await load();await refresh();setMessage(c.submitted);}catch{await load().catch(()=>{});setMessage(c.error);}finally{mutex.current=false;setBusy(false);}}
@@ -98,15 +107,15 @@ function BusinessWizard({categories,initialBusinessId='',initialStep}:WizardProp
  <p>{c.step} {step} {c.of} 7</p><progress value={step} max={7} aria-label={`${c.step} ${step} ${c.of} 7`}/><nav className="onboarding-steps" aria-label={c.title}>{c.steps.map((name,i)=><button className="button secondary" key={name} disabled={busy||Boolean(pending)||(!businessId&&i>0)} aria-current={step===i+1?'step':undefined} onClick={()=>move(i+1)}>{i+1}. {name}</button>)}</nav>
  {!businessId&&access?.memberships.some(m=>m.role==='owner')&&<section className="workspace-panel"><h2>{c.choose}</h2>{access.memberships.filter(m=>m.role==='owner').map(m=><p key={m.businessId}><Link href={`/onboarding?businessId=${m.businessId}`}>{m.businessName} — {c.resume}</Link></p>)}</section>}
  <h2>{c.steps[step-1]}</h2>{message&&<p role="status">{message}</p>}{pending&&<section role="alert" className="state-panel"><p>{c.pending}</p><button className="button" disabled={busy} onClick={()=>void retry()}>{c.retry}</button></section>}
- {loading?<p role="status">{t.authWorking}</p>:businessId&&!snapshot?<section className="state-panel"><p>{c.error}</p><button className="button" onClick={()=>{setLoading(true);void load().catch(()=>setLoading(false));}}>{c.retry}</button></section>:<div className="onboarding-body" ref={body} key={`${businessId}:${step}:${version}`} onChangeCapture={()=>setDirty(true)} onClickCapture={event=>{const target=event.target as HTMLElement;const button=target.closest('button');if(button?.closest('form')&&button.type==='button')setDirty(true);}}>
+ {loading?<p role="status">{t.authWorking}</p>:businessId&&!snapshot?<section className="state-panel"><p>{c.error}</p><button className="button" onClick={()=>{setLoading(true);void load().catch(()=>setLoading(false));}}>{c.retry}</button></section>:<div className="onboarding-body" ref={body} key={`${businessId}:${step}:${step===5?`schedules-${scheduleVersion}`:version}`} onChangeCapture={()=>{if(step<7)setDirty(true);}} onClickCapture={event=>{const target=event.target as HTMLElement;const button=target.closest('button');if(step<7&&button?.closest('form')&&button.type==='button')setDirty(true);}}>
  {step<=2&&<WizardProfile step={step} business={b} categories={categories} locale={locale} disabled={busy||Boolean(pending)||Boolean(b&&b.status!=='draft')} save={saveProfile}/>}
  {w&&step>=3&&step<=6&&<><p>{c.details}</p><fieldset disabled={busy||Boolean(pending)} className="onboarding-editor">
- {step===3&&<ServiceForm data={w} c={o} busy={busy||Boolean(pending)} save={save} categories={categories} locale={locale}/>}
- {step===4&&<><div className="row wrap"><button className="button secondary" aria-pressed={solo} onClick={()=>setSolo(true)}>{c.solo}</button><button className="button secondary" aria-pressed={!solo} onClick={()=>setSolo(false)}>{c.team}</button></div><p>{solo?c.soloHint:c.teamHint}</p><StaffForm data={w} c={o} busy={busy||Boolean(pending)} save={save}/></>}
- {step===5&&<><p>{c.noAuto}</p><div className="row wrap"><button className="button secondary" aria-pressed={scheduleView==='hours'} onClick={()=>{if(!dirty||window.confirm(c.dirty)){setScheduleView('hours');setDirty(false);}}}>{o.schedules}</button><button className="button secondary" aria-pressed={scheduleView==='exceptions'} onClick={()=>{if(!dirty||window.confirm(c.dirty)){setScheduleView('exceptions');setDirty(false);}}}>{o.exceptions}</button></div>{scheduleView==='hours'?<HoursEditor data={w} c={o} busy={busy||Boolean(pending)} save={save}/>:<ExceptionsEditor data={w} c={o} busy={busy||Boolean(pending)} save={save}/>}</>}
+ {step===3&&<WizardServices data={w} business={b!} busy={busy||Boolean(pending)} save={saveRecord} locale={locale}/>}
+ {step===4&&<WizardTeam data={w} actor={actor!} mode={mode} setMode={chooseMode} busy={busy||Boolean(pending)} save={saveRecord} locale={locale}/>}
+ {step===5&&<WizardSchedules data={w} actor={actor!} mode={mode} locale={locale} busy={busy||Boolean(pending)} save={saveRecord} saveBatch={saveBatch}/>}
  {step===6&&<><p>{c.defaultHint}</p><SettingsForm data={w} c={o} busy={busy||Boolean(pending)} save={save}/></>}
  </fieldset></>}
- {step===7&&snapshot&&<WizardReview snapshot={snapshot} locale={locale} busy={busy||Boolean(pending)} submit={submit}/>}
+ {step===7&&snapshot&&<WizardReview snapshot={snapshot} locale={locale} busy={busy||Boolean(pending)} submit={submit} edit={move} refresh={load}/>}
  </div>}
  <div className="onboarding-actions"><button className="button secondary" disabled={busy||Boolean(pending)||step===1} onClick={()=>move(step-1)}>{c.back}</button>{step<7&&<button className="button" disabled={busy||Boolean(pending)||loading} onClick={()=>finish('continue')}>{dirty||!ready?c.saveContinue:c.continue}</button>}<button className="button secondary" disabled={busy||Boolean(pending)||loading} onClick={()=>finish('exit')}>{c.exit}</button></div>
  </main><Footer/></>;

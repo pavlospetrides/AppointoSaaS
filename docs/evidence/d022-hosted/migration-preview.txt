@@ -1,0 +1,7 @@
+Finished supabase db push.
+Target: custom Postgres (aws-1-eu-west-1.pooler.supabase.com:5432)
+DRY RUN: migrations will *not* be pushed to the database.
+Would push these migrations:
+ • 20261214120000_business_setup_preferences.sql
+A new version of Supabase CLI is available: v3.6.0 (currently installed v3.4.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli

@@ -1,0 +1,47 @@
+{
+  "originalQuotaRows": 146,
+  "finalQuotaRows": 149,
+  "originalQuotaHashMatches": true,
+  "project": "pdraombytacqqseueuvf",
+  "migration": "20261214120000_business_setup_preferences.sql",
+  "checksum": "63ae243bc4dbed0d86ecc0f61b76c79c427f592b27809c6f30389c082679e796",
+  "historyBefore": 54,
+  "historyAfter": 55,
+  "originalTablesUnchanged": 53,
+  "originalFunctionsAndAclsUnchanged": 166,
+  "canonicalDefinitionsUnchanged": 24,
+  "originalTableSecurityUnchanged": 51,
+  "originalPoliciesUnchanged": 19,
+  "anonymousQuotaIncrements": [
+    {
+      "scope": "marketplace",
+      "subject": "anonymous",
+      "windowStart": "29954209",
+      "before": 0,
+      "after": 2,
+      "added": true
+    },
+    {
+      "scope": "marketplace",
+      "subject": "anonymous",
+      "windowStart": "29954216",
+      "before": 0,
+      "after": 6,
+      "added": true
+    },
+    {
+      "scope": "marketplace",
+      "subject": "anonymous",
+      "windowStart": "29954219",
+      "before": 0,
+      "after": 6,
+      "added": true
+    }
+  ],
+  "newPreferencesRows": 0,
+  "ai": {
+    "enabled": false,
+    "budget": "0",
+    "reservations": 51
+  }
+}

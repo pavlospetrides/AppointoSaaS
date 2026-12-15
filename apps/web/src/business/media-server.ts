@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { ownerBusinessSchema } from '@rantelio/contracts';
 import type { Database } from '@rantelio/contracts';
 import { publicAuthConfig } from '@rantelio/api-client';
-import { serverAuth,authOrigin } from '../auth/server';
+import {requestClient,trustedMutation} from '../auth/request-client';
 import { MAX_IMAGE_BYTES,validateBusinessImage } from './image-validation';
 
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'};
@@ -16,17 +16,18 @@ export function mediaService(){
   if(!config || !secret || (!secret.startsWith('sb_secret_')&&!secret.startsWith('eyJ')))throw new Error('MEDIA_UNAVAILABLE');
   return createClient<Database>(config.url,secret,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:'no-store'})}});
 }
-async function actorFor(business:string){
+async function actorFor(business:string,request:Request,expectedActor?:string){
   z.uuid().parse(business);
-  const client=await serverAuth();if(!client)throw new Error('FORBIDDEN');
-  const {data:{user},error}=await client.auth.getUser();if(error || !user?.email_confirmed_at)throw new Error('FORBIDDEN');
+  const client=await requestClient(request);if(!client)throw new Error('FORBIDDEN');
+  const supplied=request.headers.get('authorization')?.replace(/^Bearer /,'');
+  const {data:{user},error}=await client.auth.getUser(supplied);if(error || !user?.email_confirmed_at || expectedActor!==undefined&&expectedActor!==user.id)throw new Error('FORBIDDEN');
   const owner=await client.rpc('get_owner_business',{business});
   const profile=ownerBusinessSchema.safeParse(owner.data);
   if(owner.error || !profile.success || profile.data.status!=='draft')throw new Error('FORBIDDEN');
   const {data:{session}}=await client.auth.getSession();
-  if(!session)throw new Error('FORBIDDEN');
+  const accessToken=supplied??session?.access_token;if(!accessToken)throw new Error('FORBIDDEN');
   // Token is supplied by the validated server-side Supabase session, never by request JSON.
-  const claims=JSON.parse(Buffer.from(session.access_token.split('.')[1]!,'base64url').toString('utf8')) as {session_id?:string};
+  const claims=JSON.parse(Buffer.from(accessToken.split('.')[1]!,'base64url').toString('utf8')) as {session_id?:string};
   return {actor:user.id,actor_session:z.uuid().parse(claims.session_id)};
 }
 export async function boundedBody(request:Request,max:number){
@@ -37,14 +38,14 @@ export async function boundedBody(request:Request,max:number){
   return Buffer.concat(chunks,size);
 }
 export async function uploadMedia(request:Request){
-  if(request.headers.get('origin')!==authOrigin())return mediaReply({error:'FORBIDDEN'},403);
+  if(!trustedMutation(request))return mediaReply({error:'FORBIDDEN'},403);
   try{
     if(!request.headers.get('content-type')?.startsWith('multipart/form-data;'))return mediaReply({error:'VALIDATION'},400);
     const raw=await boundedBody(request,MAX_IMAGE_BYTES+65536);
     const form=await new Response(new Uint8Array(raw),{headers:{'Content-Type':request.headers.get('content-type')!}}).formData();
     const business=z.uuid().parse(form.get('businessId'));
     const kind=z.enum(['logo','cover','gallery']).parse(form.get('kind'));
-    const {actor,actor_session}=await actorFor(business);
+    const {actor,actor_session}=await actorFor(business,request,form.has('expectedActorId')?z.uuid().parse(form.get('expectedActorId')):undefined);
     const file=form.get('file');if(!(file instanceof File)||file.size>MAX_IMAGE_BYTES)return mediaReply({error:'INVALID_IMAGE'},400);
     const image=await validateBusinessImage(new Uint8Array(await file.arrayBuffer()),file.type);
     const media=randomUUID(),object_path=`${business}/${media}.${image.extension}`;
@@ -64,10 +65,10 @@ export async function uploadMedia(request:Request){
   }catch(error){const code=error instanceof Error?error.message:'';return mediaReply({error:code==='INVALID_IMAGE'?'INVALID_IMAGE':code==='TOO_LARGE'?'TOO_LARGE':code==='FORBIDDEN'?'FORBIDDEN':'MEDIA_UNAVAILABLE'},code==='FORBIDDEN'?403:code==='TOO_LARGE'?413:code==='INVALID_IMAGE'||error instanceof z.ZodError?400:503);}
 }
 export async function deleteMedia(request:Request){
-  if(request.headers.get('origin')!==authOrigin()||request.headers.get('content-type')?.split(';')[0]!=='application/json')return mediaReply({error:'FORBIDDEN'},403);
+  if(!trustedMutation(request)||request.headers.get('content-type')?.split(';')[0]!=='application/json')return mediaReply({error:'FORBIDDEN'},403);
   try{
-    const body=z.object({businessId:z.uuid(),mediaId:z.uuid()}).strict().parse(JSON.parse((await boundedBody(request,2048)).toString('utf8')));
-    const {actor,actor_session}=await actorFor(body.businessId);const service=mediaService();
+    const body=z.object({businessId:z.uuid(),mediaId:z.uuid(),expectedActorId:z.uuid().optional()}).strict().parse(JSON.parse((await boundedBody(request,2048)).toString('utf8')));
+    const {actor,actor_session}=await actorFor(body.businessId,request,body.expectedActorId);const service=mediaService();
     const result=await service.rpc('remove_business_media',{business:body.businessId,media:body.mediaId,actor,actor_session});
     if(result.error)throw new Error('FORBIDDEN');
     const {objectPath}=z.object({objectPath:z.string()}).parse(result.data);
@@ -81,9 +82,9 @@ async function removeQueued(service:ReturnType<typeof mediaService>,paths:string
   const results=await Promise.all(paths.map(object_path=>service.rpc('acknowledge_media_cleanup',{object_path})));
   return results.every(result=>!result.error);
 }
-export async function deliverMedia(media:string){
+export async function deliverMedia(media:string,request?:Request){
   try{
-    z.uuid().parse(media);const client=await serverAuth();if(!client)return mediaReply({error:'NOT_FOUND'},404);
+    z.uuid().parse(media);const client=await requestClient(request);if(!client)return mediaReply({error:'NOT_FOUND'},404);
     const lookup=await client.rpc('get_business_media',{media});
     const parsed=z.object({objectPath:z.string(),mimeType:z.enum(['image/jpeg','image/png','image/webp'])}).safeParse(lookup.data);
     if(lookup.error||!parsed.success)return mediaReply({error:'NOT_FOUND'},404);

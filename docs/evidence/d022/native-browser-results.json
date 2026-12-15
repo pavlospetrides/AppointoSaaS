@@ -1,0 +1,43 @@
+{
+  "kind": "hybrid-ui-with-real-hosted-canonical-persistence",
+  "platform": "native-browser",
+  "checks": [
+    "Step 1 retains canonical profile persistence and advances once",
+    "Simulated browser GPS/mocked Google address is correctable; manual fallback saves without invented coordinates",
+    "Two Add actions immediately show two authoritative services; actual lost-response replay creates no duplicate",
+    "Step 3 Continue advances once without resubmitting an empty service form",
+    "Actual service Edit preserves the record and saves price plus both buffers",
+    "Solo profile is owner-linked and automatically assigned to both saved services/location",
+    "Team Add appends real profiles without creating employee accounts",
+    "Selected team UI survives reload through the explicitly mocked proposed preference transport",
+    "Save & Exit plus actual logout/login resumes the authoritative incomplete step",
+    "Complete-week copy to selected professionals preserves breaks and each destination remains independently editable",
+    "Continue persists all hidden and visible professionals with Monday/Tuesday breaks and Sunday off",
+    "Booking preferences use the actual receipt-safe canonical endpoint",
+    "Actual canonical availability respects UI-saved independent hours, both breaks and service buffers (ROLLBACK only)",
+    "Actual schedule conflict rejects removal and preserves the confirmed booking (ROLLBACK only)",
+    "Actual individual staff leave excludes availability (ROLLBACK only)",
+    "Actual UI-saved business holiday excludes canonical availability (ROLLBACK only)",
+    "Actual UI-saved Sunday off has no canonical offers (ROLLBACK only)",
+    "Synthetic published booking state and appointment were rolled back; business remains private",
+    "Optional logo uploads through the actual authorized media endpoint/storage",
+    "Original lanyard flips, displays authoritative business metadata and reloads independent colors from labelled preference fixtures",
+    "Actual submission requests moderation without publishing or verifying"
+  ],
+  "mocked": [
+    "new preference reads/writes (per-business fixture map)",
+    "new atomic schedule batch/receipt transport (forwards real canonical schedule writes)",
+    "Google reverse-geocoding response; simulated browser coordinates"
+  ],
+  "actual": [
+    "hosted Auth login",
+    "installed D021 service/staff/policy receipts",
+    "profile/location RPCs",
+    "weekly interval persistence",
+    "media validation/owner authorization/storage",
+    "publication request"
+  ],
+  "permanentlyAppliedD022": false,
+  "physicalDevice": false,
+  "realGoogleRequest": false
+}

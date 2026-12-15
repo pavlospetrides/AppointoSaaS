@@ -1,0 +1,16 @@
+{
+  "strictlyUnchangedTables": 53,
+  "originalQuotasPreserved": true,
+  "allowedAnonymousQuotaIncrements": [
+    {
+      "scope": "marketplace",
+      "subject": "anonymous",
+      "windowStart": "29954125",
+      "unitsBefore": 0,
+      "unitsAfter": 4
+    }
+  ],
+  "syntheticCleanup": "Only this invocation-owned marked account/business/media",
+  "history": 54,
+  "aiReservations": 51
+}

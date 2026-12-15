@@ -7,7 +7,7 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/icon.png",
-    "plugins": ["expo-router", "expo-secure-store", "expo-notifications"],
+    "plugins": ["expo-router", "expo-secure-store", "expo-notifications", ["expo-location", {"locationWhenInUsePermission":"Allow Rantelio to fill your business address when you choose Use my current location.","isIosBackgroundLocationEnabled":false,"isAndroidBackgroundLocationEnabled":false,"isAndroidForegroundServiceEnabled":false}], ["expo-image-picker", {"photosPermission":"Choose an optional logo for your business.","cameraPermission":false,"microphonePermission":false}]],
     "web": { "bundler": "metro", "output": "static", "favicon": "./assets/icon.png" }
   }
 }

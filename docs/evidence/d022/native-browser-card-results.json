@@ -1,0 +1,15 @@
+{
+  "kind": "focused-browser-card-visual",
+  "checks": [
+    "Complete original lanyard/card stays horizontally within the narrow screen and supports dragging",
+    "Reduced-motion front/back controls remain usable",
+    "Greek/dark card preview is usable at 320px"
+  ],
+  "actual": [
+    "hosted Auth and owner profile"
+  ],
+  "mocked": [
+    "uninstalled preferences transport"
+  ],
+  "physicalDevice": false
+}

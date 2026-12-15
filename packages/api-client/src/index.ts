@@ -23,3 +23,4 @@ export * from './ai-assistant';
 export * from './notifications.ts';
 export * from './privacy';
 export * from './onboarding';
+export * from './business-setup';

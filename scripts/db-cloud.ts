@@ -78,7 +78,8 @@ export function rejectStaleMigrations(local:string[], cached:string[]):void {
   if (cached.some(file => file.endsWith('.sql') && !local.includes(file))) throw new Error('Temporary CLI workspace contains a migration removed from the review tree; inspect it before proceeding.');
 }
 
-function cli(args:string[], credentials:Credentials = {}):string {
+/** Server tooling only: callers performing an approved non-fixture migration must supply their own exact-file/baseline guards. */
+export function cli(args:string[], credentials:Credentials = {}):string {
   const workdir = join(tmpdir(),`rantelio-cloud-${createHash('sha256').update(root).digest('hex').slice(0,12)}`);
   mkdirSync(join(workdir,'supabase'),{ recursive:true });
   for (const entry of ['config.jsonc','migrations']) if (existsSync(join(root,'supabase',entry))) cpSync(join(root,'supabase',entry),join(workdir,'supabase',entry),{ recursive:true });
