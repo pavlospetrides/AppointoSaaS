@@ -20,3 +20,7 @@ it('restores only pending operations matching the current actor and business',()
  expect(restorePendingOperation(JSON.stringify({...pending,action:'publish'}),'owner','business')).toBeNull();
  expect(restorePendingOperation('{broken','owner','business')).toBeNull();
 });
+it('keeps damaged schedule payloads out of the editor without overwriting their recovery evidence',()=>{
+ const raw=JSON.stringify({actor:'owner',business:'business',requestId:'00000000-0000-4000-8000-000000000001',action:'schedules',id:null,definition:{targets:[{locationId:'broken',staffId:null,intervals:null}]}});
+ expect(restorePendingOperation(raw,'owner','business')).toBeNull();
+});

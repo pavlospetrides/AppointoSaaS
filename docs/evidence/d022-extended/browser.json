@@ -1,0 +1,16 @@
+{
+  "kind": "expo-browser-with-actual-sql-in-rollback-transaction",
+  "auth": "HTTP fixture; SQL live verified_actor and owner authorization executed",
+  "physicalIPhone": false,
+  "permanentlyApplied": false,
+  "checks": [
+    "Three independent entered professional schedules",
+    "Explicit exact extended-hours approval",
+    "One Save & continue click and one atomic RPC",
+    "Visible saving indicator",
+    "Exact SQL rows verified",
+    "Automatic Step 6 navigation",
+    "Back to Step 5 and Continue works without another mutation"
+  ],
+  "location": "invocation-owned fixture"
+}

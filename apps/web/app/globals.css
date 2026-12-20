@@ -289,3 +289,6 @@ input,select,textarea { border-color: var(--controlBorder); }
 .onboarding-editor { border: 0; padding: 0; margin: 0; min-width: 0; }
 .onboarding-actions { position: sticky; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px; background: var(--surface); padding: 12px; border: 1px solid var(--border); border-radius: 14px; margin-top: 24px; z-index: 4; }
 .business-hub-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 12px; }
+
+/* D0.2.2 saved-record and weekly schedule forms. */
+.setup-record{border:1px solid var(--border);border-radius:16px;padding:18px;display:grid;gap:12px;min-width:0}.setup-record-list,.setup-review{display:grid;gap:18px}.setup-record h3,.setup-record p{margin:0}.setup-time-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.setup-initials{width:88px;height:88px;display:grid;place-items:center;border-radius:20px;background:var(--soft);font-size:30px;font-weight:700}@media(max-width:420px){.setup-time-pair{grid-template-columns:1fr}}

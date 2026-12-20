@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { AppState } from 'react-native';
 import { authAccessSchema } from '@rantelio/contracts';
 import type { AuthAccess } from '@rantelio/contracts';
+import {clearBusinessCardCache} from './business-card-cache';
 import { authClient } from './auth-client';
 const Context = createContext<{ access:AuthAccess | null; loading:boolean; recovery:boolean; setRecovery:(value:boolean)=>void; refresh:()=>Promise<void>; networkError:boolean } | null>(null);
 export function AuthProvider({ children }:{ children:ReactNode }) {
@@ -13,10 +14,10 @@ export function AuthProvider({ children }:{ children:ReactNode }) {
     try {
       const { data:{ user },error } = await authClient.auth.getUser();
       if (request !== generation.current) return;
-      if (error || !user?.email_confirmed_at) { setAccess(null);setNetworkError(Boolean(error && !error.status));return; }
+      if (error || !user?.email_confirmed_at) { clearBusinessCardCache();setAccess(null);setNetworkError(Boolean(error && !error.status));return; }
       const result = await authClient.rpc('get_my_access');const parsed = authAccessSchema.safeParse(result.data);
-      if (request === generation.current) { setAccess(!result.error && parsed.success ? parsed.data:null);setNetworkError(Boolean(result.error && result.error.code !== '42501')); }
-    } catch { if (request === generation.current) { setAccess(null);setNetworkError(true); } } finally { if (request === generation.current) setLoading(false); }
+      if (request === generation.current) { if(result.error||!parsed.success)clearBusinessCardCache();setAccess(!result.error && parsed.success ? parsed.data:null);setNetworkError(Boolean(result.error && result.error.code !== '42501')); }
+    } catch { if (request === generation.current) { clearBusinessCardCache();setAccess(null);setNetworkError(true); } } finally { if (request === generation.current) setLoading(false); }
   },[]);
   useEffect(()=>{
     if (!authClient) return;
@@ -24,7 +25,7 @@ export function AuthProvider({ children }:{ children:ReactNode }) {
     let pending:ReturnType<typeof setTimeout> | undefined;
     const { data:{ subscription } } = authClient.auth.onAuthStateChange((event)=>{
       clearTimeout(pending);
-      if (event === 'SIGNED_OUT') { ++generation.current;setAccess(null);setRecovery(false);setLoading(false); }
+      if (event === 'SIGNED_OUT') { ++generation.current;clearBusinessCardCache();setAccess(null);setRecovery(false);setLoading(false); }
       else {
         const expected = ++generation.current;
         setLoading(true);

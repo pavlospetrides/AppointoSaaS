@@ -31,6 +31,7 @@ export const operationalWorkspaceSchema=z.object({
  locationHours:z.array(hours),staffHours:z.array(hours.extend({staff_id:z.uuid()})),closures:z.array(exception.extend({location_id:z.uuid()})),timeOff:z.array(exception.extend({staff_id:z.uuid()})),
  settings:z.object({lead_minutes:z.number().int(),horizon_days:z.number().int(),cancellation_cutoff_minutes:z.number().int(),slot_step_minutes:z.number().int(),policy_version:z.number().int()}).nullable(),
  members:z.array(z.object({userId:z.uuid(),name:z.string(),role:z.enum(['owner','manager','staff'])})),
+ scheduleAuthorizations:z.array(z.object({locationId:z.uuid(),staffId:z.uuid(),intervals:z.array(weeklyIntervalSchema),mode:z.enum(['bookable','schedule-only','revoke'])})).optional(),
 });
 export type OperationalWorkspace=z.infer<typeof operationalWorkspaceSchema>;
 export const publicServiceSchema=z.object({id:z.uuid(),name:z.string(),description:z.string(),categoryId:z.uuid(),priceCents:z.number().int().min(0).max(100000000),durationMinutes:z.number().int().min(1).max(720),locationIds:publicIds,staffIds:publicIds}).strict();

@@ -677,6 +677,9 @@ isOneToOne: false
 "get_business_media":
 { Args: { "media": string }; Returns: Json
                            },
+"get_business_setup_preferences":
+{ Args: { "business": string }; Returns: Json
+                           },
 "get_customer_appointments":
 { Args: { "filters"?: Json }; Returns: Json
                            },
@@ -782,8 +785,14 @@ isOneToOne: false
 "save_business_profile":
 { Args: { "business": string,"profile": Json }; Returns: Json
                            },
+"save_business_setup_preferences":
+{ Args: { "business": string,"card_style"?: Json,"expected_actor": string,"team_mode"?: string }; Returns: Json
+                           },
 "save_onboarding_operation":
 { Args: { "business": string,"definition": Json,"entity_id": string,"expected_actor": string,"operation": string,"request_id": string }; Returns: Json
+                           },
+"save_onboarding_schedules":
+{ Args: { "business": string,"definition": Json,"expected_actor": string,"request_id": string }; Returns: Json
                            },
 "save_operational_exception":
 { Args: { "business": string,"definition": Json,"exception": string }; Returns: string

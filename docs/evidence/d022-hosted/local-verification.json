@@ -1,0 +1,24 @@
+{
+  "shared": 416,
+  "native": 156,
+  "nativeSuites": 29,
+  "wizard": 18,
+  "lint": "passed",
+  "typecheck": "passed",
+  "nextProductionBuild": "passed",
+  "nativeExports": [
+    "android",
+    "ios",
+    "web",
+    "bundled DOM pages"
+  ],
+  "expoDependencyCheck": "passed",
+  "expoDoctor": "20/20",
+  "credentialScan": "204 public artifacts passed",
+  "typesDrift": "passed",
+  "installedWebChecks": 22,
+  "installedExpoBrowserChecks": 39,
+  "physicalDevice": false,
+  "providerRequests": false,
+  "ci": "Canonical verify +104 browser regressions run on the PR head; see PR23 checks"
+}

@@ -1,0 +1,5 @@
+import {it,expect} from 'vitest';
+import {integrate,solve,spinStep,shouldAnimateBadge,visibleSwing} from './lanyard-badge';
+it('retains the original rope constraints and damped flip physics',()=>{const points=[{x:0,y:0,px:0,py:0,w:0},{x:0,y:20,px:0,py:19,w:1}];integrate(points,1/120,2400,.992);solve(points,[[0,1,10]],18);expect(points[0]!.y).toBe(0);expect(points[1]!.y).toBeCloseTo(10,2);const spin={a:0,v:0};for(let n=0;n<600;n++)spinStep(spin,Math.PI,1/120,0);expect(spin.a).toBeCloseTo(Math.PI,2);});
+it('pauses hidden, offscreen and reduced-motion animations',()=>{expect(shouldAnimateBadge({reduced:false,documentVisible:true,intersecting:true})).toBe(true);for(const flags of [{reduced:true,documentVisible:true,intersecting:true},{reduced:false,documentVisible:false,intersecting:true},{reduced:false,documentVisible:true,intersecting:false}])expect(shouldAnimateBadge(flags)).toBe(false);});
+it('keeps the complete swinging card inside a narrow frame without changing its proportions',()=>{for(const x of [110,151,192]){const angle=visibleSwing(.6,x,302,175,263);expect(Math.abs(Math.sin(angle))*263+175/2+12).toBeLessThanOrEqual(Math.min(x,302-x)+.001);}});

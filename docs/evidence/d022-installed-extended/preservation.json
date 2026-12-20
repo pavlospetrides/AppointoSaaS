@@ -1,0 +1,24 @@
+{
+  "protectedTables": 55,
+  "originalQuotaRowsPreserved": true,
+  "allowedAnonymousQuotaIncrements": [
+    {
+      "scope": "marketplace",
+      "subject": "anonymous",
+      "before": 0,
+      "after": 2
+    },
+    {
+      "scope": "marketplace",
+      "subject": "anonymous",
+      "before": 0,
+      "after": 2
+    }
+  ],
+  "receiptsPreserved": true,
+  "allFunctionDefinitionsAndAclsPreserved": true,
+  "allRlsPoliciesPreserved": true,
+  "migrationHistoryUnchanged": true,
+  "cleanup": "Only exact invocation-owned marked account/business rows",
+  "schemaChanges": false
+}

@@ -1,0 +1,31 @@
+{
+  "project": "pdraombytacqqseueuvf",
+  "migration": "20261214120000_business_setup_preferences.sql",
+  "checksum": "63ae243bc4dbed0d86ecc0f61b76c79c427f592b27809c6f30389c082679e796",
+  "kind": "actual-hosted-sql-inside-rollback-only-transaction",
+  "checks": [
+    "Installed D0.2.1 baseline remains history54",
+    "D0.2.2 remains unapplied before probe",
+    "Absent preferences have explicit defaults, no fabricated saved mode",
+    "Four independent colors reload from canonical private preferences",
+    "Mode-only update preserves custom card colors",
+    "Unreadable text contrast is rejected without changing saved colors",
+    "Null/invalid colors cannot bypass SQL validation",
+    "Authenticated users cannot directly read private preferences",
+    "Forged expected actor cannot change card settings",
+    "Location and solo professional schedules save atomically",
+    "Lost response replays the original batch receipt",
+    "Changed schedule payload cannot reuse an existing receipt key",
+    "Invalid second target rolls back the first target; hidden schedules stay unchanged",
+    "Failed batch leaves no successful receipt",
+    "Cross-tenant card read/write are rejected",
+    "Revoked owner cannot replay a saved batch",
+    "Revoked actual Auth session cannot customize a card",
+    "Anonymous users cannot execute private card reads",
+    "ROLLBACK removes all proposed objects and synthetic fixtures"
+  ],
+  "protectedTables": 54,
+  "canonicalDefinitionsUnchanged": 24,
+  "historyUnchanged": 54,
+  "permanentlyApplied": false
+}

@@ -1,0 +1,32 @@
+{
+  "migration": "20261215072705_owner_extended_professional_hours.sql",
+  "checksum": "b7181499fa24b1094d3ca6d9b01a81f77ca6a9baee2451756a14f197e205def2",
+  "project": "pdraombytacqqseueuvf",
+  "checks": [
+    "Installed baseline is the original approved D022 migration",
+    "Expo browser enters three weeks, approves extension, persists exact SQL rows and reaches Step 6 from one press",
+    "One atomic save accepts three different professional schedules and explicit extended-hours approval",
+    "Authoritative rows and exact owner decision reload; normal public hours stay 09–17",
+    "Approval is durably actor-bound in private storage",
+    "Lost-response retry returns the original receipt",
+    "Unapproved early/late hours reject the whole batch and preserve every existing schedule",
+    "Approval cannot be reused for a different professional interval",
+    "Canonical public search includes owner-approved early/late availability",
+    "Extended availability preserves the break and service buffers",
+    "Other professionals remain limited to their own unapproved schedules",
+    "Approved normally closed Sunday is provider-specific",
+    "Calendar classification agrees with the canonical offer engine on the approved closed day",
+    "Canonical booking accepts an approved extended slot",
+    "Revocation cannot invalidate a confirmed extended appointment",
+    "Confirmed appointment occupancy remains protected",
+    "Schedule-only approval persists extended hours without opening extended customer bookings",
+    "Explicit business closure still blocks approved extended hours",
+    "Staff leave still blocks all extended availability",
+    "Owner revocation closes extended availability without erasing the entered schedule",
+    "Manager membership cannot approve extended hours or acquire owner permissions",
+    "Private approval evidence is unavailable to direct client queries",
+    "Rollback removes the proposed schema and all fixtures; existing data/functions/history preserved"
+  ],
+  "permanentlyApplied": false,
+  "protectedTables": 55
+}

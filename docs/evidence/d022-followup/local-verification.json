@@ -1,0 +1,15 @@
+﻿{
+  "date": "2026-12-15",
+  "nativeComponentTests": {"passed":174,"suites":31,"command":"npm run test --workspace=@rantelio/mobile -- --testMatch '**/*.test.tsx' --passWithNoTests=false","actualOSControls":false},
+  "sharedTests": {"passed":417,"command":"npm test"},
+  "lint":"passed repository-wide; final affected files also checked",
+  "types":"all workspaces passed; final affected mobile/domain/tools passed",
+  "build":"fresh Next production and Android/iOS/web plus DOM exports passed",
+  "sdkCompatibility":"passed",
+  "expoDoctor":{"passed":20,"total":20},
+  "credentialExposure":{"passedPublicArtifacts":204},
+  "actualHostedChecks":42,
+  "physicalIPhoneAcceptance":false,
+  "migrationChanges":false,
+  "ci":"See PR23 head workflow runs; hosted checks are separate from CI browser fixtures."
+}

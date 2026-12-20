@@ -1,0 +1,65 @@
+{
+  "kind": "direct-SQL-after-real-HTTP-browser-commit",
+  "businessOpening": [
+    {
+      "weekday": 1,
+      "start": "09:00:00",
+      "finish": "17:00:00"
+    }
+  ],
+  "professionalHours": [
+    {
+      "staff_id": "Giorgos",
+      "weekday": 0,
+      "start": "10:00:00",
+      "finish": "14:00:00"
+    },
+    {
+      "staff_id": "Giorgos",
+      "weekday": 1,
+      "start": "08:00:00",
+      "finish": "12:00:00"
+    },
+    {
+      "staff_id": "Giorgos",
+      "weekday": 1,
+      "start": "13:00:00",
+      "finish": "19:00:00"
+    },
+    {
+      "staff_id": "Maria",
+      "weekday": 1,
+      "start": "09:00:00",
+      "finish": "17:00:00"
+    },
+    {
+      "staff_id": "Kostas",
+      "weekday": 1,
+      "start": "10:00:00",
+      "finish": "16:00:00"
+    }
+  ],
+  "approval": {
+    "mode": "bookable",
+    "ownerMatchesVerifiedActor": true,
+    "intervals": [
+      {
+        "end": "14:00",
+        "start": "10:00",
+        "weekday": 0
+      },
+      {
+        "end": "12:00",
+        "start": "08:00",
+        "weekday": 1
+      },
+      {
+        "end": "19:00",
+        "start": "13:00",
+        "weekday": 1
+      }
+    ]
+  },
+  "firstSaveHttpStatus": 200,
+  "firstSaveRpcCount": 1
+}
