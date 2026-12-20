@@ -1,5 +1,7 @@
 # D0.2.2 critical Step 5 blocker — 15 December 2026
 
+**Superseding installed follow-up, 20 December:** the founder installed the approved migration; recorded36 actual hosted acceptance checks passed, and fresh read-only installation checks42 pass. The history record remains absent and is not repaired without separate approval. See [installed report and history-only proposal](D022_INSTALLED_EXTENDED.md). The earlier unapplied/rollback-only discussion below is retained as history; physical iPhone acceptance remains pending.
+
 PR #23 must remain draft. D0.2.2 remains release-blocked until separately approved database installation, installed-transport verification and physical iPhone acceptance. No merge, deployment, old migration replay, D0.3 or Stage 1.8 advancement is authorized by this change. Earlier reports describe the earlier inside-opening-hours scenario; they do not prove the new extended-hours scenario.
 
 ## Causes and corrections

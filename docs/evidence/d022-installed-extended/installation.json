@@ -1,0 +1,103 @@
+{
+  "project": "pdraombytacqqseueuvf",
+  "migration": "20261215072705_owner_extended_professional_hours.sql",
+  "approvedChecksum": "b7181499fa24b1094d3ca6d9b01a81f77ca6a9baee2451756a14f197e205def2",
+  "verification": "read-only catalog and exact body comparison; no DDL or history writes",
+  "checks": [
+    "Exact approved installed body: private.staff_schedule_intervals",
+    "Exact approved installed body: private.schedule_is_authorized",
+    "Exact approved installed body: private.validate_schedule_authorizations",
+    "Exact approved installed body: private.availability_working_windows",
+    "Exact approved installed body: private.save_onboarding_schedules",
+    "Exact original parser retained in inaccessible batch helper",
+    "Standalone edits retain the final authorization guard",
+    "Exact approved active-staff trigger body",
+    "Original DST-aware working-window body retained unchanged",
+    "Exact owner-only authorization projection",
+    "Existing public authenticated RPC wrapper unchanged",
+    "Expected security mode: private.availability_raw_working_windows(uuid,uuid,uuid,date,date)",
+    "Pinned owner and empty search_path: private.availability_raw_working_windows(uuid,uuid,uuid,date,date)",
+    "No direct helper execute privilege: private.availability_raw_working_windows(uuid,uuid,uuid,date,date)",
+    "Expected security mode: private.availability_working_windows(uuid,uuid,uuid,date,date)",
+    "Pinned owner and empty search_path: private.availability_working_windows(uuid,uuid,uuid,date,date)",
+    "No direct helper execute privilege: private.availability_working_windows(uuid,uuid,uuid,date,date)",
+    "Expected security mode: private.replace_weekly_hours(uuid,uuid,uuid,jsonb)",
+    "Pinned owner and empty search_path: private.replace_weekly_hours(uuid,uuid,uuid,jsonb)",
+    "No direct helper execute privilege: private.replace_weekly_hours(uuid,uuid,uuid,jsonb)",
+    "Expected security mode: private.replace_weekly_hours_unchecked(uuid,uuid,uuid,jsonb)",
+    "Pinned owner and empty search_path: private.replace_weekly_hours_unchecked(uuid,uuid,uuid,jsonb)",
+    "No direct helper execute privilege: private.replace_weekly_hours_unchecked(uuid,uuid,uuid,jsonb)",
+    "Expected security mode: private.save_onboarding_schedules(uuid,uuid,uuid,jsonb)",
+    "Pinned owner and empty search_path: private.save_onboarding_schedules(uuid,uuid,uuid,jsonb)",
+    "No direct helper execute privilege: private.save_onboarding_schedules(uuid,uuid,uuid,jsonb)",
+    "Expected security mode: private.schedule_is_authorized(uuid,uuid,uuid,boolean)",
+    "Pinned owner and empty search_path: private.schedule_is_authorized(uuid,uuid,uuid,boolean)",
+    "No direct helper execute privilege: private.schedule_is_authorized(uuid,uuid,uuid,boolean)",
+    "Expected security mode: private.staff_schedule_intervals(uuid,uuid,uuid)",
+    "Pinned owner and empty search_path: private.staff_schedule_intervals(uuid,uuid,uuid)",
+    "No direct helper execute privilege: private.staff_schedule_intervals(uuid,uuid,uuid)",
+    "Expected security mode: private.validate_active_staff_hours()",
+    "Pinned owner and empty search_path: private.validate_active_staff_hours()",
+    "No direct helper execute privilege: private.validate_active_staff_hours()",
+    "Expected security mode: private.validate_schedule_authorizations(uuid)",
+    "Pinned owner and empty search_path: private.validate_schedule_authorizations(uuid)",
+    "No direct helper execute privilege: private.validate_schedule_authorizations(uuid)",
+    "Private authorization evidence has forced RLS",
+    "Exact audit columns, nullability and generated identity",
+    "Tenant-bound foreign keys and author attribution retained",
+    "Clients cannot directly access approval table or sequence"
+  ],
+  "historyCount": 55,
+  "historyRecorded": false,
+  "historyNote": "Approved objects are installed, but this manually installed migration is absent from migration history. No history repair was attempted.",
+  "functionBodyHashes": [
+    {
+      "signature": "private.availability_raw_working_windows(uuid,uuid,uuid,date,date)",
+      "sha256": "888f2155f038f3bc8540490d3d3751bd9eec23dbdfb8622e186c1ee673216634"
+    },
+    {
+      "signature": "private.availability_working_windows(uuid,uuid,uuid,date,date)",
+      "sha256": "e09c106221e7896c587ebf0fceb7eaf3355ae2c5ed483a89c54b80f936430a4c"
+    },
+    {
+      "signature": "get_operational_workspace(uuid)",
+      "sha256": "c9610a2cbfa1cdce966c879563f633a56d975953b08a40ee7ceb3b5e478694df"
+    },
+    {
+      "signature": "replace_weekly_hours(uuid,uuid,uuid,jsonb)",
+      "sha256": "29708c447ce23734ada6f15d804e9780d52a6c739ad94e74c0951217e16d6eaa"
+    },
+    {
+      "signature": "private.replace_weekly_hours(uuid,uuid,uuid,jsonb)",
+      "sha256": "ae0f3c9e113a2ae42bd002ee1f9d89c841a0531fc2bbdb08827ed7be93c764ac"
+    },
+    {
+      "signature": "private.replace_weekly_hours_unchecked(uuid,uuid,uuid,jsonb)",
+      "sha256": "8fedb2526811f7201a1e89a664ecabea04ea1b1545d4aab85c139756528d515c"
+    },
+    {
+      "signature": "save_onboarding_schedules(uuid,uuid,uuid,jsonb)",
+      "sha256": "f70ebef1db375de605deb83b4f190ed7254a28e57abec56ae3869dc21f7b1f93"
+    },
+    {
+      "signature": "private.save_onboarding_schedules(uuid,uuid,uuid,jsonb)",
+      "sha256": "4c78bb553774c5a2af33460eea176d0eba8d9c5bdb764a04873e1f75f12ba362"
+    },
+    {
+      "signature": "private.schedule_is_authorized(uuid,uuid,uuid,boolean)",
+      "sha256": "77791d4de1163cdb5f6429f3355aad3d45b8c9343bfa0e6804a067a591da4693"
+    },
+    {
+      "signature": "private.staff_schedule_intervals(uuid,uuid,uuid)",
+      "sha256": "6b57fd21199c442cb65d31b42bac6c881f9bf4c3e07af7cd3fbb281196bbd246"
+    },
+    {
+      "signature": "private.validate_active_staff_hours()",
+      "sha256": "e565b0397cb51a272d5424e277d61f856a23bf8f42242d11d1a2c774427a90db"
+    },
+    {
+      "signature": "private.validate_schedule_authorizations(uuid)",
+      "sha256": "135c5457fac5162e267a8ea0494458c9f9d12c259e73078479b4df382bb6bc0f"
+    }
+  ]
+}

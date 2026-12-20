@@ -1,0 +1,19 @@
+{
+  "project": "pdraombytacqqseueuvf",
+  "kind": "actual-installed-authenticated-HTTP-and-Expo-browser",
+  "passed": false,
+  "phase": "actual Expo browser acceptance",
+  "checks": [
+    "Read-only exact migration-body, parser, projection, RLS and grants verification passes; no schema/history writes",
+    "Actual authenticated HTTP creates only invocation-owned business, assigned service and three initially unscheduled professionals",
+    "Actual browser password login and owner RPCs open Step 5 with no Auth/RPC fixtures",
+    "One Save & Continue produces HTTP 200/saved4, exact SQL rows for every professional, private owner approval and automatic Step 6",
+    "Back, full reload and professional switching preserve authoritative schedules; Continue returns to Step 6 without another batch",
+    "A dropped committed HTTP reply preserves the week and pending key; reload/recovery navigates automatically to Step 6 with one receipt",
+    "All original business/bookings/Auth/card/audit rows, receipts, schema/function grants/RLS and migration history remain unchanged after invocation-only cleanup"
+  ],
+  "installationChecks": 42,
+  "migrationHistoryRecorded": false,
+  "schemaChanges": false,
+  "physicalIPhone": false
+}

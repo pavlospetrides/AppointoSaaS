@@ -1,0 +1,119 @@
+{
+  "project": "pdraombytacqqseueuvf",
+  "kind": "actual-installed-authenticated-HTTP-and-Expo-browser",
+  "passed": true,
+  "phase": "HTTP authorization",
+  "checks": [
+    "Read-only exact migration-body, parser, projection, RLS and grants verification passes; no schema/history writes",
+    "Actual authenticated HTTP creates only invocation-owned business, assigned service and three initially unscheduled professionals",
+    "Actual browser password login and owner RPCs open Step 5 with no Auth/RPC fixtures",
+    "One Save & Continue produces HTTP 200/saved4, exact SQL rows for every professional, private owner approval and automatic Step 6",
+    "Back, full reload and professional switching preserve authoritative schedules; Continue returns to Step 6 without another batch",
+    "A dropped committed HTTP reply preserves the week and pending key; reload/recovery navigates automatically to Step 6 with one receipt",
+    "All four card colors save through authenticated HTTP, reload from Supabase and render immediately without restarting",
+    "Light/Dark changes the surrounding environment while saved card colors and original flip controls stay independent",
+    "Warm card reopening and a second customization/reload retain authoritative colors without a full app restart",
+    "Card customization survives actual logout/password login and an entirely fresh browser context",
+    "Actual HTTP 400 preserves exact professional/interval reason and actionable owner-approval hint",
+    "Rejected atomic HTTP batch preserves all schedules/authorizations and leaves no success receipt",
+    "Simultaneous and repeated actual HTTP saves reconcile to one receipt without duplicated writes",
+    "Actual HTTP refuses changing the payload of an existing idempotency key",
+    "Canonical public search includes owner-approved early/late availability",
+    "Extended availability preserves the break and service buffers",
+    "Other professionals remain limited to their own unapproved schedules",
+    "Approved normally closed Sunday is provider-specific",
+    "Calendar classification agrees with the canonical offer engine on the approved closed day",
+    "Canonical booking accepts an approved extended slot",
+    "Revocation cannot invalidate a confirmed extended appointment",
+    "Confirmed appointment occupancy remains protected",
+    "Schedule-only approval persists extended hours without opening extended customer bookings",
+    "Explicit business closure still blocks approved extended hours",
+    "Staff leave still blocks all extended availability",
+    "Owner revocation closes extended availability without erasing the entered schedule",
+    "Canonical booking/closure/leave probes use installed functions and roll back all fixture publication and bookings",
+    "A different authenticated tenant cannot approve extended hours",
+    "Forged expected actor cannot save card customization",
+    "A different authenticated tenant cannot read owner card customization",
+    "An assigned employee cannot grant extended-hours approval or gain owner powers",
+    "Employee membership does not grant owner card-customization permission",
+    "A revoked actual Auth session cannot replay a schedule operation using its old JWT",
+    "Anonymous HTTP cannot read private owner customization",
+    "Acceptance never publishes the synthetic business outside rollback or submits founder data",
+    "All original business/bookings/Auth/card/audit rows, receipts, schema/function grants/RLS and migration history remain unchanged after invocation-only cleanup"
+  ],
+  "installationChecks": 42,
+  "migrationHistoryRecorded": false,
+  "browser": {
+    "firstRequest": {
+      "business": "c1f12206-0f22-4198-9672-7c15c74855ae",
+      "expected_actor": "00823333-8604-44f4-bb23-a95743059c78",
+      "request_id": "29003cc2-7e49-481a-9f1a-8a0f60c8850b",
+      "definition": [
+        {
+          "locationId": "50d31004-3303-4ece-9214-1abf71c0b2b8",
+          "staffId": null,
+          "intervals": [
+            {
+              "weekday": 1,
+              "start": "09:00",
+              "end": "17:00"
+            }
+          ]
+        },
+        {
+          "locationId": "50d31004-3303-4ece-9214-1abf71c0b2b8",
+          "staffId": "46a72edc-eddd-4376-b665-413e35563669",
+          "intervals": [
+            {
+              "weekday": 0,
+              "start": "10:00",
+              "end": "14:00"
+            },
+            {
+              "weekday": 1,
+              "start": "08:00",
+              "end": "12:00"
+            },
+            {
+              "weekday": 1,
+              "start": "13:00",
+              "end": "19:00"
+            }
+          ],
+          "extendedHours": "bookable"
+        },
+        {
+          "locationId": "50d31004-3303-4ece-9214-1abf71c0b2b8",
+          "staffId": "d9977f68-ec85-4373-a2d7-459bd5c885e5",
+          "intervals": [
+            {
+              "weekday": 1,
+              "start": "10:00",
+              "end": "16:00"
+            }
+          ]
+        },
+        {
+          "locationId": "50d31004-3303-4ece-9214-1abf71c0b2b8",
+          "staffId": "786f07c4-dfab-454d-b602-cfd4d855c73e",
+          "intervals": [
+            {
+              "weekday": 1,
+              "start": "09:00",
+              "end": "17:00"
+            }
+          ]
+        }
+      ]
+    },
+    "firstPressRpcCount": 1,
+    "requests": 4,
+    "mocked": [],
+    "faultInjection": [
+      "Drop one actual committed schedule reply"
+    ],
+    "physicalIPhone": false
+  },
+  "schemaChanges": false,
+  "physicalIPhone": false
+}
