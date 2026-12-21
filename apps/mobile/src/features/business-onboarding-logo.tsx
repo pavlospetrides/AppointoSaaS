@@ -3,7 +3,7 @@ import {Platform} from 'react-native';
 import {Image} from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import type {OwnerBusiness} from '@rantelio/contracts';
-import {Action,Label,Notice,Panel,Row} from '../components/ui';
+import {Action,Label,Notice,Panel,Row} from './onboarding-ui';
 import {authClient} from '../lib/auth-client';
 import {businessWebUrl} from './business-onboarding-model';
 export function LogoFields({business,locale,refresh,actor}:{actor:string;business:OwnerBusiness;locale:'en'|'el';refresh:()=>Promise<unknown>}){

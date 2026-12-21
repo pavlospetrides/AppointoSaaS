@@ -3,6 +3,7 @@ export const schedulingTimeZone = 'Europe/Nicosia' as const;
 export const currency = 'EUR' as const;
 export { eurosToCents,cyprusLocalToUtc } from './operations';
 export {onboardingStep} from './onboarding';
+export {prepareProfile,publicSlug,profileFieldError,profileSaveMatches,reviewRequirements,OnboardingValidationError} from './onboarding-profile';
 export {dayToIntervals,intervalsToDay,intervalsToWeek,weekToIntervals,copyWeek,serviceDefinition,staffDefinition,reconstructTeamMode,onboardingError} from './onboarding-ux';
 export type {WorkingDay,WorkingWeek,ServiceInput} from './onboarding-ux';
 export {onboardingReview,reviewSchedule} from './onboarding-review';
