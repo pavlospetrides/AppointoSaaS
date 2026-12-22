@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
 import {createServer,request as forward} from 'node:http';
-import {appendFileSync,readFileSync,writeFileSync} from 'node:fs';
+import {appendFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {developmentCredentials} from './db-cloud.ts';
 
@@ -21,21 +21,17 @@ const server=createServer(async(req,res)=>{
  const method=req.method??'',path=req.url??'';
  if(method==='GET'&&path==='/__acceptance'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify({purpose:'iphone-media-acceptance',project:'pdraombytacqqseueuvf',mediaOnly:true}));return;}
  const read=method==='GET'&&/^\/api\/business-media\/[a-f0-9-]{36}$/.test(path);
- const write=['POST','DELETE'].includes(method)&&path==='/api/business-media'&&/^Bearer [A-Za-z0-9._-]{20,8192}$/.test(req.headers.authorization??'');
- if(!read&&!write){res.statusCode=404;res.end();return;}
+ const write=['POST','DELETE'].includes(method)&&path==='/api/business-media';
+ const preflight=method==='OPTIONS'&&path==='/api/business-media';
+ if(!read&&!write&&!preflight){res.statusCode=404;res.end();return;}
  const chunks:Buffer[]=[];let size=0;
  try{
   for await(const chunk of req){size+=chunk.length;if(size>5*1024*1024+65536){res.statusCode=413;res.end();return;}chunks.push(chunk as Buffer);}
   const body=Buffer.concat(chunks);
-  if(write){
-   const scope=JSON.parse(readFileSync(resolve(root,'.tools/iphone-media-scope.json'),'utf8'));
-   const form=method==='POST'?await new Response(new Uint8Array(body),{headers:{'Content-Type':req.headers['content-type']??''}}).formData():null;
-   const input=form?{businessId:form.get('businessId'),expectedActorId:form.get('expectedActorId')}:JSON.parse(body.toString('utf8'));
-   if(!/^iphone-media-[a-f0-9]{16}$/.test(scope.marker)||input.businessId!==scope.business||input.expectedActorId!==scope.actor){res.statusCode=403;res.end();return;}
-  }
+  // Transport only: the shared Next API authenticates and authorizes every request.
   const headers:Record<string,string>={};
   if(write)headers['Content-Length']=String(body.length);
-  for(const name of ['authorization','content-type','origin']){const value=req.headers[name];if(typeof value==='string')headers[name]=value;}
+  for(const name of ['authorization','content-type','origin','access-control-request-method','access-control-request-headers']){const value=req.headers[name];if(typeof value==='string')headers[name]=value;}
   const upstream=forward({hostname:'127.0.0.1',port:3183,path,method,headers,timeout:45000},response=>{const forwarded={...response.headers};for(const name of ['connection','keep-alive','transfer-encoding'])delete forwarded[name];res.writeHead(response.statusCode??502,forwarded);response.pipe(res);response.on('error',()=>res.destroy());});
   upstream.on('timeout',()=>upstream.destroy());upstream.on('error',()=>{if(!res.headersSent)res.writeHead(502);res.end();});upstream.end(body);
  }catch{if(!res.headersSent)res.writeHead(400);res.end();}
