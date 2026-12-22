@@ -40,3 +40,8 @@ it('does not advertise a booking action when no eligible service exists',async()
   expect(screen.queryByRole('link',{name:'Book appointment'})).toBeNull();
   expect(screen.getAllByText('No bookable services yet')).not.toHaveLength(0);
 });
+
+it('keeps the public profile usable when logo metadata exists but the API origin is missing',async()=>{
+ const previous=process.env.EXPO_PUBLIC_SITE_URL;process.env.EXPO_PUBLIC_SITE_URL='';
+ try{jest.mocked(getPublicBusiness).mockResolvedValue({...business,media:[{id:'90000000-0000-4000-8000-000000000099',kind:'logo'}]});await render();await screen.findByText(business.name);expect(screen.queryByLabelText(`${business.name} logo`)).toBeNull();expect(screen.getByText('No business photos yet')).toBeTruthy();}finally{if(previous===undefined)delete process.env.EXPO_PUBLIC_SITE_URL;else process.env.EXPO_PUBLIC_SITE_URL=previous;}
+});
