@@ -1,9 +1,10 @@
+import {savedModeDestination,customerHome} from './professional-resume';
 import {AccountSettings} from './customer-account';
 import { useEffect,useRef,useState,useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 import * as Linking from 'expo-linking';
 import { Redirect,useRouter,useLocalSearchParams } from 'expo-router';
-import { authFailure,parseAuthCallback,authNextPath,registrationMetadata,getPostAuthDestination } from '@rantelio/api-client';
+import { authFailure,parseAuthCallback,authNextPath,registrationMetadata } from '@rantelio/api-client';
 import {bookingStorage} from '../lib/booking-client';
 import type { MessageKey } from '@rantelio/i18n';
 import { Action,Chip,Field,Label,Notice,Page,Panel,Row } from '../components/ui';
@@ -26,7 +27,7 @@ export function AuthScreen({ mode,onAuthenticated }:{ mode:'login' | 'register' 
         if(access)await removePushDevice(access.profile.id);
         const { data,error } = await authClient.auth.signInWithPassword({ email:email.trim(),password });if (error) throw error;
         const returnTo=next??await bookingStorage.getItem('rantelio.booking.return');await refresh();
-        const destination=await getPostAuthDestination(authClient,{expectedActorId:data.user.id,next:returnTo});
+        const destination=await savedModeDestination(data.user.id,returnTo);
         if(onAuthenticated)onAuthenticated();else router.replace(destination);await bookingStorage.removeItem('rantelio.booking.return');
       }
       if (mode === 'register') { const metadata=registrationMetadata(owner?'professional':'customer',name,locale);const { error } = await authClient.auth.signUp({ email:email.trim(),password,options:{ emailRedirectTo:callback,data:metadata } });if (error) throw error;setMessage('authCheckVerification'); }
@@ -59,7 +60,7 @@ export function AuthCallback() {
       if(!active)return;setCanRetry(true);setRecovery(result.recovery);
       await refresh();if(!active)return;
       const returnTo=await bookingStorage.getItem('rantelio.booking.return');
-      const destination=await getPostAuthDestination(authClient!,{expectedActorId:result.actorId,next:returnTo,recovery:result.recovery});
+      const destination=await savedModeDestination(result.actorId,returnTo,result.recovery);
       if(!active)return;router.replace(destination);if(!result.recovery)await bookingStorage.removeItem('rantelio.booking.return');
     }).catch(()=>{if(active)setFailed(true);});
     return()=>{active=false;};
@@ -71,5 +72,5 @@ export function AccountScreen() {
   if (loading) return <Page title={t.authAccount} synthetic={false}><Label>{t.authRestoring}</Label></Page>;
   if (networkError) return <Page title={t.authAccount} synthetic={false}><Notice>{t.authNetwork}</Notice><Action title={t.retry} onPress={()=>void refresh()} /></Page>;
   if (!access) return <Redirect href="/login" />;
-  return <Page title={t.authAccount} synthetic={false}><Label kind="headline">{access.profile.displayName}</Label><Label>{t.authSignedIn}</Label><AccountSettings/><Panel><Label kind="title">{t.authMemberships}</Label>{access.memberships.map(member=><Label key={member.businessId}>{member.businessName} · {member.role === 'owner' ? t.authOwner:member.role === 'manager' ? t.authManager:t.authStaff}</Label>)}{!access.memberships.length && <Label>{t.authNoBusinesses}</Label>}</Panel><Action title={t.authOnboarding} href="/onboarding" />{access.memberships.length>0&&<Action title={t.workspace} href="/business-hub" secondary/>}<Action title={t.signOut} onPress={async()=>{try{await removePushDevice(access.profile.id);}catch{/* Session revocation remains the delivery safety boundary when offline. */}const result = await authClient?.auth.signOut({ scope:'local' });if (result?.error) setError(true);else { await refresh();router.replace('/login'); }}} secondary />{error && <Notice>{t.authNetwork}</Notice>}</Page>;
+  return <Page title={t.authAccount} synthetic={false}><Label kind="headline">{access.profile.displayName}</Label><Label>{t.authSignedIn}</Label><Action title={t.home} onPress={()=>customerHome(router)} secondary/><Action title={t.authMemberships} href="/business-hub" secondary/><AccountSettings/><Panel><Label kind="title">{t.authMemberships}</Label>{access.memberships.map(member=><Label key={member.businessId}>{member.businessName} · {member.role === 'owner' ? t.authOwner:member.role === 'manager' ? t.authManager:t.authStaff}</Label>)}{!access.memberships.length && <Label>{t.authNoBusinesses}</Label>}</Panel><Action title={t.authOnboarding} href="/onboarding" />{access.memberships.length>0&&<Action title={t.workspace} href="/business-hub" secondary/>}<Action title={t.signOut} onPress={async()=>{try{await removePushDevice(access.profile.id);}catch{/* Session revocation remains the delivery safety boundary when offline. */}const result = await authClient?.auth.signOut({ scope:'local' });if (result?.error) setError(true);else { await refresh();router.replace('/login'); }}} secondary />{error && <Notice>{t.authNetwork}</Notice>}</Page>;
 }

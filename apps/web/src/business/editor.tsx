@@ -7,6 +7,7 @@ import type { OwnerBusiness } from '@rantelio/contracts';
 import { Header,Footer } from '../components/ui';
 import { usePreview } from '../components/preview-context';
 import { useAuth } from '../auth/client';
+import {WizardLogo} from './wizard-logo';
 import { businessCopy } from './copy';
 import { draftFromBusiness,profileFromForm,publicationProgress } from './form';
 type Category={id:string;slug:string;name:{en:string;el:string}};
@@ -17,6 +18,7 @@ export function BusinessEditor({businessId}:{businessId:string}){
     const response=await fetch(`/api/business-profile?businessId=${encodeURIComponent(businessId)}`,{cache:'no-store',...(signal?{signal}:{})});const data=await response.json();if(!response.ok)throw new Error(data.error??'TEMPORARY_FAILURE');
     const record=ownerBusinessSchema.parse(data.business);const groups=publicCategorySchema.array().parse(data.categories);
     if(!signal?.aborted){setBusiness(record);setCategories(groups);setVersion(value=>value+1);setLoading(false);}
+    return record;
   },[businessId]);
   useEffect(()=>{const controller=new AbortController();queueMicrotask(()=>{if(!controller.signal.aborted)void load(controller.signal).catch(()=>{if(!controller.signal.aborted){setBusiness(null);setLoading(false);setMessage('network');}});});return()=>controller.abort();},[load]);
   async function mutate(action:'save'|'request'|'unpublish',form?:FormData){
@@ -62,8 +64,8 @@ export function BusinessEditor({businessId}:{businessId:string}){
           {editable&&<button className="button" type="submit">{copy.save}</button>}
         </fieldset>
       </form>
-      <section className="workspace-panel"><h2>{copy.gallery}</h2><p>{copy.imageRules}</p><div className="business-gallery">{business.media.filter(media=>media.kind!=='professional').map(media=><figure key={media.id}><Image unoptimized src={`/api/business-media/${media.id}`} alt={copy[media.kind as 'logo'|'cover'|'gallery']} width={300} height={200} /><figcaption>{copy[media.kind as 'logo'|'cover'|'gallery']}</figcaption><button className="button secondary" disabled={!editable||busy} onClick={()=>void imageAction(undefined,media.id)}>{copy.remove}</button></figure>)}</div>
-        <form className="settings-form" onSubmit={event=>{event.preventDefault();void imageAction(new FormData(event.currentTarget));}}><fieldset disabled={!editable||busy}><label>{copy.category}<select name="kind"><option value="logo">{copy.logo}</option><option value="cover">{copy.cover}</option><option value="gallery">{copy.gallery}</option></select></label><label>{copy.upload}<input name="file" type="file" accept="image/jpeg,image/png,image/webp" required /></label><button className="button">{copy.upload}</button></fieldset></form>
+      <WizardLogo key={`${business.id}.cover`} kind="cover" business={business} locale={locale} refresh={load}/><section className="workspace-panel"><h2>{copy.gallery}</h2><p>{copy.imageRules}</p><div className="business-gallery">{business.media.filter(media=>media.kind!=='professional'&&media.kind!=='cover').map(media=><figure key={media.id}><Image unoptimized src={`/api/business-media/${media.id}`} alt={copy[media.kind as 'logo'|'cover'|'gallery']} width={300} height={200} /><figcaption>{copy[media.kind as 'logo'|'cover'|'gallery']}</figcaption><button className="button secondary" disabled={!editable||busy} onClick={()=>void imageAction(undefined,media.id)}>{copy.remove}</button></figure>)}</div>
+        <form className="settings-form" onSubmit={event=>{event.preventDefault();void imageAction(new FormData(event.currentTarget));}}><fieldset disabled={!editable||busy}><label>{copy.category}<select name="kind"><option value="logo">{copy.logo}</option><option value="gallery">{copy.gallery}</option></select></label><label>{copy.upload}<input name="file" type="file" accept="image/jpeg,image/png,image/webp" required /></label><button className="button">{copy.upload}</button></fieldset></form>
       </section>
       <div className="row wrap"><button className="button" disabled={!editable||busy||progress<5} onClick={()=>void mutate('request')}>{copy.request}</button>{business.status==='published'&&<button className="button secondary" disabled={busy} onClick={()=>void mutate('unpublish')}>{copy.unpublish}</button>}</div>
     </>}{message&&<p role="status" aria-live="polite">{copy[message as keyof typeof copy]??copy.network}</p>}

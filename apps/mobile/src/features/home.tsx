@@ -7,7 +7,7 @@ import {homeTokens as h,tokens} from '@rantelio/design-tokens';
 import {homeCopy,marketplaceCopy,taxonomyCopy} from '@rantelio/i18n';
 import {marketplaceQuerySchema} from '@rantelio/contracts';
 import type {MarketplaceQuery,MarketplaceResult,PlatformCategory} from '@rantelio/contracts';
-import {cyprusDate,marketplaceTodayQuery,searchMarketplace} from '@rantelio/api-client';
+import {discoveryArea,cyprusDate,marketplaceTodayQuery,searchMarketplace} from '@rantelio/api-client';
 import {useMarketplace} from '@rantelio/api-client/customer-react';
 import {findProviders,previewPlatformCategories} from '@rantelio/preview';
 import {usePreview} from '../lib/preview-context';
@@ -30,12 +30,12 @@ type Feed=ReturnType<typeof useHomeFeed>;
 const discoveryHref=(query:MarketplaceQuery):Href=>`/explore?discovery=${encodeURIComponent(JSON.stringify(marketplaceQuerySchema.parse({...query,cursor:null})))}`;
 
 function fromResult(r:MarketplaceResult,locale:'en'|'el',query:MarketplaceQuery):HomeBusiness{
-  const cover=r.business.media.find(m=>m.kind==='cover');
-  return {id:r.business.id,slug:r.business.slug,name:r.business.name,category:r.business.categoryName[locale],area:r.location.city,price:r.service.priceCents,rating:r.business.averageRating,reviews:r.business.reviewCount,image:cover?homeMediaUrl(cover.id):null,discovery:JSON.stringify({...query,cursor:null})};
+  const cover=r.business.media.find(m=>m.kind==='cover'),logo=r.business.media.find(m=>m.kind==='logo');
+  return {id:r.business.id,slug:r.business.slug,name:r.business.name,category:r.business.categoryName[locale],area:r.location.city,price:r.service.priceCents,rating:r.business.averageRating,reviews:r.business.reviewCount,image:cover?homeMediaUrl(cover.id):null,logo:logo?homeMediaUrl(logo.id):null,discovery:JSON.stringify({...query,cursor:null})};
 }
 export function LiveHome(){
   const {city,locale,t}=usePreview();const {discovery}=useLocalSearchParams<{discovery?:string}>();
-  const parsed=useMemo(()=>{try{return marketplaceQuerySchema.safeParse(discovery?JSON.parse(discovery):{city:city==='limassol'?'Limassol':city==='nicosia'?'Nicosia':city});}catch{return marketplaceQuerySchema.safeParse({invalid:true});}},[city,discovery]);
+  const parsed=useMemo(()=>{try{return marketplaceQuerySchema.safeParse(discovery?JSON.parse(discovery):discoveryArea(city));}catch{return marketplaceQuerySchema.safeParse({invalid:true});}},[city,discovery]);
   const query=parsed.success?parsed.data:{};
   const feed=useHomeFeed(load,query,!!authClient&&parsed.success);
   const taxonomy=usePlatformTaxonomy();
@@ -79,10 +79,10 @@ function HomeView({items,categories,query,feed,todayItems,todayQuery,refresh,not
   const hydrated=useSyncExternalStore(subscribeHydration,clientReady,serverReady);
   // Render a lightweight, stable server shell; nested native lists mount after hydration.
   if(!hydrated)return <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{padding:h.inset,gap:h.gap,backgroundColor:colors.background}}><Label accessibilityRole="header" style={{fontSize:h.heroSize,fontWeight:'600'}}>{c.heading}</Label><Skeleton/>{items.map(business=><Link key={business.id} href={synthetic?`/business/${business.slug}?preview=synthetic`:`/business/${business.slug}`} accessibilityLabel={`${t.view}: ${business.name}`}><Label>{business.name}</Label></Link>)}</ScrollView>;
-  const selected=query.city??(city==='limassol'?t.limassol:city==='nicosia'?t.nicosia:city);
+  const selected=query.city||query.district||(city==='limassol'?t.limassol:city==='nicosia'?t.nicosia:city);
   const cityLabel=selected?(/^(limassol|λεμεσός)$/i.test(selected)?t.limassol:/^(nicosia|λευκωσία)$/i.test(selected)?t.nicosia:selected):c.everywhere;
   const explore=(patch:MarketplaceQuery={})=>synthetic?`/explore?preview=synthetic&query=${encodeURIComponent(patch.search??'')}${patch.category?`&category=${encodeURIComponent(patch.category)}`:''}` as Href:discoveryHref({...query,...patch});
-  const chooseCity=(value:string)=>{setCity(value);setLocationOpen(false);if(!synthetic)router.setParams({discovery:JSON.stringify(marketplaceQuerySchema.parse({...query,city:value==='limassol'?'Limassol':value==='nicosia'?'Nicosia':value,cursor:null}))});};
+  const chooseCity=(value:string)=>{setCity(value);setLocationOpen(false);if(!synthetic)router.setParams({discovery:JSON.stringify(marketplaceQuerySchema.parse({...query,...discoveryArea(value),cursor:null}))});};
   const header=<View style={{gap:h.section,paddingTop:process.env.EXPO_OS==='ios'?h.gap:Math.max(insets.top,h.gap)}}>
     <View style={{paddingHorizontal:h.inset,gap:h.gap}}>
       <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
@@ -99,7 +99,7 @@ function HomeView({items,categories,query,feed,todayItems,todayQuery,refresh,not
       </View>
     </View>
     <View style={{gap:14}}><View style={{paddingHorizontal:h.inset,flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12}}><Label accessibilityRole="header" style={{fontWeight:'600',fontSize:18}}>{taxonomyCopy[locale].heading}</Label><Label kind="small" style={{color:colors.muted}}>{taxonomyCopy[locale].swipe} →</Label></View>
-    {categories.length>0&&<ScrollView testID="home-category-rail" horizontal showsHorizontalScrollIndicator={false} directionalLockEnabled contentContainerStyle={{gap:12,paddingHorizontal:h.inset}}>{categories.map(category=><Link key={category.slug} href={categoryDiscoveryHref({...query,city:query.city??(city==='limassol'?'Limassol':city==='nicosia'?'Nicosia':city)},category.slug,synthetic) as Href} asChild><Pressable accessibilityRole="link" accessibilityLabel={category.name[locale]} style={{width:Math.max(h.categoryWidth,88),alignItems:'center',gap:10}}><View style={{width:64,height:64,borderRadius:20,borderCurve:'continuous',backgroundColor:colors.surface,alignItems:'center',justifyContent:'center'}}><Icon name={category.icon} size={27}/></View><Label kind="small" style={{textAlign:'center',lineHeight:18}}>{category.name[locale]}</Label></Pressable></Link>)}</ScrollView>}
+    {categories.length>0&&<ScrollView testID="home-category-rail" horizontal showsHorizontalScrollIndicator={false} directionalLockEnabled contentContainerStyle={{gap:12,paddingHorizontal:h.inset}}>{categories.map(category=><Link key={category.slug} href={categoryDiscoveryHref(Object.keys(query).length?query:discoveryArea(city),category.slug,synthetic) as Href} asChild><Pressable accessibilityRole="link" accessibilityLabel={category.name[locale]} style={{width:Math.max(h.categoryWidth,88),alignItems:'center',gap:10}}><View style={{width:64,height:64,borderRadius:20,borderCurve:'continuous',backgroundColor:colors.surface,alignItems:'center',justifyContent:'center'}}><Icon name={category.icon} size={27}/></View><Label kind="small" style={{textAlign:'center',lineHeight:18}}>{category.name[locale]}</Label></Pressable></Link>)}</ScrollView>}
     {categoryLoading&&categories.length===0&&<ActivityIndicator color={colors.accent} accessibilityLabel={t.catalogueLoading}/>}</View>
     {categoryError&&<View style={{paddingHorizontal:h.inset}}><Label accessibilityRole="alert">{t.catalogueError}</Label><Action title={t.retry} onPress={retryCategories}/></View>}
     <View style={{paddingHorizontal:h.inset}}><Link href={synthetic?'/assistant?preview=synthetic':'/assistant'} asChild><Pressable accessibilityRole="link" accessibilityLabel={`${c.assistant}. ${c.aiOff}`} style={{backgroundColor:h.assistant,borderRadius:h.cardRadius,borderCurve:'continuous',padding:tokens.spacing.section,gap:h.gap}}>

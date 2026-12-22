@@ -61,7 +61,7 @@ describe('professional signup and post-authentication destination',()=>{
   });
   it('sends a verified professional without membership to setup, retaining customer behavior',()=>{
     expect(resolvePostAuthDestination({access:customer,expectedActorId:actor,professionalIntent:true})).toBe('/onboarding');
-    expect(resolvePostAuthDestination({access:customer,expectedActorId:actor,professionalIntent:false})).toBe('/account');
+    expect(resolvePostAuthDestination({access:customer,expectedActorId:actor,professionalIntent:false})).toBe('/');
   });
   it('resumes only the authorized owner draft and sends completed owners to the business hub',()=>{
     expect(resolvePostAuthDestination({access:owner,expectedActorId:actor,ownerBusinesses:[{id:business,status:'draft'}]})).toBe(`/onboarding?businessId=${business}`);
@@ -96,4 +96,19 @@ describe('professional signup and post-authentication destination',()=>{
     await expect(getPostAuthDestination(client({failAccess:true}),{expectedActorId:actor})).rejects.toThrow('authNetwork');
     await expect(getPostAuthDestination(client({changeActor:true}),{expectedActorId:actor})).rejects.toThrow('authSessionExpired');
   });
+});
+
+
+describe('saved authenticated mode',()=>{
+ it('opens Home for customers even with owner memberships',()=>{
+  expect(resolvePostAuthDestination({access:owner,expectedActorId:actor,mode:'customer'})).toBe('/');
+  expect(resolvePostAuthDestination({access:customer,expectedActorId:actor})).toBe('/');
+ });
+ it('preserves explicit setup, booking, invitation and recovery intent over customer mode',()=>{
+  for(const next of ['/onboarding','/book/fictional','/invitations/accept?token=abc'])expect(resolvePostAuthDestination({access:owner,expectedActorId:actor,mode:'customer',next})).toBe(next);
+  expect(resolvePostAuthDestination({access:owner,expectedActorId:actor,mode:'customer',recovery:true})).toBe('/auth/update-password');
+ });
+ it('business mode opens the selector when no memberships remain',()=>{
+  expect(resolvePostAuthDestination({access:customer,expectedActorId:actor,mode:'business'})).toBe('/business-hub');
+ });
 });

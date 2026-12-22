@@ -1,3 +1,4 @@
+import {AppState} from 'react-native';
 import {act,renderHook,waitFor} from '@testing-library/react-native';
 import type {MarketplacePage,MarketplaceResult} from '@rantelio/contracts';
 import {useHomeFeed} from './features/home-data';
@@ -58,4 +59,10 @@ describe('Home incremental catalogue',()=>{
     await waitFor(()=>expect(result.current.loadingMore).toBe(false));
     expect(result.current.hasMore).toBe(false);
   });
+});
+
+it('refreshes discovery on foreground to include newly approved inventory',async()=>{
+ let foreground!:(state:import('react-native').AppStateStatus)=>void;
+ const spy=jest.spyOn(AppState,'addEventListener').mockImplementation((_,callback)=>{foreground=callback;return {remove:jest.fn()};});
+ try{const load=jest.fn().mockResolvedValueOnce(page(['existing'])).mockResolvedValueOnce(page(['existing','newly-approved']));const {result}=await renderHook(()=>useHomeFeed(load,{district:'Limassol'},true));await waitFor(()=>expect(result.current.items).toHaveLength(1));await act(()=>foreground('active'));await waitFor(()=>expect(result.current.items).toHaveLength(2));expect(load).toHaveBeenLastCalledWith(expect.objectContaining({city:'',district:'Limassol',cursor:null}),expect.any(AbortSignal));}finally{spy.mockRestore();}
 });

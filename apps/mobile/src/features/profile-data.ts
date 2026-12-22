@@ -41,7 +41,7 @@ export function useProfileDetails(business:PublicBusiness|null){
 }
 export type ProfileModel=PublicBusiness&{synthetic:boolean;images:(string|number)[];staffRoles?:Record<string,string>};
 export function profileModel(business:PublicBusiness):ProfileModel{
-  return {...business,synthetic:false,images:business.media.filter(m=>m.kind==='cover'||m.kind==='gallery').map(m=>homeMediaUrl(m.id)).filter((url):url is string=>!!url)};
+  return {...business,synthetic:false,images:[...business.media.filter(m=>m.kind==='cover'),...business.media.filter(m=>m.kind==='gallery')].map(m=>homeMediaUrl(m.id)).filter((url):url is string=>!!url)};
 }
 export function syntheticProfile(slug:string,locale:Locale,category:string):ProfileModel|null{
   const p=providers.find(p=>p.id===slug);if(!p)return null;

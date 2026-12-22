@@ -26,3 +26,10 @@ export function marketplaceTodayQuery(input:MarketplaceQuery,today:string):Marke
  if(q.dateFrom&&q.dateTo&&(today<q.dateFrom||today>q.dateTo))return null;
  return marketplaceQuerySchema.parse({...q,dateFrom:today,dateTo:today,cursor:null,limit:4,sort:q.sort==='relevance'?'earliest':q.sort});
 }
+
+/** Region selectors search the district; typed municipalities retain exact city semantics. */
+export function discoveryArea(value:string):{city:string;district:string}{
+ const area=value.trim();
+ const district=['Limassol','Nicosia','Larnaca','Paphos','Famagusta','Kyrenia'].find(name=>name.toLowerCase()===area.toLowerCase());
+ return district?{city:'',district}:{city:area,district:''};
+}

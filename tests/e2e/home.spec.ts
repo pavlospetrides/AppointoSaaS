@@ -30,13 +30,13 @@ test('Home preserves search, city, category, notification and disabled assistant
   await expect(page.getByText('Make time for you.',{exact:true})).toBeVisible();
   await expect(page.getByText(business.name,{exact:true}).first()).toBeVisible();
   await page.getByLabel('What are you looking for?',{exact:true}).fill('haircut');await page.getByLabel('What are you looking for?',{exact:true}).press('Enter');
-  await expect(page).toHaveURL(/\/explore\?discovery=/);expect(JSON.parse(new URL(page.url()).searchParams.get('discovery')!)).toMatchObject({search:'haircut',city:'Limassol'});
+  await expect(page).toHaveURL(/\/explore\?discovery=/);expect(JSON.parse(new URL(page.url()).searchParams.get('discovery')!)).toMatchObject({search:'haircut',city:'',district:'Limassol'});
   await page.goto('/?preview=live');await page.getByRole('link',{name:'Hair salons',exact:true}).click();
   await expect(page).toHaveURL(/\/explore\?discovery=/);
-  expect(JSON.parse(new URL(page.url()).searchParams.get('discovery')!)).toMatchObject({category:'hair-salons',city:'Limassol'});
+  expect(JSON.parse(new URL(page.url()).searchParams.get('discovery')!)).toMatchObject({category:'hair-salons',city:'',district:'Limassol'});
   expect(new URL(page.url()).searchParams.get('categoryEntry')).toBe('hair-salons');
   await page.goto('/?preview=live');await page.getByRole('button',{name:'Choose your city: Limassol',exact:true}).click();await page.getByRole('button',{name:'Nicosia',exact:true}).click();
-  await expect.poll(()=>queries.some(q=>q.city==='Nicosia'&&q.cursor===null)).toBe(true);
+  await expect.poll(()=>queries.some(q=>q.city===''&&q.district==='Nicosia'&&q.cursor===null)).toBe(true);
   await page.getByRole('link',{name:'Notifications',exact:true}).click();await expect(page).toHaveURL(/\/notifications/);
   await page.goto('/?preview=live');await page.getByRole('link',{name:'Your AI assistant. AI search is not available yet',exact:true}).click();await expect(page).toHaveURL(/\/assistant/);
   // An unauthenticated assistant retains its existing auth/feature gates.
@@ -50,6 +50,7 @@ test('Home loads distinct feed pages, retains failed-refresh content and retries
   await page.getByTestId(`home-feed-${business.id}`).scrollIntoViewIfNeeded();
   await expect(page.getByTestId(`home-feed-${business.id}`)).toBeVisible();
   await page.getByRole('button',{name:'Refresh businesses',exact:true}).scrollIntoViewIfNeeded();
+  if(!queries.some(q=>q.cursor==='home-next'))await page.getByRole('button',{name:'Discover more businesses',exact:true}).click();
   await expect.poll(()=>queries.some(q=>q.cursor==='home-next')).toBe(true);
   // One Near you card, one Today card, one feed card. The repeated page entry is deduplicated.
   await expect(page.getByRole('link',{name:`View business: ${business.name}`,exact:true})).toHaveCount(3);
@@ -72,11 +73,11 @@ test('Permanent rail scrolls all categories and empty Nutritionists preserves th
   await page.getByRole('link',{name:'Nutritionists',exact:true}).click();
   await expect(page.getByText('No nutritionists yet',{exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Nutritionists',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Location: Limassol',exact:true})).toBeVisible();
-  await expect.poll(()=>queries.some(q=>q.category==='nutritionists'&&q.city==='Limassol')).toBe(true);
+  await expect.poll(()=>queries.some(q=>q.category==='nutritionists'&&q.city===''&&q.district==='Limassol')).toBe(true);
   await page.screenshot({path:'docs/evidence/d011-taxonomy/nutritionists-empty-fixture.png'});
   await page.getByRole('link',{name:'Explore other services',exact:true}).click();
   await expect.poll(()=>new URL(page.url()).searchParams.has('categoryEntry')).toBe(false);
-  await expect.poll(()=>JSON.parse(new URL(page.url()).searchParams.get('discovery')!)).toMatchObject({category:'',city:'Limassol'});
+  await expect.poll(()=>JSON.parse(new URL(page.url()).searchParams.get('discovery')!)).toMatchObject({category:'',city:'',district:'Limassol'});
 });
 test('Home English and Greek, light and dark screenshots have no horizontal overflow',async({page})=>{
   await setup(page);await mkdir('docs/evidence/d011-taxonomy',{recursive:true});
