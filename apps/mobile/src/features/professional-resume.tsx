@@ -1,5 +1,5 @@
-import {useEffect,useRef,useState} from 'react';
-import {usePathname,useRouter} from 'expo-router';
+import {useCallback,useEffect,useRef,useState} from 'react';
+import {useFocusEffect,usePathname,useRouter} from 'expo-router';
 import {getPostAuthDestination} from '@rantelio/api-client';
 import {Action,Notice,Panel} from '../components/ui';
 import {authClient} from '../lib/auth-client';
@@ -21,7 +21,7 @@ export function CustomerModeSwitch({actor,disabled=false}:{actor:string;disabled
  return <><Action title={c.customer} secondary disabled={disabled||busy} onPress={()=>{setBusy(true);setError(false);void bookingStorage.setItem(professionalModeKey(actor),'customer').then(()=>{customerHome(router);},()=>setError(true)).finally(()=>setBusy(false));}}/>{error&&<Notice>{c.error}</Notice>}</>;
 }
 export function customerHome(router:ReturnType<typeof useRouter>){if(router.canGoBack())router.dismissAll();router.replace('/');}
-export function useProfessionalMode(actor:string,businessId?:string){useEffect(()=>{if(actor)void (async()=>{await bookingStorage.setItem(professionalModeKey(actor),'business');if(businessId)await bookingStorage.setItem(professionalBusinessKey(actor),businessId);})().catch(()=>{});},[actor,businessId]);}
+export function useProfessionalMode(actor:string,businessId?:string){useFocusEffect(useCallback(()=>{if(actor)void Promise.all([bookingStorage.setItem(professionalModeKey(actor),'business'),...(businessId?[bookingStorage.setItem(professionalBusinessKey(actor),businessId)]:[])]).catch(()=>{});},[actor,businessId]));}
 export async function savedModeDestination(actor:string,next?:unknown,recovery=false){
  const mode=await bookingStorage.getItem(professionalModeKey(actor));
  return getPostAuthDestination(authClient!,{expectedActorId:actor,next,recovery,mode});

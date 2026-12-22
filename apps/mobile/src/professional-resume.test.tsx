@@ -1,9 +1,11 @@
 import {act,screen,userEvent,waitFor} from '@testing-library/react-native';
+import {Link,router} from 'expo-router';
+import {Stack} from 'expo-router/stack';
 import {useState} from 'react';
 import {renderRouter} from 'expo-router/testing-library';
 import {Pressable,Text} from 'react-native';
 import {getPostAuthDestination} from '@rantelio/api-client';
-import {ProfessionalResumeBridge,CustomerModeSwitch,professionalModeKey} from './features/professional-resume';
+import {ProfessionalResumeBridge,CustomerModeSwitch,professionalModeKey,useProfessionalMode} from './features/professional-resume';
 import {PreviewProvider} from './lib/preview-context';
 const mockActor='10000000-0000-4000-8000-000000000003',mockStorage=new Map<string,string>();let mockRecovery=false,mockLoading=false;
 const mockGet=jest.fn(async(key:string)=>mockStorage.get(key)??null);
@@ -22,4 +24,17 @@ it('retries restoration after a loading transition cancels the first pending res
  let release!:(value:string|null)=>void;mockGet.mockImplementationOnce(()=>new Promise(resolve=>{release=resolve;}));
  function Entry(){const [tick,setTick]=useState(0);return <PreviewProvider><ProfessionalResumeBridge/><Pressable accessibilityRole="button" accessibilityLabel="Toggle loading" onPress={()=>{mockLoading=!mockLoading;setTick(v=>v+1);}}><Text>{tick}</Text></Pressable></PreviewProvider>;}
  await renderRouter({index:Entry,onboarding:()=> <Text>Resumed wizard</Text>});await waitFor(()=>expect(mockGet).toHaveBeenCalled());const user=userEvent.setup();await user.press(screen.getByRole('button',{name:'Toggle loading'}));await act(async()=>release(null));await user.press(screen.getByRole('button',{name:'Toggle loading'}));await screen.findByText('Resumed wizard');expect(getPostAuthDestination).toHaveBeenCalledTimes(1);
+});
+
+it('does not let an unfocused business screen overwrite another account customer mode',async()=>{
+ let changeActor!:(actor:string)=>void;
+ function Business(){const [actor,setActor]=useState(mockActor);changeActor=setActor;useProfessionalMode(actor);return <Link href="/account">Go to account</Link>;}
+ await renderRouter({_layout:()=> <Stack/>,index:Business,account:()=> <Text>Foreground account</Text>});await waitFor(()=>expect(mockStorage.get(professionalModeKey(mockActor))).toBe('business'));await userEvent.setup().press(screen.getByRole('link',{name:'Go to account'}));await screen.findByText('Foreground account');
+ const other='10000000-0000-4000-8000-000000000004';mockStorage.set(professionalModeKey(other),'customer');await act(async()=>changeActor(other));expect(mockStorage.get(professionalModeKey(other))).toBe('customer');
+});
+
+it('switches from nested business routes to Home without restoring business mode or Back history',async()=>{
+ function Hub(){useProfessionalMode(mockActor);return <Link href="/onboarding">Open wizard</Link>;}
+ function Wizard(){useProfessionalMode(mockActor,'30000000-0000-4000-8000-000000000001');return <PreviewProvider><CustomerModeSwitch actor={mockActor}/></PreviewProvider>;}
+ await renderRouter({_layout:()=> <Stack/>,index:()=> <Text>Cleared customer Home</Text>,'business-hub':Hub,onboarding:Wizard},{initialUrl:'/business-hub'});const user=userEvent.setup();await user.press(screen.getByRole('link',{name:'Open wizard'}));await user.press(screen.getByRole('button',{name:'Switch to customer mode'}));await screen.findByText('Cleared customer Home');expect(mockStorage.get(professionalModeKey(mockActor))).toBe('customer');expect(router.canGoBack()).toBe(false);
 });
