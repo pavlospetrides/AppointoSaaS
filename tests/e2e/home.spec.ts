@@ -45,6 +45,10 @@ test('Home preserves search, city, category, notification and disabled assistant
 test('Home loads distinct feed pages, retains failed-refresh content and retries',async({page})=>{
   let failing=false;const queries=await setup(page,()=>failing);await page.goto('/?preview=live');
   await expect(page.getByText(business.name,{exact:true}).first()).toBeVisible();
+  // Wait for the actual virtualized feed row, rather than a header carousel,
+  // before scrolling its footer across the native end-reached boundary.
+  await page.getByTestId(`home-feed-${business.id}`).scrollIntoViewIfNeeded();
+  await expect(page.getByTestId(`home-feed-${business.id}`)).toBeVisible();
   await page.getByRole('button',{name:'Refresh businesses',exact:true}).scrollIntoViewIfNeeded();
   await expect.poll(()=>queries.some(q=>q.cursor==='home-next')).toBe(true);
   // One Near you card, one Today card, one feed card. The repeated page entry is deduplicated.

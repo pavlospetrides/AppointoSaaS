@@ -30,6 +30,10 @@ Local `npm run verify` passed: lint/typechecks, **436 shared tests**, **203 nati
 
 Coverage includes GPS precision/manual/null/mismatch, native callbacks and Apply/Continue, independent weeks and booking protections, owner radios/duplicate prevention, converted HEIC/PNG/oversize/unsupported sources, missing origin, photo confirmation/retry, authorization/schema failures, and photo display in web/mobile public profiles and booking. “Any available staff” never displays a fabricated assigned professional. Automated fixtures are not physical-iPhone or real-HEIC/Storage acceptance.
 
+## CI synchronization follow-up
+
+`df192e6` push CI #153 passed all 106 browser tests. PR CI #154 exposed three intermittent Home/Explore test races across two attempts, while verify and the new photo cases passed. The approved follow-up changes only test synchronization: wait for completed Back navigation and the focused search control before typing; hold a pagination fixture response so automatic FlatList paging cannot remove its manual button before the test click; and scroll the actual virtualized Home feed row before its footer, rather than treating a visible header carousel as list-layout readiness. All existing content, request-count, stale-response, pagination, deduplication and retry assertions remain. No production Home/Explore code, timeouts, retry settings or CI configuration changed. The three cases passed 9/9 focused repeat executions (three each), plus targeted ESLint. Final-head results are linked on PR #24.
+
 ## Physical iPhone retest
 
 Use the existing pinned-toolchain [PowerShell instructions](PR24_SDK_CI.md#exact-powershell-commands--physical-iphone). Core setup can be tested with `EXPO_PUBLIC_SITE_URL=''`; upload unavailability is then expected and clearly explained. Actual uploads require an existing approved reachable HTTPS API origin; none is created or deployed here. Restart Metro after changing this variable:
