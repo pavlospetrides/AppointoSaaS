@@ -1,5 +1,7 @@
 # Onboarding saves and seven-step redesign
 
+**PR #24 SDK/CI follow-up (2026-12-22):** only five Expo-compatible direct dependency pins and their lockfile closure updated. Fresh install/full `npm run verify` pass (430 shared, 194 native tests; all builds; Doctor **20/20**), and all **104 browser regressions pass**. [Report and exact iPhone PowerShell commands](PR24_SDK_CI.md); final-head GitHub results are recorded on PR #24. Seven-stage UI, persistence/navigation/booking protections and SQL proposals are unchanged. Physical iPhone acceptance remains open; no SQL, real-business changes, merge/deploy or progress change (18/21). PR #24 remains draft. Earlier SDK failures below are historical.
+
 Prepared from merged main `00b6a042471dca69ab4d0e1311d6631ddbe44c4e` on `fix/onboarding-saves-redesign`. PR #23 is historical and was not rewritten. Physical-device acceptance remains open. No schema/history repair, migration application, real-business edit, merge or deployment is included.
 
 ## Findings and behavior
