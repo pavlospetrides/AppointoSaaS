@@ -1,8 +1,16 @@
 import {expect,test} from '@playwright/test';
+import {fixtureProfessionalBusiness,fixtureProfessionalPhotoId,fixtureOption} from './customer-booking-fixture';
 import {customerId,fixtureAccess,fixtureAppointment,fixtureConfirmation,fixtureBusiness,fixtureDate,fixtureInventory,fixtureOffer,fixtureRecovery} from './customer-booking-fixture';
 const daySummary=(filters:{dateFrom:string;dateTo:string})=>({serverNow:'2026-12-02T00:00:00Z',timezone:'Europe/Nicosia',days:Array.from({length:(Date.parse(filters.dateTo)-Date.parse(filters.dateFrom))/86400000+1},(_,i)=>{const date=new Date(Date.parse(filters.dateFrom)+i*86400000).toISOString().slice(0,10);return {date,state:date===fixtureDate?'available':'unavailable'};})});
 const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization, apikey, x-client-info, content-type','access-control-allow-methods':'POST, OPTIONS'};
 test.beforeEach(async({page})=>{await page.clock.setFixedTime(new Date('2026-12-02T00:00:00Z'));});
+test('Expo shows each saved professional photo in the public profile and booking choices',async({page})=>{
+ await page.route('https://pdraombytacqqseueuvf.supabase.co/**',r=>r.abort('blockedbyclient'));
+ await page.route('**/rest/v1/rpc/**',r=>{if(r.request().method()==='OPTIONS')return r.fulfill({headers,status:204});const name=new URL(r.request().url()).pathname.split('/').pop();return r.fulfill({headers,json:name==='get_public_business'?fixtureProfessionalBusiness:name==='get_booking_inventory'?fixtureInventory:name==='search_available_appointments'?{offers:[],nextCursor:null}:null});});
+ await page.route(`**/api/business-media/${fixtureProfessionalPhotoId}`,r=>r.fulfill({headers,contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEUlEQVQImWMwCavAihiGlgQAIz9AgbRcu3sAAAAASUVORK5CYII=','base64')}));
+ await page.goto(`/business/${fixtureBusiness.slug}?preview=live`);await expect(page.getByRole('img',{name:fixtureOption.staffName,exact:true})).toBeVisible();
+ await page.goto(`/booking/${fixtureBusiness.slug}/service?preview=live`);await page.getByRole('radio',{name:/Fictional haircut/}).click();await page.getByRole('button',{name:'Edit selection',exact:true}).click();await expect(page.getByRole('img',{name:fixtureOption.staffName,exact:true})).toBeVisible();await page.getByRole('radio',{name:fixtureOption.staffName,exact:true}).click();await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.getByRole('img',{name:fixtureOption.staffName,exact:true})).toBeVisible();
+});
 test('Expo guest booking paginates actual-shaped offers, distinguishes review from commitment, and retains selection at login',async({page})=>{
  let pages=0;let writes=0;
  await page.route('https://pdraombytacqqseueuvf.supabase.co/**',route=>route.abort('blockedbyclient'));

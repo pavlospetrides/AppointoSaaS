@@ -39,6 +39,7 @@ export function serviceDefinition(business:OwnerBusiness,data:OperationalWorkspa
 }
 export function staffDefinition(data:OperationalWorkspace,form:{name:string;owner:boolean},id:string|null,actor:string){
  const existing=data.staff.find(s=>s.id===id);
+ if(!existing&&form.owner&&(data.role!=='owner'||data.staff.some(s=>s.user_id===actor)))throw Error('OWNER_EXISTS');
  return operationalStaffSchema.parse({publicName:form.name,active:existing?.active??true,userId:existing?existing.user_id??null:form.owner?actor:null,locationIds:existing?data.staffLocations.filter(l=>l.staff_id===id).map(l=>l.location_id):data.locations.filter(l=>l.active).map(l=>l.id),serviceIds:existing?data.staffServices.filter(l=>l.staff_id===id).map(l=>l.service_id):data.services.filter(s=>s.active).map(s=>s.id)});
 }
 export function reconstructTeamMode(data:OperationalWorkspace,actor:string):'solo'|'team'{const active=data.staff.filter(s=>s.active);return active.length===0||active.length===1&&active[0]?.user_id===actor?'solo':'team';}

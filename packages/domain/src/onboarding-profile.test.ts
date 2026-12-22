@@ -14,6 +14,18 @@ it('does not equate a successful response with authoritative persistence',()=>{
  expect(profileSaveMatches(expected,{...expected,location:expected.location})).toBeNull();
 });
 it('rejects a nonempty phone made only of formatting characters',()=>{expect(()=>prepareProfile({...draft,phone:'()----'},'123')).toThrow(/Public phone/);});
+it('confirms GPS coordinates at installed numeric(9,6) precision without accepting null or another point',()=>{
+ const location={address:'1 Road',city:'Limassol',district:'Limassol',timezone:'Europe/Nicosia' as const,latitude:34.68412345678,longitude:33.04498765432};
+ const expected=prepareProfile({...draft,location},'123');
+ expect(expected.location).toMatchObject({latitude:34.684123,longitude:33.044988});
+ expect(profileSaveMatches({...expected,location},{...expected})).toBeNull();
+ expect(profileSaveMatches(expected,{...expected,location:{...location,latitude:null,longitude:null}})).toBe('latitude');
+ expect(profileSaveMatches(expected,{...expected,location:{...location,latitude:34.684125}})).toBe('latitude');
+ const manual=prepareProfile({...draft,location:{...location,latitude:null,longitude:null}},'123');
+ expect(profileSaveMatches(manual,manual)).toBeNull();expect(profileSaveMatches(manual,expected)).toBe('latitude');
+ const west=prepareProfile({...draft,location:{...location,latitude:-34.6841235,longitude:-33.0449875}},'123');
+ expect(west.location).toMatchObject({latitude:-34.684124,longitude:-33.044988});
+});
 it('generates a publishable slug even when the business name starts with Pending',()=>{expect(prepareProfile({...draft,name:'Pending Studio'},'123').slug).toBe('business-123');});
 it('identifies exact profile blockers and never requires a website or email',()=>{
  const snapshot={business:{...draft,slug:'pending-123',publicContact:{phone:'',email:'',website:''},location:null},workspace:{},readiness:{profileReady:false,configurationReady:false,missing:['profile','location','staffHours']}} as unknown as OnboardingSnapshot;

@@ -1,4 +1,5 @@
 'use client';
+import {ProfessionalAvatar} from '../business/professional-avatar';
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
@@ -49,7 +50,7 @@ export function BookingPicker({business}:{business:PublicBusiness}){
    <label>{t.bookingLocation}<select aria-label={t.bookingLocation} value={s.locationId} onChange={e=>flow.change({locationId:e.target.value,serviceId:'',staffId:'any'})}><option value="">—</option>{locations.map(o=><option key={o.locationId} value={o.locationId}>{o.address}, {o.city}</option>)}</select></label>
    <label>{t.bookingService}<select aria-label={t.bookingService} value={s.serviceId} onChange={e=>flow.change({serviceId:e.target.value,staffId:'any'})}><option value="">—</option>{services.map(o=><option key={o.serviceId} value={o.serviceId}>{o.serviceName} · {money(o.priceCents,locale)} · {o.durationMinutes} {t.minutes}</option>)}</select></label>
    {selected&&<p>{selected.description}</p>}
-   <label>{t.bookingStaff}<select aria-label={t.bookingStaff} value={s.staffId} onChange={e=>flow.change({staffId:e.target.value})}><option value="">—</option><option value="any">{t.bookingAnyStaff}</option>{staff.map(o=><option key={o.staffId} value={o.staffId}>{o.staffName}</option>)}</select></label>
+   <label>{t.bookingStaff}<select aria-label={t.bookingStaff} value={s.staffId} onChange={e=>flow.change({staffId:e.target.value})}><option value="">—</option><option value="any">{t.bookingAnyStaff}</option>{staff.map(o=><option key={o.staffId} value={o.staffId}>{o.staffName}</option>)}</select></label><div style={{display:'flex',flexWrap:'wrap',gap:12}}>{staff.map(person=><span key={person.staffId}><ProfessionalAvatar business={business} staffId={person.staffId} name={person.staffName}/>{person.staffName}</span>)}</div>
    {s.staffId==='any'&&<p>{t.bookingAnyAssigned}</p>}
    <label>{t.bookingDate}<input type="date" min={min} max={max} value={s.date} onChange={e=>flow.change({date:e.target.value})}/></label>
    {flow.loading&&<p role="status">{t.bookingLoading}</p>}

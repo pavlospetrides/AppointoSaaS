@@ -1,5 +1,6 @@
 import {expect,test} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
+import {fixtureProfessionalBusiness,fixtureProfessionalPhotoId} from './customer-booking-fixture';
 import {customerId,fixtureRecovery,fixtureAccess,fixtureAppointment,fixtureBusiness,fixtureConfirmation,fixtureDate,fixtureInventory,fixtureOffer,fixtureOption} from './customer-booking-fixture';
 test.beforeEach(async({page})=>{
  await page.clock.setFixedTime(new Date('2026-12-02T00:00:00Z'));
@@ -8,6 +9,13 @@ test.beforeEach(async({page})=>{
  // acquire independent reviews and authenticated favorite-status reads.
  await page.route('**/api/customer-account?**',r=>r.fulfill({json:{data:{average:null,count:0,reviews:[],nextOffset:null}}}));
  await page.route('**/api/customer-account',r=>r.fulfill({json:{data:r.request().postDataJSON().operation==='favoriteStatus'?{saved:false}:{displayName:fixtureAccess.profile.displayName,locale:'en',preferences:{appearance:'light',city:'',emailNotifications:false,pushNotifications:false}}}}));
+});
+test('professional photos appear in the public team and booking choices without creating a reservation',async({page})=>{
+ let writes=0;await page.route('**/auth/session',r=>r.fulfill({json:{access:null}}));
+ await page.route(`**/api/business-media/${fixtureProfessionalPhotoId}`,r=>r.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEUlEQVQImWMwCavAihiGlgQAIz9AgbRcu3sAAAAASUVORK5CYII=','base64')}));
+ await page.route('**/api/customer-booking',r=>{const body=r.request().postDataJSON();if(body.operation==='submit')writes++;return r.fulfill({json:{data:body.operation==='profile'?fixtureProfessionalBusiness:body.operation==='inventory'?fixtureInventory:body.operation==='search'?{offers:[],nextCursor:null}:null}});});
+ await page.goto(`/book/${fixtureBusiness.slug}`);await page.getByLabel('Service',{exact:true}).selectOption(fixtureOption.serviceId);
+ const images=page.getByRole('img',{name:fixtureOption.staffName,exact:true});await expect(images).toHaveCount(2);for(const image of await images.all())await expect.poll(()=>image.evaluate(node=>(node as HTMLImageElement).complete&&(node as HTMLImageElement).naturalWidth>0)).toBe(true);expect(writes).toBe(0);
 });
 test('public booking uses real-shaped paginated offers, explicit review and exact-key recovery after refresh',async({page})=>{
  let uncertain=true;const mutations:unknown[]=[];let pages=0;

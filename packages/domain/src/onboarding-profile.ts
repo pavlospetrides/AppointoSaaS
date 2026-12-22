@@ -5,6 +5,8 @@ export class OnboardingValidationError extends Error {
  override name='OnboardingValidationError';
  constructor(readonly field:string,message:string){super(message);}
 }
+// Installed locations.latitude/longitude are numeric(9,6); PostgreSQL rounds ties away from zero.
+const coordinate=(value:number|null|undefined)=>{if(typeof value!=='number')return value;const scaled=Math.abs(value)*1e6;return Math.sign(value)*Math.round(scaled+Number.EPSILON*Math.max(1,scaled))/1e6;};
 export function publicSlug(name:string,businessId:string):string{
  const base=name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40).replace(/-$/,'')||'business';
  return `${base==='pending'||base.startsWith('pending-')?'business':base}-${businessId.replace(/-/g,'')}`;
@@ -20,11 +22,11 @@ export function prepareProfile(draft:BusinessDraft,businessId:string,locale:'en'
  if(result.data.phone&&result.data.phone.replace(/\D/g,'').length<6)throw new OnboardingValidationError('phone',profileFieldError('phone',locale));
  if(result.data.slug.startsWith('pending-'))throw new OnboardingValidationError('slug',profileFieldError('slug',locale));
  if(website){try{const host=website.split(/[/?#]/)[2]??'';if(!host.includes('.')||/[\\\s]/.test(website))throw Error();}catch{throw new OnboardingValidationError('website',profileFieldError('website',locale));}}
- return result.data;
+ return {...result.data,location:result.data.location?{...result.data.location,latitude:coordinate(result.data.location.latitude)!,longitude:coordinate(result.data.location.longitude)!}:null};
 }
 export function profileSaveMatches(expected:BusinessDraft,actual:BusinessDraft):string|null{
  for(const key of ['name','slug','description','categoryId','phone','email','website'] as const)if(expected[key]!==actual[key])return key;
- if(expected.location)for(const key of ['address','city','district','latitude','longitude','timezone'] as const)if(expected.location[key]!==actual.location?.[key])return key;
+ if(expected.location)for(const key of ['address','city','district','latitude','longitude','timezone'] as const){const a=expected.location[key],b=actual.location?.[key];if(key==='latitude'||key==='longitude'){if(coordinate(a as number|null)!==coordinate(b as number|null|undefined))return key;}else if(a!==b)return key;}
  return null;
 }
 export type ReviewRequirement={field:string;step:number;message:string};

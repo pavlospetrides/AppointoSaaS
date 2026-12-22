@@ -44,17 +44,20 @@ export async function uploadMedia(request:Request){
     const raw=await boundedBody(request,MAX_IMAGE_BYTES+65536);
     const form=await new Response(new Uint8Array(raw),{headers:{'Content-Type':request.headers.get('content-type')!}}).formData();
     const business=z.uuid().parse(form.get('businessId'));
-    const kind=z.enum(['logo','cover','gallery']).parse(form.get('kind'));
+    const kind=z.enum(['logo','cover','gallery','professional']).parse(form.get('kind'));
+    const professional=kind==='professional'?z.uuid().parse(form.get('staffId')):undefined;
     const {actor,actor_session}=await actorFor(business,request,form.has('expectedActorId')?z.uuid().parse(form.get('expectedActorId')):undefined);
     const file=form.get('file');if(!(file instanceof File)||file.size>MAX_IMAGE_BYTES)return mediaReply({error:'INVALID_IMAGE'},400);
     const image=await validateBusinessImage(new Uint8Array(await file.arrayBuffer()),file.type);
     const media=randomUUID(),object_path=`${business}/${media}.${image.extension}`;
     const service=mediaService();
     const args={business,actor,actor_session,media,kind,object_path,mime_type:image.mimeType,byte_size:image.bytes.length};
-    const reserved=await service.rpc('reserve_business_media_upload',args);if(reserved.error)throw new Error('FORBIDDEN');
+    const photoArgs={business,actor,actor_session,media,object_path,mime_type:image.mimeType,byte_size:image.bytes.length,professional:professional!};
+    const reserved=professional?await service.rpc('reserve_professional_photo_upload',photoArgs):await service.rpc('reserve_business_media_upload',args);
+    if(reserved.error)throw new Error(professional&&['PGRST202','42883'].includes(reserved.error.code)?'SCHEMA_REQUIRED':'FORBIDDEN');
     const uploaded=await service.storage.from('business-media').upload(object_path,image.bytes,{contentType:image.mimeType,upsert:false,cacheControl:'0'});
     if(uploaded.error){await service.storage.from('business-media').remove([object_path]);throw new Error('MEDIA_UNAVAILABLE');}
-    const result=await service.rpc('commit_business_media',args);
+    const result=professional?await service.rpc('commit_professional_photo',photoArgs):await service.rpc('commit_business_media',args);
     // A lost response can follow a committed transaction. The reservation queue
     // deletes only objects that still lack an attachment.
     if(result.error)throw new Error('MEDIA_UNAVAILABLE');
@@ -62,7 +65,7 @@ export async function uploadMedia(request:Request){
     const replaced=z.object({replacedPaths:z.array(z.string())}).parse(result.data).replacedPaths;
     if(replaced.length)await removeQueued(service,replaced);
     return mediaReply({ok:true,id:media},201);
-  }catch(error){const code=error instanceof Error?error.message:'';return mediaReply({error:code==='INVALID_IMAGE'?'INVALID_IMAGE':code==='TOO_LARGE'?'TOO_LARGE':code==='FORBIDDEN'?'FORBIDDEN':'MEDIA_UNAVAILABLE'},code==='FORBIDDEN'?403:code==='TOO_LARGE'?413:code==='INVALID_IMAGE'||error instanceof z.ZodError?400:503);}
+  }catch(error){const code=error instanceof Error?error.message:'';return mediaReply({error:code==='SCHEMA_REQUIRED'?'SCHEMA_REQUIRED':code==='INVALID_IMAGE'?'INVALID_IMAGE':code==='TOO_LARGE'?'TOO_LARGE':code==='FORBIDDEN'?'FORBIDDEN':'MEDIA_UNAVAILABLE'},code==='FORBIDDEN'?403:code==='TOO_LARGE'?413:code==='INVALID_IMAGE'||error instanceof z.ZodError?400:503);}
 }
 export async function deleteMedia(request:Request){
   if(!trustedMutation(request)||request.headers.get('content-type')?.split(';')[0]!=='application/json')return mediaReply({error:'FORBIDDEN'},403);

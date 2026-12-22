@@ -14,7 +14,7 @@ export const businessDraftSchema=z.object({
   phone:contactPhone,email:contactEmail,website:contactWebsite,location:businessLocationSchema.nullable(),
 }).strict();
 export type BusinessDraft=z.infer<typeof businessDraftSchema>;
-export const businessMediaSchema=z.object({id:z.uuid(),kind:z.enum(['logo','cover','gallery'])}).strict();
+export const businessMediaSchema=z.object({id:z.uuid(),kind:z.enum(['logo','cover','gallery','professional']),staffId:z.uuid().nullable().optional()}).strict();
 const businessShape={
   reviewCount:z.number().int().nonnegative().default(0),averageRating:z.number().min(1).max(5).nullable().default(null),
   id:z.uuid(),slug:businessSlugSchema,name:z.string(),description:z.string(),categoryId:z.uuid(),categorySlug:z.string(),

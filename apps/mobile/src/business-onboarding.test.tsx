@@ -1,6 +1,6 @@
 import {act,fireEvent,screen,userEvent,waitFor} from '@testing-library/react-native';
 import {renderRouter} from 'expo-router/testing-library';
-import {Text} from 'react-native';
+import {StyleSheet,Text} from 'react-native';
 import {listPlatformCategories,loadOnboarding,saveOnboardingOperation,getBusinessSetupPreferences,saveBusinessSetupPreferences,OnboardingRpcError} from '@rantelio/api-client';
 import type {OnboardingSnapshot} from '@rantelio/contracts';
 import {detectBusinessLocation} from './features/setup-location';
@@ -76,7 +76,7 @@ it('reloads and replays the actor-bound pending operation without creating a fre
  const pending={actor:mockActor,business:fixtureBusiness.id,requestId:'90000000-0000-4000-8000-000000000099',action:'settings',id:null,definition:{leadMinutes:60,horizonDays:60,cancellationCutoffMinutes:1440,slotStepMinutes:15}};mockStorage.set(`rantelio.booking.v1.onboarding.${mockActor}.${fixtureBusiness.id}`,JSON.stringify(pending));jest.mocked(saveOnboardingOperation).mockImplementation(async(_client,input)=>{await persistScheduleFixture(input);return {policyVersion:1};});await render(6);await userEvent.setup().press(await screen.findByRole('button',{name:'Recover pending save'}));await waitFor(()=>expect([...mockStorage.keys()].filter(k=>k.includes("booking.v1.onboarding"))).toHaveLength(0));expect(saveOnboardingOperation).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({requestId:pending.requestId,expectedActorId:mockActor,action:'settings',definition:pending.definition}));
 });
 it('keeps multiple breaks and copies days without filling either break',async()=>{
- await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);
+ await render(5);const user=userEvent.setup();await act(async()=>fireEvent(screen.getByRole('switch',{name:'Working day'}),'valueChange',true));
  await user.clear(screen.getByLabelText('Monday Finish working'));await user.type(screen.getByLabelText('Monday Finish working'),'19:00');
  await user.press(screen.getAllByRole('button',{name:'Add a break'})[0]!);await user.clear(screen.getByLabelText('Monday Break start 1'));await user.type(screen.getByLabelText('Monday Break start 1'),'12:00');await user.clear(screen.getByLabelText('Monday Break finish 1'));await user.type(screen.getByLabelText('Monday Break finish 1'),'13:00');
  await user.press(screen.getByRole('button',{name:'Add another break'}));await user.clear(screen.getByLabelText('Monday Break start 2'));await user.type(screen.getByLabelText('Monday Break start 2'),'15:00');await user.clear(screen.getByLabelText('Monday Break finish 2'));await user.type(screen.getByLabelText('Monday Break finish 2'),'16:00');
@@ -93,11 +93,11 @@ it('preserves an unreadable recovery record and prevents a fresh create',async()
 });
 
 it('requests location only after selection and saves genuine detected coordinates with corrected fields',async()=>{
- jest.mocked(detectBusinessLocation).mockResolvedValue({address:'Detected road 12',city:'Limassol',district:'Limassol',latitude:34.7,longitude:33.1,timezone:'Europe/Nicosia'});
+ jest.mocked(detectBusinessLocation).mockResolvedValue({address:'Detected road 12',city:'Limassol',district:'Limassol',latitude:34.7123456789,longitude:33.123456789,timezone:'Europe/Nicosia'});
  await render(2);expect(detectBusinessLocation).not.toHaveBeenCalled();const user=userEvent.setup();expect(screen.queryByLabelText('Latitude (optional)')).toBeNull();
  await user.press(screen.getByRole('button',{name:'Use my current location'}));await waitFor(()=>expect(screen.getByLabelText('Address').props.value).toBe('Detected road 12'));
  await user.clear(screen.getByLabelText('Address'));await user.type(screen.getByLabelText('Address'),'Corrected road 14');await user.press(screen.getByRole('button',{name:'Save & continue'}));await screen.findByText('Step 3 of 7');
- expect(mockRpc).toHaveBeenCalledWith('save_business_profile',expect.objectContaining({profile:expect.objectContaining({location:expect.objectContaining({address:'Corrected road 14',city:'Limassol',district:'Limassol',latitude:34.7,longitude:33.1})})}));
+ expect(mockRpc).toHaveBeenCalledWith('save_business_profile',expect.objectContaining({profile:expect.objectContaining({location:expect.objectContaining({address:'Corrected road 14',city:'Limassol',district:'Limassol',latitude:34.712346,longitude:33.123457})})}));
 });
 
 it('preserves manual completion after location permission is denied',async()=>{
@@ -133,11 +133,26 @@ it.each(['service','staff'] as const)('settles an uncertain %s retry without lea
 it('keeps review readable and optional logo/card actions separate from submission',async()=>{
  await render(7);expect(await screen.findByText('Optional appearance')).toBeTruthy();expect(screen.getByText('My Rantelio Card')).toBeTruthy();expect(screen.queryByText(fixtureBusiness.id)).toBeNull();expect(screen.getAllByRole('button',{name:/^Edit:/}).length).toBeGreaterThanOrEqual(6);expect(screen.getByRole('button',{name:'Submit for approval'}).props.accessibilityState.disabled).toBe(true);
 });
+it('toggles a week without opening the day editor, then applies and continues with the latest native time',async()=>{
+ await render(5);const user=userEvent.setup();await user.press(screen.getByRole('button',{name:'Apply day changes'}));
+ const toggle=screen.getByRole('switch',{name:'Monday Working day'});expect(StyleSheet.flatten(toggle.props.style)).toMatchObject({alignSelf:'center'});expect(StyleSheet.flatten(toggle.props.style).transform).toBeUndefined();
+ await act(async()=>fireEvent(toggle,'valueChange',true));expect(screen.queryByLabelText('Monday Finish working')).toBeNull();
+ await user.press(screen.getByRole('button',{name:'Edit: Monday'}));await act(async()=>fireEvent.changeText(screen.getByLabelText('Monday Finish working'),'18:45'));
+ expect(saveOnboardingOperation).not.toHaveBeenCalled();await user.press(screen.getByRole('button',{name:'Apply day changes'}));await user.press(screen.getByRole('button',{name:'Save & continue'}));await screen.findByText('Step 6 of 7');
+ expect((await loadOnboarding(null!,fixtureBusiness.id)).workspace.staffHours[0]?.local_end).toBe('18:45:00');
+});
+it('defaults new team members to employees and explains an already linked owner',async()=>{
+ const own={id:'60000000-0000-4000-8000-000000000091',business_id:fixtureBusiness.id,public_name:'Linked owner',active:true,user_id:mockActor};
+ jest.mocked(getBusinessSetupPreferences).mockResolvedValue({teamMode:'team',cardStyle:defaultCardStyle});jest.mocked(loadOnboarding).mockResolvedValue({...fixture,workspace:{...fixture.workspace,staff:[own]}});
+ await render(4);const user=userEvent.setup();await user.press(screen.getByRole('button',{name:'+ Add professional'}));
+ expect(screen.getByRole('radio',{name:'Employee / team member'}).props.accessibilityState.checked).toBe(true);
+ expect(screen.getByRole('radio',{name:'Business owner (me)'}).props.accessibilityState.disabled).toBe(true);expect(screen.getByText('Owner already linked to Linked owner.')).toBeTruthy();
+});
 
 it('keeps schedule save and Continue alive when the same authenticated session revalidates',async()=>{
  let finish!:(value:{id:string})=>void;
  jest.mocked(saveOnboardingOperation).mockImplementation((_client,input)=>new Promise(resolve=>{finish=value=>{void persistScheduleFixture(input).then(()=>resolve(value));};}));
- await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);
+ await render(5);const user=userEvent.setup();await act(async()=>fireEvent(screen.getByRole('switch',{name:'Working day'}),'valueChange',true));
  await user.press(screen.getByRole('button',{name:'Save & continue'}));await waitFor(()=>expect(saveOnboardingOperation).toHaveBeenCalledTimes(1));
  await act(async()=>{mockAuthLoading=true;mockAuthListeners.forEach(listener=>listener());});
  await act(async()=>finish({id:'90000000-0000-4000-8000-000000000098'}));
@@ -147,7 +162,7 @@ it('keeps schedule save and Continue alive when the same authenticated session r
 it.each(['signout','membership revoked'])('discards late Continue after %s during a schedule save',async reason=>{
  let finish!:(value:{id:string})=>void;
  jest.mocked(saveOnboardingOperation).mockImplementation((_client,input)=>new Promise(resolve=>{finish=value=>{void persistScheduleFixture(input).then(()=>resolve(value));};}));
- await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);
+ await render(5);const user=userEvent.setup();await act(async()=>fireEvent(screen.getByRole('switch',{name:'Working day'}),'valueChange',true));
  await user.press(screen.getByRole('button',{name:'Save & continue'}));await waitFor(()=>expect(saveOnboardingOperation).toHaveBeenCalledTimes(1));
  await act(async()=>{if(reason==='signout')mockHasAccess=false;else mockOwner=false;mockAuthListeners.forEach(listener=>listener());});
  if(reason==='signout')await screen.findByText('Login destination');else await screen.findByText('Your role can use the existing web management tools. Owner setup is restricted to owners.');
@@ -156,31 +171,31 @@ it.each(['signout','membership revoked'])('discards late Continue after %s durin
 });
 it('does not announce Saved or advance when a successful transport response has no matching persisted hours',async()=>{
  jest.mocked(saveOnboardingOperation).mockResolvedValue({id:'90000000-0000-4000-8000-000000000098'});
- await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);await user.press(screen.getByRole('button',{name:'Save & continue'}));
+ await render(5);const user=userEvent.setup();await act(async()=>fireEvent(screen.getByRole('switch',{name:'Working day'}),'valueChange',true));await user.press(screen.getByRole('button',{name:'Save & continue'}));
  await screen.findByRole('button',{name:'Recover pending save'});expect(screen.getByText('Step 5 of 7')).toBeTruthy();expect(screen.queryByText('Saved')).toBeNull();expect(screen.getByLabelText('Monday Start working').props.value).toBe('09:00');
 });
 
 it('returns from Step6 to authoritative staff hours and can continue again without another batch',async()=>{
- await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);await user.press(screen.getByRole('button',{name:'Save & continue'}));await screen.findByText('Step 6 of 7');await user.press(screen.getByRole('button',{name:'Back'}));await screen.findByText('Step 5 of 7');await user.press(screen.getByRole('button',{name:'Edit: Monday'}));expect(screen.getByLabelText('Monday Start working').props.value).toBe('09:00');await user.press(screen.getByRole('button',{name:'Save & continue'}));await screen.findByText('Step 6 of 7');expect(saveOnboardingOperation).toHaveBeenCalledTimes(1);
+ await render(5);const user=userEvent.setup();await act(async()=>fireEvent(screen.getByRole('switch',{name:'Working day'}),'valueChange',true));await user.press(screen.getByRole('button',{name:'Save & continue'}));await screen.findByText('Step 6 of 7');await user.press(screen.getByRole('button',{name:'Back'}));await screen.findByText('Step 5 of 7');await user.press(screen.getByRole('button',{name:'Edit: Monday'}));expect(screen.getByLabelText('Monday Start working').props.value).toBe('09:00');await user.press(screen.getByRole('button',{name:'Save & continue'}));await screen.findByText('Step 6 of 7');expect(saveOnboardingOperation).toHaveBeenCalledTimes(1);
 });
 
 it('allows Save & exit to persist partial hours while Continue requires every professional',async()=>{
  jest.mocked(getBusinessSetupPreferences).mockResolvedValue({teamMode:'team',cardStyle:defaultCardStyle});
- await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);await user.press(screen.getByRole('button',{name:'Save & exit'}));await screen.findByText('Business hub destination');
+ await render(5);const user=userEvent.setup();await act(async()=>fireEvent(screen.getByRole('switch',{name:'Working day'}),'valueChange',true));await user.press(screen.getByRole('button',{name:'Save & exit'}));await screen.findByText('Business hub destination');
  const persisted=await loadOnboarding(null!,fixtureBusiness.id);expect(persisted.workspace.locationHours).toHaveLength(1);expect(persisted.workspace.staffHours).toHaveLength(0);
 });
 
 it('finishes the original Continue automatically after recovering an uncertain schedule save',async()=>{
  let calls=0;
  jest.mocked(saveOnboardingOperation).mockImplementation(async(_client,input)=>{await persistScheduleFixture(input);if(++calls===1)throw Error('Network response lost');return {saved:2};});
- await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);
+ await render(5);const user=userEvent.setup();await act(async()=>fireEvent(screen.getByRole('switch',{name:'Working day'}),'valueChange',true));
  await user.press(screen.getByRole('button',{name:'Save & continue'}));await screen.findByText(/Network response lost/);expect(screen.queryByText('Saving…')).toBeNull();await user.press(await screen.findByRole('button',{name:'Recover pending save'}));
  await screen.findByText('Step 6 of 7');expect(screen.queryByText('Step 7 of 7')).toBeNull();
 });
 
 it('shows the precise rejected RPC and leaves the draft editable for a successful retry',async()=>{
  jest.mocked(saveOnboardingOperation).mockRejectedValueOnce(new OnboardingRpcError('RESERVATION_CONFLICT','22023','Maria: Monday 09:00–18:00 conflicts with a confirmed appointment.','Adjust these hours or manage the appointment first.'));
- await render(5);const user=userEvent.setup();await user.press(screen.getAllByRole('button',{name:'Working day'})[0]!);
+ await render(5);const user=userEvent.setup();await act(async()=>fireEvent(screen.getByRole('switch',{name:'Working day'}),'valueChange',true));
  await user.press(screen.getByRole('button',{name:'Save & continue'}));await screen.findByText(/Maria: Monday.*confirmed appointment.*Adjust these hours/);
  expect(screen.getByText('Step 5 of 7')).toBeTruthy();expect(screen.getByLabelText('Monday Finish working').props.value).toBe('18:00');expect(screen.queryByRole('button',{name:'Recover pending save'})).toBeNull();
  await user.press(screen.getByRole('button',{name:'Save & continue'}));await screen.findByText('Step 6 of 7');
@@ -190,8 +205,8 @@ it('restores entered hours from a pending schedule and preserves them after a de
  const locationId=fixtureBusiness.location!.id,intervals=[{weekday:1,start:'10:00',end:'16:00'}];
  mockStorage.set(`rantelio.booking.v1.onboarding.${mockActor}.${fixtureBusiness.id}`,JSON.stringify({actor:mockActor,business:fixtureBusiness.id,requestId:'90000000-0000-4000-8000-000000000001',action:'schedules',id:null,definition:{targets:[{locationId,staffId:null,intervals},{locationId,staffId:'60000000-0000-4000-8000-000000000099',intervals}]},continueTo:6}));
  jest.mocked(saveOnboardingOperation).mockRejectedValueOnce(new OnboardingRpcError('RESERVATION_CONFLICT','22023','Monday conflicts with a confirmed appointment.','Adjust the saved draft.'));
- await render(5);expect(screen.getByLabelText('Monday Start working').props.value).toBe('10:00');await userEvent.setup().press(screen.getByRole('button',{name:'Recover pending save'}));
- await screen.findByText(/Monday conflicts.*Adjust the saved draft/);expect(screen.getByLabelText('Monday Start working').props.value).toBe('10:00');expect(screen.getByLabelText('Monday Finish working').props.value).toBe('16:00');expect(screen.queryByRole('button',{name:'Recover pending save'})).toBeNull();
+ await render(5);expect(screen.getAllByText('10:00 — 16:00').length).toBeGreaterThan(0);await userEvent.setup().press(screen.getByRole('button',{name:'Recover pending save'}));
+ await screen.findByText(/Monday conflicts.*Adjust the saved draft/);await userEvent.setup().press(screen.getByRole('button',{name:'Edit: Monday'}));expect(screen.getByLabelText('Monday Start working').props.value).toBe('10:00');expect(screen.getByLabelText('Monday Finish working').props.value).toBe('16:00');expect(screen.queryByRole('button',{name:'Recover pending save'})).toBeNull();
 });
 
 it('continues with a valid owner-approved schedule-only closed day while retaining publication readiness warnings',async()=>{
