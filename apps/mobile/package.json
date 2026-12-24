@@ -16,24 +16,27 @@
     "dependencies": {
         "@expo/log-box": "58.0.16",
         "@expo/metro-runtime": "58.0.19",
-        "@expo/ui": "58.1.2",
+        "@expo/ui": "58.2.1",
         "@rantelio/api-client": "0.0.0",
+        "@rantelio/card-ui": "0.0.0",
         "@rantelio/contracts": "0.0.0",
         "@rantelio/design-tokens": "0.0.0",
         "@rantelio/domain": "0.0.0",
         "@rantelio/i18n": "0.0.0",
         "@rantelio/preview": "0.0.0",
         "@supabase/supabase-js": "2.120.0",
-        "expo": "58.1.3",
+        "expo": "58.1.5",
         "expo-constants": "58.0.16",
         "expo-crypto": "58.0.9",
         "expo-device": "58.0.5",
+        "expo-haptics": "58.0.8",
         "expo-image": "58.0.19",
+        "expo-image-manipulator": "58.0.16",
         "expo-image-picker": "58.0.10",
-        "expo-linking": "58.0.17",
+        "expo-linking": "58.0.18",
         "expo-location": "58.0.24",
-        "expo-notifications": "58.1.11",
-        "expo-router": "58.1.0",
+        "expo-notifications": "58.1.12",
+        "expo-router": "58.1.2",
         "expo-secure-store": "58.0.4",
         "expo-status-bar": "58.0.6",
         "expo-system-ui": "58.0.7",
@@ -45,8 +48,7 @@
         "react-native-svg": "15.16.0",
         "react-native-url-polyfill": "4.0.0",
         "react-native-web": "0.21.4",
-        "react-native-webview": "14.0.1",
-        "@rantelio/card-ui": "0.0.0"
+        "react-native-webview": "14.0.1"
     },
     "devDependencies": {
         "@react-native/jest-preset": "0.88.2",
@@ -56,7 +58,7 @@
         "eslint-config-expo": "58.0.4",
         "expo-doctor": "1.21.9",
         "jest": "30.5.2",
-        "jest-expo": "58.0.16",
+        "jest-expo": "58.0.18",
         "test-renderer": "1.3.0"
     }
 }

@@ -1,4 +1,7 @@
 'use client';
+import {offerBookingPrint} from '@rantelio/api-client';
+
+import {ProfessionalAvatar} from '../business/professional-avatar';
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
@@ -39,17 +42,17 @@ export function BookingPicker({business}:{business:PublicBusiness}){
  const times=[...new Map(flow.offers.map(o=>[o.startsAt,o])).values()];
  const min=cyprusDate(inventory?.serverNow);const max=inventory?cyprusDate(new Date(Date.parse(inventory.serverNow)+inventory.policy.horizonDays*86400000).toISOString()):shiftLocalDate(min,60);
  const selected=staff.find(o=>s.staffId==='any'||o.staffId===s.staffId);
- async function confirm(){if(confirming||mutation.busy)return;setConfirming(true);try{const intent=await flow.prepare('web',crypto.randomUUID());if(intent){const result=await mutation.run(intent);if(result)router.push(`/appointment/${result.id}?confirmed=1`);else {flow.clearReview();flow.retry();await auth.refresh();}}}catch{flow.retry();}finally{setConfirming(false);}}
+ async function confirm(){if(confirming||mutation.busy)return;setConfirming(true);try{const intent=await flow.prepare('web',crypto.randomUUID());if(intent){const result=await mutation.run(intent);if(result){offerBookingPrint(user,result);router.push(`/appointment/${result.id}?confirmed=1`);}else {flow.clearReview();flow.retry();await auth.refresh();}}}catch{flow.retry();}finally{setConfirming(false);}}
  if(mutation.confirmation)return <><h2>{t.bookingCommitted}</h2><p>{t.bookingReference}: {mutation.confirmation.reference}</p><Link className="button" href={`/appointment/${mutation.confirmation.id}`}>{t.bookingDetails}</Link></>;
  return <><h2>{t.bookNow}</h2><p>{t.bookingNotReserved}</p>
   <BookingErrorMessage code={flow.error??mutation.error}/>
-  {mutation.blocked?<BookingRecoveryPanel recovery={mutation} onCommitted={result=>router.push(`/appointment/${result.id}?confirmed=1`)} onCleared={flow.retry}/>:<>
+  {mutation.blocked?<BookingRecoveryPanel recovery={mutation} onCommitted={result=>{offerBookingPrint(user,result);router.push(`/appointment/${result.id}?confirmed=1`);}} onCleared={flow.retry}/>:<>
   {!inventory&&!flow.loading&&<p role="status">{t.bookingUnavailable}</p>}
   <fieldset disabled={mutation.busy||confirming}><legend>{t.bookingReview}</legend>
    <label>{t.bookingLocation}<select aria-label={t.bookingLocation} value={s.locationId} onChange={e=>flow.change({locationId:e.target.value,serviceId:'',staffId:'any'})}><option value="">—</option>{locations.map(o=><option key={o.locationId} value={o.locationId}>{o.address}, {o.city}</option>)}</select></label>
    <label>{t.bookingService}<select aria-label={t.bookingService} value={s.serviceId} onChange={e=>flow.change({serviceId:e.target.value,staffId:'any'})}><option value="">—</option>{services.map(o=><option key={o.serviceId} value={o.serviceId}>{o.serviceName} · {money(o.priceCents,locale)} · {o.durationMinutes} {t.minutes}</option>)}</select></label>
    {selected&&<p>{selected.description}</p>}
-   <label>{t.bookingStaff}<select aria-label={t.bookingStaff} value={s.staffId} onChange={e=>flow.change({staffId:e.target.value})}><option value="">—</option><option value="any">{t.bookingAnyStaff}</option>{staff.map(o=><option key={o.staffId} value={o.staffId}>{o.staffName}</option>)}</select></label>
+   <label>{t.bookingStaff}<select aria-label={t.bookingStaff} value={s.staffId} onChange={e=>flow.change({staffId:e.target.value})}><option value="">—</option><option value="any">{t.bookingAnyStaff}</option>{staff.map(o=><option key={o.staffId} value={o.staffId}>{o.staffName}</option>)}</select></label><div style={{display:'flex',flexWrap:'wrap',gap:12}}>{staff.map(person=><span key={person.staffId}><ProfessionalAvatar business={business} staffId={person.staffId} name={person.staffName}/>{person.staffName}</span>)}</div>
    {s.staffId==='any'&&<p>{t.bookingAnyAssigned}</p>}
    <label>{t.bookingDate}<input type="date" min={min} max={max} value={s.date} onChange={e=>flow.change({date:e.target.value})}/></label>
    {flow.loading&&<p role="status">{t.bookingLoading}</p>}

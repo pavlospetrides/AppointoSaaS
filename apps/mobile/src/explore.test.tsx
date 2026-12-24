@@ -16,7 +16,7 @@ it('shows all permanent categories in authoritative order without searching unti
  expect(screen.getAllByTestId(/^explore-category-(?!grid$)/).map(x=>x.props.testID)).toEqual(previewPlatformCategories.map(c=>`explore-category-${c.slug}`));
  await userEvent.type(screen.getByLabelText('Services or businesses'),'κούρεμα');expect(searchMarketplace).not.toHaveBeenCalled();
  await userEvent.press(screen.getByRole('button',{name:'Search'}));
- await screen.findByText(fixtureBusiness.name);expect(searchMarketplace).toHaveBeenLastCalledWith(expect.anything(),expect.objectContaining({search:'κούρεμα',city:'Limassol',cursor:null}),expect.any(AbortSignal));
+ await screen.findByText(fixtureBusiness.name);expect(searchMarketplace).toHaveBeenLastCalledWith(expect.anything(),expect.objectContaining({search:'κούρεμα',city:'',district:'Limassol',cursor:null}),expect.any(AbortSignal));
 });
 it('shows only genuine service data and availability action without an offer',async()=>{
  await render('/explore?query=haircut');await screen.findByText(fixtureBusiness.name);

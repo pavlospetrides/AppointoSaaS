@@ -1,4 +1,4 @@
-import { businessDraftSchema,ownerBusinessSchema } from '@rantelio/contracts';
+import { businessDraftSchema,ownerBusinessSchema,onboardingReadinessSchema } from '@rantelio/contracts';
 import { listPublicCategories } from '@rantelio/api-client';
 import { authOrigin,serverAuth } from '../../../src/auth/server';
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
@@ -9,10 +9,10 @@ export async function GET(request:Request){
   if(!uuid.test(business))return reply({error:'VALIDATION'},400);
   try{
     const client=await serverAuth();if(!client)return reply({error:'TEMPORARY_FAILURE'},503);
-    const [{data,error},categories]=await Promise.all([client.rpc('get_owner_business',{business}),listPublicCategories(client)]);
-    if(error)return failure(error);
+    const [{data,error},categories,readiness]=await Promise.all([client.rpc('get_owner_business',{business}),listPublicCategories(client),client.rpc('get_onboarding_readiness',{business})]);
+    if(error)return failure(error);if(readiness.error)return failure(readiness.error);
     const parsed=ownerBusinessSchema.safeParse(data);
-    return parsed.success?reply({business:parsed.data,categories}):reply({error:'NOT_FOUND'},404);
+    return parsed.success?reply({business:parsed.data,categories,readiness:onboardingReadinessSchema.parse(readiness.data)}):reply({error:'NOT_FOUND'},404);
   }catch{return reply({error:'TEMPORARY_FAILURE'},503);}
 }
 export async function POST(request:Request){

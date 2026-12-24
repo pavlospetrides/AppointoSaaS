@@ -3,8 +3,9 @@ import type { AuthAccess,Database } from '@rantelio/contracts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export function authNextPath(value:unknown, fallback = '/account'):string {
-    if(value==='/assistant'||value==='/notifications'||value==='/business-hub')return value;
+      if(value==='/assistant'||value==='/notifications'||value==='/business-hub')return value;
   if (typeof value !== 'string' || value.length>2048 || value.includes('\\') || value.split('/').includes('..') || Array.from(value).some(char=>char.charCodeAt(0) <= 32)) return fallback;
+  if(typeof value==='string'&&/^\/workspace\/[a-f0-9-]{36}(?:\/(?:calendar|team|more|preview|access|insights|customers|reviews|notifications|book|appointment\/[a-f0-9-]{36}|professional\/(?:new|[a-f0-9-]{36})|edit\/(?:profile|location|services|schedules|settings|photos)))?(?:\?appointmentId=[a-f0-9-]{36})?$/.test(value))return value;
   if(value.includes('%')){
     const [path,query]=value.split('?');
     if(!/^\/(?:book\/[a-z0-9-]+|booking\/[a-z0-9-]+\/(?:service|staff|time|review))$/.test(path??'')||!query||value.includes('#'))return fallback;
@@ -20,8 +21,8 @@ export function registrationMetadata(accountType:unknown,displayName:unknown,loc
   return {display_name:displayName.trim(),locale,onboarding_intent:accountType};
 }
 type OwnerSetup={id:string;status:'draft'|'pending'|'published'|'suspended'};
-export type PostAuthDestinationInput={access:AuthAccess|null;expectedActorId:string;professionalIntent?:boolean;ownerBusinesses?:OwnerSetup[];next?:unknown;recovery?:boolean};
-export function resolvePostAuthDestination({access,expectedActorId,professionalIntent=false,ownerBusinesses=[],next,recovery=false}:PostAuthDestinationInput):string {
+export type PostAuthDestinationInput={access:AuthAccess|null;expectedActorId:string;professionalIntent?:boolean;ownerBusinesses?:OwnerSetup[];next?:unknown;recovery?:boolean;mode?:string|null};
+export function resolvePostAuthDestination({access,expectedActorId,professionalIntent=false,ownerBusinesses=[],next,recovery=false,mode}:PostAuthDestinationInput):string {
   if(recovery)return '/auth/update-password';
   if(!access)throw Error('authNetwork');
   if(access.profile.id!==expectedActorId)throw Error('authSessionExpired');
@@ -29,6 +30,8 @@ export function resolvePostAuthDestination({access,expectedActorId,professionalI
   // account destination is not an explicit customer-mode switch during sign-in.
   const explicit=authNextPath(next,'');
   if(explicit&&explicit!=='/account')return explicit;
+  if(mode==='customer')return '/';
+  if(mode==='business'&&!access.memberships.length)return '/business-hub';
   if(access.memberships.length>1)return '/business-hub';
   const membership=access.memberships[0];
   if(membership){
@@ -37,20 +40,21 @@ export function resolvePostAuthDestination({access,expectedActorId,professionalI
     if(!business)throw Error('authNetwork');
     return business.status==='draft'?`/onboarding?businessId=${business.id}`:'/business-hub';
   }
-  return professionalIntent?'/onboarding':'/account';
+  return professionalIntent?'/onboarding':'/';
 }
 
 /** Fresh verified identity + authoritative access; never resolve from cached context. */
-export async function getPostAuthDestination(client:SupabaseClient<Database>,options:{expectedActorId?:string;next?:unknown;recovery?:boolean}={}):Promise<string>{
+export async function getPostAuthDestination(client:SupabaseClient<Database>,options:{expectedActorId?:string;next?:unknown;recovery?:boolean;mode?:string|null}={}):Promise<string>{
   const {data:{user},error}=await client.auth.getUser();
-  if(error||!user?.email_confirmed_at||(options.expectedActorId&&user.id!==options.expectedActorId))throw Error('authSessionExpired');
+  if(error)throw Error(authFailure(error)==='authNetwork'?'authNetwork':'authSessionExpired');
+  if(!user?.email_confirmed_at||(options.expectedActorId&&user.id!==options.expectedActorId))throw Error('authSessionExpired');
   if(options.recovery)return '/auth/update-password';
   const result=await client.rpc('get_my_access');const parsed=authAccessSchema.safeParse(result.data);
   if(result.error||!parsed.success)throw Error('authNetwork');
   if(parsed.data.profile.id!==user.id)throw Error('authSessionExpired');
   const ownerBusinesses:OwnerSetup[]=[];
   const explicit=authNextPath(options.next,'');
-  if((!explicit||explicit==='/account')&&parsed.data.memberships.length===1&&parsed.data.memberships[0]?.role==='owner'){
+  if(options.mode!=='customer'&&(!explicit||explicit==='/account')&&parsed.data.memberships.length===1&&parsed.data.memberships[0]?.role==='owner'){
     const businessId=parsed.data.memberships[0].businessId;
     const saved=await client.rpc('get_owner_business',{business:businessId});
     const business=saved.data as unknown as Partial<OwnerSetup>|null;
@@ -60,8 +64,9 @@ export async function getPostAuthDestination(client:SupabaseClient<Database>,opt
   // A logout/account switch while fetching memberships or the owner draft must
   // not route the new session using the previous actor's response.
   const latest=await client.auth.getUser();
-  if(latest.error||latest.data.user?.id!==user.id||!latest.data.user.email_confirmed_at)throw Error('authSessionExpired');
-  return resolvePostAuthDestination({access:parsed.data,expectedActorId:user.id,professionalIntent:latest.data.user.user_metadata?.onboarding_intent==='professional',ownerBusinesses,next:options.next});
+  if(latest.error)throw Error(authFailure(latest.error)==='authNetwork'?'authNetwork':'authSessionExpired');
+  if(latest.data.user?.id!==user.id||!latest.data.user.email_confirmed_at)throw Error('authSessionExpired');
+  return resolvePostAuthDestination({access:parsed.data,expectedActorId:user.id,professionalIntent:latest.data.user.user_metadata?.onboarding_intent==='professional',ownerBusinesses,next:options.next,mode:options.mode});
 }
 export function authFailure(error:{ code?:string; status?:number } | null):'authInvalid' | 'authRateLimited' | 'authNetwork' | 'authForbidden' {
   if (error?.status === 429 || error?.code?.includes('rate_limit')) return 'authRateLimited';

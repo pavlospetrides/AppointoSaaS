@@ -13,7 +13,9 @@ export {getAvailabilityDays,AvailabilityDaysError} from './availability-days';
 export * from './booking';
 export * from './customer-booking';
 export {businessCalendarRequest,getBusinessCalendar,getBusinessAppointment,getBusinessCustomers,getManagementAvailability,getManagementRecovery} from './business-calendar';
-export {readManagementMarker,writeManagementMarker,clearManagementMarker} from './management-marker';
+export {getBusinessCalendarRange} from './business-calendar-range';
+export {offerBookingPrint,claimBookingPrint} from './booking-print';
+export {readManagementMarker,writeManagementMarker,clearManagementMarker,managementMarkerKey,managementMarkerSchema} from './management-marker';
 export type {ManagementMarkerRecord} from './management-marker';
 export {canonicalBookingUrl} from './booking-link';
 export * from './marketplace';
@@ -24,3 +26,5 @@ export * from './notifications.ts';
 export * from './privacy';
 export * from './onboarding';
 export * from './business-setup';
+
+export {discoveryArea} from './marketplace';

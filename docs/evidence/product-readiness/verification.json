@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-23",
+  "node": "24.22.3",
+  "npm": "11.19.1",
+  "verify": {
+    "passed": true,
+    "sharedTests": 461,
+    "nativeTests": 230,
+    "doctor": "20/20",
+    "builds": [
+      "web",
+      "Expo web/iOS/Android/DOM"
+    ]
+  },
+  "finalBrowserSuite": {
+    "passed": 108,
+    "failed": 0,
+    "minutes": 4.1
+  },
+  "webTearCleanupFollowup": {
+    "lint": true,
+    "toolsTypes": true,
+    "webBuild": true,
+    "focusedBookingCases": 7
+  },
+  "credentialExposure": {
+    "passed": true,
+    "artifacts": 244
+  },
+  "installedAuthenticatedAcceptance": 15,
+  "proposedSqlRollbackOnly": 16,
+  "realAdminMfa": "passed",
+  "remotePr": {
+    "number": 24,
+    "draft": true,
+    "head": "46b62751fa5b42b2d5704cda669527c9864c2b89",
+    "workingTreePublished": false
+  },
+  "physicalIphone": "not run",
+  "proposalsInstalled": false,
+  "productionReady": false
+}

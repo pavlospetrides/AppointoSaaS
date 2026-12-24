@@ -617,6 +617,8 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
+            // Proposal contract; regenerate from installed schema after manual installation.
+            "business_update_review": { Args: { payload: Json }; Returns: Json }
             "acknowledge_management_intent":
 { Args: { "business": string,"expected_actor": string,"intent": string }; Returns: boolean
                            },
@@ -767,6 +769,9 @@ isOneToOne: false
 "reserve_ai_search":
 { Args: { "actor": string,"actor_session": string,"request_id": string }; Returns: boolean
                            },
+// Approval-only proposal: 20261222120000_professional_profile_photos.sql (not installed).
+"reserve_professional_photo_upload": { Args: { actor:string; actor_session:string; business:string; byte_size:number; professional:string; media:string; mime_type:string; object_path:string }; Returns: undefined },
+"commit_professional_photo": { Args: { actor:string; actor_session:string; business:string; byte_size:number; professional:string; media:string; mime_type:string; object_path:string }; Returns: Json },
 "reserve_business_media_upload":
 { Args: { "actor": string,"actor_session": string,"business": string,"byte_size": number,"kind": string,"media": string,"mime_type": string,"object_path": string }; Returns: undefined
                            },

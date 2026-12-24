@@ -1,4 +1,5 @@
 'use client';
+import {ProfessionalAvatar} from './professional-avatar';
 import {FavoriteButton,PublicReviews} from '../account/customer-account';
 import Image from 'next/image';
 import {PublicProfileDetails} from './profile-details';
@@ -21,7 +22,7 @@ export function BusinessProfile({business,privatePreview=false,booking}:{busines
     {!privatePreview&&<><FavoriteButton businessId={business.id} returnTo={`/book/${business.slug}`}/><PublicReviews businessId={business.id}/></>}{!privatePreview&&<PublicProfileDetails slug={business.slug} businessId={business.id}/>}
     <section className="workspace-panel"><h2>{t.about}</h2><p className="business-description">{business.description}</p></section>
     {business.services.length>0&&<section className="workspace-panel"><h2>{t.services}</h2><ul>{business.services.map(service=><li key={service.id}><h3>{service.name}</h3><p className="business-description">{service.description}</p><p>{new Intl.NumberFormat(locale==='el'?'el-CY':'en-CY',{style:'currency',currency:'EUR'}).format(service.priceCents/100)} · {service.durationMinutes} {locale==='el'?'λεπτά':'minutes'}</p></li>)}</ul></section>}
-    {business.staff.length>0&&<section className="workspace-panel"><h2>{t.staff}</h2><ul>{business.staff.map(person=><li key={person.id}>{person.name}</li>)}</ul></section>}
+    {business.staff.length>0&&<section className="workspace-panel"><h2>{t.staff}</h2><ul>{business.staff.map(person=><li key={person.id}><ProfessionalAvatar business={business} staffId={person.id} name={person.name}/>{person.name}</li>)}</ul></section>}
     {business.location&&<section className="workspace-panel"><h2>{t.location}</h2><p>{business.location.address}</p><p>{business.location.city}, {business.location.district}</p><p className="muted">{copy.timezone}: {business.location.timezone}</p></section>}
     <section className="workspace-panel"><h2>{copy.contact}</h2>{business.publicContact.phone&&<p>{copy.phone}: {business.publicContact.phone}</p>}{business.publicContact.email&&<p>{copy.email}: {business.publicContact.email}</p>}{business.publicContact.website&&<p><a href={business.publicContact.website} rel="noopener noreferrer">{business.publicContact.website}</a></p>}</section>
     {business.media.some(m=>m.kind==='gallery')&&<section className="workspace-panel"><h2>{copy.gallery}</h2><div className="business-gallery">{business.media.filter(m=>m.kind==='gallery').map(media=><Image unoptimized key={media.id} src={`/api/business-media/${media.id}`} alt={copy.gallery} width={500} height={350} />)}</div></section>}

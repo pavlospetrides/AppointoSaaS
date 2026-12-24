@@ -10,7 +10,7 @@ import {businessCopy} from './copy';
 export function BusinessHub({access,summaries}:{access:AuthAccess;summaries:Record<string,{status:'draft'|'pending'|'published'|'suspended';step:number}>}){
  const {locale}=usePreview(),c=onboardingCopy[locale],o=operationCopy[locale];
  useEffect(()=>{try{localStorage.setItem(`rantelio.mode:${access.profile.id}`,'business');}catch{/* Mode is a UX preference, never authorization. */}},[access.profile.id]);
- return <><Header/><main id="main" className="page-container"><h1>{c.hub}</h1>{!access.memberships.length&&<Link className="button" href="/onboarding">{c.start}</Link>}
+ return <><Header/><main id="main" className="page-container"><h1>{c.hub}</h1><Link className="button" href="/onboarding?new=1">{c.start}</Link>
  {access.memberships.map(m=><section className="workspace-panel" key={m.businessId}><h2>{m.businessName}</h2><p>{m.role}</p>{summaries[m.businessId]&&<p>{businessCopy[locale][summaries[m.businessId]!.status]} · {c.step} {summaries[m.businessId]!.step} {c.of} 7</p>}<div className="business-hub-grid">
  <Link className="button secondary" href={`/dashboard/${m.businessId}/calendar`}>{c.calendar}</Link>
  {m.role==='owner'&&<Link className="button" href={`/onboarding?businessId=${m.businessId}`}>{c.resume}</Link>}
@@ -18,6 +18,6 @@ export function BusinessHub({access,summaries}:{access:AuthAccess;summaries:Reco
  {m.role==='owner'&&<Link className="button secondary" href={`/dashboard/${m.businessId}/staff`}>{locale==='el'?'Υπηρεσίες επαγγελματιών':'Manage professional services'}</Link>}
  {m.role==='owner'&&<Link className="button secondary" href={`/business-card/${m.businessId}`}>My Rantelio Card</Link>}
  {m.role==='owner'&&<Link className="button secondary" href={`/dashboard/${m.businessId}/profile`}>{c.steps[0]}</Link>}
- </div></section>)}<p><Link className="button secondary" href="/account" onClick={()=>localStorage.setItem(`rantelio.mode:${access.profile.id}`,'customer')}>{c.customer}</Link></p>
+ </div></section>)}<p><Link className="button secondary" href="/" onClick={()=>{try{localStorage.setItem(`rantelio.mode:${access.profile.id}`,'customer');}catch{/* Navigation remains available when preference storage is blocked. */}}}>{c.customer}</Link></p>
  </main><Footer/></>;
 }
