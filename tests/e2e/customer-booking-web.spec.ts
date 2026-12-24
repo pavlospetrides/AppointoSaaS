@@ -33,8 +33,21 @@ test('public booking uses real-shaped paginated offers, explicit review and exac
  await page.goto(`/book/${fixtureBusiness.slug}`);await page.getByLabel('Service',{exact:true}).selectOption(fixtureOption.serviceId);await page.getByLabel('Appointment date (Cyprus)',{exact:true}).fill(fixtureDate);
  await page.getByRole('group',{name:'Time · Europe/Nicosia'}).getByRole('button').first().click();expect(mutations).toEqual([]);
  await page.getByRole('button',{name:'Review appointment',exact:true}).click();await expect(page.getByRole('region',{name:'Review appointment'})).toContainText('Payment at the venue');expect(mutations).toEqual([]);expect(pages).toBeGreaterThanOrEqual(2);
- await page.getByRole('button',{name:'Confirm booking',exact:true}).click();await page.getByRole('button',{name:'Recover saved request',exact:true}).waitFor();await page.reload();await page.getByRole('button',{name:'Recover saved request',exact:true}).click();await page.waitForURL(/\/appointment\//);await expect(page.getByText(fixtureConfirmation.reference,{exact:false})).toBeVisible();expect(mutations).toHaveLength(2);expect(mutations[0]).toEqual(mutations[1]);
- await page.reload();expect(mutations).toHaveLength(2);await expect(page.getByText('Fictional provider',{exact:false})).toBeVisible();await expect(page.getByRole('heading',{name:'Booking confirmed',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Confirm booking',exact:true}).click();await page.getByRole('button',{name:'Recover saved request',exact:true}).waitFor();await page.reload();await page.getByRole('button',{name:'Recover saved request',exact:true}).click();await page.waitForURL(/\/appointment\//);await expect(page.getByText(fixtureConfirmation.reference,{exact:false})).toBeVisible();await expect(page.getByText('No payment collected',{exact:true})).toBeVisible();await expect(page.locator('.receipt-printer')).toHaveAttribute('data-phase','printed');expect(await page.locator('.receipt-printer').evaluate(node=>node.getAnimations({subtree:true}).filter(animation=>animation.playState==='running').length)).toBe(0);expect(mutations).toHaveLength(2);expect(mutations[0]).toEqual(mutations[1]);
+ // Track only listeners installed by tear, then navigate while its animation is paused.
+ await page.evaluate(()=>{
+  const add=EventTarget.prototype.addEventListener,remove=EventTarget.prototype.removeEventListener;let capture=true;
+  const pending:{target:EventTarget;type:string;listener:EventListenerOrEventListenerObject|null}[]=[];
+  EventTarget.prototype.addEventListener=function(type,listener,options){if(capture&&['visibilitychange','change'].includes(type))pending.push({target:this,type,listener});return add.call(this,type,listener,options);};
+  EventTarget.prototype.removeEventListener=function(type,listener,options){const index=pending.findIndex(item=>item.target===this&&item.type===type&&item.listener===listener);if(index>=0)pending.splice(index,1);return remove.call(this,type,listener,options);};
+  Object.assign(window,{receiptProbe:{stop:()=>{capture=false;},count:()=>pending.length,restore:()=>{EventTarget.prototype.addEventListener=add;EventTarget.prototype.removeEventListener=remove;}}});
+ });
+ await page.getByRole('button',{name:'Tear off confirmation',exact:true}).click();
+ await page.evaluate(()=>{(window as unknown as {receiptProbe:{stop:()=>void}}).receiptProbe.stop();document.getAnimations().forEach(animation=>animation.pause());});
+ await expect(page.locator('.receipt-printer')).toHaveAttribute('data-phase','torn');
+ await page.getByRole('link',{name:'Back to Home',exact:true}).click();await expect(page.locator('.receipt-printer')).toHaveCount(0);
+ expect(await page.evaluate(()=>{const probe=(window as unknown as {receiptProbe:{count:()=>number;restore:()=>void}}).receiptProbe;const pending=probe.count();probe.restore();return pending;})).toBe(0);expect(await page.evaluate(()=>document.getAnimations().length)).toBe(0);expect(mutations).toHaveLength(2);
+ await page.goBack();await page.reload();await expect(page.locator('.receipt-printer')).toHaveCount(0);expect(mutations).toHaveLength(2);await expect(page.getByText('Fictional provider',{exact:false})).toBeVisible();await expect(page.getByRole('heading',{name:'Booking confirmed',exact:true})).toBeVisible();
  const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download calendar event',exact:true}).click()]);const calendar=await readFile((await download.path())!,'utf8');expect(calendar).toContain('DTSTART:20261210T100000Z');expect(calendar).not.toContain('ATTENDEE');
 });
 test('failed availability has a retry and Greek dark mobile booking preserves layout',async({page})=>{
