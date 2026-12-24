@@ -1,11 +1,11 @@
 import { describe,it,expect } from 'vitest';
 import { draftFromBusiness,profileFromForm,publicationProgress } from '../apps/web/src/business/form';
 describe('owner business form',()=>{
-  it('only counts descriptions meeting publication minimum after trimming',()=>{
+  it('keeps optional descriptions out of presentation readiness',()=>{
     const business={name:'Fictional studio',slug:'fictional-studio',description:'x'.repeat(19),publicContact:{phone:'123456'},location:{}};
     expect(publicationProgress(business)).toBe(4);
     expect(publicationProgress({...business,description:' '+ 'x'.repeat(19)+' '})).toBe(4);
-    expect(publicationProgress({...business,description:'x'.repeat(20)})).toBe(5);
+    expect(publicationProgress({...business,description:'x'.repeat(20)})).toBe(4);
   });
   it('rejects clearing an already saved location instead of reporting a false save',()=>{
     const form=new FormData();

@@ -1,4 +1,5 @@
 'use client';
+import {canEditBusiness} from '@rantelio/domain';
 import {useEffect,useState} from 'react';
 import Image from 'next/image';
 import {useAuth} from '../auth/client';
@@ -9,7 +10,7 @@ export function WizardLogo({business,locale,refresh,kind='logo'}:{business:Owner
  const {access}=useAuth();const actor=access?.profile.id,el=locale==='el',cover=kind==='cover',saved=business.media.find(m=>m.kind===kind);
  const [busy,setBusy]=useState(false),[error,setError]=useState(false),[file,setFile]=useState<File|null>(null),[preview,setPreview]=useState(''),[position,setPosition]=useState(.5);
  const confirmedMedia=async()=>{const result=await refresh();return ownerBusinessSchema.parse(result&&typeof result==='object'&&'business' in result?result.business:result).media;};
- const editable=business.status==='draft',label=cover?(el?'Εξώφυλλο επιχείρησης':'Business cover'):(el?'Λογότυπο':'Business logo');
+ const editable=canEditBusiness(business),label=cover?(el?'Εξώφυλλο επιχείρησης':'Business cover'):(el?'Λογότυπο':'Business logo');
  useEffect(()=>()=>{if(preview)URL.revokeObjectURL(preview);},[preview]);
  async function upload(){if(!file||busy)return;setBusy(true);setError(false);try{
   if(!actor)throw Error('FORBIDDEN');const photo=await prepareBrowserPhoto(file,cover,position),form=new FormData();form.set('businessId',business.id);form.set('kind',kind);form.set('expectedActorId',actor);form.set('file',photo);

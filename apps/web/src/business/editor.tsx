@@ -1,9 +1,10 @@
 'use client';
+import {canEditBusiness,prepareProfile,profileSaveMatches} from '@rantelio/domain';
 import { useCallback,useEffect,useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ownerBusinessSchema,publicCategorySchema } from '@rantelio/contracts';
-import type { OwnerBusiness } from '@rantelio/contracts';
+import type { OwnerBusiness,BusinessDraft } from '@rantelio/contracts';
 import { Header,Footer } from '../components/ui';
 import { usePreview } from '../components/preview-context';
 import { useAuth } from '../auth/client';
@@ -13,37 +14,37 @@ import { draftFromBusiness,profileFromForm,publicationProgress } from './form';
 type Category={id:string;slug:string;name:{en:string;el:string}};
 export function BusinessEditor({businessId}:{businessId:string}){
   const {locale,t}=usePreview();const copy=businessCopy[locale];const {access,refresh}=useAuth();
-  const [business,setBusiness]=useState<OwnerBusiness|null>(null);const [categories,setCategories]=useState<Category[]>([]);const [loading,setLoading]=useState(true);const [busy,setBusy]=useState(false);const [message,setMessage]=useState('');const [version,setVersion]=useState(0);
-  const load=useCallback(async(signal?:AbortSignal)=>{
+  const [ready,setReady]=useState(false);const [business,setBusiness]=useState<OwnerBusiness|null>(null);const [categories,setCategories]=useState<Category[]>([]);const [loading,setLoading]=useState(true);const [busy,setBusy]=useState(false);const [message,setMessage]=useState('');const [version,setVersion]=useState(0);
+  const load=useCallback(async(signal?:AbortSignal,expected?:BusinessDraft)=>{
     const response=await fetch(`/api/business-profile?businessId=${encodeURIComponent(businessId)}`,{cache:'no-store',...(signal?{signal}:{})});const data=await response.json();if(!response.ok)throw new Error(data.error??'TEMPORARY_FAILURE');
     const record=ownerBusinessSchema.parse(data.business);const groups=publicCategorySchema.array().parse(data.categories);
-    if(!signal?.aborted){setBusiness(record);setCategories(groups);setVersion(value=>value+1);setLoading(false);}
+    if(expected&&profileSaveMatches(expected,draftFromBusiness(record)))throw Error('RECONCILIATION');if(!signal?.aborted){setReady(data.readiness?.profileReady===true&&data.readiness?.configurationReady===true);setBusiness(record);setCategories(groups);setVersion(value=>value+1);setLoading(false);}
     return record;
   },[businessId]);
   useEffect(()=>{const controller=new AbortController();queueMicrotask(()=>{if(!controller.signal.aborted)void load(controller.signal).catch(()=>{if(!controller.signal.aborted){setBusiness(null);setLoading(false);setMessage('network');}});});return()=>controller.abort();},[load]);
   async function mutate(action:'save'|'request'|'unpublish',form?:FormData){
     setBusy(true);setMessage('');
     try{
-      let profile;try{if(form)profile=profileFromForm(form,Boolean(business?.location));}catch{setMessage('invalid');return;}
+      let profile;try{if(form)profile=prepareProfile(profileFromForm(form,Boolean(business?.location)),businessId,locale);}catch{setMessage('invalid');return;}
       const response=await fetch('/api/business-profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({businessId,action,...(profile?{profile}:{})}),cache:'no-store'});const data=await response.json();
       if(!response.ok)throw new Error(data.error);
-      await Promise.all([load(),refresh()]);setMessage(action==='save'?'saved':action==='request'?'requestSaved':'unpublished');
-    }catch(error){setMessage(error instanceof Error&&error.message==='SLUG_TAKEN'?'slugTaken':error instanceof Error&&error.message==='VALIDATION'?'invalid':'forbidden');}finally{setBusy(false);}
+      await load(undefined,profile);await refresh();setMessage(action==='save'?'saved':action==='request'?'requestSaved':'unpublished');
+    }catch(error){setMessage(error instanceof Error&&error.message==='SLUG_TAKEN'?'slugTaken':error instanceof Error&&error.message==='VALIDATION'?'invalid':error instanceof Error&&error.message==='FORBIDDEN'?'forbidden':'network');}finally{setBusy(false);}
   }
   async function imageAction(form:FormData|undefined,mediaId?:string){
     setBusy(true);setMessage('');
     try{
       if(form)form.set('businessId',businessId);
       const response=await fetch('/api/business-media',form?{method:'POST',body:form,cache:'no-store'}:{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({businessId,mediaId}),cache:'no-store'});
-      if(!response.ok)throw new Error('Image failed');await load();setMessage('saved');
+      if(!response.ok)throw new Error('Image failed');const receipt=await response.json();const current=await load();if(form?!current.media.some(media=>media.id===receipt.id):current.media.some(media=>media.id===mediaId))throw new Error('Image not confirmed');setMessage('saved');
     }catch{setMessage('mediaError');}finally{setBusy(false);}
   }
-  const editable=business?.status==='draft';const draft=business?draftFromBusiness(business):null;
+  const editable=Boolean(business&&canEditBusiness(business));const draft=business?draftFromBusiness(business):null;
   const progress=business?publicationProgress(business):0;
   return <><Header /><main id="main" className="page-container"><div className="page-heading"><h1>{copy.profile}</h1><nav aria-label={copy.businesses} className="row wrap">{access?.memberships.map(member=><Link aria-current={member.businessId===businessId?'page':undefined} href={`/dashboard/${member.businessId}/profile`} key={member.businessId}>{member.businessName}</Link>)}</nav></div>
     <nav className="category-tabs" aria-label={t.workspace}>{(['calendar','services','staff','customers','analytics','profile','settings'] as const).map(section=><Link key={section} className="button secondary" href={`/dashboard/${businessId}/${section}`}>{t[section==='profile'?'businessProfile':section]}</Link>)}</nav>
     {loading?<p role="status">{copy.loading}</p>:!business?<section className="state-panel" role="alert"><p>{copy.network}</p><button className="button" onClick={()=>{setLoading(true);void load().catch(()=>{setLoading(false);setMessage('network');});}}>{copy.retry}</button></section>:<>
-      <div className="row wrap"><strong className="status-tag">{copy[business.status]}</strong><span>{copy.progress}: {progress}/5 {copy.complete}</span><Link href={`/dashboard/${businessId}/preview`}>{copy.previewProfile}</Link>{business.status==='published'&&<Link href={`/book/${business.slug}`}>{copy.publicUrl}</Link>}</div>
+      <div className="row wrap"><strong className="status-tag">{copy[business.status]}</strong><span>{copy.progress}: {progress}/4 {copy.complete}</span><Link href={`/dashboard/${businessId}/preview`}>{copy.previewProfile}</Link>{business.status==='published'&&<Link href={`/book/${business.slug}`}>{copy.publicUrl}</Link>}</div>
       <p>{copy.publicationNotice}</p>{!editable&&<p role="note">{copy.editNotice}</p>}
       <form className="settings-form business-profile-form" key={version} onSubmit={event=>{event.preventDefault();void mutate('save',new FormData(event.currentTarget));}}>
         <fieldset disabled={!editable||busy}><legend>{copy.required}</legend>
@@ -67,7 +68,7 @@ export function BusinessEditor({businessId}:{businessId:string}){
       <WizardLogo key={`${business.id}.cover`} kind="cover" business={business} locale={locale} refresh={load}/><section className="workspace-panel"><h2>{copy.gallery}</h2><p>{copy.imageRules}</p><div className="business-gallery">{business.media.filter(media=>media.kind!=='professional'&&media.kind!=='cover').map(media=><figure key={media.id}><Image unoptimized src={`/api/business-media/${media.id}`} alt={copy[media.kind as 'logo'|'cover'|'gallery']} width={300} height={200} /><figcaption>{copy[media.kind as 'logo'|'cover'|'gallery']}</figcaption><button className="button secondary" disabled={!editable||busy} onClick={()=>void imageAction(undefined,media.id)}>{copy.remove}</button></figure>)}</div>
         <form className="settings-form" onSubmit={event=>{event.preventDefault();void imageAction(new FormData(event.currentTarget));}}><fieldset disabled={!editable||busy}><label>{copy.category}<select name="kind"><option value="logo">{copy.logo}</option><option value="gallery">{copy.gallery}</option></select></label><label>{copy.upload}<input name="file" type="file" accept="image/jpeg,image/png,image/webp" required /></label><button className="button">{copy.upload}</button></fieldset></form>
       </section>
-      <div className="row wrap"><button className="button" disabled={!editable||busy||progress<5} onClick={()=>void mutate('request')}>{copy.request}</button>{business.status==='published'&&<button className="button secondary" disabled={busy} onClick={()=>void mutate('unpublish')}>{copy.unpublish}</button>}</div>
+      <div className="row wrap"><button className="button" disabled={business.status!=='draft'||busy||!ready} onClick={()=>void mutate('request')}>{copy.request}</button>{business.status==='published'&&<button className="button secondary" disabled={busy} onClick={()=>void mutate('unpublish')}>{copy.unpublish}</button>}</div>
     </>}{message&&<p role="status" aria-live="polite">{copy[message as keyof typeof copy]??copy.network}</p>}
   </main><Footer /></>;
 }

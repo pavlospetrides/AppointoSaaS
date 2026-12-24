@@ -1,3 +1,4 @@
+import {nativeActorChanged} from './lib/native-mode';
 import {Text} from 'react-native';
 import {renderRouter,screen} from 'expo-router/testing-library';
 import {userEvent,waitFor} from '@testing-library/react-native';
@@ -17,7 +18,7 @@ jest.mock('./lib/auth-client',()=>({authClient:{auth:{
   getUser:async()=>({data:{user:{id:'10000000-0000-4000-8000-000000000003',email_confirmed_at:'2026-12-01',user_metadata:mockMetadata}},error:null}),
 },rpc:async()=>mockAccessFailure?{data:null,error:{code:'offline'}}:{data:{profile:{id:'10000000-0000-4000-8000-000000000003',displayName:'Fictional professional',locale:'en'},memberships:[],platformAdmin:false},error:null}}}));
 
-beforeEach(()=>{mockModes.clear();mockMetadata={};mockAccessFailure=false;mockUrl=null;jest.spyOn(Linking,'useURL').mockImplementation(()=>mockUrl);});
+beforeEach(()=>{nativeActorChanged('10000000-0000-4000-8000-000000000003');mockModes.clear();mockMetadata={};mockAccessFailure=false;mockUrl=null;jest.spyOn(Linking,'useURL').mockImplementation(()=>mockUrl);});
 async function show(mode:'login'|'register'){
   return renderRouter({login:()=> <PreviewProvider><AuthScreen mode={mode}/></PreviewProvider>,index:()=> <Text>Customer home destination</Text>,onboarding:()=> <Text>Business setup destination</Text>,'business-hub':()=> <Text>Business workspace destination</Text>,account:()=> <Text>Customer account destination</Text>},{initialUrl:'/login'});
 }

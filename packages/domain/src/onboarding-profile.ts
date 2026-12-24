@@ -5,6 +5,10 @@ export class OnboardingValidationError extends Error {
  override name='OnboardingValidationError';
  constructor(readonly field:string,message:string){super(message);}
 }
+/** Schema capability keeps old installations read-only until review support exists. */
+export function canEditBusiness(business:{status:string;editingEnabled?:boolean}):boolean{
+ return business.status==='draft'||business.status==='published'&&business.editingEnabled===true;
+}
 // Installed locations.latitude/longitude are numeric(9,6); PostgreSQL rounds ties away from zero.
 const coordinate=(value:number|null|undefined)=>{if(typeof value!=='number')return value;const scaled=Math.abs(value)*1e6;return Math.sign(value)*Math.round(scaled+Number.EPSILON*Math.max(1,scaled))/1e6;};
 export function publicSlug(name:string,businessId:string):string{

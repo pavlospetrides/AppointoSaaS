@@ -1,4 +1,6 @@
 'use client';
+import {offerBookingPrint} from '@rantelio/api-client';
+
 import {ProfessionalAvatar} from '../business/professional-avatar';
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
@@ -40,11 +42,11 @@ export function BookingPicker({business}:{business:PublicBusiness}){
  const times=[...new Map(flow.offers.map(o=>[o.startsAt,o])).values()];
  const min=cyprusDate(inventory?.serverNow);const max=inventory?cyprusDate(new Date(Date.parse(inventory.serverNow)+inventory.policy.horizonDays*86400000).toISOString()):shiftLocalDate(min,60);
  const selected=staff.find(o=>s.staffId==='any'||o.staffId===s.staffId);
- async function confirm(){if(confirming||mutation.busy)return;setConfirming(true);try{const intent=await flow.prepare('web',crypto.randomUUID());if(intent){const result=await mutation.run(intent);if(result)router.push(`/appointment/${result.id}?confirmed=1`);else {flow.clearReview();flow.retry();await auth.refresh();}}}catch{flow.retry();}finally{setConfirming(false);}}
+ async function confirm(){if(confirming||mutation.busy)return;setConfirming(true);try{const intent=await flow.prepare('web',crypto.randomUUID());if(intent){const result=await mutation.run(intent);if(result){offerBookingPrint(user,result);router.push(`/appointment/${result.id}?confirmed=1`);}else {flow.clearReview();flow.retry();await auth.refresh();}}}catch{flow.retry();}finally{setConfirming(false);}}
  if(mutation.confirmation)return <><h2>{t.bookingCommitted}</h2><p>{t.bookingReference}: {mutation.confirmation.reference}</p><Link className="button" href={`/appointment/${mutation.confirmation.id}`}>{t.bookingDetails}</Link></>;
  return <><h2>{t.bookNow}</h2><p>{t.bookingNotReserved}</p>
   <BookingErrorMessage code={flow.error??mutation.error}/>
-  {mutation.blocked?<BookingRecoveryPanel recovery={mutation} onCommitted={result=>router.push(`/appointment/${result.id}?confirmed=1`)} onCleared={flow.retry}/>:<>
+  {mutation.blocked?<BookingRecoveryPanel recovery={mutation} onCommitted={result=>{offerBookingPrint(user,result);router.push(`/appointment/${result.id}?confirmed=1`);}} onCleared={flow.retry}/>:<>
   {!inventory&&!flow.loading&&<p role="status">{t.bookingUnavailable}</p>}
   <fieldset disabled={mutation.busy||confirming}><legend>{t.bookingReview}</legend>
    <label>{t.bookingLocation}<select aria-label={t.bookingLocation} value={s.locationId} onChange={e=>flow.change({locationId:e.target.value,serviceId:'',staffId:'any'})}><option value="">—</option>{locations.map(o=><option key={o.locationId} value={o.locationId}>{o.address}, {o.city}</option>)}</select></label>

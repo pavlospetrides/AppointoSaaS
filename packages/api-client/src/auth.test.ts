@@ -4,6 +4,15 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { authNextPath,parseAuthCallback,registrationMetadata,resolvePostAuthDestination,getPostAuthDestination } from './auth';
 import { createSecureSessionStorage } from './secure-session-storage';
 describe('authentication boundaries',()=>{
+  it('preserves bounded native workspace deep links and rejects injected or unsupported routes',()=>{
+    const root='/workspace/30000000-0000-4000-8000-000000000099';
+    for(const path of [root,`${root}/calendar`,`${root}/edit/profile`,`${root}/appointment/70000000-0000-4000-8000-000000000099`])expect(authNextPath(path)).toBe(path);
+    for(const bad of [`${root}\n`,`${root}/unknown`,`${root}?next=//evil.invalid`,`${root}/../account`])expect(authNextPath(bad)).toBe('/account');
+  });
+  it('reports a temporary identity failure as recoverable rather than expired authentication',async()=>{
+    const client={auth:{getUser:async()=>({data:{user:null},error:{status:503}})}} as unknown as SupabaseClient<Database>;
+    await expect(getPostAuthDestination(client)).rejects.toThrow('authNetwork');
+  });
   it('retains the assistant login destination without accepting conversation or external redirects',()=>{
     expect(authNextPath('/assistant')).toBe('/assistant');
     expect(authNextPath('/assistant?message=private')).toBe('/account');

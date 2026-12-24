@@ -1,0 +1,71 @@
+{
+  "project": "pdraombytacqqseueuvf",
+  "installedCatalog": {
+    "publicAndPrivateTables": 53,
+    "functions": 180,
+    "publicTablesWithoutRls": 0,
+    "rlsPolicies": 21,
+    "migrations": 55,
+    "lastMigration": "20261214120000"
+  },
+  "criticalAdvisors": {
+    "issues": [],
+    "checks": [
+      {
+        "type": "security",
+        "status": "complete"
+      },
+      {
+        "type": "performance",
+        "status": "complete"
+      },
+      {
+        "type": "health",
+        "status": "complete"
+      }
+    ]
+  },
+  "warningGroups": [
+    {
+      "name": "anon_security_definer_function_executable",
+      "affected": 12,
+      "docs": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable"
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "affected": 38,
+      "docs": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "affected": 1,
+      "docs": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection"
+    }
+  ],
+  "dependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 22,
+    "high": 2,
+    "critical": 0,
+    "total": 24,
+    "command": "npm audit --omit=dev --json",
+    "notes": [
+      "Compatible semver updates only; no incompatible overrides or SDK downgrade.",
+      "Latest advisory data differs from the previous day. Remaining roots: CSS selectors/domutils and build-time glob/minimatch.",
+      "Application uses static SVG path icons; raster validation rejects SVG, including spoofed MIME types.",
+      "Remaining compatible upstream fixes and paid-plan Auth protection remain release gates."
+    ]
+  },
+  "updated": "2026-12-24",
+  "authPlan": {
+    "plan": "free",
+    "leakedPasswordProtection": "blocked: Pro or above required; no paid upgrade authorized"
+  },
+  "manualSecurityProposal": {
+    "file": "supabase/proposals/restrict-event-trigger-execution.sql",
+    "installed": false,
+    "rollbackChecks": 4,
+    "sha256": "bf6f63860f12692199a2e865ce8621356d506c62ac2f254d9d6cfff9827a09e6"
+  }
+}

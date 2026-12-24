@@ -1,3 +1,4 @@
+import {canEditBusiness} from '@rantelio/domain';
 import 'server-only';
 import { createClient } from '@supabase/supabase-js';
 import { randomUUID } from 'node:crypto';
@@ -23,7 +24,7 @@ async function actorFor(business:string,request:Request,expectedActor?:string){
   const {data:{user},error}=await client.auth.getUser(supplied);if(error || !user?.email_confirmed_at || expectedActor!==undefined&&expectedActor!==user.id)throw new Error('FORBIDDEN');
   const owner=await client.rpc('get_owner_business',{business});
   const profile=ownerBusinessSchema.safeParse(owner.data);
-  if(owner.error || !profile.success || profile.data.status!=='draft')throw new Error('FORBIDDEN');
+  if(owner.error || !profile.success || !canEditBusiness(profile.data))throw new Error('FORBIDDEN');
   const {data:{session}}=await client.auth.getSession();
   const accessToken=supplied??session?.access_token;if(!accessToken)throw new Error('FORBIDDEN');
   // Token is supplied by the validated server-side Supabase session, never by request JSON.

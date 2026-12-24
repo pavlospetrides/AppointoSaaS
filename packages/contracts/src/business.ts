@@ -14,7 +14,7 @@ export const businessDraftSchema=z.object({
   phone:contactPhone,email:contactEmail,website:contactWebsite,location:businessLocationSchema.nullable(),
 }).strict();
 export type BusinessDraft=z.infer<typeof businessDraftSchema>;
-export const businessMediaSchema=z.object({id:z.uuid(),kind:z.enum(['logo','cover','gallery','professional']),staffId:z.uuid().nullable().optional()}).strict();
+export const businessMediaSchema=z.object({id:z.uuid(),kind:z.enum(['logo','cover','gallery','professional']),staffId:z.uuid().nullable().optional(),approved:z.boolean().optional()}).strict();
 const businessShape={
   reviewCount:z.number().int().nonnegative().default(0),averageRating:z.number().min(1).max(5).nullable().default(null),
   id:z.uuid(),slug:businessSlugSchema,name:z.string(),description:z.string(),categoryId:z.uuid(),categorySlug:z.string(),
@@ -24,7 +24,7 @@ const businessShape={
   services:z.array(publicServiceSchema).default([]),staff:z.array(publicStaffSchema).default([]),
 };
 export const publicBusinessSchema=z.object({...businessShape,status:z.literal('published')}).strict();
-export const ownerBusinessSchema=z.object({...businessShape,status:z.enum(['draft','pending','published','suspended'])}).strict();
+export const ownerBusinessSchema=z.object({...businessShape,status:z.enum(['draft','pending','published','suspended']),editingEnabled:z.boolean().optional(),pendingProfileRevision:z.uuid().optional()}).strict();
 export type PublicBusiness=z.infer<typeof publicBusinessSchema>;
 export type OwnerBusiness=z.infer<typeof ownerBusinessSchema>;
 export const catalogueQuerySchema=z.object({search:z.string().trim().max(100).default(''),city:z.string().trim().max(100).default(''),category:z.string().max(80).default(''),limit:z.number().int().min(1).max(100).default(24),offset:z.number().int().min(0).max(10000).default(0)});

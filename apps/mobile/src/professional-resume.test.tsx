@@ -1,3 +1,4 @@
+import {nativeActorChanged} from './lib/native-mode';
 import {act,screen,userEvent,waitFor} from '@testing-library/react-native';
 import {Link,router} from 'expo-router';
 import {Stack} from 'expo-router/stack';
@@ -13,7 +14,7 @@ jest.mock('./lib/auth-client',()=>({authClient:{}}));
 jest.mock('./lib/auth-context',()=>({useAuth:()=>({loading:mockLoading,recovery:mockRecovery,access:{profile:{id:mockActor}}})}));
 jest.mock('./lib/booking-client',()=>({bookingStorage:{getItem:(key:string)=>mockGet(key),setItem:async(key:string,value:string)=>{mockStorage.set(key,value);}}}));
 jest.mock('@rantelio/api-client',()=>({...jest.requireActual('@rantelio/api-client'),getPostAuthDestination:jest.fn()}));
-beforeEach(()=>{jest.clearAllMocks();mockStorage.clear();mockRecovery=false;mockLoading=false;jest.mocked(getPostAuthDestination).mockResolvedValue('/onboarding');});
+beforeEach(()=>{nativeActorChanged('10000000-0000-4000-8000-000000000003');jest.clearAllMocks();mockStorage.clear();mockRecovery=false;mockLoading=false;jest.mocked(getPostAuthDestination).mockResolvedValue('/onboarding');});
 async function render(path='/'){await renderRouter({index:()=> <PreviewProvider><ProfessionalResumeBridge/><Text>Customer home</Text></PreviewProvider>,account:()=> <PreviewProvider><ProfessionalResumeBridge/><Text>Explicit account</Text></PreviewProvider>,onboarding:()=> <Text>Resumed wizard</Text>},{initialUrl:path});}
 it('resumes a professional from the initial default entry using fresh actor-bound resolution',async()=>{await render();await screen.findByText('Resumed wizard');expect(getPostAuthDestination).toHaveBeenCalledWith(expect.anything(),{expectedActorId:mockActor,mode:null});});
 it('retains the explicit customer mode on restart',async()=>{mockStorage.set(professionalModeKey(mockActor),'customer');await render();await waitFor(()=>expect(mockGet).toHaveBeenCalled());expect(screen.getByText('Customer home')).toBeTruthy();expect(getPostAuthDestination).not.toHaveBeenCalled();});

@@ -1,5 +1,6 @@
+import {KeyboardInput} from '../components/keyboard-form';
 import {useMemo,useState,useSyncExternalStore} from 'react';
-import {ActivityIndicator,FlatList,Keyboard,Pressable,RefreshControl,ScrollView,TextInput,View} from 'react-native';
+import {ActivityIndicator,FlatList,Keyboard,Pressable,RefreshControl,ScrollView,View} from 'react-native';
 import {useLocalSearchParams,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {marketplaceQuerySchema,type MarketplaceQuery} from '@rantelio/contracts';
@@ -45,7 +46,7 @@ export function Explore({synthetic}:{synthetic:boolean}){
    {synthetic&&<Label kind="small">{t.demo} · {t.demoShort}</Label>}
    <View style={{backgroundColor:colors.surface,borderRadius:e.controlRadius,borderWidth:1,borderColor:colors.border,flexDirection:'row',alignItems:'center',paddingHorizontal:6}}>
     {active?<Pressable accessibilityRole="button" accessibilityLabel={c.back} onPress={browse} style={{width:44,minHeight:56,justifyContent:'center',alignItems:'center'}}><Icon name="back" size={19}/></Pressable>:<View style={{width:44,alignItems:'center'}}><Icon name="search" size={19} color={colors.muted}/></View>}
-    <View style={{flex:1,minWidth:0}}><TextInput editable={!unavailable} accessibilityLabel={c.search} placeholder={c.search} placeholderTextColor={colors.muted} maxLength={100} value={text} onChangeText={setText} onFocus={()=>setFocused(true)} returnKeyType="search" autoCorrect={false} onSubmitEditing={()=>apply({search:text})} style={{color:colors.text,fontSize:15,minHeight:active?42:56,paddingVertical:8}}/>{active&&<Label kind="small" style={{color:colors.muted,paddingBottom:8}}>{cityLabel} · {dateLabel}</Label>}</View>
+    <View style={{flex:1,minWidth:0}}><KeyboardInput editable={!unavailable} accessibilityLabel={c.search} placeholder={c.search} placeholderTextColor={colors.muted} maxLength={100} value={text} onChangeText={setText} onFocus={()=>setFocused(true)} returnKeyType="search" autoCorrect={false} onSubmitEditing={()=>apply({search:text})} style={{color:colors.text,fontSize:15,minHeight:active?42:56,paddingVertical:8}}/>{active&&<Label kind="small" style={{color:colors.muted,paddingBottom:8}}>{cityLabel} · {dateLabel}</Label>}</View>
     {!!text&&<Pressable accessibilityRole="button" accessibilityLabel={c.clear} onPress={()=>{setText('');setFocused(true);}} style={{width:44,minHeight:48,alignItems:'center',justifyContent:'center'}}><Icon name="close" size={16}/></Pressable>}
    </View>
    {focused&&<Action disabled={unavailable} title={t.search} onPress={()=>apply({search:text})} secondary/>}

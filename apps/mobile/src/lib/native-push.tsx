@@ -2,7 +2,6 @@ import {useEffect} from 'react';
 import {Platform,AppState} from 'react-native';
 import {useRouter} from 'expo-router';
 import Constants from 'expo-constants';
-import * as Linking from 'expo-linking';
 import type {NotificationResult} from '@rantelio/api-client';
 import * as Crypto from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
@@ -12,13 +11,13 @@ import {authClient} from './auth-client';
 import {useAuth} from './auth-context';
 import {notificationTransport} from './notification-client';
 import {registerExplainedPush,pushPermissionGranted} from './push-registration';
+import {intentionalNavigation} from './native-mode';
 export const pushConfigured=Platform.OS!=='web'&&process.env.EXPO_PUBLIC_PUSH_REGISTRATION_ENABLED==='true';
 export async function openNotificationDestination(destination:NotificationResult<'resolve'>,navigate:(path:string)=>void){
+ intentionalNavigation('notification');
  const path=notificationPath(destination);
  if(!destination.businessId){navigate(path);return;}
- const base=new URL(process.env.EXPO_PUBLIC_SITE_URL??'http://localhost:3000');
- if(base.protocol!=='https:'&&!(base.protocol==='http:'&&['localhost','127.0.0.1'].includes(base.hostname)))throw Error('NOTIFICATION_UNAVAILABLE');
- await Linking.openURL(new URL(path,base.origin).href);
+ navigate(`/workspace/${destination.businessId}/appointment/${destination.appointmentId}`);
 }
 const installationKey='rantelio.notification.installation';
 async function installation(){let id=await SecureStore.getItemAsync(installationKey);if(!id){id=Crypto.randomUUID();await SecureStore.setItemAsync(installationKey,id);}return id;}
@@ -34,7 +33,7 @@ export async function enableExplainedPush(actor:string){
  return registerExplainedPush({permission:async()=>pushPermissionGranted(await Notifications.getPermissionsAsync()),request:async()=>pushPermissionGranted(await Notifications.requestPermissionsAsync()),token:async()=>(await Notifications.getExpoPushTokenAsync({projectId:projectId()})).data,register:async token=>{await notificationTransport({operation:'registerDevice',expectedActorId:actor,installationId:await installation(),token,platform:Platform.OS==='ios'?'ios':'android'});},remove:()=>removePushDevice(actor)});
 }
 export function NativePushBridge(){
- const {access,loading}=useAuth();const actor=loading?null:access?.profile.id??null;const router=useRouter();
+ const {access}=useAuth();const actor=access?.profile.id??null;const router=useRouter();
  useEffect(()=>{
   if(!actor||!pushConfigured||!authClient)return;let active=true;const cleanups:(()=>void)[]=[];
   void (async()=>{

@@ -1,6 +1,7 @@
+import {KeyboardForm} from '../components/keyboard-form';
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {ComponentRef} from 'react';
-import {ActivityIndicator,KeyboardAvoidingView,ScrollView,View} from 'react-native';
+import {ActivityIndicator,ScrollView,View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {AssistantConversation,requestAiSearch,AssistantError,aiBookingPath,aiFallback,formatCyprusInstant} from '@rantelio/api-client';
 import {assistantCopy,money} from '@rantelio/i18n';
@@ -12,7 +13,7 @@ import {Action,Chip,Field,Icon,Label,Notice,Page,Panel,Row} from '../components/
 import {AssistantFilters,FilterSummary} from './assistant-filters';
 export function LiveAssistant(){
  const auth=useAuth();const {t}=usePreview();
- if(auth.loading)return <Page title={t.assistant} synthetic={false}><ActivityIndicator/></Page>;
+ if(auth.loading&&!auth.access)return <Page title={t.assistant} synthetic={false}><ActivityIndicator/></Page>;
  return <Conversation key={auth.access?.profile.id??'guest'} account={auth.access?.profile.id??null}/>;
 }
 function OfferCard({value}:{value:AiResult['offers'][number]}){
@@ -27,8 +28,10 @@ function Conversation({account}:{account:string|null}){
  useEffect(()=>{if(state.error==='AUTH_REQUIRED')void refresh();},[state.error,refresh]);
  const fallback=aiFallback(state.filters);const send=async()=>{if(!draft.trim()||state.busy)return;nearBottom.current=true;const message=draft;setDraft('');await conversation.send(message,locale);};
  const reset=()=>{conversation.reset();setDraft('');setEditing(false);nearBottom.current=true;list.current?.scrollTo({y:0,animated:false});};
- return <KeyboardAvoidingView style={{flex:1,backgroundColor:colors.background}} behavior={process.env.EXPO_OS==='ios'?'padding':'height'} keyboardVerticalOffset={insets.top+56}>
- <ScrollView ref={list} contentInsetAdjustmentBehavior="automatic" keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" scrollEventThrottle={100} onScroll={event=>{const {contentOffset,contentSize,layoutMeasurement}=event.nativeEvent;nearBottom.current=contentSize.height-contentOffset.y-layoutMeasurement.height<120;setShowJump(!nearBottom.current);}} onContentSizeChange={()=>{if(nearBottom.current&&state.messages.length>0)list.current?.scrollToEnd({animated:false});}} style={{flex:1}} contentContainerStyle={{padding:20,gap:20,width:'100%',maxWidth:720,alignSelf:'center'}}>
+ return <KeyboardForm footer={<>
+ {showJump&&<Action title={c.jump} secondary onPress={()=>{nearBottom.current=true;list.current?.scrollToEnd({animated:false});setShowJump(false);}}/>}
+ {account&&state.error!=='AUTH_REQUIRED'&&<View style={{padding:12,paddingBottom:Math.max(12,insets.bottom),gap:8,width:'100%',maxWidth:720,alignSelf:'center',borderTopWidth:1,borderTopColor:colors.border}}><Field label={c.message} placeholder={t.aiPlaceholder} value={draft} onChangeText={setDraft} maxLength={1000} multiline editable={!state.busy} style={{maxHeight:120}}/><Action title={c.send} disabled={!draft.trim()||state.busy} onPress={()=>void send()}/></View>}
+ </>} scrollRef={list} contentInsetAdjustmentBehavior="automatic" keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" scrollEventThrottle={100} onScroll={event=>{const {contentOffset,contentSize,layoutMeasurement}=event.nativeEvent;nearBottom.current=contentSize.height-contentOffset.y-layoutMeasurement.height<120;setShowJump(!nearBottom.current);}} onContentSizeChange={()=>{if(nearBottom.current&&state.messages.length>0)list.current?.scrollToEnd({animated:false});}} style={{flex:1}} contentContainerStyle={{padding:20,gap:20,width:'100%',maxWidth:720,alignSelf:'center'}}>
  <Row style={{justifyContent:'space-between'}}><Icon name="spark" size={28}/><Action title={c.newChat} secondary onPress={reset}/></Row>
  {state.messages.length===0&&<><Label kind="headline">{c.intro}</Label><Label kind="muted">{c.body}</Label></>}<Notice>{c.privacy}</Notice>
  {!account||state.error==='AUTH_REQUIRED'?<><Notice>{c.login}</Notice><Action title={t.login} href="/login?next=%2Fassistant"/></>:<>
@@ -44,8 +47,5 @@ function Conversation({account}:{account:string|null}){
  {(state.error||state.result?.status==='unavailable')&&!state.busy&&<Action title={t.retry} secondary onPress={()=>void conversation.retry()}/>}
  </>}
  {fallback.unsupported.length>0&&<Notice>{c.unsupported} {fallback.unsupported.map(k=>c.fields[k]).join(', ')}</Notice>}<Action title={c.fallback} href={fallback.path} secondary/>
- </ScrollView>
- {showJump&&<Action title={c.jump} secondary onPress={()=>{nearBottom.current=true;list.current?.scrollToEnd({animated:false});setShowJump(false);}}/>}
- {account&&state.error!=='AUTH_REQUIRED'&&<View style={{padding:12,paddingBottom:Math.max(12,insets.bottom),gap:8,width:'100%',maxWidth:720,alignSelf:'center',borderTopWidth:1,borderTopColor:colors.border}}><Field label={c.message} placeholder={t.aiPlaceholder} value={draft} onChangeText={setDraft} maxLength={1000} multiline editable={!state.busy} style={{maxHeight:120}}/><Action title={c.send} disabled={!draft.trim()||state.busy} onPress={()=>void send()}/></View>}
- </KeyboardAvoidingView>;
+ </KeyboardForm>;
 }

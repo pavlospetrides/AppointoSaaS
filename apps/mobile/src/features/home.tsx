@@ -1,5 +1,6 @@
+import {KeyboardInput} from '../components/keyboard-form';
 import {useMemo,useState,useSyncExternalStore} from 'react';
-import {ActivityIndicator,FlatList,Pressable,RefreshControl,ScrollView,TextInput,View,useWindowDimensions} from 'react-native';
+import {ActivityIndicator,FlatList,Pressable,RefreshControl,ScrollView,View,useWindowDimensions} from 'react-native';
 import {Link,useLocalSearchParams,useRouter} from 'expo-router';
 import type {Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -94,7 +95,7 @@ function HomeView({items,categories,query,feed,todayItems,todayQuery,refresh,not
       {locationOpen&&<View style={{padding:h.gap,gap:h.gap,backgroundColor:colors.surface,borderRadius:h.controlRadius}}><Label kind="small">{c.location}</Label><View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>{(['limassol','nicosia'] as const).map(value=><Chip key={value} title={t[value]} selected={selected.toLowerCase()===value} onPress={()=>chooseCity(value)}/>)}<Chip title={c.everywhere} selected={!selected} onPress={()=>chooseCity('')}/></View><Action title={t.exploreAction} href={explore()} secondary/><Label kind="muted">{marketplaceCopy[locale].manual}</Label></View>}
       <Label accessibilityRole="header" style={{fontSize:h.heroSize,fontWeight:'600',lineHeight:40,letterSpacing:-1}}>{c.heading}</Label>
       <View style={{flexDirection:'row',alignItems:'center',gap:h.gap,backgroundColor:colors.surface,borderRadius:h.controlRadius,borderCurve:'continuous',paddingHorizontal:h.gap,borderWidth:1,borderColor:colors.border}}>
-        <View style={{flexShrink:0}}><Icon name="search" size={20} color={colors.muted}/></View><TextInput accessibilityLabel={c.search} placeholder={c.search} placeholderTextColor={colors.muted} value={search} onChangeText={setSearch} maxLength={100} returnKeyType="search" onSubmitEditing={()=>router.push(explore({search}))} style={{flex:1,minWidth:0,minHeight:56,color:colors.text,fontSize:tokens.type.body,paddingVertical:h.gap}}/>
+        <View style={{flexShrink:0}}><Icon name="search" size={20} color={colors.muted}/></View><KeyboardInput accessibilityLabel={c.search} placeholder={c.search} placeholderTextColor={colors.muted} value={search} onChangeText={setSearch} maxLength={100} returnKeyType="search" onSubmitEditing={()=>router.push(explore({search}))} style={{flex:1,minWidth:0,minHeight:56,color:colors.text,fontSize:tokens.type.body,paddingVertical:h.gap}}/>
         <Link href={explore({search})} asChild><Pressable accessibilityRole="link" accessibilityLabel={t.search} style={{minWidth:40,minHeight:48,alignItems:'center',justifyContent:'center'}}><Icon name="arrow" size={20}/></Pressable></Link>
       </View>
     </View>

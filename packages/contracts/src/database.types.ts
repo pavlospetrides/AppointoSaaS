@@ -617,6 +617,8 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
+            // Proposal contract; regenerate from installed schema after manual installation.
+            "business_update_review": { Args: { payload: Json }; Returns: Json }
             "acknowledge_management_intent":
 { Args: { "business": string,"expected_actor": string,"intent": string }; Returns: boolean
                            },

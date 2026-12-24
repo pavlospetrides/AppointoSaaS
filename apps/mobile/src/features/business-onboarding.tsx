@@ -1,11 +1,11 @@
+import {canEditBusiness,onboardingStep,onboardingError,intervalsToWeek,prepareProfile,profileSaveMatches,reviewRequirements,OnboardingValidationError} from '@rantelio/domain';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {AppState} from 'react-native';
 import {Redirect,useLocalSearchParams,useRouter} from 'expo-router';
-import * as Linking from 'expo-linking';
 import {listPlatformCategories,loadOnboarding,saveOnboardingOperation,getBusinessSetupPreferences,saveBusinessSetupPreferences,OnboardingRpcError} from '@rantelio/api-client';
 import {businessDraftSchema,onboardingOperationSchema} from '@rantelio/contracts';
 import type {BusinessDraft,OnboardingSnapshot} from '@rantelio/contracts';
-import {onboardingStep,onboardingError,intervalsToWeek,prepareProfile,profileSaveMatches,reviewRequirements,OnboardingValidationError} from '@rantelio/domain';
+
 import {Action,Chip,Field,Label,Notice,Page,Panel,Row} from '../components/ui';
 import {useAuth} from '../lib/auth-context';
 import {authClient} from '../lib/auth-client';
@@ -22,7 +22,7 @@ import type {EditorStore} from './onboarding-drafts';
 import {EditorDrafts,restoreEditorDrafts} from './onboarding-drafts';
 import {OnboardingLayout} from './onboarding-ui';
 import {assertPersistedOperation} from './onboarding-persistence';
-import {businessWebUrl,profileDraft,restorePendingOperation} from './business-onboarding-model';
+import {profileDraft,restorePendingOperation} from './business-onboarding-model';
 import {assertPersistedSchedules,requiredSchedules,scheduleRows,validateWeek,ScheduleValidationError} from './schedule-validation';
 import type {PendingOperation} from './business-onboarding-model';
 
@@ -77,24 +77,24 @@ function Wizard({actor,businessId,requestedStep}:{actor:string;businessId:string
  const assertScheduleReadiness=()=>{const persisted=snapshotRef.current;if(!persisted)throw Error('ONBOARDING_UNAVAILABLE');for(const target of requiredSchedules(persisted.workspace,locale))validateWeek(intervalsToWeek(scheduleRows(persisted.workspace,target.locationId,target.staffId)),target.name,locale);};
  const saveStep=async()=>{continueRequested.current=step===5;await saveRef.current();if(step===5)assertScheduleReadiness();continueRequested.current=false;}; const saveProfile=async(draft:BusinessDraft)=>{const intended=prepareProfile(draft,businessId,locale),client=await verify();const result=await deadline(Promise.resolve(client.rpc('save_business_profile',{business:businessId,profile:businessDraftSchema.parse(intended)})),30000);if(result.error){if(result.error.code==='23505')throw new OnboardingValidationError('slug',locale==='el'?'Ο σύνδεσμος χρησιμοποιείται ήδη. Επιλέξτε άλλον.':'Business link name is already in use. Choose another.');throw Error('SAVE');}const persisted=await load();current();const mismatch=profileSaveMatches(intended,profileDraft(persisted.business));if(mismatch)throw new OnboardingValidationError(mismatch,`${mismatch}: ${locale==='el'?'η αποθήκευση δεν επιβεβαιώθηκε. Δοκιμάστε ξανά.':'the saved value could not be confirmed. Retry.'}`);setMessage(c.saved);};
  const removeException=async(id:string,kind:'location'|'staff')=>{const client=await verify();const result=await client.rpc('remove_operational_exception',{business:businessId,exception:id,kind});if(result.error)throw Error('SAVE');await load();current();setMessage(c.saved);};
- const openWeb=async(path:string)=>{const url=businessWebUrl(path);if(!url)throw Error('NO_WEB_URL');await Linking.openURL(url);};
+
  const submit=async()=>{if(draftSteps.length)throw new OnboardingValidationError('draft',c.allSaved);const result=await load();if(!result.readiness.profileReady||!result.readiness.configurationReady)throw new OnboardingValidationError('review',reviewRequirements(result,locale).map(i=>i.message).join(' · ')||c.invalid);const client=await verify();const publication=await client.rpc('request_business_publication',{business:businessId});if(publication.error){const reconciled=await load();if(reconciled.business.status!=='pending')throw Error('SAVE');}const confirmed=await load();if(confirmed.business.status!=='pending')throw new OnboardingValidationError('review',locale==='el'?'Η υποβολή δεν επιβεβαιώθηκε. Δοκιμάστε ξανά.':'Submission was not confirmed. Retry.');await refresh();current();setMessage(c.pending);};
  if(!snapshot||!initialized)return <Page title={c.title} synthetic={false}><Notice>{error?c.error:c.loading}</Notice>{error&&<Action title={c.retry} onPress={()=>setAttempt(v=>v+1)}/>}</Page>;
- const {business,workspace:data}=snapshot;const profileReadOnly=step<=2&&business.status!=='draft';const shared={c,busy:busy||Boolean(pending)||corrupt,saveRef,data,mutate,locale,recoveryTargets:pending?.action==='schedules'?pending.definition.targets as import('@rantelio/contracts').ScheduleTarget[]:undefined,run:(task:()=>Promise<void>)=>void run(task)};const draft=profileDraft(business);
+ const {business,workspace:data}=snapshot;const profileReadOnly=step<=2&&!canEditBusiness(business);const shared={c,busy:busy||Boolean(pending)||corrupt,saveRef,data,mutate,locale,recoveryTargets:pending?.action==='schedules'?pending.definition.targets as import('@rantelio/contracts').ScheduleTarget[]:undefined,run:(task:()=>Promise<void>)=>void run(task)};const draft=profileDraft(business);
  const blocked=busy||Boolean(pending)||corrupt;
  const exit=()=>void run(step===7||profileReadOnly?async()=>{}:()=>saveRef.current(false),()=>router.replace('/business-hub'));
  const requirements=reviewRequirements(snapshot,locale),canSubmit=!draftSteps.length&&!requirements.length&&business.status==='draft'&&snapshot.readiness.profileReady&&snapshot.readiness.configurationReady;
  const footer=<>{error&&<Label accessibilityRole="alert">{detail||c.error}</Label>}{Boolean(message)&&<Label accessibilityLiveRegion="polite">{message}</Label>}{busy&&<Label accessibilityLiveRegion="polite">{locale==='el'?'Αποθήκευση…':'Saving…'}</Label>}{step===7?<><Label kind="small">{draftSteps.length?`${c.allSaved}: ${draftSteps.map(n=>c.steps[n-1]).join(', ')}`:canSubmit?c.publication:requirements[0]?.message??`${c.status}: ${business.status}`}</Label>{draftSteps.map(n=><Action key={n} title={`${c.edit}: ${c.steps[n-1]}`} secondary disabled={blocked} onPress={()=>move(n)}/>)}<Action title={c.request} disabled={blocked||!canSubmit} onPress={()=>void run(submit)}/></>:<Action title={c.next} disabled={blocked} onPress={()=>void run(profileReadOnly?async()=>{}:saveStep,()=>move(Math.min(7,step+1)))}/>}</>;
  return <EditorDrafts onDirtyChange={setDraftSteps} controllerRef={editorController} storageKey={draftsKey} initial={editorDrafts}><OnboardingLayout onEdit={()=>{setError(false);setDetail('');setMessage('');}} c={c} step={step} focusField={focusField} name={business.name} busy={blocked} back={()=>step>1?move(step-1):router.replace('/business-hub')} exit={exit} edit={next=>{setError(false);setMessage('');setFocusField(undefined);move(next);}} footer={footer}>
  {corrupt&&<Notice>{recoveryCorruptCopy[locale]}</Notice>}{pending&&<Panel><Notice>{c.pendingSave}</Notice><Action title={c.retryPending} disabled={busy} onPress={()=>void run(()=>replay(pending))}/></Panel>}
- {profileReadOnly&&<Panel><Notice>{locale==='el'?'Για αλλαγή δημοσιευμένων στοιχείων ή τοποθεσίας, μεταβείτε στον web editor, αναιρέστε τη δημοσίευση και υποβάλετε ξανά για έγκριση. Τα εκκρεμή προφίλ ακολουθούν τη διαδικασία ελέγχου.':'Unpublish from the web profile editor before changing published profile/location details, then submit for approval again. Pending profiles follow the existing review process.'}</Notice><Notice>{c.handoff}</Notice><Action title={c.web} secondary disabled={busy||!businessWebUrl(`/dashboard/${businessId}/profile`)} onPress={()=>void run(()=>openWeb(`/dashboard/${businessId}/profile`))}/></Panel>}
+ {profileReadOnly&&<Panel><Notice>{locale==='el'?'? ??????????? ????????? ??? ??? ????????? ??????????? ??? ??? ?????? ???????.':'Editing depends on publication status and change review availability.'}</Notice><Action title={locale==='el'?'????? ???????????':'Business workspace'} href={`/workspace/${businessId}/edit/profile`} secondary disabled={busy}/></Panel>}
  {step<=2&&!profileReadOnly&&<ProfileFields key={step} {...shared} focusedField={focusField} initial={draft} businessId={businessId} locationOnly={step===2} categories={categories} locale={locale} save={saveProfile}/>}
  {step===3&&<ServiceFields key={recordVersion} {...shared} business={business}/>}
  {step===4&&<StaffFields key={recordVersion} {...shared} business={business} refresh={load} actor={actor} mode={mode} onMode={async next=>{const client=await verify();await saveBusinessSetupPreferences(client,businessId,actor,{teamMode:next});current();setMode(next);}}/>}
  {step===5&&<ScheduleFields key={scheduleVersion} {...shared} saving={saving} actor={actor} mode={mode} removeException={removeException} run={task=>void run(task)}/>}
  {step===6&&<BookingFields key={recordVersion} {...shared}/>}
  {step===7&&draftSteps.length>0&&<Panel><Notice>{c.allSaved}</Notice>{draftSteps.map(next=><Action key={next} title={`${c.edit}: ${c.steps[next-1]}`} secondary disabled={blocked} onPress={()=>move(next)}/>)}</Panel>}
- {step===7&&<ReviewFields actor={actor} snapshot={snapshot} locale={locale} c={c} busy={busy||Boolean(pending)||corrupt} edit={(next,field)=>{setFocusField(field);move(next);}} submit={()=>void run(submit)} preview={()=>void run(()=>openWeb(`/dashboard/${businessId}/preview`))} refresh={load}/>}
+ {step===7&&<ReviewFields actor={actor} snapshot={snapshot} locale={locale} c={c} busy={busy||Boolean(pending)||corrupt} edit={(next,field)=>{setFocusField(field);move(next);}} submit={()=>void run(submit)} preview={()=>router.push(`/workspace/${businessId}/preview`)} refresh={load}/>}
  <CustomerModeSwitch actor={actor} disabled={blocked}/>
  </OnboardingLayout></EditorDrafts>;
 }

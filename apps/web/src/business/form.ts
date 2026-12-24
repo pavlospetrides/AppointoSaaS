@@ -11,7 +11,7 @@ export function profileFromForm(form:FormData,requireLocation=false):BusinessDra
   return businessDraftSchema.parse({name:text('name'),slug:text('slug'),description:text('description'),categoryId:text('categoryId'),phone:text('phone'),email:text('email'),website:text('website'),location});
 }
 export function publicationProgress(business:{name:string;slug:string;description:string;publicContact:{phone:string};location:object|null}):number {
-  return [Boolean(business.name.trim()),business.description.trim().length>=20,business.publicContact.phone.trim().length>=6,Boolean(business.location),!business.slug.startsWith('pending-')].filter(Boolean).length;
+  return [Boolean(business.name.trim()),business.publicContact.phone.trim().length>=6,Boolean(business.location),!business.slug.startsWith('pending-')].filter(Boolean).length;
 }
 export function draftFromBusiness(business:{name:string;slug:string;description:string;categoryId:string;publicContact:{phone:string;email:string;website:string};location:BusinessDraft['location']}):BusinessDraft {
   const location=business.location;

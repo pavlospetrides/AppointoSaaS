@@ -28,7 +28,10 @@ export async function POST(request:Request){
    if(mf.data.operation==='mfaEnroll'){
     const factors=await client.auth.mfa.listFactors();if(factors.error||factors.data.totp.some(f=>f.status==='verified'))return reply({error:'POLICY_VIOLATION'},409);
     // Resume an interrupted enrollment instead of accumulating factors.
-    for(const f of factors.data.all.filter(f=>f.factor_type==='totp'&&f.status==='unverified'))await client.auth.mfa.unenroll({factorId:f.id});
+    for(const f of factors.data.all.filter(f=>f.factor_type==='totp'&&f.status==='unverified')){
+     const removed=await client.auth.mfa.unenroll({factorId:f.id});
+     if(removed.error)return reply({error:'UNAVAILABLE'},409);
+    }
     const r=await client.auth.mfa.enroll({factorType:'totp',friendlyName:'Rantelio administration'});
     return r.error?reply({error:'UNAVAILABLE'},409):reply({data:{factorId:r.data.id,qr:r.data.totp.qr_code,secret:r.data.totp.secret}});
    }
