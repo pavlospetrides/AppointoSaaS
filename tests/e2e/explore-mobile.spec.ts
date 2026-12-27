@@ -15,6 +15,16 @@ async function setup(page:Page,handler:(r:Route,q:Record<string,unknown>)=>Promi
 }
 const href=(query:object)=>`/explore?preview=live&discovery=${encodeURIComponent(JSON.stringify(query))}`;
 const query=(page:Page)=>JSON.parse(new URL(page.url()).searchParams.get('discovery')!);
+async function requestMore(page:Page,started:()=>boolean){
+ // Auto pagination may remove the footer before Playwright can click it.
+ await expect.poll(async()=>{
+  if(!started())await page.getByRole('button',{name:'Next page',exact:true}).evaluateAll(buttons=>{
+   const button=buttons.find(node=>node.getAttribute('aria-disabled')!=='true');
+   (button as HTMLElement|undefined)?.click();
+  });
+  return started();
+ }).toBe(true);
+}
 const filters=(page:Page)=>page.getByRole('button',{name:/^Filters(?: · \d+)?$/,exact:true}).click();
 const apply=async(page:Page,invalid=false)=>{await page.getByRole('button',{name:'Apply filters',exact:true}).click();if(!invalid)await expect(page).toHaveURL(/\/explore\?/);};
 const shot=async(page:Page,name:string)=>{await mkdir('docs/evidence/d02-explore',{recursive:true});await page.screenshot({path:`docs/evidence/d02-explore/${name}-network-fixture.png`});};
@@ -62,7 +72,7 @@ test('marketplace distinguishes no businesses, no appointments, rate limiting an
 // the manual control before its click; request-count/deduplication assertions still apply.
 test('obsolete responses cannot replace a newer query; failed pages and refresh retain deduplicated filter-bound results',async({page})=>{
  let release=()=>{},releaseMore=()=>{};const held=new Promise<void>(r=>{release=r;}),heldMore=new Promise<void>(r=>{releaseMore=r;});let oldStarted=false;let failing=false;const calls:Record<string,unknown>[]=[];await setup(page,async(r,q)=>{calls.push(q);if(q.city==='Old'){oldStarted=true;await held;return respond(r).catch(()=>{});}if(failing)return r.abort('failed');if(q.cursor)await heldMore;return respond(r,'results',q.cursor?[result,{...result,business:{...business,id:'30000000-0000-4000-8000-000000000098',name:'Second fixture'}}]:[result],q.cursor?'next-fixture-cursor':'next-fixture-cursor');});
- await page.goto(href({city:'Old'}));await expect.poll(()=>oldStarted).toBe(true);await filters(page);await page.getByLabel('City',{exact:true}).fill('Current');await apply(page);await expect(page.getByText(business.name,{exact:true})).toBeVisible();release();await page.getByRole('button',{name:'Next page',exact:true}).click();releaseMore();await expect.poll(()=>calls.some(q=>q.city==='Current'&&q.cursor==='next-fixture-cursor')).toBe(true);await expect(page.getByTestId(`explore-result-${business.id}`)).toHaveCount(1);await expect(page.getByText('Second fixture',{exact:true})).toBeVisible();expect(calls.filter(q=>q.city==='Current'&&q.cursor==='next-fixture-cursor')).toHaveLength(1);expect(calls.at(-1)).toMatchObject({city:'Current',limit:12});
+ await page.goto(href({city:'Old'}));await expect.poll(()=>oldStarted).toBe(true);await filters(page);await page.getByLabel('City',{exact:true}).fill('Current');await apply(page);await expect(page.getByText(business.name,{exact:true})).toBeVisible();release();await requestMore(page,()=>calls.some(q=>q.city==='Current'&&q.cursor==='next-fixture-cursor'));releaseMore();await expect.poll(()=>calls.some(q=>q.city==='Current'&&q.cursor==='next-fixture-cursor')).toBe(true);await expect(page.getByTestId(`explore-result-${business.id}`)).toHaveCount(1);await expect(page.getByText('Second fixture',{exact:true})).toBeVisible();expect(calls.filter(q=>q.city==='Current'&&q.cursor==='next-fixture-cursor')).toHaveLength(1);expect(calls.at(-1)).toMatchObject({city:'Current',limit:12});
  failing=true;await page.getByRole('button',{name:'Refresh results',exact:true}).click();await expect(page.getByRole('alert')).toBeVisible();await expect(page.getByText(business.name,{exact:true})).toBeVisible();failing=false;await page.getByRole('button',{name:'Try again',exact:true}).click();await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
@@ -109,5 +119,5 @@ test('published covers use the media proxy, with neutral fallback on failure',as
 });
 
 test('pagination failure retries the same cursor without losing valid results or duplicating businesses',async({page})=>{
- let failed=true;const cursors:unknown[]=[];await setup(page,async(r,q)=>{cursors.push(q.cursor);if(q.cursor&&failed)return r.abort('failed');return respond(r,'results',[result],q.cursor?null:'second-page');});await page.goto(href({city:'Limassol'}));await expect(page.getByText(business.name,{exact:true})).toBeVisible();await page.getByRole('button',{name:'Next page',exact:true}).click();await expect(page.getByRole('alert')).toContainText('Could not load more businesses.');await expect(page.getByTestId(`explore-result-${business.id}`)).toHaveCount(1);failed=false;await page.getByRole('button',{name:'Try again',exact:true}).click();await expect(page.getByRole('alert')).toHaveCount(0);await expect(page.getByTestId(`explore-result-${business.id}`)).toHaveCount(1);expect(cursors).toEqual([null,'second-page','second-page']);
+ let failed=true;const cursors:unknown[]=[];await setup(page,async(r,q)=>{cursors.push(q.cursor);if(q.cursor&&failed)return r.abort('failed');return respond(r,'results',[result],q.cursor?null:'second-page');});await page.goto(href({city:'Limassol'}));await expect(page.getByText(business.name,{exact:true})).toBeVisible();await requestMore(page,()=>cursors.includes('second-page'));await expect(page.getByRole('alert')).toContainText('Could not load more businesses.');await expect(page.getByTestId(`explore-result-${business.id}`)).toHaveCount(1);failed=false;await page.getByRole('button',{name:'Try again',exact:true}).click();await expect(page.getByRole('alert')).toHaveCount(0);await expect(page.getByTestId(`explore-result-${business.id}`)).toHaveCount(1);expect(cursors).toEqual([null,'second-page','second-page']);
 });
