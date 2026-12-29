@@ -1,0 +1,32 @@
+# PREPARED ONLY. Owner installs after review; no deployment or secrets in this job.
+# This supplements CI. It is not signed-binary, hosted-config or production acceptance.
+name: Reviewed release validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: '1'
+      EXPO_NO_DOTENV: '1'
+      EXPO_NO_TELEMETRY: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      # Replace existing repository action version tags with reviewed commit SHAs before activation.
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      # Currently fails: six high findings remain. Do not ignore its exit status.
+      - run: npm audit --audit-level=high
+      - run: npm run verify
+      - run: npm exec --yes --package=deno@2.9.6 -- deno check --frozen --config supabase/functions/ai-search/deno.json supabase/functions/ai-search/index.ts
+      - run: npm exec --yes --package=deno@2.9.6 -- deno check --frozen --config supabase/functions/notification-worker/deno.json supabase/functions/notification-worker/index.ts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

@@ -1,3 +1,4 @@
+import {mediaTunnelHeaders} from '../lib/media-origin';
 import {useState} from 'react';
 import {Pressable,View} from 'react-native';
 import {Image} from 'expo-image';
@@ -23,14 +24,14 @@ export function HomeBusinessCard({business:b,width}:{business:HomeBusiness;width
   const {colors,t,locale,toggleFavorite,favorites}=usePreview();const c=homeCopy[locale];
   const [failed,setFailed]=useState<string|number|null>(null);
   const href=`/business/${b.slug}${b.synthetic?'?preview=synthetic':b.discovery?`?discovery=${encodeURIComponent(b.discovery)}`:''}` as Href;
-  const photo=typeof b.image==='string'?{uri:b.image}:b.image;
+  const photo=typeof b.image==='string'?{uri:b.image,headers:mediaTunnelHeaders(b.image)}:b.image;
   return <View style={{width,borderRadius:h.cardRadius,borderCurve:'continuous',backgroundColor:colors.surface,overflow:'hidden'}}>
     <Link href={href} asChild><Pressable accessibilityRole="link" accessibilityLabel={`${t.view}: ${b.name}`}>
       <View style={{aspectRatio:h.photoRatio,backgroundColor:colors.soft,alignItems:'center',justifyContent:'center',gap:h.gap}}>
         {photo&&failed!==b.image?<Image key={String(b.image)} source={photo} contentFit="cover" cachePolicy={b.synthetic?'memory-disk':'none'} recyclingKey={`${b.id}:${b.image}`} style={{width:'100%',height:'100%'}} accessibilityLabel={b.synthetic?t.illustrative:b.name} onError={()=>setFailed(b.image)}/>:<><Icon name="hair" size={32} color={colors.muted}/><Label kind="small" style={{color:colors.muted}}>{c.image}</Label></>}
       </View>
       <View style={{padding:h.inset,gap:4}}>
-        <View style={{flexDirection:'row',alignItems:'center',gap:8}}>{b.logo&&<Image source={{uri:b.logo}} contentFit="contain" cachePolicy="none" style={{width:36,height:36}} accessibilityLabel={`${b.name} logo`}/>}<Label style={{flex:1,fontSize:h.nameSize,fontWeight:'600'}}>{b.name}</Label></View>
+        <View style={{flexDirection:'row',alignItems:'center',gap:8}}>{b.logo&&<Image source={{uri:b.logo,headers:mediaTunnelHeaders(b.logo)}} contentFit="contain" cachePolicy="none" style={{width:36,height:36}} accessibilityLabel={`${b.name} logo`}/>}<Label style={{flex:1,fontSize:h.nameSize,fontWeight:'600'}}>{b.name}</Label></View>
         <Label kind="muted">{b.category} · {b.area}</Label>
         <View style={{flexDirection:'row',flexWrap:'wrap',alignItems:'center',justifyContent:'space-between',gap:h.gap,paddingTop:4}}>
           {b.rating!==null&&b.reviews>0&&<Label kind="small" accessibilityLabel={`${b.rating.toFixed(1)} / 5, ${b.reviews}`}><Label kind="small" style={{fontWeight:'600'}}>★ {b.rating.toFixed(1)}</Label> ({b.reviews})</Label>}

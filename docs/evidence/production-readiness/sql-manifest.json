@@ -1,0 +1,590 @@
+{
+  "capturedAt": "2026-12-29",
+  "readOnly": true,
+  "project": "pdraombytacqqseueuvf",
+  "recordedMigrations": [
+    {
+      "version": "20261130193509",
+      "name": "foundation"
+    },
+    {
+      "version": "20261130230930",
+      "name": "authentication_roles_invitations"
+    },
+    {
+      "version": "20261130234103",
+      "name": "authentication_session_liveness"
+    },
+    {
+      "version": "20261130234556",
+      "name": "deferred_owner_constraint_authority"
+    },
+    {
+      "version": "20261201073550",
+      "name": "business_profiles"
+    },
+    {
+      "version": "20261201124016",
+      "name": "operational_management"
+    },
+    {
+      "version": "20261201130130",
+      "name": "staff_reactivation_hours"
+    },
+    {
+      "version": "20261201130759",
+      "name": "inactive_staff_schedule_clearing"
+    },
+    {
+      "version": "20261201132723",
+      "name": "staff_workspace_location_scope"
+    },
+    {
+      "version": "20261201133929",
+      "name": "authoritative_availability"
+    },
+    {
+      "version": "20261201134621",
+      "name": "availability_cursor_validation"
+    },
+    {
+      "version": "20261201134811",
+      "name": "availability_schedule_scan"
+    },
+    {
+      "version": "20261201144119",
+      "name": "availability_default_settings_horizon"
+    },
+    {
+      "version": "20261202073908",
+      "name": "atomic_booking_engine"
+    },
+    {
+      "version": "20261202074946",
+      "name": "booking_manual_authorization"
+    },
+    {
+      "version": "20261202075253",
+      "name": "booking_clock_and_timestamp_inputs"
+    },
+    {
+      "version": "20261202082852",
+      "name": "booking_completed_occupied_range"
+    },
+    {
+      "version": "20261202090000",
+      "name": "customer_booking_reads"
+    },
+    {
+      "version": "20261202092000",
+      "name": "customer_booking_actor_review_binding"
+    },
+    {
+      "version": "20261202140000",
+      "name": "booking_recovery_resolution"
+    },
+    {
+      "version": "20261202170059",
+      "name": "business_calendar"
+    },
+    {
+      "version": "20261202170339",
+      "name": "management_recovery"
+    },
+    {
+      "version": "20261202171916",
+      "name": "calendar_projection_batching"
+    },
+    {
+      "version": "20261202183723",
+      "name": "management_prepare_recovery"
+    },
+    {
+      "version": "20261203120000",
+      "name": "marketplace_discovery"
+    },
+    {
+      "version": "20261203132000",
+      "name": "marketplace_projection_batching"
+    },
+    {
+      "version": "20261203141000",
+      "name": "marketplace_distance"
+    },
+    {
+      "version": "20261203143000",
+      "name": "marketplace_aliases"
+    },
+    {
+      "version": "20261203150000",
+      "name": "customer_account"
+    },
+    {
+      "version": "20261203151000",
+      "name": "customer_account_projections"
+    },
+    {
+      "version": "20261203162851",
+      "name": "customer_account_audit"
+    },
+    {
+      "version": "20261203163446",
+      "name": "customer_account_pagination"
+    },
+    {
+      "version": "20261203165322",
+      "name": "customer_account_live_acceptance"
+    },
+    {
+      "version": "20261203180948",
+      "name": "ai_search"
+    },
+    {
+      "version": "20261203182734",
+      "name": "ai_search_actor_scope"
+    },
+    {
+      "version": "20261204182639",
+      "name": "notifications"
+    },
+    {
+      "version": "20261204183959",
+      "name": "notification_delivery_guards"
+    },
+    {
+      "version": "20261204184445",
+      "name": "notification_service_access"
+    },
+    {
+      "version": "20261204185005",
+      "name": "notification_attempt_accounting"
+    },
+    {
+      "version": "20261204185142",
+      "name": "notification_scheduler_privacy"
+    },
+    {
+      "version": "20261204185540",
+      "name": "notification_signed_scheduler"
+    },
+    {
+      "version": "20261204193230",
+      "name": "admin_insights"
+    },
+    {
+      "version": "20261204194709",
+      "name": "admin_insights_validation"
+    },
+    {
+      "version": "20261205003138",
+      "name": "admin_insights_query_names"
+    },
+    {
+      "version": "20261205003921",
+      "name": "admin_insights_query_indexes"
+    },
+    {
+      "version": "20261205054933",
+      "name": "privacy_lifecycle"
+    },
+    {
+      "version": "20261205054949",
+      "name": "security_auth_lock_clock"
+    },
+    {
+      "version": "20261205060215",
+      "name": "abuse_retention_boundaries"
+    },
+    {
+      "version": "20261205061618",
+      "name": "privacy_export_runtime"
+    },
+    {
+      "version": "20261205062133",
+      "name": "privacy_review_runtime"
+    },
+    {
+      "version": "20261205143203",
+      "name": "security_final_authorization"
+    },
+    {
+      "version": "20261212183254",
+      "name": "platform_taxonomy"
+    },
+    {
+      "version": "20261213080000",
+      "name": "public_availability_days"
+    },
+    {
+      "version": "20261213220000",
+      "name": "professional_onboarding"
+    },
+    {
+      "version": "20261214120000",
+      "name": "business_setup_preferences"
+    }
+  ],
+  "localMigrations": [
+    {
+      "path": "supabase/migrations/20261130193509_foundation.sql",
+      "sha256": "de3f9e1555b2f856ce5f9efa476b8dbe81fef1479f9d54b4448ee06211933f6a",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261130230930_authentication_roles_invitations.sql",
+      "sha256": "0a7ac18ff5cc22ba0dcc6de082dc9123e647ac101a2c95d570bb71c15f59908a",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261130234103_authentication_session_liveness.sql",
+      "sha256": "08f1d9bd2b176c82052c5ec0e4db72d4ffbf1417a682ffc2589fec5c3f1bef7d",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261130234556_deferred_owner_constraint_authority.sql",
+      "sha256": "15a05230dd96e109c645ff89d57adecf9160176c837572aa50afe1ac64a1cefe",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261201073550_business_profiles.sql",
+      "sha256": "644ad1cf0be60219c498ddd0213b7fd93e53731c36b74303548c246b896f6ac8",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261201124016_operational_management.sql",
+      "sha256": "b193202a8c50634f3bcbb9af126a2e7fb1c350395870474d08cffd6c81daae6d",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261201130130_staff_reactivation_hours.sql",
+      "sha256": "3fa2735619f20013d11abc1716da06c13cb6e78c4699c59475f39e701d21e105",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261201130759_inactive_staff_schedule_clearing.sql",
+      "sha256": "43bceccab0edcf5f58e128e9a594f7785d00dc1009d8d554c74bf1192587fc72",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261201132723_staff_workspace_location_scope.sql",
+      "sha256": "a6a2af43b5ce0bf479db12ecedff0a5e2a3a53da248cd9a5fdefc294a5fa82fa",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261201133929_authoritative_availability.sql",
+      "sha256": "f8add8870ae8c2b90edb3f1c15d8dd08b6b17c03f491f4f4125017e28731a99c",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261201134621_availability_cursor_validation.sql",
+      "sha256": "6c64c16f10dd136cf22283517d2fb494d7348276aa1beaa1064c6b9ff5059967",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261201134811_availability_schedule_scan.sql",
+      "sha256": "70386dbcad7aa2dd15ea2686b264fd2433e2ea3369f93e7de871d464ec741618",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261201144119_availability_default_settings_horizon.sql",
+      "sha256": "29bf18d868e4ead3055e0aea842b432270795fabaa72abda1c7f20218062880a",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261202073908_atomic_booking_engine.sql",
+      "sha256": "1c4c1f0ba8c3c6d65eeedf1d115452336e292d6628ab45d145e0bc4f4205a1fd",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261202074946_booking_manual_authorization.sql",
+      "sha256": "1f4eebc68f8c3de61bb849966bd57f2dc9817a1eb41547e5b1d1e9e6e6825ab5",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261202075253_booking_clock_and_timestamp_inputs.sql",
+      "sha256": "19f4e06917db32ce093b4f31b0117082181eec8d9dd7cb9f6aa81e6b47cf8f0f",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261202082852_booking_completed_occupied_range.sql",
+      "sha256": "07c97198a0fb2aa4530485c9c6c1d32effa1abd89a1c236542454fa399311d56",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261202090000_customer_booking_reads.sql",
+      "sha256": "1557ab6d6610ddde3d7a93e5a641a2e956bf0503cf3f863b2dbc440a570deac8",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261202092000_customer_booking_actor_review_binding.sql",
+      "sha256": "4833b9c65cd707bdd6ccb4ab9087f9abb87b194d600cba48f50291d347097fcc",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261202140000_booking_recovery_resolution.sql",
+      "sha256": "8354e82c4b98f515b104d5a872a9592e65f8a7bab1e2431bdf351bc7617fbf73",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261202170059_business_calendar.sql",
+      "sha256": "13a10b6065401c73bc955f2a7ec718cc698917ccb8fc30d804e4328bd14fdf19",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261202170339_management_recovery.sql",
+      "sha256": "660f6411fdc7995c057ce67f6f17ab2411622ad337857db617893c50c3c0eb33",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261202171916_calendar_projection_batching.sql",
+      "sha256": "8e2531dc11349a80aa78aeaf5f6e0d79696a546236f90a817785211f5aad32d1",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261202183723_management_prepare_recovery.sql",
+      "sha256": "1890585d11a275e5f913b4f7cbfee609081dab1d93e0170827030cf4c9684f78",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261203120000_marketplace_discovery.sql",
+      "sha256": "e4b6958eccf52ed931b3c8883ce20d4145c1723c4f3837dd136b21784fa28fcc",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261203132000_marketplace_projection_batching.sql",
+      "sha256": "2144df983c43e9c4e3bfb8b1310dd9f73a70e4d82e8d6657cfcea6e8a5e8bd15",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261203141000_marketplace_distance.sql",
+      "sha256": "ed6ce02ad0dad4f4f886d7a81b224011270b221ac43505e8f7b7d5ffe08a4cc4",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261203143000_marketplace_aliases.sql",
+      "sha256": "31b5e1196f4e5f8874467c5620b77d1e1173b099ee527748e01e7be9517308df",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261203150000_customer_account.sql",
+      "sha256": "bf9fc8668e3b7170eae833f18255539d9662030c51d4772fb050b8a0e5fc2af0",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261203151000_customer_account_projections.sql",
+      "sha256": "416d8be8cf0872498be2503665cff82a3621023ded1e0401a6581d589ac0b7b5",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261203162851_customer_account_audit.sql",
+      "sha256": "10db7b637846dad99563e1c4be331566291696579bd7708ef0dbf24a70efbfa1",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261203163446_customer_account_pagination.sql",
+      "sha256": "7d62160bf0ff3da24a6469e70f939fac3828cc47d94e817bb72ee4e037e1c9b5",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261203165322_customer_account_live_acceptance.sql",
+      "sha256": "768e59a2b883171b58689d385ae876255f3861931c23f863503b289945f17c3b",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261203180948_ai_search.sql",
+      "sha256": "546557eeb340925dfb8c060d245b09d3cd1d5762e03192e520f5e47725e58aa8",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261203182734_ai_search_actor_scope.sql",
+      "sha256": "cbb7b04a4a0e6152fd9a4ed601c7d3cbbcc6cd941d2db98ca6402afbe8385e2a",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261204182639_notifications.sql",
+      "sha256": "9df8548b7360515c52427a40a8cc3abf0f54e164875b39bc017507ebe9cac77f",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261204183959_notification_delivery_guards.sql",
+      "sha256": "6b03b8eeb586b922a1896032042dbd13fda9ad5a5d727a44969223cc821e8e1c",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261204184445_notification_service_access.sql",
+      "sha256": "18838c5717e2b8decee80e6e984178f0c5346163be528f078fffbe3a2eea73eb",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261204185005_notification_attempt_accounting.sql",
+      "sha256": "b8718e1298defc0e565696b87c97ad547ff1005a4cd6c54e28af4632e3791ace",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261204185142_notification_scheduler_privacy.sql",
+      "sha256": "9d3643f10c760a0fb6b6f546b02f6feab14f464d2349159d6669eea5a7e8e305",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261204185540_notification_signed_scheduler.sql",
+      "sha256": "5785d30d0d0d866c1e0a96c32b59f17fd72f76fa839ae38ff56977b151dfea0a",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261204193230_admin_insights.sql",
+      "sha256": "c5b874261039854cb6a2ee9c7a8e723871d466c2b66be15baf457a9411776ee7",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261204194709_admin_insights_validation.sql",
+      "sha256": "82bf3901045cafca1ae51874dc3b88896c8f373c8b218ec56e7bd6d5d7c088f5",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261205003138_admin_insights_query_names.sql",
+      "sha256": "57fee64c293016a59711f00a25aa525176594c0d746c03a17bc6bcdaa85cc4be",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261205003921_admin_insights_query_indexes.sql",
+      "sha256": "9f5ac22a376ea9ca83fd75b4bb6ac7ca10f8f17aeb7cf4ffeabdf42938daef4d",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261205054933_privacy_lifecycle.sql",
+      "sha256": "13d79a91c9b1e87a49634b59595c733f1d6f01c32ad312d1697d6809c55e8051",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261205054949_security_auth_lock_clock.sql",
+      "sha256": "cef9a490f15d8cc1a2eb4bbe88be66069db5a72785b674f3209521fbb8c8c29e",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261205060215_abuse_retention_boundaries.sql",
+      "sha256": "226c3314805599ad4a25291ab418f92e6b5e8a517d961a9a627078c20632b3f1",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261205061618_privacy_export_runtime.sql",
+      "sha256": "e30c282256c6e1b37086f5a3d3064768170a18906a7486fed63d9c30b964c28b",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261205062133_privacy_review_runtime.sql",
+      "sha256": "a9d23f8ef6f609c95049eed7a7a89c6e4128070e1264bf6cce7a85ce6497f98b",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261205143203_security_final_authorization.sql",
+      "sha256": "739b944df5a907cb1c5b8f1df23157f8603b332557657ea43c79988eab941017",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261212183254_platform_taxonomy.sql",
+      "sha256": "01ffd7a1d7ef13bcedae6cd9fbc2522ac19ea8b1a4dbad7852b3052aa89bf1e9",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261213080000_public_availability_days.sql",
+      "sha256": "6538b4343c44fc2636effd6844cf40aefe130d2675a927acbe8bca25b5f65a8f",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261213220000_professional_onboarding.sql",
+      "sha256": "2b7a109e468a2c0b408778ea183ee4b17b2edd032407b41201af9453107eb56b",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261214120000_business_setup_preferences.sql",
+      "sha256": "63ae243bc4dbed0d86ecc0f61b76c79c427f592b27809c6f30389c082679e796",
+      "recorded": true
+    },
+    {
+      "path": "supabase/migrations/20261215072705_owner_extended_professional_hours.sql",
+      "sha256": "b7181499fa24b1094d3ca6d9b01a81f77ca6a9baee2451756a14f197e205def2",
+      "recorded": false
+    }
+  ],
+  "proposals": [
+    {
+      "path": "supabase/proposals/20261222120000_professional_profile_photos.sql",
+      "sha256": "b5194cca86c17b92b737e8a801c2c7f0c50d80c0bf5a145cf54f5eaccb1d2671",
+      "applyByAudit": false
+    },
+    {
+      "path": "supabase/proposals/onboarding-optional-description.sql",
+      "sha256": "768be18addd6759055bd492b8cd83fda909a9db33a24fefb9daebff7285d978d",
+      "applyByAudit": false
+    },
+    {
+      "path": "supabase/proposals/post-approval-business-edits.sql",
+      "sha256": "3c0a97125bb4e1fc5c15b1de8c2adf85bb22185d16dda2f0b50041febe543a07",
+      "applyByAudit": false
+    },
+    {
+      "path": "supabase/proposals/production-fk-indexes.rollback.sql",
+      "sha256": "4ca5061d6f09787aeb193f2a88179c7c109960e7412fbcbd716e35f33a1191f4",
+      "applyByAudit": false
+    },
+    {
+      "path": "supabase/proposals/production-fk-indexes.sql",
+      "sha256": "0a109fdba55f36065c7a237007dd3afdc94c82c3487f2afc16443c68e40f7644",
+      "applyByAudit": false
+    },
+    {
+      "path": "supabase/proposals/production-media-cleanup-fence.rollback.sql",
+      "sha256": "11355f9b9f6bd52d16b498c11d1712115f6d82a856df47e68046fa624f71ecbe",
+      "applyByAudit": false
+    },
+    {
+      "path": "supabase/proposals/production-media-cleanup-fence.sql",
+      "sha256": "b01f53be76052f605c995d5112ae470ac640216294cb36e32e4d7e044e4c949c",
+      "applyByAudit": false
+    },
+    {
+      "path": "supabase/proposals/published-business-updates.sql",
+      "sha256": "66890fb8d177803e57eabe3407d78c3871466875dfeee17714f85f394b286671",
+      "applyByAudit": false
+    },
+    {
+      "path": "supabase/proposals/restrict-event-trigger-execution.sql",
+      "sha256": "bf6f63860f12692199a2e865ce8621356d506c62ac2f254d9d6cfff9827a09e6",
+      "applyByAudit": false
+    }
+  ],
+  "installedCapabilities": {
+    "public.get_owner_business": {
+      "exists": true,
+      "checksum": "11b324bde9ffa6ca1ef68441ed0c10c3",
+      "marker": "postApprovalEditsEnabled",
+      "markerPresent": true
+    },
+    "public.commit_business_media": {
+      "exists": true,
+      "checksum": "7adae5db104f4624b6af9e836fc45c9f",
+      "marker": "publication_decisions",
+      "markerPresent": true
+    },
+    "public.commit_professional_photo": {
+      "exists": true,
+      "checksum": "b0d860b0e4c285fce51624c89e37f6c3",
+      "marker": "publication_decisions",
+      "markerPresent": true
+    },
+    "private.profile_ready": {
+      "exists": true,
+      "checksum": "fc4efaf0e8ae53750f8d77ce32933719",
+      "marker": "description",
+      "markerPresent": false
+    },
+    "public.get_business_media": {
+      "exists": true,
+      "checksum": "cc151be10123b18dc8a089f4bf44e1ec",
+      "marker": "staff_id",
+      "markerPresent": true
+    }
+  },
+  "sqlBytePolicy": "UTF-8 LF, enforced by .gitattributes; canonical published Git bytes",
+  "historicalWindowsByteManifest": "sql-manifest-windows-original.json"
+}

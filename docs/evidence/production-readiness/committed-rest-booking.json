@@ -1,0 +1,60 @@
+{
+  "capturedAt": "2026-12-29T15:18:32.486Z",
+  "project": "pdraombytacqqseueuvf",
+  "passed": true,
+  "cleanupOnly": false,
+  "checks": [
+    "committed customer/customer REST race: exactly one success and one SLOT_TAKEN",
+    "Independent SQL connection sees exactly one committed appointment",
+    "Lost-response replay returns the original committed identity",
+    "committed manual/customer REST race: exactly one success and one SLOT_TAKEN",
+    "Independent SQL connection sees exactly one committed appointment",
+    "Lost-response replay returns the original committed identity",
+    "Professional manual REST booking commits its manual source",
+    "Professional manual retry retains one committed identity",
+    "Concurrent identical-key retries converge on one committed record",
+    "Parallel retries persist exactly one appointment",
+    "REST buffer-only overlap rejected",
+    "REST occupied-boundary adjacency accepted",
+    "Customer reschedule commits with authoritative version",
+    "Reschedule frees original occupied slot",
+    "Stale-version reschedule rejected with VERSION_CONFLICT",
+    "Customer cannot create manual business booking",
+    "Manual/customer race returned a committed identity",
+    "Fresh authenticated REST read observes the committed rescheduled booking",
+    "Authoritative committed inventory has zero active overlap pairs",
+    "Synthetic appointments cancelled, business deactivated and Auth users disabled; history retained"
+  ],
+  "httpStatuses": [
+    200,
+    400,
+    200,
+    200,
+    400,
+    200,
+    200,
+    200,
+    200,
+    200,
+    400,
+    200,
+    200,
+    500,
+    403
+  ],
+  "safeErrorCodes": [
+    "SLOT_TAKEN",
+    "SLOT_TAKEN",
+    "SLOT_TAKEN",
+    "VERSION_CONFLICT",
+    "FORBIDDEN"
+  ],
+  "finalized": true,
+  "ddlExecuted": false,
+  "protectedHistoryRetained": true,
+  "physicalDevice": false,
+  "limitations": [
+    "Small isolated development fixture; not production capacity",
+    "Cancelled synthetic history and disabled test identities retained deliberately"
+  ]
+}

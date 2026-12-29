@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-12-29T15:33:11.340401+00:00",
+  "advisories": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "scope": "Registry-reported dependency advisories; not a penetration-test claim",
+  "modernCompatibilityPins": {
+    "glob@>=9": "15.0.19",
+    "minimatch@>=7 <11": "11.0.30"
+  },
+  "legacyCallableGlob7Minimatch3": "unchanged",
+  "noForceOrSuppression": true,
+  "consumerChecks": [
+    "Actual Jest glob.sync alias/ignore/abort",
+    "Actual Expo fingerprint ignore matcher",
+    "Literal escape regression",
+    "Legacy ESLint callable matcher",
+    "Full CI-equivalent verification required"
+  ],
+  "advisoriesAddressed": [
+    "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+    "https://github.com/advisories/GHSA-qxr8-q827-836c",
+    "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+    "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+  ]
+}

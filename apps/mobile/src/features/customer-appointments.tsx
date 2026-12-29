@@ -1,3 +1,4 @@
+import {notifySuccess} from '@rantelio/api-client/feedback';
 import {NativeBookingConfirmation} from './booking-confirmation';
 import {CustomerReview} from './customer-account';
 import {BookingRecoveryPanel} from './booking-recovery';
@@ -14,6 +15,7 @@ import {useAuth} from '../lib/auth-context';
 import {bookingTransport,bookingStorage,bookingRequestKey} from '../lib/booking-client';
 import {Action,Chip,Choice,Field,Label,Notice,Page,Panel,Row} from '../components/ui';
 import {BookingFailure} from './live-booking';
+import {ProfessionalAvatar} from '../components/professional-avatar';
 
 export function NativeAppointmentSummary({appointment:a}:{appointment:CustomerAppointment}){
  const {t,locale}=usePreview();const status={confirmed:t.bookingConfirmed,cancelled:t.bookingCancelled,completed:t.bookingCompleted,no_show:t.bookingNoShow}[a.status];
@@ -45,7 +47,7 @@ export function LiveAppointments({id}:{id?:string}){
  async function mutate(operation:'cancel'|'reschedule'){
   if(!appointment||pending.busy||(operation==='reschedule'&&(!selected||!offers.includes(selected)||searching)))return;
   const result=await pending.run(operation==='cancel'?{operation,payload:{id:appointment.id,expectedVersion:appointment.version,idempotencyKey:bookingRequestKey(),reason:null}}:selected?{operation,payload:{id:appointment.id,expectedVersion:appointment.version,idempotencyKey:bookingRequestKey(),startsAt:selected.startsAt,staffId:selected.staffId,expectedPriceCents:appointment.priceCents}}:undefined);
-  if(result)refresh();else setAttempt(n=>n+1);
+  if(result){notifySuccess('bookingUpdated',{actor:user??undefined,key:`${result.id}:${result.version}`});refresh();}else setAttempt(n=>n+1);
  }
  function download(a:CustomerAppointment){if(Platform.OS!=='web')return;const url=URL.createObjectURL(new Blob([calendarEvent(a)],{type:'text/calendar;charset=utf-8'}));const anchor=document.createElement('a');anchor.href=url;anchor.download=`rantelio-${a.id}.ics`;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  return <Page title={id&&confirmed==='1'&&appointment?.status==='confirmed'?t.bookingCommitted:id?t.bookingDetails:t.bookingAppointments} synthetic={false}>
@@ -55,7 +57,7 @@ export function LiveAppointments({id}:{id?:string}){
    {pending.blocked&&<BookingRecoveryPanel recovery={pending} onCommitted={()=>refresh()} onCleared={refresh}/>}
    {pending.confirmation&&<Notice>{pending.confirmation.status==='cancelled'?t.bookingCancelled:t.bookingConfirmed} · {pending.confirmation.reference}</Notice>}
    {!state.loading&&state.key===readKey&&!state.error&&!items.length&&<Notice>{t.bookingNoAppointments}</Notice>}
-   {items.map(a=><Panel key={a.id}>{id&&a.status==='confirmed'&&user?<NativeBookingConfirmation appointment={a} actor={user} locale={locale}/>:<NativeAppointmentSummary appointment={a}/>}{a.status==='completed'&&<CustomerReview appointmentId={a.id}/>}{!id?<Action title={t.bookingDetails} href={`/appointment/${a.id}`} secondary/>:<>
+   {items.map(a=><Panel key={a.id}><ProfessionalAvatar businessId={a.businessId} businessSlug={a.businessSlug} staffId={a.staffId} name={a.staffName}/>{id&&a.status==='confirmed'&&user?<NativeBookingConfirmation appointment={a} actor={user} locale={locale}/>:<NativeAppointmentSummary appointment={a}/>}{a.status==='completed'&&<CustomerReview appointmentId={a.id}/>}{!id?<Action title={t.bookingDetails} href={`/appointment/${a.id}`} secondary/>:<>
     {Platform.OS==='web'?<Action title={t.bookingCalendar} onPress={()=>download(a)} secondary/>:<Notice>{t.bookingCalendarNative}</Notice>}
     <Action title={t.bookingRebook} href={`/booking/${a.businessSlug}/service?locationId=${a.locationId}&serviceId=${a.serviceId}&staffId=${a.staffId}`}/>
     {a.status==='confirmed'&&<><Action title={t.bookingCancel} disabled={pending.busy||pending.blocked} onPress={()=>setAction('cancel')} secondary/><Action title={t.bookingReschedule} disabled={pending.busy||pending.blocked} onPress={()=>{setAction('reschedule');setStaff(a.staffId);setDate(cyprusDate(a.startsAt));}} secondary/></>}

@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-28T17:26:03.463Z",
+  "readOnly": true,
+  "project": "pdraombytacqqseueuvf",
+  "photos": [
+    {
+      "id": "af341aac-ebc4-4646-8f21-2b3c39cf10ab",
+      "approved": false,
+      "stored": true,
+      "mime": "image/jpeg",
+      "bytes": 164232,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "id": "dae4c2bd-2b5c-4f34-893c-a8cb30024829",
+      "approved": false,
+      "stored": true,
+      "mime": "image/jpeg",
+      "bytes": 139983,
+      "width": 900,
+      "height": 1600
+    }
+  ]
+}

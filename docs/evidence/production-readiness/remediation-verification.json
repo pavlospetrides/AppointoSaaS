@@ -1,0 +1,114 @@
+{
+  "capturedAt": "2026-12-29T13:59:39.158878+00:00",
+  "decision": "NO-GO",
+  "head": "b8e0ed7ad0e6b2ab0298a2f58a0fd9a75302befa",
+  "pr24": {
+    "capturedAt": "2026-12-29T13:54:15.969Z",
+    "number": 24,
+    "draft": true,
+    "state": "open",
+    "head": "b8e0ed7ad0e6b2ab0298a2f58a0fd9a75302befa"
+  },
+  "runtime": {
+    "node": "24.22.3",
+    "npm": "11.19.1"
+  },
+  "cleanInstall": {
+    "packages": 1512,
+    "exit": 0,
+    "isolatedSource": ".tools/production-audit-clean"
+  },
+  "ciEquivalent": {
+    "command": "npm run verify",
+    "exit": 0,
+    "initialShared": 560,
+    "initialNative": 317,
+    "builds": [
+      "Next.js",
+      "Expo Android/iOS/web/DOM"
+    ],
+    "expoCompatibility": "passed",
+    "expoDoctor": "20/20"
+  },
+  "finalFollowUp": {
+    "shared": 563,
+    "native": 318,
+    "nativeSuites": 50,
+    "browser": 133,
+    "browserMinutes": 6.9,
+    "fullLintAndTypes": "passed",
+    "finalChangedApiAndToolsLintTypes": "passed",
+    "strictTransitiveDeclarations": "skipLibCheck:false; passed",
+    "edgeFrozenChecks": "2 passed"
+  },
+  "dependencyAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 20,
+    "high": 0,
+    "critical": 0,
+    "total": 20
+  },
+  "highAdvisoryGateExit": 0,
+  "authenticatedMedia": {
+    "latestHttpsLogoCover": {
+      "checks": 14,
+      "evidence": "remediation-authenticated-final-https.json"
+    },
+    "httpsProfessionalReplacementDeletion": {
+      "checks": 11,
+      "evidence": "remediation-professionals-https.json"
+    },
+    "twoOwnerLoopbackHosted": {
+      "checks": 25,
+      "evidence": "remediation-full-media-local.json"
+    },
+    "mockedResponses": false,
+    "physicalDevice": false
+  },
+  "hostedBooking": {
+    "checks": 23,
+    "allAppointmentsRolledBack": true,
+    "ddlExecuted": false,
+    "evidence": "booking-rollback-races.json",
+    "committedRestRaceVerified": false
+  },
+  "schema": "schema-reconciliation.json",
+  "exposureAndLiveBundle": "remediation-runtime-and-exposure.json",
+  "hostedPreservation": "remediation-hosted-final-state.json",
+  "nativeReleaseGuards": {
+    "webPreflight": 1,
+    "mobilePreflight": 1,
+    "productionExpoConfig": 1,
+    "expected": "ENVIRONMENT_NOT_PROVISIONED; intentionally blocked"
+  },
+  "backup": {
+    "offlineManifestAndIsolationRegressions": "passed",
+    "realEncryptedBackupVerified": false,
+    "restoreRehearsed": false
+  },
+  "excludedAsPasses": [
+    "Initial browser invocation aborted after discovering global Node24.11.1; full pinned24.22.3 rerun passed133/133",
+    "Initial exposure probe incorrectly expected GET on upload URL; intentional404 preserved, correct proxy readiness/direct Next route and actual authenticated uploads verified",
+    "Initial Jest ESM adapter failure led to test-only module-format bridge; no dependency source patch or assertions removed"
+  ],
+  "remainingGates": [
+    "Reviewed recovery/cleanup SQL engine compilation, retirement/late-write races and authorized installation; migration ledger repair approval",
+    "Independent staging/production projects, permanent host/TLS/managed secrets and actual maximum-size production transport/load",
+    "Committed REST booking races, admin-MFA/revocation and staging security acceptance",
+    "Actual encrypted backup and isolated restore rehearsal with approved RPO/RTO/retention",
+    "Reviewed native identities/version/EAS project, signing/runners and signed iOS/Android physical-device matrix",
+    "Remaining moderate tooling advisories and provider/legal/privacy activation decisions"
+  ],
+  "prohibitedActionsPerformed": {
+    "sqlInstallation": false,
+    "ledgerRepair": false,
+    "push": false,
+    "merge": false,
+    "deployment": false,
+    "purchase": false,
+    "providerActivation": false
+  },
+  "physicalDeviceAcceptance": "not performed",
+  "progress": "18/21; Stage1.8 blocked; separate P0 investigation open"
+}

@@ -30,7 +30,7 @@ function usePreviewState() {
   const [catalogueMode,setCatalogueMode]=useState<'live'|'synthetic'>(process.env.EXPO_PUBLIC_DATA_MODE==='synthetic'?'synthetic':'live');
   const toggleFavorite = (id: string) => setFavorites(current => current.includes(id) ? current.filter(value => value !== id) : [...current,id]);
   useEffect(() => { if (typeof document !== 'undefined') { document.documentElement.lang = locale; document.documentElement.style.colorScheme = theme; } },[locale,theme]);
-  return { preferenceStore,preferences,appearance,setAppearance,locale,setLocale,theme,setTheme,state,setState,favorites,toggleFavorite,draft,setDraft,city,setCity,notifications,setNotifications,catalogueMode,setCatalogueMode,t:messages[locale],colors:palettes[theme] };
+  return { preferenceStore,preferences,appearance,setAppearance,locale,setLocale,theme,setTheme,state,setState,favorites,toggleFavorite,draft,setDraft,city,setCity,notifications,setNotifications,catalogueMode:(process.env.EXPO_PUBLIC_APP_ENV??'development')==='development'?catalogueMode:'live' as const,setCatalogueMode,t:messages[locale],colors:palettes[theme] };
 }
 const Context = createContext<ReturnType<typeof usePreviewState> | null>(null);
 export function PreviewProvider({ children }: { children: ReactNode }) { const value = usePreviewState(); return <Context value={value}>{children}</Context>; }

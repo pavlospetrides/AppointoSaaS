@@ -1,16 +1,20 @@
-import {lazy,Suspense,useEffect,useRef,useState} from 'react';
-import type {CustomerAppointment} from '@rantelio/contracts';
-import {claimBookingPrint} from '@rantelio/api-client';
-import {bookingConfirmationLines} from '@rantelio/domain';
-import {Action,Label,Panel} from '../components/ui';
+import {Component,lazy,Suspense,useEffect,useRef,useState,type ReactNode} from 'react';
+import type {ReceiptAppointment} from '@rantelio/domain';
+import {NativeStaticConfirmation} from './booking-confirmation-static';
+import {claimBookingPrint,claimManagementBookingPrint} from '@rantelio/api-client';
+import {bookingConfirmationLines,bookingConfirmationDestination} from '@rantelio/domain';
+import {Action,Label} from '../components/ui';
 import {bookingStorage} from '../lib/booking-client';
+export {NativeStaticConfirmation} from './booking-confirmation-static';
 const ReceiptPrinter=lazy(()=>import('./receipt-printer').catch(()=>({default:NativeStaticConfirmation})));
-export function NativeBookingConfirmation({appointment:a,actor,locale}:{appointment:CustomerAppointment;actor:string;locale:'en'|'el'}){
- const scope=`${actor}:${a.id}`,pending=useRef<{scope:string;task:Promise<boolean>}|null>(null),[play,setPlay]=useState(''),c=bookingConfirmationLines(a,locale);
- useEffect(()=>{let active=true;if(!pending.current||pending.current.scope!==scope)pending.current={scope,task:claimBookingPrint(bookingStorage,actor,a.id)};void pending.current.task.then(allowed=>{if(active&&allowed)setPlay(scope);});return()=>{active=false;};},[scope,actor,a.id]);
- return <><Label kind="title">{c.title}</Label>{play===scope?<Suspense fallback={<NativeStaticConfirmation appointment={a} locale={locale}/>}><ReceiptPrinter appointment={a} locale={locale}/></Suspense>:<NativeStaticConfirmation appointment={a} locale={locale}/>}<Action title={c.appointments} href="/appointments"/><Action title={c.home} href="/" dismissTo secondary/></>;
+export function NativeBookingConfirmation({appointment:a,actor,locale,businessId,onReturn}:{appointment:ReceiptAppointment;actor:string;businessId?:string;onReturn?:()=>void;locale:'en'|'el'}){
+ const scope=`${actor}:${businessId??'customer'}:${a.id}`,pending=useRef<{scope:string;task:Promise<boolean>}|null>(null),[play,setPlay]=useState(''),c=bookingConfirmationLines(a,locale);
+ useEffect(()=>{let active=true;if(!pending.current||pending.current.scope!==scope)pending.current={scope,task:businessId?claimManagementBookingPrint(bookingStorage,actor,businessId,{id:a.id,businessId:a.businessId,status:a.status,source:a.source,version:a.version}):claimBookingPrint(bookingStorage,actor,a.id)};const timeout=setTimeout(()=>{active=false;},5000);void pending.current.task.then(allowed=>{if(active&&allowed)setPlay(scope);}).catch(()=>{}).finally(()=>clearTimeout(timeout));return()=>{active=false;clearTimeout(timeout);};},[scope,actor,a.id,a.businessId,a.status,a.source,a.version,businessId]);
+ return <><Label kind="title">{c.title}</Label>{play===scope?<PrinterBoundary key={scope} fallback={<NativeStaticConfirmation appointment={a} locale={locale}/>}><Suspense fallback={<NativeStaticConfirmation appointment={a} locale={locale}/>}><ReceiptPrinter appointment={a} locale={locale}/></Suspense></PrinterBoundary>:<NativeStaticConfirmation appointment={a} locale={locale}/>}<Action title={businessId?(locale==='el'?'\u0395\u03c0\u03b9\u03c3\u03c4\u03c1\u03bf\u03c6\u03ae \u03c3\u03c4\u03bf \u03b7\u03bc\u03b5\u03c1\u03bf\u03bb\u03cc\u03b3\u03b9\u03bf':'Return to business calendar'):c.appointments} href={onReturn?undefined:bookingConfirmationDestination(businessId?{kind:'business',businessId}:{kind:'customer'},'native')} onPress={onReturn} dismissTo={Boolean(businessId)}/>{!businessId&&<Action title={c.home} href="/" dismissTo secondary/>}</>;
 }
-export function NativeStaticConfirmation({appointment:a,locale}:{appointment:CustomerAppointment;locale:'en'|'el'}){
- const c=bookingConfirmationLines(a,locale);
- return <Panel><Label style={{letterSpacing:3,textAlign:'center',fontWeight:'700'}}>RANTELIO</Label><Label kind="title">{c.business}</Label><Label>{c.location}</Label>{c.rows.map(([label,value])=><Panel key={label} style={{padding:8,borderWidth:0}}><Label kind="small">{label}</Label><Label selectable>{value}</Label></Panel>)}<Label style={{fontWeight:'700'}}>{c.pay}</Label><Label>{c.collected}</Label><Label kind="small">{c.notice}</Label></Panel>;
+/** Lazy-load and render failures both retain readable authoritative details. */
+export class PrinterBoundary extends Component<{children:ReactNode;fallback:ReactNode},{failed:boolean}>{
+ state={failed:false};
+ static getDerivedStateFromError(){return {failed:true};}
+ render(){return this.state.failed?this.props.fallback:this.props.children;}
 }

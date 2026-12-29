@@ -1,0 +1,8 @@
+{
+  "capturedAt": "2026-12-29T18:35:45.240Z",
+  "stagedFiles": 278,
+  "publicArtifacts": 249,
+  "configuredPrivateValueMatches": 0,
+  "scope": "Exact configured private values and live secret prefix; no OCR or blanket secret-discovery proof",
+  "credentialsOrPrivateFilesPublished": false
+}

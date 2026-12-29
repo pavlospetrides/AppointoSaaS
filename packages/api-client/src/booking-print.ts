@@ -14,3 +14,11 @@ export async function claimBookingPrint(storage:IntentStorage,actor:string,id:st
  const task=async()=>{const key=`rantelio.booking.printed.v1.${actor}.${id}`;if(await storage.getItem(key)!==null)return false;await storage.setItem(key,'1');return await storage.getItem(key)==='1';};
  try{return storage.withLock?await storage.withLock(actor,task):await task();}catch{return false;}
 }
+
+/** Only the authorized manual-booking readback path calls this; never URL state. */
+export async function claimManagementBookingPrint(storage:IntentStorage,actor:string,business:string,result:Pick<BookingConfirmation,'id'|'businessId'|'status'|'source'|'version'>){
+ if(!actor||result.businessId!==business||result.status!=='confirmed'||result.source!=='manual'||result.version!==1)return false;
+ const scope=`business:${actor}:${business}:${result.id}`;if(claimed.has(scope))return false;claimed.add(scope);
+ const task=async()=>{const key=`rantelio.booking.printed.business.v1.${actor}.${business}.${result.id}`;if(await storage.getItem(key)!==null)return false;await storage.setItem(key,'1');return await storage.getItem(key)==='1';};
+ try{return storage.withLock?await storage.withLock(actor,task):await task();}catch{return false;}
+}

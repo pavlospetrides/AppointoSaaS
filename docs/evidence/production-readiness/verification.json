@@ -1,0 +1,192 @@
+{
+  "checkedAt": "2026-12-29",
+  "decision": "NO-GO",
+  "head": "b8e0ed7ad0e6b2ab0298a2f58a0fd9a75302befa",
+  "workingTreeUnpushed": true,
+  "platform": "Windows; CI-equivalent commands, not a new remote GitHub run",
+  "physicalDeviceAcceptancePerformed": false,
+  "nativeSignedBuildPerformed": false,
+  "linuxContainerBuildPerformed": false,
+  "productionDeploymentPerformed": false,
+  "sqlApplied": false,
+  "checks": {
+    "cleanInstall": {
+      "passed": true,
+      "packagesAdded": 1511,
+      "command": "npm ci",
+      "log": ".tools/audit-clean-install-final.log",
+      "logSha256": "63acf4945d8b3b357f5141c3373e6b6b46e22fabfbc92048d6dadb5619801b22"
+    },
+    "ciEquivalent": {
+      "passed": true,
+      "sharedAtRun": 543,
+      "native": 315,
+      "nativeSuites": 49,
+      "webAndMobileExports": true,
+      "compatibility": true,
+      "doctor": "20/20",
+      "log": ".tools/audit-final-ci-equivalent.log",
+      "logSha256": "c1a36ddb7a19823b45d0841448afa15b0ca4252760509a2f53282e3eb496589c"
+    },
+    "finalShared": {
+      "passed": true,
+      "tests": 545,
+      "files": 77,
+      "log": ".tools/audit-final-shared.log",
+      "logSha256": "b0c8432222f80d6563525ccb6d1fc1e5887906fe5a8724f1009630490830b3a1"
+    },
+    "finalLint": {
+      "passed": true,
+      "log": ".tools/audit-final-lint.log",
+      "logSha256": "78b9c8ca57bacd039b42d59236be2e750a9356878ff42362031278468152a020"
+    },
+    "finalTypecheck": {
+      "passed": true,
+      "log": ".tools/audit-final-typecheck.log",
+      "logSha256": "6e5494016bd9c657d896867c26c112aad0295cd16da1055ec3836e72101654aa"
+    },
+    "browser": {
+      "passed": true,
+      "tests": 133,
+      "mockedFixtureEvidence": true,
+      "duration": "7.6m",
+      "log": ".tools/audit-browser-final.log",
+      "logSha256": "b7df6bbadb7a4873d1fc9e16d7c45a8a0e79c99841b059fb30f86ac85c25c014"
+    },
+    "edgeAi": {
+      "passed": true,
+      "tool": "deno2.9.6 check --frozen",
+      "log": ".tools/audit-edge-ai.log",
+      "logSha256": "e6e62530e6954befc826b7e709579513dd7b94a2df3b2ca485e415c73da0d7ef"
+    },
+    "edgeNotifications": {
+      "passed": true,
+      "tool": "deno2.9.6 check --frozen",
+      "log": ".tools/audit-edge-notification.log",
+      "logSha256": "c9756cf9ef369bab716b2562b0f9c5007deec16124ea6f72a7a7f5c0a887f46b"
+    },
+    "directBodyTimeout": {
+      "checkedAt": "2026-12-29T11:46:48.189Z",
+      "physicalDevice": false,
+      "mocked": false,
+      "transport": "Direct Next loopback; bypasses development media proxy",
+      "authenticated": false,
+      "passed": true,
+      "status": 408,
+      "code": "TIMEOUT",
+      "stage": "multipart",
+      "elapsedMs": 30015
+    },
+    "finalHttpsMedia": {
+      "passed": true,
+      "startedAt": "2026-12-29T11:46:28.754Z",
+      "finishedAt": "2026-12-29T11:47:02.540Z",
+      "origin": "<temporary-development-origin>",
+      "physicalDevice": false,
+      "mockedResponses": false,
+      "checks": [
+        "The shared API rejects unauthenticated writes",
+        "Foreign and tunnel browser Origins fail; spoofed forwarded headers cannot bypass CSRF",
+        "A native-shaped but forged bearer passes origin policy and is rejected at verified session",
+        "Concurrent logo requests use one stable ID; HTTP 201/201",
+        "Ordinary owner uploads logo; association and private Storage bytes match",
+        "Replay of logo keeps exactly one attachment and Storage object",
+        "Persisted logo removed through authenticated API",
+        "Concurrent cover requests use one stable ID; HTTP 201/201",
+        "Ordinary owner uploads cover; association and private Storage bytes match",
+        "Replay of cover keeps exactly one attachment and Storage object",
+        "Persisted cover removed through authenticated API",
+        "The shared server still rejects invalid image content",
+        "The development tunnel exposes no admin/application pages",
+        "Pre-existing protected data preserved after invocation-owned cleanup"
+      ]
+    },
+    "fullMediaLoopback": {
+      "passed": true,
+      "startedAt": "2026-12-29T11:30:18.477Z",
+      "finishedAt": "2026-12-29T11:33:54.393Z",
+      "origin": "http://127.0.0.1:3184",
+      "physicalDevice": false,
+      "mockedResponses": false,
+      "checks": [
+        "The shared API rejects unauthenticated writes",
+        "Foreign and tunnel browser Origins fail; spoofed forwarded headers cannot bypass CSRF",
+        "A native-shaped but forged bearer passes origin policy and is rejected at verified session",
+        "Other business owner cannot create professional",
+        "Ordinary owner uploads professional; association and private Storage bytes match",
+        "Anonymous and other-owner reads of draft professional are denied",
+        "Other owner cannot replace/delete professional or relabel its business",
+        "A second unlisted owner uploads/removes its own professional through the identical API",
+        "An owner cannot attach another business professional",
+        "Authorized professional replacement/removal and Storage cleanup succeed",
+        "Other business owner cannot create logo",
+        "Ordinary owner uploads logo; association and private Storage bytes match",
+        "Anonymous and other-owner reads of draft logo are denied",
+        "Other owner cannot replace/delete logo or relabel its business",
+        "A second unlisted owner uploads/removes its own logo through the identical API",
+        "Authorized logo replacement/removal and Storage cleanup succeed",
+        "Other business owner cannot create cover",
+        "Ordinary owner uploads cover; association and private Storage bytes match",
+        "Anonymous and other-owner reads of draft cover are denied",
+        "Other owner cannot replace/delete cover or relabel its business",
+        "A second unlisted owner uploads/removes its own cover through the identical API",
+        "Authorized cover replacement/removal and Storage cleanup succeed",
+        "The shared server still rejects invalid image content",
+        "The development tunnel exposes no admin/application pages",
+        "Pre-existing protected data preserved after invocation-owned cleanup"
+      ]
+    },
+    "professionalLoopback": {
+      "passed": true,
+      "startedAt": "2026-12-29T11:26:46.584Z",
+      "finishedAt": "2026-12-29T11:29:54.342Z",
+      "origin": "http://127.0.0.1:3184",
+      "physicalDevice": false,
+      "mockedResponses": false,
+      "checks": [
+        "The shared API rejects unauthenticated writes",
+        "Foreign and tunnel browser Origins fail; spoofed forwarded headers cannot bypass CSRF",
+        "A native-shaped but forged bearer passes origin policy and is rejected at verified session",
+        "A stored pending professional photo remains hidden, including from owner cookies/bearer on the public avatar route",
+        "Approved JPEG traverses the actual public catalogue and private Storage proxy",
+        "An employee cannot be relabeled into another tenant",
+        "Verified-business PNG replacement is public immediately and retains published status without another review",
+        "Approved PNG replacement survives fresh clients and uncached HTTP readback",
+        "Deletion removes the public projection and avatar; no stale image URL remains",
+        "The development tunnel exposes no admin/application pages",
+        "Pre-existing protected data preserved after invocation-owned cleanup"
+      ]
+    },
+    "runtime": {
+      "checkedAt": "2026-12-29T11:49:16.578Z",
+      "origin": "<temporary-development-origin>",
+      "expoUrl": "exp://<LAN_IP>:8183",
+      "physicalDevice": false,
+      "leaseReady": true,
+      "upstreamReady": true,
+      "httpsStatus": 200,
+      "httpsUpstreamReady": true,
+      "iosBundleStatus": 200,
+      "marker10": true,
+      "endpointEmbedded": true,
+      "originDiscovery": true,
+      "nodeForgeVersion": "1.6.0"
+    },
+    "credentialExposure": {
+      "checkedAt": "2026-12-29T11:49:26.160Z",
+      "method": "Exact configured private-value byte scan; not image OCR or a full entropy-based secret audit",
+      "sources": 1180,
+      "artifacts": 249,
+      "privateValuesMatched": 0,
+      "passed": true
+    }
+  },
+  "limitations": [
+    "Six high and22 moderate dependency findings remain; production dependency scope has2 high.",
+    "No fresh hosted booking concurrency/admin-MFA/restore run. Existing booking harness teardown contains unapproved DDL.",
+    "SQL fence/index proposals have offline structural checks only; expired-operation recovery adoption remains open.",
+    "Initial browser130/133 corrected stale image-route mocks and omitted saved prop in test harness; final full133/133.",
+    "Initial native0-test result rejected; portable discovery/fail-on-zero enabled; final49 suites315 tests.",
+    "An intermediate HTTPS professional run failed during tunnel instability; not counted as passed. Real loopback11/11 covers replacement/deletion; final rebuilt HTTPS smoke14/14."
+  ]
+}

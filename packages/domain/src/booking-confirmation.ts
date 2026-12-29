@@ -1,6 +1,7 @@
 import type {CustomerAppointment} from '@rantelio/contracts';
+export type ReceiptAppointment=Pick<CustomerAppointment,'id'|'businessId'|'status'|'source'|'version'|'businessName'|'address'|'city'|'reference'|'serviceName'|'staffName'|'staffId'|'priceCents'|'startsAt'|'endsAt'>;
 /** All implemented business locations enforce Europe/Nicosia in the SQL schema. */
-export function bookingConfirmationLines(a:CustomerAppointment,locale:'en'|'el'){
+export function bookingConfirmationLines(a:ReceiptAppointment,locale:'en'|'el'){
  const el=locale==='el',timeZone='Europe/Nicosia';
  const date=new Intl.DateTimeFormat(el?'el-CY':'en-GB',{timeZone,dateStyle:'full'}).format(new Date(a.startsAt));
  const clock=new Intl.DateTimeFormat(el?'el-CY':'en-GB',{timeZone,hour:'2-digit',minute:'2-digit',hour12:false});

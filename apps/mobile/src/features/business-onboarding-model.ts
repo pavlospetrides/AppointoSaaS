@@ -1,3 +1,4 @@
+import {currentMediaOrigin,mediaDiscoveryEnabled} from '../lib/media-origin';
 import type {BusinessDraft,OwnerBusiness,WeeklyInterval} from '@rantelio/contracts';
 import {scheduleBatchSchema} from '@rantelio/contracts';
 
@@ -13,5 +14,6 @@ export function restorePendingOperation(raw:string|null,actor:string,business:st
  try{const p=JSON.parse(raw??'null');return p&&p.actor===actor&&p.business===business&&/^[a-f0-9-]{36}$/i.test(p.requestId)&&['service','staff','exception','settings','schedules'].includes(p.action)&&(p.id===null||typeof p.id==='string')&&p.definition&&typeof p.definition==='object'&&!Array.isArray(p.definition)&&(p.action!=='schedules'||scheduleBatchSchema.safeParse(p.definition.targets).success)?p:null;}catch{return null;}
 }
 export function businessWebUrl(path:string):string|null{
- try{const url=new URL(process.env.EXPO_PUBLIC_SITE_URL??'');if(url.protocol!=='https:'&&!(url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname)))return null;if(url.username||url.password||url.search||url.hash)return null;return `${url.origin}${path}`;}catch{return null;}
+ if(path.startsWith('/api/business-media')&&mediaDiscoveryEnabled()&&!currentMediaOrigin())return null;
+ try{const url=new URL(path.startsWith('/api/business-media')?(currentMediaOrigin()??process.env.EXPO_PUBLIC_SITE_URL??''):(process.env.EXPO_PUBLIC_SITE_URL??''));if(url.protocol!=='https:'&&!(url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname)))return null;if(url.username||url.password||url.search||url.hash)return null;return `${url.origin}${path}`;}catch{return null;}
 }

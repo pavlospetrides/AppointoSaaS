@@ -1,4 +1,5 @@
 'use client';
+import {notifySuccess,operationSuccess} from '@rantelio/api-client/feedback';
 import {canEditBusiness} from '@rantelio/domain';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
@@ -69,7 +70,7 @@ function BusinessWizard({categories,initialBusinessId='',initialStep}:WizardProp
    throw error;
   }
   if(currentActor.current!==command.expectedActorId)return;
-  await load(command.businessId,data=>assertPersistedOperation(command,receipt,data.workspace,locale));if(currentActor.current!==command.expectedActorId)return;if(command.action==='schedules')setScheduleVersion(v=>v+1);clearOwn();setPending(null);setMessage(c.saved);settled(step===5&&command.action!=='schedules');
+  await load(command.businessId,data=>assertPersistedOperation(command,receipt,data.workspace,locale));if(currentActor.current!==command.expectedActorId)return;if(command.action==='schedules')setScheduleVersion(v=>v+1);clearOwn();setPending(null);setMessage(c.saved);notifySuccess(operationSuccess(command.action,command.id),{actor:command.expectedActorId,key:command.requestId});settled(step===5&&command.action!=='schedules');
  });}
  const save:SaveOperation=async build=>{
   if(mutex.current||!actor||!businessId||pending)return;mutex.current=true;setBusy(true);setMessage('');
@@ -81,11 +82,11 @@ function BusinessWizard({categories,initialBusinessId='',initialStep}:WizardProp
   }else{try{await post('/api/operations',{...input,businessId});}catch(error){
     if(input.action!=='removeException')throw error;
     const reconciled=await load();if(!reconciled||[...reconciled.workspace.closures,...reconciled.workspace.timeOff].some(row=>row.id===input.id))throw error;
-   }await load();setMessage(c.saved);settled(step===5);}}
+   }await load();setMessage(c.saved);notifySuccess('changesSaved',{actor});settled(step===5);}}
   catch(error){setMessage(onboardingError(error,locale));intent.current='stay';}finally{mutex.current=false;setBusy(false);}
  };
  const saveRecord=async(build:()=>OperationInput)=>{const previous=completed.current;await save(build);return completed.current>previous;};
- async function chooseMode(next:'solo'|'team'){if(!actor||mutex.current)throw Error('BUSY');mutex.current=true;setBusy(true);try{await post('/api/business-setup',{action:'preferences',businessId,expectedActorId:actor,teamMode:next});setMode(next);}catch(error){setMessage(onboardingError(error,locale));throw error;}finally{mutex.current=false;setBusy(false);}}
+ async function chooseMode(next:'solo'|'team'){if(!actor||mutex.current)throw Error('BUSY');mutex.current=true;setBusy(true);try{await post('/api/business-setup',{action:'preferences',businessId,expectedActorId:actor,teamMode:next});setMode(next);notifySuccess('changesSaved',{actor});}catch(error){setMessage(onboardingError(error,locale));throw error;}finally{mutex.current=false;setBusy(false);}}
  async function saveBatch(build:()=>ScheduleTarget[]){if(mutex.current||!actor||!businessId||pending)return false;mutex.current=true;setBusy(true);setMessage('');try{const targets=build();if(targets.length)await perform(onboardingOperationSchema.parse({businessId,expectedActorId:actor,requestId:crypto.randomUUID(),id:null,action:'schedules',definition:{targets}}));else settled();return true;}catch(error){setMessage(onboardingError(error,locale));intent.current='stay';return false;}finally{mutex.current=false;setBusy(false);}}
  async function saveProfile(form:FormData){
   if(mutex.current||!actor||pending)return;mutex.current=true;setBusy(true);setMessage('');
@@ -97,8 +98,8 @@ function BusinessWizard({categories,initialBusinessId='',initialStep}:WizardProp
    if(currentActor.current!==actor)throw Error('ACTOR');
    const profile=onboardingProfileFromForm(form,step,id,snapshot?.business,locale);
    await post('/api/business-profile',{action:'save',businessId:id,profile});
-   await load(id,data=>{const field=profileSaveMatches(profile,draftFromBusiness(data.business));if(field)throw new OnboardingValidationError(field,locale==='el'?'? ?????????? ??? ?????????????. ?? ???????? ??? ????????????? ????????? ????.':`The server did not confirm ${field}. Your entries are preserved; retry.`);});
-   setBusinessId(id);setMessage(c.saved);settled();
+   await load(id,data=>{const field=profileSaveMatches(profile,draftFromBusiness(data.business));if(field)throw new OnboardingValidationError(field,locale==='el'?'Η αποθήκευση δεν επιβεβαιώθηκε. Οι αλλαγές σας διατηρούνται. Δοκιμάστε ξανά.':`The server did not confirm ${field}. Your entries are preserved; retry.`);});
+   setBusinessId(id);setMessage(c.saved);notifySuccess('changesSaved',{actor});settled();
   }catch(error){setMessage(onboardingError(error,locale));intent.current='stay';}finally{mutex.current=false;setBusy(false);}
  }
 
@@ -111,7 +112,7 @@ function BusinessWizard({categories,initialBusinessId='',initialStep}:WizardProp
  const form=body.current?.querySelector('form');if(form){if(!form.reportValidity()){intent.current='stay';return;}intent.current=next;form.requestSubmit();}else setMessage(c.required);
  }
  async function retry(){if(!pending||mutex.current)return;mutex.current=true;setBusy(true);try{await perform(pending);}catch{setMessage(c.error);}finally{mutex.current=false;setBusy(false);}}
- async function submit(){if(!b||mutex.current)return;mutex.current=true;setBusy(true);try{await post('/api/business-profile',{businessId:b.id,action:'request'});await load(b.id,data=>{if(data.business.status!=='pending')throw Error('PUBLICATION_NOT_CONFIRMED');});await refresh();setMessage(c.submitted);}catch{await load().catch(()=>{});setMessage(c.error);}finally{mutex.current=false;setBusy(false);}}
+ async function submit(){if(!b||mutex.current)return;mutex.current=true;setBusy(true);try{await post('/api/business-profile',{businessId:b.id,action:'request'});await load(b.id,data=>{if(data.business.status!=='pending')throw Error('PUBLICATION_NOT_CONFIRMED');});await refresh();setMessage(c.submitted);notifySuccess('requestSubmitted',{actor});}catch{await load().catch(()=>{});setMessage(c.error);}finally{mutex.current=false;setBusy(false);}}
  return <><Header/><main id="main" className="page-container onboarding-shell"><div className="page-heading"><h1>{c.title}</h1><Link href="/business-hub">{c.hub}</Link></div>
  <p>{c.step} {step} {c.of} 7</p><progress value={step} max={7} aria-label={`${c.step} ${step} ${c.of} 7`}/><nav className="onboarding-steps" aria-label={c.title}>{c.steps.map((name,i)=><button className="button secondary" key={name} disabled={busy||Boolean(pending)||(!businessId&&i>0)} aria-current={step===i+1?'step':undefined} onClick={()=>move(i+1)}>{i+1}. {name}</button>)}</nav>
  {!businessId&&access?.memberships.some(m=>m.role==='owner')&&<section className="workspace-panel"><h2>{c.choose}</h2>{access.memberships.filter(m=>m.role==='owner').map(m=><p key={m.businessId}><Link href={`/onboarding?businessId=${m.businessId}`}>{m.businessName} — {c.resume}</Link></p>)}</section>}

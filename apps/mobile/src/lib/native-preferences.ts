@@ -1,3 +1,4 @@
+import {notifySuccess} from '@rantelio/api-client/feedback';
 import {accountProfileSchema} from '@rantelio/contracts';
 import type {AccountProfile} from '@rantelio/contracts';
 import type {IntentStorage} from '@rantelio/api-client';
@@ -38,18 +39,19 @@ export class NativePreferences{
     }}
    }catch{/* Corrupt/unsupported local storage never changes authorization. */}
    if(!this.current(generation))return;this.hydrated=true;
-   if(actor)await this.sync();else {this.dirty={};try{await this.persist();if(this.current(generation))this.emit({status:'saved'});}catch{if(this.current(generation))this.emit({status:'offline'});}}
+   if(actor)await this.sync(false,false);else {this.dirty={};try{await this.persist();if(this.current(generation))this.emit({status:'saved'});}catch{if(this.current(generation))this.emit({status:'offline'});}}
   })();
  }
  change(patch:PreferencePatch){
   ++this.revision;this.dirty={...this.dirty,...patch};this.emit({...(patch.appearance?{appearance:patch.appearance}:{}),...(patch.locale?{locale:patch.locale}:{}),...(this.canonical?{profile:apply(this.canonical,this.dirty)}:{}),status:'saving'});
-  const generation=this.generation,revision=this.revision;if(!this.actor)this.dirty={};void this.persist().then(()=>{if(!this.actor&&this.current(generation)&&revision===this.revision)this.emit({status:'saved'});},()=>{if(this.current(generation))this.emit({status:'offline'});});if(this.actor&&this.hydrated)void this.sync();
+  const generation=this.generation,revision=this.revision;if(!this.actor)this.dirty={};void this.persist().then(()=>{if(!this.actor&&this.current(generation)&&revision===this.revision){this.emit({status:'saved'});notifySuccess('preferencesSaved',{actor:'anonymous'});}},()=>{if(this.current(generation))this.emit({status:'offline'});});if(this.actor&&this.hydrated)void this.sync();
  }
  retry=()=>this.sync(true);
- private sync(force=false):Promise<void>{
-  const generation=this.generation,actor=this.actor;if(!actor)return this.persist().then(()=>{if(this.current(generation))this.emit({status:'saved'});},()=>{if(this.current(generation))this.emit({status:'offline'});});if(this.work?.generation===generation)return this.work.task;
+ refresh=()=>this.sync(true,false);
+ private sync(force=false,announce=true):Promise<void>{
+  const generation=this.generation,actor=this.actor;if(!actor)return this.persist().then(()=>{if(this.current(generation)){this.emit({status:'saved'});if(announce)notifySuccess('preferencesSaved',{actor:'anonymous'});}},()=>{if(this.current(generation))this.emit({status:'offline'});});if(this.work?.generation===generation)return this.work.task;
   const task=(async()=>{
-   try{
+   let savedChange=false;try{
     if(force||!this.canonical){const profile=accountProfileSchema.parse(await this.request(signal=>this.transport.load(actor,signal)));if(!this.current(generation))return;this.canonical=profile;}
     const render=()=>{const profile=apply(this.canonical!,this.dirty);this.emit({profile,appearance:profile.preferences.appearance,locale:profile.locale});};render();
     while(Object.keys(this.dirty).length){
@@ -57,9 +59,9 @@ export class NativePreferences{
      await this.request(signal=>this.transport.save(actor,expected,signal));if(!this.current(generation))return;
      const saved=accountProfileSchema.parse(await this.request(signal=>this.transport.load(actor,signal)));if(!this.current(generation))return;
      if(JSON.stringify(saved)!==JSON.stringify(expected))throw Error('PREFERENCE_RECONCILIATION');
-     this.canonical=saved;for(const key of Object.keys(patch) as (keyof PreferencePatch)[])if(this.dirty[key]===patch[key])delete this.dirty[key];render();await this.persist();
+     this.canonical=saved;for(const key of Object.keys(patch) as (keyof PreferencePatch)[])if(this.dirty[key]===patch[key])delete this.dirty[key];render();await this.persist();savedChange=true;
     }
-    if(this.current(generation)){await this.persist();this.emit({status:'saved'});nativeDiagnostic('preferences-confirmed');}
+    if(this.current(generation)){await this.persist();this.emit({status:'saved'});if(announce&&(savedChange||force))notifySuccess('preferencesSaved',{actor});nativeDiagnostic('preferences-confirmed');}
    }catch{if(this.current(generation)){this.emit({status:'offline'});nativeDiagnostic('preferences-pending',{reason:'retry-required'});}}
    finally{if(this.work?.generation===generation)this.work=null;}
   })();this.work={generation,task};return task;

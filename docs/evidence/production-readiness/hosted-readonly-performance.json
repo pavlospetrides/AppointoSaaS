@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-29T11:13:02.134Z",
+  "target": "development",
+  "mocked": false,
+  "physicalDevice": false,
+  "readOnly": true,
+  "workload": "Published marketplace RPC, current development dataset; not a production capacity claim",
+  "concurrency": 3,
+  "samples": 24,
+  "errors": 0,
+  "medianMs": 527,
+  "p95Ms": 2056,
+  "maxMs": 2057
+}

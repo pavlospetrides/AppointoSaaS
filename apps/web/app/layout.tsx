@@ -4,6 +4,7 @@ import { PreviewProvider } from '../src/components/preview-context';
 import './globals.css';
 import { AuthProvider } from '../src/auth/client';
 import {PreferencesBridge} from '../src/account/customer-account';
+import {AppNotifications} from '../src/components/notifications';
 // Nonce-bound Next.js scripts require request-time rendering.
 export const dynamic='force-dynamic';
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body><PreviewProvider><AuthProvider><PreferencesBridge/>{children}</AuthProvider></PreviewProvider></body>
+      <body><PreviewProvider><AuthProvider><AppNotifications><PreferencesBridge/>{children}</AppNotifications></AuthProvider></PreviewProvider></body>
     </html>
   );
 }

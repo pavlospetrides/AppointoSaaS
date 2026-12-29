@@ -1,6 +1,6 @@
 import {expect,test} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
-import {fixtureProfessionalBusiness,fixtureProfessionalPhotoId} from './customer-booking-fixture';
+import {fixtureProfessionalBusiness} from './customer-booking-fixture';
 import {customerId,fixtureRecovery,fixtureAccess,fixtureAppointment,fixtureBusiness,fixtureConfirmation,fixtureDate,fixtureInventory,fixtureOffer,fixtureOption} from './customer-booking-fixture';
 test.beforeEach(async({page})=>{
  await page.clock.setFixedTime(new Date('2026-12-02T00:00:00Z'));
@@ -12,7 +12,7 @@ test.beforeEach(async({page})=>{
 });
 test('professional photos appear in the public team and booking choices without creating a reservation',async({page})=>{
  let writes=0;await page.route('**/auth/session',r=>r.fulfill({json:{access:null}}));
- await page.route(`**/api/business-media/${fixtureProfessionalPhotoId}`,r=>r.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEUlEQVQImWMwCavAihiGlgQAIz9AgbRcu3sAAAAASUVORK5CYII=','base64')}));
+ await page.route('**/api/business-media/professional/**',r=>{const url=new URL(r.request().url());expect(url.pathname).toBe(`/api/business-media/professional/${fixtureBusiness.id}/${fixtureOption.staffId}`);expect(url.searchParams.get('slug')).toBe(fixtureBusiness.slug);return r.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAEUlEQVQImWMwCavAihiGlgQAIz9AgbRcu3sAAAAASUVORK5CYII=','base64')});});
  await page.route('**/api/customer-booking',r=>{const body=r.request().postDataJSON();if(body.operation==='submit')writes++;return r.fulfill({json:{data:body.operation==='profile'?fixtureProfessionalBusiness:body.operation==='inventory'?fixtureInventory:body.operation==='search'?{offers:[],nextCursor:null}:null}});});
  await page.goto(`/book/${fixtureBusiness.slug}`);await page.getByLabel('Service',{exact:true}).selectOption(fixtureOption.serviceId);
  const images=page.getByRole('img',{name:fixtureOption.staffName,exact:true});await expect(images).toHaveCount(2);for(const image of await images.all())await expect.poll(()=>image.evaluate(node=>(node as HTMLImageElement).complete&&(node as HTMLImageElement).naturalWidth>0)).toBe(true);expect(writes).toBe(0);
@@ -101,3 +101,30 @@ for(const kind of ['corrupt','conflict'] as const){
   expect(writes).toHaveLength(kind==='conflict'?2:1);expect(requests.join('')).not.toContain('never-upload-envelope');expect((writes.at(-1) as {payload:{expectedRecoveryToken:string|null}}).payload.expectedRecoveryToken).toBe(token);
  });
 }
+
+for(const mode of ['normal','reduced','unsupported','stalled','blur','render-failure'] as const)test(`receipt design and integrity: ${mode}`,async({page})=>{
+ let writes=0;
+ if(mode==='render-failure')await page.addInitScript(()=>{const match=window.matchMedia;window.matchMedia=query=>{if(query==='(prefers-reduced-motion: reduce)')throw Error('Settings unavailable');return match.call(window,query);};});
+ if(mode==='reduced')await page.emulateMedia({reducedMotion:'reduce'});
+ if(mode==='unsupported'||mode==='stalled')await page.addInitScript(mode=>{
+  const animate=Element.prototype.animate;
+  Element.prototype.animate=function(...args:Parameters<typeof animate>){if(this.closest('.receipt-printer')){if(mode==='unsupported')throw Error('Animation unavailable');const animation=animate.apply(this,args);animation.pause();return animation;}return animate.apply(this,args);};
+ },mode);
+ await page.route('**/auth/session',r=>r.fulfill({json:{access:fixtureAccess}}));
+ await page.route('**/api/customer-booking',r=>{const q=r.request().postDataJSON();if(q.operation==='submit')writes++;return r.fulfill({json:{data:q.operation==='profile'?fixtureBusiness:q.operation==='inventory'?fixtureInventory:q.operation==='search'?{offers:[fixtureOffer],nextCursor:null}:q.operation==='submit'?fixtureConfirmation:q.operation==='appointments'?{appointments:[fixtureAppointment],nextOffset:null}:fixtureRecovery}});});
+ await page.goto(`/book/${fixtureBusiness.slug}`);await page.getByLabel('Service',{exact:true}).selectOption(fixtureOption.serviceId);await page.getByLabel('Appointment date (Cyprus)',{exact:true}).fill(fixtureDate);await page.getByRole('group',{name:/^Time .*Europe\/Nicosia$/}).getByRole('button').first().click();await page.getByRole('button',{name:'Review appointment',exact:true}).click();await page.getByRole('button',{name:'Confirm booking',exact:true}).click();await page.waitForURL(/\/appointment\//);
+ if(mode==='blur'){await expect(page.locator('.receipt-printer')).toHaveAttribute('data-phase','printing');await page.evaluate(()=>window.dispatchEvent(new Event('blur')));}
+ await expect(page.getByText('No payment collected',{exact:true})).toBeVisible();expect(writes).toBe(1);
+ if(mode==='unsupported'||mode==='stalled'||mode==='render-failure'){await expect(page.locator('.receipt-printer')).toHaveCount(0);await expect(page.locator('.confirmation-paper')).toContainText(fixtureAppointment.reference);}
+ else{
+  const printer=page.locator('.receipt-printer');await expect(printer).toHaveAttribute('data-phase','printed');await expect(printer).toContainText(fixtureAppointment.businessName);await expect(printer).toContainText(fixtureAppointment.staffName);await expect(printer).toContainText(fixtureAppointment.serviceName);await expect(printer).toContainText('\u20ac15.00');
+  if(mode==='normal'){
+   await printer.screenshot({path:'docs/evidence/receipt-printer/web-desktop-fixture.png'});
+   await page.setViewportSize({width:390,height:844});await printer.screenshot({path:'docs/evidence/receipt-printer/web-narrow-fixture.png'});
+   await page.getByRole('button',{name:'Language',exact:true}).click();await page.getByRole('button',{name:'\u03a3\u03ba\u03bf\u03c4\u03b5\u03b9\u03bd\u03ae',exact:true}).click();await page.setViewportSize({width:320,height:1100});await printer.screenshot({path:'docs/evidence/receipt-printer/web-greek-dark-320-fixture.png'});
+   const sheet=printer.getByRole('article');await sheet.scrollIntoViewIfNeeded();const box=(await sheet.boundingBox())!;await page.mouse.move(box.x+box.width/2,box.y+55);await page.mouse.down();await page.mouse.move(box.x+box.width/2+12,box.y+145,{steps:10});await page.mouse.up();
+  }else await page.getByRole('button',{name:'Tear off confirmation',exact:true}).click();
+  await expect(printer).toHaveAttribute('data-phase','torn');expect(await printer.evaluate(node=>node.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+ }
+ expect(writes).toBe(1);
+});

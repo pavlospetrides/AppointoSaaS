@@ -1,4 +1,5 @@
 import {WorkspacePendingSave} from './workspace-pending-save';
+import {useLocalSearchParams} from 'expo-router';
 import {useState} from 'react';
 import {Share} from 'react-native';
 import * as Linking from 'expo-linking';
@@ -15,9 +16,10 @@ import {workspaceCopy} from './workspace-copy';
 import {useWorkspaceRead} from './workspace-read';
 import {CustomerModeSwitch} from './professional-resume';
 export function WorkspaceMore(){
+ const {saved}=useLocalSearchParams<{saved?:string}>();
  const ws=useBusinessWorkspace(),{locale}=usePreview(),c=workspaceCopy[locale],prefix=`/workspace/${ws.businessId}`;
  const links=ws.role==='owner'?[['profile','edit/profile'],['photos','edit/photos'],['services','edit/services'],['schedules','edit/schedules'],['settings','edit/settings'],['preview','preview'],['analytics','insights'],['customers','customers'],['access','access'],['reviews','reviews'],['notifications','notifications']]:ws.role==='manager'?[['services','edit/services'],['schedules','edit/schedules'],['analytics','insights'],['customers','customers'],['access','access'],['reviews','reviews'],['notifications','notifications']]:[['notifications','notifications']];
- return <Page title={c.more} synthetic={false}><WorkspacePendingSave/><Label kind="title">{ws.name}</Label><Label>{ws.snapshot?.business.status??ws.role}</Label>{links.map(([label,path])=><Action key={path} title={c[label as keyof typeof c]} href={`${prefix}/${path}`} secondary/>)}{ws.role==='owner'&&<Action title={locale==='el'?'Τοποθεσία':'Business location'} href={`${prefix}/edit/location`} secondary/>}<Action title={c.businesses} href="/business-hub" secondary/><CustomerModeSwitch actor={ws.actor}/></Page>;
+ return <Page title={c.more} synthetic={false}><WorkspacePendingSave/>{saved&&<Notice>{c.saved}</Notice>}<Label kind="title">{ws.name}</Label><Label>{ws.snapshot?.business.status??ws.role}</Label>{links.map(([label,path])=><Action key={path} title={c[label as keyof typeof c]} href={`${prefix}/${path}`} secondary/>)}{ws.role==='owner'&&<Action title={locale==='el'?'Τοποθεσία':'Business location'} href={`${prefix}/edit/location`} secondary/>}<Action title={c.businesses} href="/business-hub" secondary/><CustomerModeSwitch actor={ws.actor}/></Page>;
 }
 export function WorkspaceInsights({customers=false}:{customers?:boolean}){
  const ws=useBusinessWorkspace(),{locale}=usePreview(),c=workspaceCopy[locale],today=cyprusDate();

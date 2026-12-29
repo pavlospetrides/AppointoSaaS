@@ -1,0 +1,37 @@
+{
+  "capturedAt": "2026-12-29T13:31:57.029Z",
+  "project": "pdraombytacqqseueuvf",
+  "passed": true,
+  "checks": [
+    "Protected initial transaction creates one appointment",
+    "Actual independent hosted connection waits for business transaction lock",
+    "Waiter proceeds after rollback of tentative holder",
+    "Same identity replay returns authoritative original appointment",
+    "Partial overlap rejected",
+    "Buffer-only overlap rejected",
+    "Exact occupied-boundary adjacency accepted",
+    "Mismatched expected actor denied",
+    "Customer cannot make business manual booking",
+    "Only original and adjacent appointments exist in transaction",
+    "All synthetic appointment mutations rolled back",
+    "Protected initial transaction creates one appointment",
+    "Actual independent hosted connection waits for business transaction lock",
+    "Waiter proceeds after rollback of tentative holder",
+    "Same identity replay returns authoritative original appointment",
+    "Partial overlap rejected",
+    "Buffer-only overlap rejected",
+    "Exact occupied-boundary adjacency accepted",
+    "Mismatched expected actor denied",
+    "Customer cannot make business manual booking",
+    "Only original and adjacent appointments exist in transaction",
+    "All synthetic appointment mutations rolled back",
+    "Function definitions and permissions unchanged"
+  ],
+  "fixtureCleanup": true,
+  "ddlExecuted": false,
+  "claims": "actual Supabase-issued sessions injected into authenticated SQL transactions",
+  "limitations": [
+    "Every appointment rolled back; no committed REST winner/loser race",
+    "Not physical-device or production-capacity evidence"
+  ]
+}

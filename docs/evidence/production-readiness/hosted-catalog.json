@@ -1,0 +1,3706 @@
+{
+  "capturedAt": "2026-12-29",
+  "project": "pdraombytacqqseueuvf",
+  "appliedByAudit": false,
+  "functions": [
+    {
+      "schema": "public",
+      "name": "get_my_access",
+      "args": "",
+      "checksum": "5076e57bd328f3894d39c1d518a1b111",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "list_platform_categories",
+      "args": "",
+      "checksum": "29377eadb9583f697ae2475aa3c9b4c2",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "search_availability",
+      "args": "filters jsonb, server_now timestamp with time zone",
+      "checksum": "a1aa63ac3d3a59e401a380c645cfef36",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "begin_business_onboarding",
+      "args": "business_name text, category uuid",
+      "checksum": "b815a79f3d61853a9ac100548f10fea1",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "public_eligible",
+      "args": "target uuid",
+      "checksum": "abffd58fa1793097c558c3750aca989b",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "availability_booking_conflict",
+      "args": "tenant uuid, provider uuid, occupied tstzrange",
+      "checksum": "c63165819b5045ecf6747b752a5613b9",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_customer_appointments",
+      "args": "filters jsonb",
+      "checksum": "120d1a1f2d1c77ce32f799e186bedd42",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "effective_booking_policy",
+      "args": "tenant uuid",
+      "checksum": "17bd5a2f7c0594e6b1d4c8ae4fb904a2",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "search_available_appointments",
+      "args": "filters jsonb",
+      "checksum": "2658c76e57bc1fe1bdb3d3a465292d7f",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "search_booking_availability",
+      "args": "filters jsonb, server_now timestamp with time zone, snapshot appointments",
+      "checksum": "17aebdcea99646acfa10682308c2b519",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "create_auth_profile",
+      "args": "",
+      "checksum": "92683eedf8b20524f06cb8c48f34263e",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "marketplace_contains",
+      "args": "haystack text, needle text",
+      "checksum": "d851ed90a6ee7fc7afeaed7bb34f47b9",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_booking_inventory",
+      "args": "business uuid",
+      "checksum": "5ebc593e0775185407c733ddc975a36f",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "marketplace_normalize",
+      "args": "value text",
+      "checksum": "d21ccbe3cf7f89035b2f73ec85d9d529",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "is_platform_admin",
+      "args": "",
+      "checksum": "bf7bd330442050d1be6bb7433b2d6ef6",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "marketplace_rank",
+      "args": "business_name text, service_name text, q jsonb",
+      "checksum": "7358e6340eedc65274a7d2d72dafb07c",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "search_ai_appointments",
+      "args": "request_id uuid, filters jsonb",
+      "checksum": "644254df096625d9674abdb2dfe15442",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "has_business_role",
+      "args": "target uuid, allowed_roles text[]",
+      "checksum": "00f51f27513b10c29594d69440acbfb3",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "is_own_staff",
+      "args": "target uuid, staff_target uuid",
+      "checksum": "2bb950e6cbe61bb736af8f6d23ec7ecd",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "my_access",
+      "args": "",
+      "checksum": "003a6dd7bf32c0640d8ba15203cd4059",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_marketplace_profile",
+      "args": "business_slug text",
+      "checksum": "618be43d57c6ae5b41e11eff82ef8416",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "search_marketplace",
+      "args": "filters jsonb",
+      "checksum": "e9d600406b8c76e891ed615dc59cdaff",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "review_projection",
+      "args": "r reviews",
+      "checksum": "e19f9468aef9e4fb462c11be265e65b5",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "save_onboarding_operation",
+      "args": "business uuid, expected_actor uuid, request_id uuid, operation text, entity_id uuid, definition jsonb",
+      "checksum": "557fb801d70055440ee2158a42ee4f4a",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "revoke_member",
+      "args": "business uuid, member uuid",
+      "checksum": "5b6b2be3ab09446250174392b04f08d1",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "create_business_invitation",
+      "args": "business uuid, recipient text, requested_role text",
+      "checksum": "aead774f7d732260aa62908020c443f8",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "redeem_business_invitation",
+      "args": "raw_token text",
+      "checksum": "267390ba32520c494fd017302013d113",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "revoke_business_member",
+      "args": "business uuid, member uuid",
+      "checksum": "af621617368bcfb6341c85fc54d65d6d",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "accept_invitation",
+      "args": "raw_token text",
+      "checksum": "d0699326eb570499fd8637687e5f9049",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "save_onboarding_operation",
+      "args": "business uuid, expected_actor uuid, request_id uuid, operation text, entity_id uuid, definition jsonb",
+      "checksum": "28790c470c3cb57041b784834edb5ca7",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_onboarding_readiness",
+      "args": "business uuid",
+      "checksum": "3886731715225949fd930c9fa23a0386",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "require_draft_owner",
+      "args": "target uuid",
+      "checksum": "95914969fba0c1e93bb01dec652b8a93",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "decide_business_publication",
+      "args": "business uuid, decision text, actor text, reason text",
+      "checksum": "425c94c93bcc863a439e020b84287506",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "list_public_categories",
+      "args": "",
+      "checksum": "667e3ad40efb4db4930b6d26d86811a2",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "profile_ready",
+      "args": "target uuid",
+      "checksum": "fc4efaf0e8ae53750f8d77ce32933719",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "require_media_owner",
+      "args": "target uuid, actor uuid, actor_session uuid",
+      "checksum": "65ada595aab2a13b0b6b2d6d1322a95d",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "visible_review",
+      "args": "r reviews",
+      "checksum": "52b59b61b937fd976657bbbafb908abd",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "onboarding_readiness",
+      "args": "business uuid",
+      "checksum": "5746ad33659c5aeb7fa2350981c753d1",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "customer_account",
+      "args": "payload jsonb",
+      "checksum": "439253019ba439e2dca6a467d735f4e0",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "ai_actor",
+      "args": "actor uuid, actor_session uuid",
+      "checksum": "c706806ba69c6398681e300b11434837",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_public_reviews",
+      "args": "business uuid, page_limit integer, page_offset integer",
+      "checksum": "195b1b8b5d401f815970589101e3b7a5",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "business_projection",
+      "args": "target uuid, approved_only boolean",
+      "checksum": "34994b4fc39b1854f20113d53d94f380",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "public_reviews",
+      "args": "target uuid, page_limit integer, page_offset integer",
+      "checksum": "403321dec2eba7ececda5e85cfec3b07",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "ai_search_context",
+      "args": "",
+      "checksum": "e779c4fb6e43117bdb12ae996cc172fe",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_public_business",
+      "args": "business_slug text",
+      "checksum": "97dbbe83177981f3d168eb4bb6f37a82",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "list_public_businesses",
+      "args": "search_text text, city_filter text, category_filter text, page_limit integer, page_offset integer",
+      "checksum": "82f66a4daf0398d4cdd7681350c1f6bf",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "save_business_profile",
+      "args": "business uuid, profile jsonb",
+      "checksum": "4d6b8d1d63e9cfe81446057fa8c4e764",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "remove_business_media",
+      "args": "business uuid, actor uuid, actor_session uuid, media uuid",
+      "checksum": "2ca1cc78651ee60d57ebe7d4c84bb5a5",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "public",
+      "name": "list_media_cleanup",
+      "args": "page_limit integer",
+      "checksum": "80cc2838ebd9dfcff2fab4deb445fd73",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "public",
+      "name": "acknowledge_media_cleanup",
+      "args": "object_path text",
+      "checksum": "fe71b41f8ff4faa8efa2f83df4a9f076",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "validate_insights_payload",
+      "args": "payload jsonb",
+      "checksum": "2089ac2730a9e8085727c3bb090ce851",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "reserve_ai_search",
+      "args": "actor uuid, actor_session uuid, request_id uuid",
+      "checksum": "8c644ccb76f166a0459bef75984a1ee4",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "public",
+      "name": "finish_ai_search",
+      "args": "actor uuid, actor_session uuid, request_id uuid, outcome text, input_tokens integer, output_tokens integer, latency_ms integer",
+      "checksum": "5938f49a581cf63d13f3ba1c29e89dc9",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "business_insights",
+      "args": "payload jsonb",
+      "checksum": "4a583dfaeec3f4df5623919d33243d37",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "guard_review",
+      "args": "",
+      "checksum": "35bd1a1bfc95c9c2ba13e784fc9727a2",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "admin_console",
+      "args": "payload jsonb",
+      "checksum": "ce589ddb7dced595fd470a0d042d1fd6",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "customer_account_before_privacy",
+      "args": "payload jsonb",
+      "checksum": "08f394c214bd32d1e9f8dbada722a858",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "privacy_account",
+      "args": "payload jsonb",
+      "checksum": "2f5c7f79fa867e8efb107cc4ab982f0a",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "privacy_account",
+      "args": "payload jsonb",
+      "checksum": "958e8357388ac7727efa03dbb09a4ee4",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "privacy_admin",
+      "args": "payload jsonb",
+      "checksum": "12cba55f19d675ab1d9dee1bd4c401ee",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "admin_assured",
+      "args": "",
+      "checksum": "bc340707b6eb09c59dc15cb86ac0bf93",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "require_admin",
+      "args": "expected uuid",
+      "checksum": "44dc733f37ff91329cc0607ae235db51",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "admin_inventory_ready",
+      "args": "tenant uuid",
+      "checksum": "b47119d2088bb9a76423d9444f0764a4",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "insights_dates",
+      "args": "payload jsonb",
+      "checksum": "00eb488dd6618713532da443280a03fb",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "customer_account",
+      "args": "payload jsonb",
+      "checksum": "841f656230009489209a67007f5de5e3",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "privacy_admin",
+      "args": "payload jsonb",
+      "checksum": "17843e7a54219404ac24ef931cf7b91e",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "notification_visible",
+      "args": "n notifications",
+      "checksum": "a803c31dde47584f1af6128466e14b2c",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "notification_center",
+      "args": "payload jsonb",
+      "checksum": "e89908c208b0e562cd0c27b184491e68",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "appointment_metrics",
+      "args": "tenant uuid, window_range tstzrange, place uuid, provider uuid",
+      "checksum": "4c595e75c3423d3c4e4250476cf83698",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "insights_utilization",
+      "args": "tenant uuid, w tstzrange, place uuid, provider uuid",
+      "checksum": "019b60d65f3582c1fad397b055d944e6",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "notification_center",
+      "args": "payload jsonb",
+      "checksum": "197e5a67ca6439eb0de7ac9607295a22",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "notification_current",
+      "args": "o private.notification_outbox",
+      "checksum": "54dc99e5d33b028f851ca578937cf6d7",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "notification_worker",
+      "args": "payload jsonb",
+      "checksum": "ce7e536b507e9f30f4a836e23e2ef812",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "admin_console_core",
+      "args": "payload jsonb",
+      "checksum": "3548576a1451b18b7539ab4a4be5d86f",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "notification_worker",
+      "args": "payload jsonb",
+      "checksum": "68cbec9d79883b2f56c08599b8c7e0af",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "public",
+      "name": "admin_console",
+      "args": "payload jsonb",
+      "checksum": "de74bd583f1442bce9e214ff16cb63d4",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "business_insights",
+      "args": "payload jsonb",
+      "checksum": "399e94e6635b8b3ded20236feb7fd69f",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "business_insights_core",
+      "args": "payload jsonb",
+      "checksum": "d107c621094303c91c0bdead9754291b",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "consume_abuse",
+      "args": "scope text, subject text, maximum integer, seconds integer",
+      "checksum": "06546fb6f56ce07ecd687d4011ce9cf5",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "privacy_recent_actor",
+      "args": "expected uuid",
+      "checksum": "9b3fa15f9a4b522abeb7c1534bf87d99",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "privacy_request_projection",
+      "args": "r customer_requests, w private.privacy_workflows",
+      "checksum": "9754ec3f9d39d2d513f2ec8359037109",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "notification_tick",
+      "args": "",
+      "checksum": "cd7d77a72884456cbcb90c0d5d730397",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "record_preference_history",
+      "args": "",
+      "checksum": "d10d0ad7c6b3f65ce3b24219f392c6dc",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "privacy_deletion_blockers",
+      "args": "target uuid",
+      "checksum": "14566ee8f177797c9318fae68a0f20dd",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "privacy_executor_valid",
+      "args": "d private.privacy_deletions",
+      "checksum": "86ed99206b2a98e0749c32530a28f972",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "begin_onboarding",
+      "args": "business_name text, category uuid",
+      "checksum": "a54f672044d046050a05f4bc653caeb5",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "live_actor_write",
+      "args": "",
+      "checksum": "cf3997b2c5b13ccda34fc40fc846cfcf",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "invite_member",
+      "args": "business uuid, recipient text, requested_role text",
+      "checksum": "4f946eae803197885bb483b78f54a535",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "search_marketplace_before_abuse",
+      "args": "filters jsonb",
+      "checksum": "f5aaa8de847f35b7d21d45334e41b136",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "search_available_before_abuse",
+      "args": "filters jsonb",
+      "checksum": "a7f33d225ce38e3cf50527df38df00a4",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "reserve_business_media_upload",
+      "args": "business uuid, actor uuid, actor_session uuid, media uuid, kind text, object_path text, mime_type text, byte_size integer",
+      "checksum": "2f21688077ec020ac99d0887794e8e59",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "booking_schedule_interval",
+      "args": "tenant uuid, place uuid, provider uuid, occupied tstzrange, openings tstzmultirange, working tstzmultirange",
+      "checksum": "e868f57edb728efd94bfb5a59a0e9a49",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "run_privacy_retention",
+      "args": "subject uuid, policy_revision text, execution uuid, dry_run boolean",
+      "checksum": "22739b04de0d41cd22489eac3db0add8",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "location_availability_day",
+      "args": "tenant uuid, place uuid, day date",
+      "checksum": "3a35c46418346ddd97241f3fb8308e21",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "search_scoped_booking_availability",
+      "args": "filters jsonb, server_now timestamp with time zone, snapshot appointments, management_business uuid, discovery jsonb, day_summary boolean",
+      "checksum": "3b11958e19eb50573ccb78a64ed2308c",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "availability_days",
+      "args": "filters jsonb, server_now timestamp with time zone",
+      "checksum": "828edf2304bce36c1ba5bf9a570ebdc2",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_availability_days",
+      "args": "filters jsonb",
+      "checksum": "e43397766eeaccb5d57c494d6be9db26",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "card_luminance",
+      "args": "color text",
+      "checksum": "53a59f7406897a356e60a45b9464c323",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "business_setup_preferences",
+      "args": "business uuid",
+      "checksum": "64afa8f11b06151caaab3e4672109208",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_business_setup_preferences",
+      "args": "business uuid",
+      "checksum": "8f1e48faac908b433a0cf4ae52fd47e3",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "rls_auto_enable",
+      "args": "",
+      "checksum": "846ec2fbff751d24b890656d63c3a9bf",
+      "definer": true,
+      "settings": [
+        "search_path=pg_catalog"
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "save_business_setup_preferences",
+      "args": "business uuid, expected_actor uuid, team_mode text, card_style jsonb",
+      "checksum": "c78a8ca95c5b2defe4f5ca76242c9150",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "save_business_setup_preferences",
+      "args": "business uuid, expected_actor uuid, team_mode text, card_style jsonb",
+      "checksum": "912fccdc4a8857b1cae4337bae47b61b",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "save_onboarding_schedules",
+      "args": "business uuid, expected_actor uuid, request_id uuid, definition jsonb",
+      "checksum": "f3e47be886e93bd80f93d99d72b83380",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "save_onboarding_schedules",
+      "args": "business uuid, expected_actor uuid, request_id uuid, definition jsonb",
+      "checksum": "bfa0231abd007b3308c620a38b43905f",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "require_active_owner",
+      "args": "",
+      "checksum": "530900fd24d19aa2729973833938206e",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "touch_row",
+      "args": "",
+      "checksum": "2038d32d6a68942e5451735c4ae50158",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "staff_schedule_intervals",
+      "args": "tenant uuid, place uuid, provider uuid",
+      "checksum": "b1a6151997e370629150b548709ac54a",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "schedule_is_authorized",
+      "args": "tenant uuid, place uuid, provider uuid, for_booking boolean",
+      "checksum": "d959dd54242240854c8422d0d61e092f",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "validate_schedule_authorizations",
+      "args": "tenant uuid",
+      "checksum": "b23b0e02dc329fe88272ae92713a52a0",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "replace_weekly_hours_unchecked",
+      "args": "business uuid, location uuid, staff_member uuid, intervals jsonb",
+      "checksum": "2c91e6a7fcec101e507cd43e2c363ae5",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "availability_working_windows",
+      "args": "tenant uuid, place uuid, provider uuid, first_day date, last_day date",
+      "checksum": "405209c4533ee1909cb715b1556ce84d",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "business_profile_projection",
+      "args": "target uuid, approved_only boolean",
+      "checksum": "3a24a19e3a8167cae1aafc5b5e57fc81",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_business_media",
+      "args": "media uuid",
+      "checksum": "cc151be10123b18dc8a089f4bf44e1ec",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "reserve_professional_photo_upload",
+      "args": "business uuid, actor uuid, actor_session uuid, media uuid, professional uuid, object_path text, mime_type text, byte_size integer",
+      "checksum": "b165903c23ad55a74db3a2f3b70e9dba",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "booking_interval",
+      "args": "tenant uuid, place uuid, provider uuid, occupied tstzrange, openings tstzmultirange, working tstzmultirange, ignore_id uuid",
+      "checksum": "9a816e97b0423e0972efcd385ed8ba3e",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": true
+    },
+    {
+      "schema": "public",
+      "name": "inspect_management_recovery",
+      "args": "business uuid, expected_actor uuid, expected_intent uuid, expected_token uuid",
+      "checksum": "5972c89d669fc20ef5811c40dbe782c6",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "availability_raw_working_windows",
+      "args": "tenant uuid, place uuid, provider uuid, first_day date, last_day date",
+      "checksum": "4eb4af6b564088abd282983a178dff49",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "reconcile_booking_recovery",
+      "args": "payload jsonb",
+      "checksum": "fdb03774bed1bb814a54c32e1e4115b6",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "list_marketplace_categories",
+      "args": "",
+      "checksum": "e2c795a5f30ba4a675a1c1f3edf5d7d8",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "check_operation_json",
+      "args": "value jsonb, required text[], allowed text[]",
+      "checksum": "d6ac18918e484ba44daa929813361bc7",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "operational_location_read",
+      "args": "business uuid, location uuid",
+      "checksum": "c1f3516f23008ad81ed245220dc594e0",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "operational_service_read",
+      "args": "business uuid, service uuid",
+      "checksum": "c48d7d8acaf07c4d9d5b7efdb53bd256",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "appointment_guard",
+      "args": "",
+      "checksum": "efabf731ca0812ddbcb98c09fe85e1ea",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "append_only_booking",
+      "args": "",
+      "checksum": "d481396cc7b0898e92932e033ecafee6",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "lock_operations",
+      "args": "target uuid, roles text[]",
+      "checksum": "742a10a619df9b9d87daa76e37402a72",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "operation_ids",
+      "args": "business uuid, items jsonb, relation text",
+      "checksum": "6af6f9c7d4cc0540897ba7165890406f",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "cyprus_instant",
+      "args": "value text, offset_minutes integer",
+      "checksum": "9faaf2512426ee14c568b30f70236015",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "booking_inventory",
+      "args": "tenant uuid, place uuid, offer uuid, provider uuid, published boolean",
+      "checksum": "53e4f07927616c97fa985ce359782d5b",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "business_projection_before_reviews",
+      "args": "target uuid, approved_only boolean",
+      "checksum": "bbcb42728e8f631a9197c9a7824905c9",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "public_operations",
+      "args": "target uuid",
+      "checksum": "02c1423285151ee195dc2ccf1c66aeb2",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "booking_dto",
+      "args": "a appointments",
+      "checksum": "84fdf33f8e98ebeceb4c8dfd0319b46b",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "booking_record",
+      "args": "a appointments, event_name text, previous jsonb, at_time timestamp with time zone",
+      "checksum": "7e30230b3c6e3b8d691e1866ba2794b3",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "validate_booking_reservations",
+      "args": "tenant uuid",
+      "checksum": "0024687c196320331591bd5802c3beba",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": true,
+      "authenticated": true,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "save_booking_settings",
+      "args": "business uuid, settings jsonb",
+      "checksum": "b55be312e7adbe951b41407d6e32480d",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_operational_workspace",
+      "args": "business uuid",
+      "checksum": "8f0e253888564407b6d5e2f96f91a58a",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "remove_operational_exception",
+      "args": "business uuid, exception uuid, kind text",
+      "checksum": "5d8273d7ae232915db4daf3ad79040e3",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "save_operational_exception",
+      "args": "business uuid, exception uuid, definition jsonb",
+      "checksum": "ff8aca6f9823b73b2e0e1364aadbaae6",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "save_operational_service",
+      "args": "business uuid, service uuid, definition jsonb",
+      "checksum": "cbf29827f040bc719972d71033a35a2e",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "save_operational_service",
+      "args": "business uuid, service uuid, definition jsonb",
+      "checksum": "001b2daaa8f59dda7683db87af474f2a",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "save_operational_staff",
+      "args": "business uuid, staff_member uuid, definition jsonb",
+      "checksum": "6c61ce48e0ea91c4ca4f5b663955e1db",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "appointment_read",
+      "args": "tenant uuid, customer uuid, provider uuid",
+      "checksum": "bcc830e3b8b05b477708804fab945f94",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "cancel_booking",
+      "args": "payload jsonb",
+      "checksum": "c299213165adf75474cdecb8b5db20af",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "create_booking",
+      "args": "payload jsonb",
+      "checksum": "00f501e30728c768f70fdc4ba131badf",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "create_manual_booking",
+      "args": "payload jsonb",
+      "checksum": "97c5b09eb31cb90fc13ee2a2d9ad24f5",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_manual_booking_contact",
+      "args": "appointment uuid",
+      "checksum": "10580651d77f080b2b9a51463519c890",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "remove_operational_exception",
+      "args": "business uuid, exception uuid, kind text",
+      "checksum": "e0a9efa6b9f5375a3841cbf038bd28dd",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "mutate_booking",
+      "args": "operation text, payload jsonb",
+      "checksum": "bfd6eee8215a165342729832071ae05f",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "replace_weekly_hours",
+      "args": "business uuid, location uuid, staff_member uuid, intervals jsonb",
+      "checksum": "d71706d7b1e6ba377af084ba73c53a5f",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "reschedule_booking",
+      "args": "payload jsonb",
+      "checksum": "fb64d8985a28a85f6cb3455d92e2c43f",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "save_booking_settings",
+      "args": "business uuid, settings jsonb",
+      "checksum": "8bd6128c88cfe0617e53b8b734c4339a",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "save_operational_exception",
+      "args": "business uuid, exception uuid, definition jsonb",
+      "checksum": "b1f0368f81873a3ee2d0edb016ac421e",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "save_operational_staff",
+      "args": "business uuid, staff_member uuid, definition jsonb",
+      "checksum": "25ff410f29cfcd49053bb6db21f882b8",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "update_booking_status",
+      "args": "payload jsonb",
+      "checksum": "aa3fc6cb23e67305464f397aca59bf8d",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_business_calendar",
+      "args": "filters jsonb",
+      "checksum": "923e9fc7c24c62d8e93f7667c6cca443",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "calendar_role",
+      "args": "tenant uuid, expected_actor uuid",
+      "checksum": "6d2ad5174204a17209f6b4903219fbaf",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "calendar_appointment",
+      "args": "a appointments, management boolean",
+      "checksum": "913a18ccb6d9da06c170f2ee2f4a0247",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_business_appointment",
+      "args": "business uuid, appointment uuid, expected_actor uuid",
+      "checksum": "f3439b2c637688bb223448c1b9eb0e7e",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_business_customers",
+      "args": "filters jsonb",
+      "checksum": "eaef02b153a115d607d90f4311f7afae",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "search_scoped_booking_availability",
+      "args": "filters jsonb, server_now timestamp with time zone, snapshot appointments, management_business uuid",
+      "checksum": "a4cf750e1db98e15cfc826a26247c814",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "check_management_target",
+      "args": "tenant uuid, operation text, payload jsonb, actor uuid",
+      "checksum": "5c946383fde2343115260f00789264f7",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "search_management_availability",
+      "args": "business uuid, expected_actor uuid, filters jsonb, appointment uuid, expected_version integer",
+      "checksum": "50ed272f4b1c90d330c2c21e38304eb0",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_management_inventory",
+      "args": "business uuid, expected_actor uuid",
+      "checksum": "8aa74b05f20da18af751102c34dbe303",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "run_management_intent",
+      "args": "business uuid, intent uuid, expected_actor uuid",
+      "checksum": "42f77a2cbe6317aced66d546e619600e",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "acknowledge_management_intent",
+      "args": "business uuid, intent uuid, expected_actor uuid",
+      "checksum": "3749f66f51dd133d971a1f9b884dd0bb",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "prepare_management_intent",
+      "args": "input jsonb",
+      "checksum": "2071c8ac64066c3c51f5c06526fc53de",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "request_business_publication",
+      "args": "business uuid",
+      "checksum": "b032375bff11592dc1868f952ab9ee04",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "require_profile_owner",
+      "args": "target uuid",
+      "checksum": "457f566e6112b3fbf9288b9916ffd15f",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "validate_business_profile",
+      "args": "profile jsonb",
+      "checksum": "b8fa1c91330f5b933b74645cbb991c85",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "apply_business_profile",
+      "args": "business uuid, profile jsonb",
+      "checksum": "d03f0fca993ae6bbc50180f5ab9cca96",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "commit_business_media",
+      "args": "business uuid, actor uuid, actor_session uuid, media uuid, kind text, object_path text, mime_type text, byte_size integer",
+      "checksum": "7adae5db104f4624b6af9e836fc45c9f",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "public",
+      "name": "commit_professional_photo",
+      "args": "business uuid, actor uuid, actor_session uuid, media uuid, professional uuid, object_path text, mime_type text, byte_size integer",
+      "checksum": "b0d860b0e4c285fce51624c89e37f6c3",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "private",
+      "name": "business_update_review",
+      "args": "payload jsonb",
+      "checksum": "c441ec344586927993fce4d01569b1b7",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "business_update_review",
+      "args": "payload jsonb",
+      "checksum": "3515c959ee2d6d51328db2f1c5faf90e",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "unpublish_business",
+      "args": "business uuid",
+      "checksum": "cf517c00bcd6b9241ce3cad21a45281a",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "get_owner_business",
+      "args": "business uuid",
+      "checksum": "11b324bde9ffa6ca1ef68441ed0c10c3",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "verified_actor",
+      "args": "",
+      "checksum": "c17946b25aa88f42627229fdc2a7a26a",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "marketplace_distance",
+      "args": "latitude double precision, longitude double precision, q jsonb",
+      "checksum": "60cf50e3704319c766968f85284ed00e",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "marketplace_match",
+      "args": "b businesses, l locations, s services, q jsonb",
+      "checksum": "a0dc12b5682b92a414e33c8c5b671139",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "search_scoped_booking_availability",
+      "args": "filters jsonb, server_now timestamp with time zone, snapshot appointments, management_business uuid, discovery jsonb",
+      "checksum": "49a4f88963b94e7753a1f383a7de74ed",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "privacy_export_rows",
+      "args": "actor uuid, category text, page_offset integer",
+      "checksum": "d7b307e02fcd7c0ee934822b7784cc7f",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "public",
+      "name": "finish_privacy_deletion",
+      "args": "request uuid, execution uuid",
+      "checksum": "80613905e72c6ed3589ed6060b3db759",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": true
+    },
+    {
+      "schema": "public",
+      "name": "search_reschedule_availability",
+      "args": "appointment uuid, expected_version integer, filters jsonb",
+      "checksum": "4370ccfc49298a32a8b97dc6b2ca03e4",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": true,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "validate_active_staff_hours",
+      "args": "",
+      "checksum": "268792b68101c0078f0e4303dbc3ab4e",
+      "definer": false,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    },
+    {
+      "schema": "private",
+      "name": "replace_weekly_hours",
+      "args": "business uuid, location uuid, staff_member uuid, intervals jsonb",
+      "checksum": "528a7b62b33f4683b7009f705886ac40",
+      "definer": true,
+      "settings": [
+        "search_path=\"\""
+      ],
+      "anon": false,
+      "authenticated": false,
+      "service": false
+    }
+  ],
+  "rls": [
+    {
+      "rls": true,
+      "anon": false,
+      "table": "platform_admins",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "platform_category_metadata",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "review_reports",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "invitations",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "onboarding_operation_receipts",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "customer_requests",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "review_moderation_events",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "business_setup_preferences",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "admin_audit",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "report_resolutions",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "notification_invocations",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "management_intents",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "ai_settings",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "ai_requests",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "notification_outbox",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "publication_decisions",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "manual_booking_contacts",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "booking_requests",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "media_cleanup",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "appointments",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "appointment_events",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "booking_recovery_fences",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "services",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "staff",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "staff_services",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "profiles",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "staff_locations",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "service_locations",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "location_hours",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "staff_hours",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "businesses",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "categories",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "business_members",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "locations",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "staff_schedule_authorizations",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "favorites",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "booking_settings",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "staff_time_off",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "closures",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "reviews",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "business_media",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "business_profile_changes",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "notifications",
+      "schema": "public",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "push_devices",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "notification_settings",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "notification_deliveries",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "notification_delivery_evidence",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "privacy_deletions",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "consent_history",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "privacy_workflows",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "privacy_audit",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "abuse_windows",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "privacy_retention_settings",
+      "schema": "private",
+      "authenticatedWrite": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "table": "retention_runs",
+      "schema": "private",
+      "authenticatedWrite": false
+    }
+  ],
+  "constraints": [
+    {
+      "name": "platform_admins_provisioned_by_check",
+      "table": "private.platform_admins",
+      "definition": "CHECK (((length(btrim(provisioned_by)) >= 1) AND (length(btrim(provisioned_by)) <= 200)))"
+    },
+    {
+      "name": "platform_admins_user_id_key",
+      "table": "private.platform_admins",
+      "definition": "UNIQUE (user_id)"
+    },
+    {
+      "name": "invitations_role_check",
+      "table": "invitations",
+      "definition": "CHECK ((role = ANY (ARRAY['manager'::text, 'staff'::text])))"
+    },
+    {
+      "name": "invitations_token_hash_check",
+      "table": "invitations",
+      "definition": "CHECK ((octet_length(token_hash) = 32))"
+    },
+    {
+      "name": "invitations_invited_email_check",
+      "table": "invitations",
+      "definition": "CHECK (((invited_email = lower(btrim(invited_email))) AND ((length(invited_email) >= 3) AND (length(invited_email) <= 254)) AND (invited_email ~ '^[^[:space:]@]+@[^[:space:]@]+\\.[^[:space:]@]+$'::text)))"
+    },
+    {
+      "name": "invitations_check",
+      "table": "invitations",
+      "definition": "CHECK (((expires_at > created_at) AND (expires_at <= (created_at + '7 days'::interval))))"
+    },
+    {
+      "name": "invitations_check1",
+      "table": "invitations",
+      "definition": "CHECK (((redeemed_at IS NULL) = (redeemed_by IS NULL)))"
+    },
+    {
+      "name": "invitations_token_hash_key",
+      "table": "invitations",
+      "definition": "UNIQUE (token_hash)"
+    },
+    {
+      "name": "business_media_mime_type_check",
+      "table": "business_media",
+      "definition": "CHECK ((mime_type = ANY (ARRAY['image/jpeg'::text, 'image/png'::text, 'image/webp'::text])))"
+    },
+    {
+      "name": "business_media_byte_size_check",
+      "table": "business_media",
+      "definition": "CHECK (((byte_size >= 1) AND (byte_size <= 5242880)))"
+    },
+    {
+      "name": "publication_decisions_decision_check",
+      "table": "private.publication_decisions",
+      "definition": "CHECK ((decision = ANY (ARRAY['request'::text, 'approve'::text, 'reject'::text, 'suspend'::text, 'unpublish'::text])))"
+    },
+    {
+      "name": "publication_decisions_actor_check",
+      "table": "private.publication_decisions",
+      "definition": "CHECK (((length(btrim(actor)) >= 1) AND (length(btrim(actor)) <= 200)))"
+    },
+    {
+      "name": "publication_decisions_reason_check",
+      "table": "private.publication_decisions",
+      "definition": "CHECK ((length(reason) <= 2000))"
+    },
+    {
+      "name": "review_reports_reason_check",
+      "table": "review_reports",
+      "definition": "CHECK ((reason = ANY (ARRAY['abuse'::text, 'spam'::text, 'personal_information'::text, 'other'::text])))"
+    },
+    {
+      "name": "review_reports_review_id_reporter_id_key",
+      "table": "review_reports",
+      "definition": "UNIQUE (review_id, reporter_id)"
+    },
+    {
+      "name": "business_media_type_check",
+      "table": "business_media",
+      "definition": "CHECK ((type = ANY (ARRAY['logo'::text, 'cover'::text, 'gallery'::text, 'professional'::text])))"
+    },
+    {
+      "name": "management_intents_hash",
+      "table": "private.management_intents",
+      "definition": "CHECK ((request_hash ~ '^[0-9a-f]{64}$'::text))"
+    },
+    {
+      "name": "notification_outbox_dedupe_key_key",
+      "table": "private.notification_outbox",
+      "definition": "UNIQUE (dedupe_key)"
+    },
+    {
+      "name": "staff_schedule_authorizations_intervals_check",
+      "table": "private.staff_schedule_authorizations",
+      "definition": "CHECK ((jsonb_typeof(intervals) = 'array'::text))"
+    },
+    {
+      "name": "staff_schedule_authorizations_mode_check",
+      "table": "private.staff_schedule_authorizations",
+      "definition": "CHECK ((mode = ANY (ARRAY['bookable'::text, 'schedule-only'::text, 'revoke'::text])))"
+    },
+    {
+      "name": "management_intents_operation_check",
+      "table": "private.management_intents",
+      "definition": "CHECK ((operation = ANY (ARRAY['manual'::text, 'cancel'::text, 'reschedule'::text, 'status'::text, 'block'::text])))"
+    },
+    {
+      "name": "onboarding_operation_receipts_request_hash_check",
+      "table": "private.onboarding_operation_receipts",
+      "definition": "CHECK ((length(request_hash) = 64))"
+    },
+    {
+      "name": "appointments_check4",
+      "table": "appointments",
+      "definition": "CHECK ((occupied_until = (ends_at + make_interval(mins => buffer_after_minutes_snapshot))))"
+    },
+    {
+      "name": "appointments_check5",
+      "table": "appointments",
+      "definition": "CHECK ((((status = 'cancelled'::text) AND (cancelled_at IS NOT NULL) AND (cancelled_by IS NOT NULL)) OR ((status <> 'cancelled'::text) AND (cancelled_at IS NULL) AND (cancelled_by IS NULL) AND (cancellation_reason IS NULL))))"
+    },
+    {
+      "name": "appointments_policy_snapshot_check1",
+      "table": "appointments",
+      "definition": "CHECK ((((((policy_snapshot ->> 'leadMinutes'::text))::integer >= 0) AND (((policy_snapshot ->> 'leadMinutes'::text))::integer <= 43200)) AND ((((policy_snapshot ->> 'horizonDays'::text))::integer >= 1) AND (((policy_snapshot ->> 'horizonDays'::text))::integer <= 365)) AND ((((policy_snapshot ->> 'slotStepMinutes'::text))::integer >= 5) AND (((policy_snapshot ->> 'slotStepMinutes'::text))::integer <= 60)) AND ((60 % ((policy_snapshot ->> 'slotStepMinutes'::text))::integer) = 0) AND ((((policy_snapshot ->> 'cancellationCutoffMinutes'::text))::integer >= 0) AND (((policy_snapshot ->> 'cancellationCutoffMinutes'::text))::integer <= 43200)) AND (((policy_snapshot ->> 'policyVersion'::text))::integer >= 0)))"
+    },
+    {
+      "name": "appointments_status_check",
+      "table": "appointments",
+      "definition": "CHECK ((status = ANY (ARRAY['confirmed'::text, 'cancelled'::text, 'completed'::text, 'no_show'::text])))"
+    },
+    {
+      "name": "appointments_source_check",
+      "table": "appointments",
+      "definition": "CHECK ((source = ANY (ARRAY['web'::text, 'mobile'::text, 'manual'::text])))"
+    },
+    {
+      "name": "appointments_price_cents_snapshot_check",
+      "table": "appointments",
+      "definition": "CHECK (((price_cents_snapshot >= 0) AND (price_cents_snapshot <= 100000000)))"
+    },
+    {
+      "name": "appointments_duration_minutes_snapshot_check",
+      "table": "appointments",
+      "definition": "CHECK (((duration_minutes_snapshot >= 1) AND (duration_minutes_snapshot <= 720)))"
+    },
+    {
+      "name": "appointments_buffer_before_minutes_snapshot_check",
+      "table": "appointments",
+      "definition": "CHECK (((buffer_before_minutes_snapshot >= 0) AND (buffer_before_minutes_snapshot <= 240)))"
+    },
+    {
+      "name": "appointments_buffer_after_minutes_snapshot_check",
+      "table": "appointments",
+      "definition": "CHECK (((buffer_after_minutes_snapshot >= 0) AND (buffer_after_minutes_snapshot <= 240)))"
+    },
+    {
+      "name": "appointments_service_name_snapshot_check",
+      "table": "appointments",
+      "definition": "CHECK (((length(btrim(service_name_snapshot)) >= 1) AND (length(btrim(service_name_snapshot)) <= 160)))"
+    },
+    {
+      "name": "profiles_display_name_check",
+      "table": "profiles",
+      "definition": "CHECK (((char_length(btrim(display_name)) >= 1) AND (char_length(btrim(display_name)) <= 120)))"
+    },
+    {
+      "name": "profiles_locale_check",
+      "table": "profiles",
+      "definition": "CHECK ((locale = ANY (ARRAY['en'::text, 'el'::text])))"
+    },
+    {
+      "name": "profiles_phone_check",
+      "table": "profiles",
+      "definition": "CHECK (((phone IS NULL) OR ((char_length(phone) >= 5) AND (char_length(phone) <= 32))))"
+    },
+    {
+      "name": "profiles_preferences_check",
+      "table": "profiles",
+      "definition": "CHECK ((jsonb_typeof(preferences) = 'object'::text))"
+    },
+    {
+      "name": "categories_slug_check",
+      "table": "categories",
+      "definition": "CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))"
+    },
+    {
+      "name": "categories_labels_check",
+      "table": "categories",
+      "definition": "CHECK (((jsonb_typeof(labels) = 'object'::text) AND (labels ?& ARRAY['en'::text, 'el'::text]) AND (jsonb_typeof((labels -> 'en'::text)) = 'string'::text) AND (jsonb_typeof((labels -> 'el'::text)) = 'string'::text) AND (length((labels ->> 'en'::text)) > 0) AND (length((labels ->> 'el'::text)) > 0)))"
+    },
+    {
+      "name": "categories_slug_key",
+      "table": "categories",
+      "definition": "UNIQUE (slug)"
+    },
+    {
+      "name": "businesses_slug_check",
+      "table": "businesses",
+      "definition": "CHECK ((slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))"
+    },
+    {
+      "name": "businesses_name_check",
+      "table": "businesses",
+      "definition": "CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 160)))"
+    },
+    {
+      "name": "businesses_description_check",
+      "table": "businesses",
+      "definition": "CHECK ((char_length(description) <= 4000))"
+    },
+    {
+      "name": "businesses_status_check",
+      "table": "businesses",
+      "definition": "CHECK ((status = ANY (ARRAY['draft'::text, 'pending'::text, 'published'::text, 'suspended'::text])))"
+    },
+    {
+      "name": "businesses_verification_state_check",
+      "table": "businesses",
+      "definition": "CHECK ((verification_state = ANY (ARRAY['unverified'::text, 'pending'::text, 'verified'::text, 'rejected'::text])))"
+    },
+    {
+      "name": "businesses_public_contact_check",
+      "table": "businesses",
+      "definition": "CHECK ((jsonb_typeof(public_contact) = 'object'::text))"
+    },
+    {
+      "name": "businesses_slug_key",
+      "table": "businesses",
+      "definition": "UNIQUE (slug)"
+    },
+    {
+      "name": "business_members_role_check",
+      "table": "business_members",
+      "definition": "CHECK ((role = ANY (ARRAY['owner'::text, 'manager'::text, 'staff'::text])))"
+    },
+    {
+      "name": "service_locations_business_id_service_id_location_id_key",
+      "table": "service_locations",
+      "definition": "UNIQUE (business_id, service_id, location_id)"
+    },
+    {
+      "name": "appointments_reference_key",
+      "table": "appointments",
+      "definition": "UNIQUE (reference)"
+    },
+    {
+      "name": "business_members_status_check",
+      "table": "business_members",
+      "definition": "CHECK ((status = ANY (ARRAY['active'::text, 'inactive'::text])))"
+    },
+    {
+      "name": "business_members_business_id_user_id_key",
+      "table": "business_members",
+      "definition": "UNIQUE (business_id, user_id)"
+    },
+    {
+      "name": "locations_address_check",
+      "table": "locations",
+      "definition": "CHECK (((char_length(btrim(address)) >= 1) AND (char_length(btrim(address)) <= 300)))"
+    },
+    {
+      "name": "locations_city_check",
+      "table": "locations",
+      "definition": "CHECK (((char_length(btrim(city)) >= 1) AND (char_length(btrim(city)) <= 100)))"
+    },
+    {
+      "name": "locations_district_check",
+      "table": "locations",
+      "definition": "CHECK (((char_length(btrim(district)) >= 1) AND (char_length(btrim(district)) <= 100)))"
+    },
+    {
+      "name": "locations_latitude_check",
+      "table": "locations",
+      "definition": "CHECK (((latitude >= ('-90'::integer)::numeric) AND (latitude <= (90)::numeric)))"
+    },
+    {
+      "name": "appointments_business_id_id_key",
+      "table": "appointments",
+      "definition": "UNIQUE (business_id, id)"
+    },
+    {
+      "name": "locations_longitude_check",
+      "table": "locations",
+      "definition": "CHECK (((longitude >= ('-180'::integer)::numeric) AND (longitude <= (180)::numeric)))"
+    },
+    {
+      "name": "locations_timezone_check",
+      "table": "locations",
+      "definition": "CHECK ((timezone = 'Europe/Nicosia'::text))"
+    },
+    {
+      "name": "locations_check",
+      "table": "locations",
+      "definition": "CHECK (((latitude IS NULL) = (longitude IS NULL)))"
+    },
+    {
+      "name": "locations_business_id_id_key",
+      "table": "locations",
+      "definition": "UNIQUE (business_id, id)"
+    },
+    {
+      "name": "services_name_check",
+      "table": "services",
+      "definition": "CHECK (((char_length(btrim(name)) >= 1) AND (char_length(btrim(name)) <= 160)))"
+    },
+    {
+      "name": "services_description_check",
+      "table": "services",
+      "definition": "CHECK ((char_length(description) <= 4000))"
+    },
+    {
+      "name": "services_price_cents_check",
+      "table": "services",
+      "definition": "CHECK (((price_cents >= 0) AND (price_cents <= 100000000)))"
+    },
+    {
+      "name": "services_duration_minutes_check",
+      "table": "services",
+      "definition": "CHECK (((duration_minutes >= 1) AND (duration_minutes <= 720)))"
+    },
+    {
+      "name": "services_buffer_before_minutes_check",
+      "table": "services",
+      "definition": "CHECK (((buffer_before_minutes >= 0) AND (buffer_before_minutes <= 240)))"
+    },
+    {
+      "name": "services_buffer_after_minutes_check",
+      "table": "services",
+      "definition": "CHECK (((buffer_after_minutes >= 0) AND (buffer_after_minutes <= 240)))"
+    },
+    {
+      "name": "services_check",
+      "table": "services",
+      "definition": "CHECK ((((duration_minutes + buffer_before_minutes) + buffer_after_minutes) <= 1440))"
+    },
+    {
+      "name": "services_business_id_id_key",
+      "table": "services",
+      "definition": "UNIQUE (business_id, id)"
+    },
+    {
+      "name": "staff_public_name_check",
+      "table": "staff",
+      "definition": "CHECK (((char_length(btrim(public_name)) >= 1) AND (char_length(btrim(public_name)) <= 120)))"
+    },
+    {
+      "name": "staff_business_id_id_key",
+      "table": "staff",
+      "definition": "UNIQUE (business_id, id)"
+    },
+    {
+      "name": "staff_business_id_user_id_key",
+      "table": "staff",
+      "definition": "UNIQUE (business_id, user_id)"
+    },
+    {
+      "name": "staff_services_business_id_staff_id_service_id_key",
+      "table": "staff_services",
+      "definition": "UNIQUE (business_id, staff_id, service_id)"
+    },
+    {
+      "name": "staff_locations_business_id_staff_id_location_id_key",
+      "table": "staff_locations",
+      "definition": "UNIQUE (business_id, staff_id, location_id)"
+    },
+    {
+      "name": "location_hours_weekday_check",
+      "table": "location_hours",
+      "definition": "CHECK (((weekday >= 0) AND (weekday <= 6)))"
+    },
+    {
+      "name": "location_hours_check",
+      "table": "location_hours",
+      "definition": "CHECK ((local_start < local_end))"
+    },
+    {
+      "name": "location_hours_check1",
+      "table": "location_hours",
+      "definition": "CHECK (((EXTRACT(second FROM local_start) = (0)::numeric) AND (EXTRACT(second FROM local_end) = (0)::numeric)))"
+    },
+    {
+      "name": "location_hours_location_id_weekday_int4range_excl",
+      "table": "location_hours",
+      "definition": "EXCLUDE USING gist (location_id WITH =, weekday WITH =, int4range((EXTRACT(epoch FROM local_start))::integer, (EXTRACT(epoch FROM local_end))::integer, '[)'::text) WITH &&)"
+    },
+    {
+      "name": "staff_hours_weekday_check",
+      "table": "staff_hours",
+      "definition": "CHECK (((weekday >= 0) AND (weekday <= 6)))"
+    },
+    {
+      "name": "staff_hours_check",
+      "table": "staff_hours",
+      "definition": "CHECK ((local_start < local_end))"
+    },
+    {
+      "name": "staff_hours_check1",
+      "table": "staff_hours",
+      "definition": "CHECK (((EXTRACT(second FROM local_start) = (0)::numeric) AND (EXTRACT(second FROM local_end) = (0)::numeric)))"
+    },
+    {
+      "name": "staff_hours_staff_id_weekday_int4range_excl",
+      "table": "staff_hours",
+      "definition": "EXCLUDE USING gist (staff_id WITH =, weekday WITH =, int4range((EXTRACT(epoch FROM local_start))::integer, (EXTRACT(epoch FROM local_end))::integer, '[)'::text) WITH &&)"
+    },
+    {
+      "name": "closures_reason_check",
+      "table": "closures",
+      "definition": "CHECK ((char_length(reason) <= 1000))"
+    },
+    {
+      "name": "closures_check",
+      "table": "closures",
+      "definition": "CHECK (((starts_at < ends_at) AND isfinite(starts_at) AND isfinite(ends_at)))"
+    },
+    {
+      "name": "staff_time_off_reason_check",
+      "table": "staff_time_off",
+      "definition": "CHECK ((char_length(reason) <= 1000))"
+    },
+    {
+      "name": "staff_time_off_check",
+      "table": "staff_time_off",
+      "definition": "CHECK (((starts_at < ends_at) AND isfinite(starts_at) AND isfinite(ends_at)))"
+    },
+    {
+      "name": "booking_settings_lead_minutes_check",
+      "table": "booking_settings",
+      "definition": "CHECK (((lead_minutes >= 0) AND (lead_minutes <= 43200)))"
+    },
+    {
+      "name": "booking_settings_horizon_days_check",
+      "table": "booking_settings",
+      "definition": "CHECK (((horizon_days >= 1) AND (horizon_days <= 365)))"
+    },
+    {
+      "name": "booking_settings_cancellation_cutoff_minutes_check",
+      "table": "booking_settings",
+      "definition": "CHECK (((cancellation_cutoff_minutes >= 0) AND (cancellation_cutoff_minutes <= 43200)))"
+    },
+    {
+      "name": "booking_settings_slot_step_minutes_check",
+      "table": "booking_settings",
+      "definition": "CHECK ((((slot_step_minutes >= 5) AND (slot_step_minutes <= 60)) AND ((60 % slot_step_minutes) = 0)))"
+    },
+    {
+      "name": "booking_settings_policy_version_check",
+      "table": "booking_settings",
+      "definition": "CHECK ((policy_version > 0))"
+    },
+    {
+      "name": "booking_settings_check",
+      "table": "booking_settings",
+      "definition": "CHECK ((lead_minutes < (horizon_days * 1440)))"
+    },
+    {
+      "name": "booking_settings_business_id_key",
+      "table": "booking_settings",
+      "definition": "UNIQUE (business_id)"
+    },
+    {
+      "name": "business_media_sort_order_check",
+      "table": "business_media",
+      "definition": "CHECK (((sort_order >= 0) AND (sort_order <= 1000)))"
+    },
+    {
+      "name": "business_media_check",
+      "table": "business_media",
+      "definition": "CHECK ((object_key ~ (('^'::text || (business_id)::text) || '/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.(jpg|jpeg|png|webp)$'::text)))"
+    },
+    {
+      "name": "business_media_object_key_key",
+      "table": "business_media",
+      "definition": "UNIQUE (object_key)"
+    },
+    {
+      "name": "media_cleanup_check",
+      "table": "private.media_cleanup",
+      "definition": "CHECK ((object_path ~ (('^'::text || (business_id)::text) || '/[0-9a-f-]{36}\\.(jpg|png|webp)$'::text)))"
+    },
+    {
+      "name": "appointments_policy_snapshot_check",
+      "table": "appointments",
+      "definition": "CHECK (((jsonb_typeof(policy_snapshot) = 'object'::text) AND (policy_snapshot ?& ARRAY['leadMinutes'::text, 'horizonDays'::text, 'slotStepMinutes'::text, 'cancellationCutoffMinutes'::text, 'policyVersion'::text])))"
+    },
+    {
+      "name": "appointments_version_check",
+      "table": "appointments",
+      "definition": "CHECK ((version > 0))"
+    },
+    {
+      "name": "appointments_cancellation_reason_check",
+      "table": "appointments",
+      "definition": "CHECK ((length(cancellation_reason) <= 300))"
+    },
+    {
+      "name": "appointments_check",
+      "table": "appointments",
+      "definition": "CHECK (((source = 'manual'::text) OR (customer_user_id IS NOT NULL)))"
+    },
+    {
+      "name": "appointments_check1",
+      "table": "appointments",
+      "definition": "CHECK ((isfinite(starts_at) AND isfinite(ends_at) AND isfinite(occupied_from) AND isfinite(occupied_until)))"
+    },
+    {
+      "name": "appointments_check2",
+      "table": "appointments",
+      "definition": "CHECK ((ends_at = (starts_at + make_interval(mins => duration_minutes_snapshot))))"
+    },
+    {
+      "name": "appointments_check3",
+      "table": "appointments",
+      "definition": "CHECK ((occupied_from = (starts_at - make_interval(mins => buffer_before_minutes_snapshot))))"
+    },
+    {
+      "name": "appointment_events_event_check",
+      "table": "appointment_events",
+      "definition": "CHECK ((event = ANY (ARRAY['created'::text, 'cancelled'::text, 'rescheduled'::text, 'completed'::text, 'no_show'::text])))"
+    },
+    {
+      "name": "appointment_events_version_check",
+      "table": "appointment_events",
+      "definition": "CHECK ((version > 0))"
+    },
+    {
+      "name": "appointment_events_appointment_id_version_key",
+      "table": "appointment_events",
+      "definition": "UNIQUE (appointment_id, version)"
+    },
+    {
+      "name": "manual_booking_contacts_contact_name_check",
+      "table": "private.manual_booking_contacts",
+      "definition": "CHECK (((length(btrim(contact_name)) >= 1) AND (length(btrim(contact_name)) <= 120)))"
+    },
+    {
+      "name": "manual_booking_contacts_contact_phone_check",
+      "table": "private.manual_booking_contacts",
+      "definition": "CHECK (((length(btrim(contact_phone)) >= 5) AND (length(btrim(contact_phone)) <= 32)))"
+    },
+    {
+      "name": "booking_requests_operation_check",
+      "table": "private.booking_requests",
+      "definition": "CHECK ((operation = ANY (ARRAY['create_booking'::text, 'create_manual_booking'::text, 'cancel_booking'::text, 'reschedule_booking'::text, 'update_booking_status'::text])))"
+    },
+    {
+      "name": "booking_requests_idempotency_key_check",
+      "table": "private.booking_requests",
+      "definition": "CHECK (((length(idempotency_key) >= 8) AND (length(idempotency_key) <= 128)))"
+    },
+    {
+      "name": "booking_requests_request_hash_check",
+      "table": "private.booking_requests",
+      "definition": "CHECK ((length(request_hash) = 64))"
+    },
+    {
+      "name": "notification_outbox_audience_check",
+      "table": "private.notification_outbox",
+      "definition": "CHECK ((audience = ANY (ARRAY['customer'::text, 'business'::text])))"
+    },
+    {
+      "name": "notification_outbox_channel_check",
+      "table": "private.notification_outbox",
+      "definition": "CHECK ((channel = 'in_app'::text))"
+    },
+    {
+      "name": "notification_outbox_kind_check",
+      "table": "private.notification_outbox",
+      "definition": "CHECK ((kind = ANY (ARRAY['created'::text, 'cancelled'::text, 'rescheduled'::text, 'completed'::text, 'no_show'::text, 'reminder'::text])))"
+    },
+    {
+      "name": "notification_outbox_status_check",
+      "table": "private.notification_outbox",
+      "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'superseded'::text, 'sent'::text, 'failed'::text])))"
+    },
+    {
+      "name": "notification_outbox_attempts_check",
+      "table": "private.notification_outbox",
+      "definition": "CHECK (((attempts >= 0) AND (attempts <= 20)))"
+    },
+    {
+      "name": "review_moderation_events_reason_check",
+      "table": "private.review_moderation_events",
+      "definition": "CHECK (((length(btrim(reason)) >= 1) AND (length(btrim(reason)) <= 500)))"
+    },
+    {
+      "name": "admin_audit_action_check",
+      "table": "private.admin_audit",
+      "definition": "CHECK (((length(action) >= 1) AND (length(action) <= 40)))"
+    },
+    {
+      "name": "reviews_rating_check",
+      "table": "reviews",
+      "definition": "CHECK (((rating >= 1) AND (rating <= 5)))"
+    },
+    {
+      "name": "reviews_body_check",
+      "table": "reviews",
+      "definition": "CHECK ((length(body) <= 2000))"
+    },
+    {
+      "name": "reviews_status_check",
+      "table": "reviews",
+      "definition": "CHECK ((status = ANY (ARRAY['visible'::text, 'hidden'::text, 'rejected'::text, 'removed'::text])))"
+    },
+    {
+      "name": "reviews_response_check",
+      "table": "reviews",
+      "definition": "CHECK ((length(response) <= 2000))"
+    },
+    {
+      "name": "reviews_appointment_id_key",
+      "table": "reviews",
+      "definition": "UNIQUE (appointment_id)"
+    },
+    {
+      "name": "appointments_no_overlap",
+      "table": "appointments",
+      "definition": "EXCLUDE USING gist (staff_id WITH =, tstzrange(occupied_from, occupied_until, '[)'::text) WITH &&) WHERE ((status = ANY (ARRAY['confirmed'::text, 'completed'::text])))"
+    },
+    {
+      "name": "customer_requests_kind_check",
+      "table": "customer_requests",
+      "definition": "CHECK ((kind = ANY (ARRAY['support'::text, 'data_access'::text, 'export'::text, 'deletion'::text])))"
+    },
+    {
+      "name": "customer_requests_body_check",
+      "table": "customer_requests",
+      "definition": "CHECK ((length(body) <= 2000))"
+    },
+    {
+      "name": "customer_requests_status_check",
+      "table": "customer_requests",
+      "definition": "CHECK ((status = ANY (ARRAY['received'::text, 'processing'::text, 'resolved'::text, 'declined'::text])))"
+    },
+    {
+      "name": "customer_requests_user_id_retry_key_key",
+      "table": "customer_requests",
+      "definition": "UNIQUE (user_id, retry_key)"
+    },
+    {
+      "name": "account_preferences_valid",
+      "table": "profiles",
+      "definition": "CHECK ((((NOT (preferences ? 'appearance'::text)) OR ((jsonb_typeof((preferences -> 'appearance'::text)) = 'string'::text) AND ((preferences ->> 'appearance'::text) = ANY (ARRAY['system'::text, 'light'::text, 'dark'::text])))) AND ((NOT (preferences ? 'city'::text)) OR ((jsonb_typeof((preferences -> 'city'::text)) = 'string'::text) AND (length((preferences ->> 'city'::text)) <= 100))) AND ((NOT (preferences ? 'emailNotifications'::text)) OR (jsonb_typeof((preferences -> 'emailNotifications'::text)) = 'boolean'::text)) AND ((NOT (preferences ? 'pushNotifications'::text)) OR (jsonb_typeof((preferences -> 'pushNotifications'::text)) = 'boolean'::text))))"
+    },
+    {
+      "name": "admin_audit_reason_check",
+      "table": "private.admin_audit",
+      "definition": "CHECK (((length(btrim(reason)) >= 1) AND (length(btrim(reason)) <= 500)))"
+    },
+    {
+      "name": "admin_audit_request_id_key",
+      "table": "private.admin_audit",
+      "definition": "UNIQUE (request_id)"
+    },
+    {
+      "name": "business_setup_preferences_team_mode_check",
+      "table": "private.business_setup_preferences",
+      "definition": "CHECK ((team_mode = ANY (ARRAY['solo'::text, 'team'::text])))"
+    },
+    {
+      "name": "report_resolutions_reason_check",
+      "table": "private.report_resolutions",
+      "definition": "CHECK (((length(btrim(reason)) >= 1) AND (length(btrim(reason)) <= 500)))"
+    },
+    {
+      "name": "ai_settings_singleton_check",
+      "table": "private.ai_settings",
+      "definition": "CHECK (singleton)"
+    },
+    {
+      "name": "ai_settings_user_daily_check",
+      "table": "private.ai_settings",
+      "definition": "CHECK (((user_daily >= 1) AND (user_daily <= 1000)))"
+    },
+    {
+      "name": "ai_settings_user_minute_check",
+      "table": "private.ai_settings",
+      "definition": "CHECK (((user_minute >= 1) AND (user_minute <= 20)))"
+    },
+    {
+      "name": "ai_settings_global_minute_check",
+      "table": "private.ai_settings",
+      "definition": "CHECK (((global_minute >= 1) AND (global_minute <= 200)))"
+    },
+    {
+      "name": "ai_settings_daily_budget_microeur_check",
+      "table": "private.ai_settings",
+      "definition": "CHECK (((daily_budget_microeur >= 0) AND (daily_budget_microeur <= 1000000000)))"
+    },
+    {
+      "name": "ai_settings_input_microeur_per_token_check",
+      "table": "private.ai_settings",
+      "definition": "CHECK (((input_microeur_per_token >= 1) AND (input_microeur_per_token <= 1000000)))"
+    },
+    {
+      "name": "ai_settings_output_microeur_per_token_check",
+      "table": "private.ai_settings",
+      "definition": "CHECK (((output_microeur_per_token >= 1) AND (output_microeur_per_token <= 1000000)))"
+    },
+    {
+      "name": "ai_requests_reserved_microeur_check",
+      "table": "private.ai_requests",
+      "definition": "CHECK ((reserved_microeur > 0))"
+    },
+    {
+      "name": "ai_requests_outcome_check",
+      "table": "private.ai_requests",
+      "definition": "CHECK ((outcome = ANY (ARRAY['reserved'::text, 'results'::text, 'clarification'::text, 'no_results'::text, 'unavailable'::text])))"
+    },
+    {
+      "name": "ai_requests_input_tokens_check",
+      "table": "private.ai_requests",
+      "definition": "CHECK (((input_tokens >= 0) AND (input_tokens <= 40000)))"
+    },
+    {
+      "name": "ai_requests_output_tokens_check",
+      "table": "private.ai_requests",
+      "definition": "CHECK (((output_tokens >= 0) AND (output_tokens <= 1200)))"
+    },
+    {
+      "name": "ai_requests_latency_ms_check",
+      "table": "private.ai_requests",
+      "definition": "CHECK (((latency_ms >= 0) AND (latency_ms <= 60000)))"
+    },
+    {
+      "name": "consent_history_purpose_check",
+      "table": "private.consent_history",
+      "definition": "CHECK ((purpose = ANY (ARRAY['policy_notice'::text, 'email_notifications'::text, 'push_notifications'::text])))"
+    },
+    {
+      "name": "consent_history_user_id_retry_key_key",
+      "table": "private.consent_history",
+      "definition": "UNIQUE (user_id, retry_key)"
+    },
+    {
+      "name": "abuse_windows_units_check",
+      "table": "private.abuse_windows",
+      "definition": "CHECK ((units > 0))"
+    },
+    {
+      "name": "privacy_retention_settings_singleton_check",
+      "table": "private.privacy_retention_settings",
+      "definition": "CHECK (singleton)"
+    },
+    {
+      "name": "privacy_retention_settings_check",
+      "table": "private.privacy_retention_settings",
+      "definition": "CHECK (((NOT enabled) OR (approved_policy_revision IS NOT NULL)))"
+    },
+    {
+      "name": "retention_runs_affected_check",
+      "table": "private.retention_runs",
+      "definition": "CHECK (((affected >= 0) AND (affected <= 500)))"
+    },
+    {
+      "name": "notifications_audience_check",
+      "table": "notifications",
+      "definition": "CHECK ((audience = ANY (ARRAY['customer'::text, 'business'::text])))"
+    },
+    {
+      "name": "notifications_kind_check",
+      "table": "notifications",
+      "definition": "CHECK ((kind = ANY (ARRAY['created'::text, 'cancelled'::text, 'rescheduled'::text, 'completed'::text, 'no_show'::text, 'reminder'::text])))"
+    },
+    {
+      "name": "notifications_outbox_id_user_id_key",
+      "table": "notifications",
+      "definition": "UNIQUE (outbox_id, user_id)"
+    },
+    {
+      "name": "push_devices_token_check",
+      "table": "private.push_devices",
+      "definition": "CHECK ((token ~ '^(ExponentPushToken|ExpoPushToken)\\[[A-Za-z0-9_-]{1,200}\\]$'::text))"
+    },
+    {
+      "name": "push_devices_platform_check",
+      "table": "private.push_devices",
+      "definition": "CHECK ((platform = ANY (ARRAY['ios'::text, 'android'::text])))"
+    },
+    {
+      "name": "push_devices_user_id_installation_id_key",
+      "table": "private.push_devices",
+      "definition": "UNIQUE (user_id, installation_id)"
+    },
+    {
+      "name": "notification_settings_singleton_check",
+      "table": "private.notification_settings",
+      "definition": "CHECK (singleton)"
+    },
+    {
+      "name": "notification_deliveries_channel_check",
+      "table": "private.notification_deliveries",
+      "definition": "CHECK ((channel = ANY (ARRAY['email'::text, 'push'::text])))"
+    },
+    {
+      "name": "notification_deliveries_status_check",
+      "table": "private.notification_deliveries",
+      "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'sending'::text, 'sent'::text, 'receipt_pending'::text, 'failed'::text, 'suppressed'::text, 'uncertain'::text])))"
+    },
+    {
+      "name": "notification_deliveries_attempts_check",
+      "table": "private.notification_deliveries",
+      "definition": "CHECK (((attempts >= 0) AND (attempts <= 5)))"
+    },
+    {
+      "name": "notification_deliveries_ticket_check",
+      "table": "private.notification_deliveries",
+      "definition": "CHECK ((length(ticket) <= 200))"
+    },
+    {
+      "name": "notification_deliveries_check",
+      "table": "private.notification_deliveries",
+      "definition": "CHECK (((channel = 'push'::text) = (device_id IS NOT NULL)))"
+    },
+    {
+      "name": "notification_deliveries_notification_id_channel_device_id_key",
+      "table": "private.notification_deliveries",
+      "definition": "UNIQUE NULLS NOT DISTINCT (notification_id, channel, device_id)"
+    },
+    {
+      "name": "notification_delivery_evidence_outcome_check",
+      "table": "private.notification_delivery_evidence",
+      "definition": "CHECK ((outcome = ANY (ARRAY['in_app'::text, 'retry'::text, 'permanent'::text, 'uncertain'::text, 'sent'::text, 'ticket'::text, 'invalid'::text, 'suppressed'::text, 'lease_recovered'::text, 'receipt_expired'::text])))"
+    },
+    {
+      "name": "notification_delivery_evidence_check",
+      "table": "private.notification_delivery_evidence",
+      "definition": "CHECK (((outbox_id IS NULL) <> (delivery_id IS NULL)))"
+    },
+    {
+      "name": "privacy_workflows_state_check",
+      "table": "private.privacy_workflows",
+      "definition": "CHECK ((state = ANY (ARRAY['received'::text, 'reviewing'::text, 'approved'::text, 'executing'::text, 'completed'::text, 'refused'::text, 'blocked'::text])))"
+    },
+    {
+      "name": "privacy_workflows_reason_check",
+      "table": "private.privacy_workflows",
+      "definition": "CHECK ((length(reason) <= 500))"
+    },
+    {
+      "name": "privacy_audit_reason_check",
+      "table": "private.privacy_audit",
+      "definition": "CHECK ((length(reason) <= 500))"
+    },
+    {
+      "name": "privacy_audit_correlation_id_key",
+      "table": "private.privacy_audit",
+      "definition": "UNIQUE (correlation_id)"
+    },
+    {
+      "name": "privacy_deletions_state_check",
+      "table": "private.privacy_deletions",
+      "definition": "CHECK ((state = ANY (ARRAY['executing'::text, 'completed'::text])))"
+    },
+    {
+      "name": "privacy_deletions_request_id_key",
+      "table": "private.privacy_deletions",
+      "definition": "UNIQUE (request_id)"
+    },
+    {
+      "name": "privacy_deletions_execution_id_key",
+      "table": "private.privacy_deletions",
+      "definition": "UNIQUE (execution_id)"
+    },
+    {
+      "name": "platform_category_metadata_display_order_check",
+      "table": "private.platform_category_metadata",
+      "definition": "CHECK ((display_order > 0))"
+    },
+    {
+      "name": "platform_category_metadata_icon_check",
+      "table": "private.platform_category_metadata",
+      "definition": "CHECK ((icon = ANY (ARRAY['barber'::text, 'salon'::text, 'beauty'::text, 'nails'::text, 'massage'::text, 'nutrition'::text, 'fitness'::text, 'dental'::text, 'physio'::text, 'wellness'::text, 'learning'::text, 'pets'::text, 'services'::text, 'hair'::text])))"
+    },
+    {
+      "name": "platform_category_metadata_display_order_key",
+      "table": "private.platform_category_metadata",
+      "definition": "UNIQUE (display_order)"
+    },
+    {
+      "name": "business_media_professional_association_check",
+      "table": "business_media",
+      "definition": "CHECK ((((type = 'professional'::text) AND (staff_id IS NOT NULL)) OR ((type <> 'professional'::text) AND (staff_id IS NULL))))"
+    },
+    {
+      "name": "business_profile_changes_profile_check",
+      "table": "private.business_profile_changes",
+      "definition": "CHECK ((jsonb_typeof(profile) = 'object'::text))"
+    }
+  ],
+  "buckets": [
+    {
+      "id": "business-media",
+      "public": false,
+      "fileSizeLimit": 5242880,
+      "allowedMimeTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ]
+    }
+  ],
+  "cron": [
+    {
+      "name": "rantelio-development-notifications",
+      "active": true,
+      "schedule": "* * * * *"
+    }
+  ],
+  "mediaCount": 4,
+  "storageCount": 4,
+  "cleanupCount": 0
+}

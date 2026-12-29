@@ -1,5 +1,6 @@
 'use client';
 import {useState} from 'react';
+import {ProfessionalAvatar} from '../business/professional-avatar';
 import type {OperationalWorkspace,OperationalMutation} from '@rantelio/contracts';
 import {eurosToCents} from '@rantelio/domain';
 import type {OperationCopy} from './copy';
@@ -25,7 +26,7 @@ export function ServiceForm({data,c,busy,save,categories,locale}:{categories:{id
 }
 export function StaffForm({data,c,busy,save}:Props){
  const [id,setId]=useState<string|null>(null);const record=data.staff.find(s=>s.id===id);
- return <section className="workspace-panel"><h2>{c.staff}</h2><div className="row wrap"><button className="button secondary" onClick={()=>setId(null)}>{c.newStaff}</button>{data.staff.map(s=><button className="button secondary" key={s.id} onClick={()=>setId(s.id)}>{c.edit}: {s.public_name}{!s.active?` (${c.inactive})`:''}</button>)}{data.staff.length===0&&<p>{c.empty}</p>}</div>
+ return <section className="workspace-panel"><h2>{c.staff}</h2><div className="row wrap"><button className="button secondary" onClick={()=>setId(null)}>{c.newStaff}</button>{data.staff.map(s=><button className="button secondary" key={s.id} aria-label={`${c.edit}: ${s.public_name}${!s.active?` (${c.inactive})`:''}`} onClick={()=>setId(s.id)}><ProfessionalAvatar businessId={s.business_id} staffId={s.id} name={s.public_name} size={32} authenticated/>{c.edit}: {s.public_name}{!s.active?` (${c.inactive})`:''}</button>)}{data.staff.length===0&&<p>{c.empty}</p>}</div>
  <form key={id??'new'} className="settings-form" onSubmit={event=>{event.preventDefault();const form=new FormData(event.currentTarget);void save(()=>({action:'staff',id,definition:{publicName:text(form,'name'),active:form.has('active'),locationIds:selected(form,'locations'),serviceIds:selected(form,'services'),...(data.role==='owner'?{userId:text(form,'user')||null}:{})}}));}}>
  <fieldset disabled={busy||data.role==='staff'}><legend>{record?`${c.edit}: ${record.public_name}`:c.newStaff}</legend><label>{c.name}<input name="name" required maxLength={120} defaultValue={record?.public_name}/></label><label><input name="active" type="checkbox" defaultChecked={record?.active??true}/>{c.active}</label>
  {data.role==='owner'&&<label>{c.account}<select aria-label={c.account} name="user" defaultValue={record?.user_id??''}><option value="">{c.noAccount}</option>{data.members.map(member=><option key={member.userId} value={member.userId}>{member.name} ({member.role})</option>)}</select></label>}

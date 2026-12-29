@@ -1,3 +1,4 @@
+import {validatePublicTarget,requireTarget} from './deployment.ts';
 import { authAccessSchema } from '@rantelio/contracts';
 import type { AuthAccess,Database } from '@rantelio/contracts';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -86,9 +87,9 @@ export function parseAuthCallback(value:string, expected = ['rantelio-dev://auth
   return null;
 }
 export const developmentAuthUrl = 'https://pdraombytacqqseueuvf.supabase.co';
-export function publicAuthConfig(url:string | undefined,key:string | undefined):{ url:string; key:string } | null {
-  if (url !== developmentAuthUrl || !key || key.startsWith('sb_secret_')) return null;
-  if (key.startsWith('sb_publishable_')) return { url,key };
-  try { if (typeof globalThis.atob === 'function' && JSON.parse(globalThis.atob(key.split('.')[1] ?? '')).role === 'anon') return { url,key }; } catch { /* Invalid public configuration stays closed. */ }
+export function publicAuthConfig(url:string | undefined,key:string | undefined,environment:unknown='development'):{ url:string; key:string } | null {
+  if (!url || !validatePublicTarget(environment,url) || !key || key.startsWith('sb_secret_')) return null;
+  if (/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) return { url,key };
+  try { if (typeof globalThis.atob === 'function' && JSON.parse(globalThis.atob(key.split('.')[1] ?? '')).role === 'anon' && JSON.parse(globalThis.atob(key.split('.')[1] ?? '')).ref === requireTarget(environment).projectRef) return { url,key }; } catch { /* Invalid public configuration stays closed. */ }
   return null;
 }

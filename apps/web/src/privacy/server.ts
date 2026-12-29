@@ -1,3 +1,4 @@
+import {environmentServerKey} from '../security/environment';
 import 'server-only';
 import {createClient} from '@supabase/supabase-js';
 import type {Database} from '@rantelio/contracts';
@@ -18,4 +19,4 @@ export async function privacyRoute(request:Request,admin=false){
  return reply({data:await privacyAccount(client,privacyCommandSchema.parse(payload.data))});
  }catch(error){const message=error instanceof Error?error.message:'';return reply({error:privacyError(message)},message==='TOO_LARGE'?413:message==='FORBIDDEN'?403:409);}
 }
-function service(){const config=publicAuthConfig(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);const secret=process.env.SUPABASE_DEV_SECRET_KEY;if(!config||new URL(config.url).hostname!=='pdraombytacqqseueuvf.supabase.co'||!secret)throw Error('PRIVACY_UNAVAILABLE');return createClient<Database>(config.url,secret,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:'no-store'})}});}
+function service(){const config=publicAuthConfig(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,process.env.NEXT_PUBLIC_APP_ENV??'development');const secret=environmentServerKey();if(!config||!secret)throw Error('PRIVACY_UNAVAILABLE');return createClient<Database>(config.url,secret,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:'no-store',signal:init?.signal?AbortSignal.any([init.signal,AbortSignal.timeout(20000)]):AbortSignal.timeout(20000)})}});}

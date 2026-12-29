@@ -1,0 +1,260 @@
+{
+  "capturedAt": "2026-12-29T10:57:00Z",
+  "project": "pdraombytacqqseueuvf",
+  "policies": [
+    {
+      "cmd": "ALL",
+      "qual": "(bucket_id <> 'business-media'::text)",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "RESTRICTIVE",
+      "policyname": "rantelio_media_denied",
+      "schemaname": "storage",
+      "with_check": "(bucket_id <> 'business-media'::text)"
+    },
+    {
+      "cmd": "ALL",
+      "qual": "(id <> 'business-media'::text)",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "tablename": "buckets",
+      "permissive": "RESTRICTIVE",
+      "policyname": "rantelio_bucket_denied",
+      "schemaname": "storage",
+      "with_check": "(id <> 'business-media'::text)"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((( SELECT auth.uid() AS uid) = id) AND ( SELECT private.verified_actor() AS verified_actor))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "profiles",
+      "permissive": "PERMISSIVE",
+      "policyname": "profile_self_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "((( SELECT auth.uid() AS uid) = id) AND ( SELECT private.verified_actor() AS verified_actor))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "profiles",
+      "permissive": "PERMISSIVE",
+      "policyname": "profile_self_update",
+      "schemaname": "public",
+      "with_check": "((( SELECT auth.uid() AS uid) = id) AND ( SELECT private.verified_actor() AS verified_actor))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "( SELECT private.verified_actor() AS verified_actor)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "categories",
+      "permissive": "PERMISSIVE",
+      "policyname": "verified_categories",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(private.has_business_role(id, ARRAY['owner'::text, 'manager'::text, 'staff'::text]) OR ( SELECT false AS is_platform_admin))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "businesses",
+      "permissive": "PERMISSIVE",
+      "policyname": "tenant_business_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(((user_id = ( SELECT auth.uid() AS uid)) AND ( SELECT private.verified_actor() AS verified_actor)) OR private.has_business_role(business_id, ARRAY['owner'::text, 'manager'::text]) OR ( SELECT false AS is_platform_admin))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "business_members",
+      "permissive": "PERMISSIVE",
+      "policyname": "scoped_memberships_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(private.has_business_role(business_id, ARRAY['owner'::text, 'manager'::text]) OR private.is_own_staff(business_id, staff_id) OR ( SELECT false AS is_platform_admin))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "staff_hours",
+      "permissive": "PERMISSIVE",
+      "policyname": "scoped_staff_hours",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(private.has_business_role(business_id, ARRAY['owner'::text, 'manager'::text, 'staff'::text]) OR ( SELECT false AS is_platform_admin))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "business_media",
+      "permissive": "PERMISSIVE",
+      "policyname": "tenant_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(private.has_business_role(business_id, ARRAY['owner'::text, 'manager'::text]) OR private.is_own_staff(business_id, staff_id) OR ( SELECT false AS is_platform_admin))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "staff_time_off",
+      "permissive": "PERMISSIVE",
+      "policyname": "scoped_time_off",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(private.has_business_role(business_id, ARRAY['owner'::text, 'manager'::text]) OR ( SELECT false AS is_platform_admin))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "closures",
+      "permissive": "PERMISSIVE",
+      "policyname": "manager_closures",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.appointment_read(business_id, customer_user_id, staff_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "appointments",
+      "permissive": "PERMISSIVE",
+      "policyname": "appointments_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM appointments a\n  WHERE ((a.id = appointment_events.appointment_id) AND (a.business_id = appointment_events.business_id))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "appointment_events",
+      "permissive": "PERMISSIVE",
+      "policyname": "appointment_events_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.operational_location_read(business_id, id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "locations",
+      "permissive": "PERMISSIVE",
+      "policyname": "tenant_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.operational_service_read(business_id, id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "services",
+      "permissive": "PERMISSIVE",
+      "policyname": "tenant_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.operational_location_read(business_id, location_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "location_hours",
+      "permissive": "PERMISSIVE",
+      "policyname": "tenant_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(private.operational_location_read(business_id, location_id) AND private.operational_service_read(business_id, service_id))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "service_locations",
+      "permissive": "PERMISSIVE",
+      "policyname": "tenant_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "private.has_business_role(business_id, ARRAY['owner'::text, 'manager'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "booking_settings",
+      "permissive": "PERMISSIVE",
+      "policyname": "tenant_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(private.has_business_role(business_id, ARRAY['owner'::text, 'manager'::text]) OR private.is_own_staff(business_id, id))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "staff",
+      "permissive": "PERMISSIVE",
+      "policyname": "tenant_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(private.has_business_role(business_id, ARRAY['owner'::text, 'manager'::text]) OR private.is_own_staff(business_id, staff_id))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "staff_locations",
+      "permissive": "PERMISSIVE",
+      "policyname": "tenant_read",
+      "schemaname": "public",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(private.has_business_role(business_id, ARRAY['owner'::text, 'manager'::text]) OR private.is_own_staff(business_id, staff_id))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "staff_services",
+      "permissive": "PERMISSIVE",
+      "policyname": "tenant_read",
+      "schemaname": "public",
+      "with_check": null
+    }
+  ]
+}

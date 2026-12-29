@@ -1,9 +1,11 @@
+import {notifySuccess} from '@rantelio/api-client/feedback';
+import {intentionalNavigation,modeTicket,modeTicketCurrent} from '../lib/native-mode';
 import {offerBookingPrint,cyprusDate,formatCyprusInstant,shiftLocalDate} from '@rantelio/api-client';
 import {ProfessionalAvatar} from '../components/professional-avatar';
 import {BookingTimeView} from '../components/booking-time-view';
 import {useCalendarDays} from './booking-calendar-data';
 import {boundedCalendarDate,uniqueTimes,offerTimeLabels} from './booking-calendar-model';
-import {useCallback,useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {ActivityIndicator,AppState} from 'react-native';
 import {useFocusEffect,useLocalSearchParams,useRouter} from 'expo-router';
 
@@ -27,6 +29,8 @@ export function LiveBookingScreen({slug}:{slug:string}){
 function LiveBookingPicker({business}:{business:PublicBusiness}){
  const {t,locale}=usePreview();const auth=useAuth();const router=useRouter();const user=auth.access?.profile.id??null;const params=useLocalSearchParams<Record<string,string>>();
  const initial:Partial<BookingSelection>=Object.fromEntries(['locationId','serviceId','staffId','date','startsAt'].flatMap(key=>typeof params[key]==='string'?[[key,params[key]]]:[]));
+ const confirmLock=useRef(false),activeScreen=useRef(true),actorRef=useRef(user),navigated=useRef(new Set<string>());useLayoutEffect(()=>{actorRef.current=user;},[user]);useFocusEffect(useCallback(()=>{activeScreen.current=true;return()=>{activeScreen.current=false;};},[]));
+ const navigateConfirmation=(result:Parameters<typeof offerBookingPrint>[1])=>{if(!activeScreen.current||!user||actorRef.current!==user||navigated.current.has(result.id))return;navigated.current.add(result.id);notifySuccess('bookingSaved',{actor:user,key:result.id});offerBookingPrint(user,result);intentionalNavigation('booking-confirmation');router.replace(`/appointment/${result.id}?confirmed=1`);};
  const flow=useBookingSelection(bookingTransport,business.id,initial);const mutation=usePendingBooking(bookingTransport,bookingStorage,user);const [confirming,setConfirming]=useState(false);const [staleSelection,setStaleSelection]=useState(false);const previousSelection=useRef<{key:string;instant:string}|null>(null);
  // Preserve the original tuple before the ordinary picker refreshes route params.
  const [aiSelection,setAiSelection]=useState(()=>/^\d{1,9}$/.test(params.aiPriceCents??'')?{...initial,priceCents:Number(params.aiPriceCents)}:null);
@@ -45,7 +49,7 @@ function LiveBookingPicker({business}:{business:PublicBusiness}){
  useEffect(()=>{latest.current={flow,calendar};});
  useFocusEffect(useCallback(()=>{if(focused.current){latest.current.flow.retry();latest.current.calendar.retry();}focused.current=true;},[]));
  const dateValid=/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&s.date>=min&&s.date<=max;
- async function confirm(){if(confirming||mutation.busy)return;setConfirming(true);try{const intent=await flow.prepare('mobile',bookingRequestKey());if(intent){const result=await mutation.run(intent);if(result){offerBookingPrint(user,result);router.replace(`/appointment/${result.id}?confirmed=1`);}else {flow.clearReview();flow.retry();await auth.refresh();}}}catch{flow.retry();}finally{setConfirming(false);}}
+ async function confirm(){if(confirmLock.current||confirming||mutation.busy)return;confirmLock.current=true;const ticket=modeTicket();setConfirming(true);try{const intent=await flow.prepare('mobile',bookingRequestKey());if(intent){const result=await mutation.run(intent);if(result){if(user&&modeTicketCurrent(ticket,user))navigateConfirmation(result);}else {flow.clearReview();flow.retry();await auth.refresh();}}}catch{flow.retry();}finally{confirmLock.current=false;if(activeScreen.current)setConfirming(false);}}
  const login=async()=>{const path=`/booking/${business.slug}/review?${new URLSearchParams({...s,...(params.discovery?{discovery:params.discovery}:{})})}`;await bookingStorage.setItem('rantelio.booking.return',path);router.push(`/login?next=${encodeURIComponent(path)}`);};
  useEffect(()=>{
   const key=JSON.stringify([business.id,s.locationId,s.serviceId,s.staffId,s.date]);const previous=previousSelection.current;
@@ -58,7 +62,7 @@ function LiveBookingPicker({business}:{business:PublicBusiness}){
  return <Page title={t.bookNow} synthetic={false}><Label kind="headline">{business.name}</Label><Notice>{t.bookingNotReserved}</Notice><BookingFailure code={flow.error??mutation.error}/>
  {aiStale&&<Notice>{t.bookingError_SLOT_TAKEN}</Notice>}
  {aiPriceChanged&&<><Notice>{assistantCopy[locale].priceChanged}</Notice><Action title={assistantCopy[locale].acceptPrice} secondary onPress={()=>{flow.clearReview();setAiSelection(null);}}/></>}
-  {mutation.confirmation?<Panel><Label kind="title">{t.bookingCommitted}</Label><Label>{mutation.confirmation.reference}</Label><Action title={t.bookingDetails} href={`/appointment/${mutation.confirmation.id}`}/></Panel>:mutation.blocked?<BookingRecoveryPanel recovery={mutation} onCommitted={result=>{offerBookingPrint(user,result);router.replace(`/appointment/${result.id}?confirmed=1`);}} onCleared={flow.retry}/>:<>
+  {mutation.confirmation?<Panel><Label kind="title">{t.bookingCommitted}</Label><Label>{mutation.confirmation.reference}</Label><Action title={t.bookingDetails} href={`/appointment/${mutation.confirmation.id}`}/></Panel>:mutation.blocked?<BookingRecoveryPanel recovery={mutation} onCommitted={navigateConfirmation} onCleared={flow.retry}/>:<>
   {!inventory&&!flow.loading&&<Notice>{t.bookingUnavailable}</Notice>}
   <Label kind="title">{t.bookingLocation}</Label>{locations.map(o=><Choice disabled={confirming||mutation.busy} key={o.locationId} title={`${o.address}, ${o.city}`} selected={s.locationId===o.locationId} onPress={()=>change({locationId:o.locationId,serviceId:'',staffId:'any'})}/>)}
   <Label kind="title">{t.bookingService}</Label>{services.map(o=><Choice disabled={confirming||mutation.busy} key={o.serviceId} title={o.serviceName} detail={`${o.description} · ${o.durationMinutes} ${t.minutes}`} price={money(o.priceCents,locale)} selected={s.serviceId===o.serviceId} onPress={()=>{change({serviceId:o.serviceId,staffId:'any'});setEditing(false);}}/>)}

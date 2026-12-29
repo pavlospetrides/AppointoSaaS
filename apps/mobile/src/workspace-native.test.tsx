@@ -1,7 +1,7 @@
 import {Text} from 'react-native';
 import {renderRouter} from 'expo-router/testing-library';
 import {screen,userEvent,waitFor} from '@testing-library/react-native';
-import {WorkspaceProfessional} from './features/workspace-team';
+import {WorkspaceProfessional,WorkspaceTeam} from './features/workspace-team';
 import {WorkspaceMore,WorkspaceReviews,WorkspaceInsights} from './features/workspace-more';
 import {PreviewProvider} from './lib/preview-context';
 const mockActor='10000000-0000-4000-8000-000000000003',mockBusiness='30000000-0000-4000-8000-000000000099',mockPerson='60000000-0000-4000-8000-000000000099',mockService='50000000-0000-4000-8000-000000000099',mockLocation='40000000-0000-4000-8000-000000000099';
@@ -13,11 +13,11 @@ jest.mock('./features/workspace-context',()=>({useBusinessWorkspace:()=>({actor:
 jest.mock('./lib/auth-client',()=>({authClient:{rpc:(...args:unknown[])=>mockRpc(...args)}}));
 jest.mock('./lib/booking-client',()=>({bookingStorage:{setItem:async()=>{},getItem:async()=>null}}));
 beforeEach(()=>{mockRole='owner';mockSave.mockReset().mockResolvedValue({workspace:{staff:[]}});mockAccount.mockReset();});
-const professional=()=>renderRouter({'workspace/[businessId]/professional/[id]':()=> <PreviewProvider><WorkspaceProfessional/></PreviewProvider>},{initialUrl:`/workspace/${mockBusiness}/professional/${mockPerson}`});
+const professional=()=>renderRouter({'workspace/[businessId]/professional/[id]':()=> <PreviewProvider><WorkspaceProfessional/></PreviewProvider>,'workspace/[businessId]/team':()=> <PreviewProvider><WorkspaceTeam/></PreviewProvider>},{initialUrl:`/workspace/${mockBusiness}/professional/${mockPerson}`});
 it('saves exact professional service/location assignments through the protected shared operation',async()=>{
  await professional();await userEvent.setup().press(screen.getByRole('radio',{name:/Fictional haircut/}));await userEvent.setup().press(screen.getByRole('button',{name:'Save changes'}));
  await waitFor(()=>expect(mockSave).toHaveBeenCalledWith('staff',mockPerson,expect.objectContaining({serviceIds:[mockService],locationIds:[mockLocation],userId:null,publicName:'Fictional Maria',active:true})));
- expect(await screen.findByText('Saved and confirmed')).toBeTruthy();
+ expect(await screen.findByText('Saved and confirmed')).toBeTruthy();expect(screen).toHavePathname(`/workspace/${mockBusiness}/team`);
 });
 it('preserves the entered professional name and assignments on a failed save',async()=>{
  mockSave.mockRejectedValue(Error('network'));await professional();await userEvent.setup().clear(screen.getByLabelText('Professional name'));await userEvent.setup().type(screen.getByLabelText('Professional name'),'Retained name');await userEvent.setup().press(screen.getByRole('button',{name:'Save changes'}));

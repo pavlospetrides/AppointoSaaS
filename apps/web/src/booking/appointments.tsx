@@ -1,4 +1,5 @@
 'use client';
+import {notifySuccess} from '@rantelio/api-client/feedback';
 import {BookingConfirmationReceipt} from './confirmation';
 import {CustomerReview} from '../account/customer-account';
 import {BookingRecoveryPanel} from './recovery-panel';
@@ -14,6 +15,7 @@ import {useAuth} from '../auth/client';
 import {AuthForm} from '../features/account';
 import {bookingStorage,bookingTransport} from './transport';
 import {BookingErrorMessage} from './booking-flow';
+import {ProfessionalAvatar} from '../business/professional-avatar';
 
 export function AppointmentSummary({appointment:a}:{appointment:CustomerAppointment}){
  const {t,locale}=usePreview();const status={confirmed:t.bookingConfirmed,cancelled:t.bookingCancelled,completed:t.bookingCompleted,no_show:t.bookingNoShow}[a.status];
@@ -45,7 +47,7 @@ export function CustomerAppointments({id}:{id?:string}){
  async function mutate(operation:'cancel'|'reschedule'){
   if(!appointment||pending.busy||(operation==='reschedule'&&(!selected||!offers.includes(selected)||searching)))return;
   const result=await pending.run(operation==='cancel'?{operation,payload:{id:appointment.id,expectedVersion:appointment.version,idempotencyKey:crypto.randomUUID(),reason:null}}:selected?{operation,payload:{id:appointment.id,expectedVersion:appointment.version,idempotencyKey:crypto.randomUUID(),startsAt:selected.startsAt,staffId:selected.staffId,expectedPriceCents:appointment.priceCents}}:undefined);
-  if(result)refresh();else if(!pending.pending)setAttempt(n=>n+1);
+  if(result){notifySuccess('bookingUpdated',{actor:user??undefined,key:`${result.id}:${result.version}`});refresh();}else if(!pending.pending)setAttempt(n=>n+1);
  }
  function download(a:CustomerAppointment){const url=URL.createObjectURL(new Blob([calendarEvent(a)],{type:'text/calendar;charset=utf-8'}));const anchor=document.createElement('a');anchor.href=url;anchor.download=`rantelio-${a.id}.ics`;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  return <><Header/><main id="main" className="page-container booking-appointments"><h1>{id&&justConfirmed&&appointment?.status==='confirmed'?t.bookingCommitted:id?t.bookingDetails:t.bookingAppointments}</h1>
@@ -56,7 +58,7 @@ export function CustomerAppointments({id}:{id?:string}){
    {pending.blocked&&<BookingRecoveryPanel recovery={pending} onCommitted={()=>refresh()} onCleared={refresh}/>}
    {pending.confirmation&&<p role="status">{pending.confirmation.status==='cancelled'?t.bookingCancelled:pending.confirmation.status==='confirmed'?t.bookingConfirmed:t.bookingDetails} · {pending.confirmation.reference}</p>}
    {!state.loading&&state.key===readKey&&!state.error&&!items.length&&<p role="status">{t.bookingNoAppointments}</p>}
-   {items.map(a=><article className="workspace-panel" key={a.id}>{id&&a.status==='confirmed'&&user?<BookingConfirmationReceipt appointment={a} actor={user} locale={locale}/>:<AppointmentSummary appointment={a}/>}{a.status==='completed'&&<CustomerReview appointmentId={a.id}/>}{!id?<Link className="button secondary" href={`/appointment/${a.id}`}>{t.bookingDetails}</Link>:<>
+   {items.map(a=><article className="workspace-panel" key={a.id}><ProfessionalAvatar businessId={a.businessId} businessSlug={a.businessSlug} staffId={a.staffId} name={a.staffName}/>{id&&a.status==='confirmed'&&user?<BookingConfirmationReceipt appointment={a} actor={user} locale={locale}/>:<AppointmentSummary appointment={a}/>}{a.status==='completed'&&<CustomerReview appointmentId={a.id}/>}{!id?<Link className="button secondary" href={`/appointment/${a.id}`}>{t.bookingDetails}</Link>:<>
     <button className="button secondary" onClick={()=>download(a)}>{t.bookingCalendar}</button>
     <Link className="button secondary" href={`/book/${a.businessSlug}?locationId=${a.locationId}&serviceId=${a.serviceId}&staffId=${a.staffId}`}>{t.bookingRebook}</Link>
     {a.status==='confirmed'&&<><button className="button secondary" disabled={pending.busy||pending.blocked} onClick={()=>{setCancel(true);setReschedule(false);}}>{t.bookingCancel}</button><button className="button secondary" disabled={pending.busy||pending.blocked} onClick={()=>{setReschedule(true);setCancel(false);setStaff(a.staffId);setDate(cyprusDate(a.startsAt));}}>{t.bookingReschedule}</button></>}

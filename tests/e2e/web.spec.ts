@@ -2,6 +2,14 @@ import { expect,test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdir } from 'node:fs/promises';
 
+test('health endpoint honestly reports unconfigured database without exposing environment details',async({request})=>{
+ const response=await request.get('/api/health');
+ expect(response.status()).toBe(503);
+ expect(response.headers()['cache-control']).toBe('no-store');
+ expect(response.headers()['x-content-type-options']).toBe('nosniff');
+ expect(await response.json()).toEqual({status:'unavailable',database:'not_checked'});
+});
+
 test('search cards display and sort matching prices, then restore provider starting prices',async ({ page }) => {
   await page.goto('/explore?preview=synthetic');
   const cards = page.locator('.provider-card');

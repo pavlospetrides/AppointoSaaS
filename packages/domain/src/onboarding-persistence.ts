@@ -1,8 +1,9 @@
-import type {OnboardingOperation,OperationalWorkspace} from '@rantelio/contracts';
+import type {OnboardingOperation,OperationalWorkspace,OperationalMutation} from '@rantelio/contracts';
 import {cyprusLocalToUtc} from './operations';
 import {OnboardingValidationError} from './onboarding-profile';
 const signature=(rows:{weekday:number;start:string;end:string}[])=>JSON.stringify(rows.flatMap(r=>r.end<r.start?[`${r.weekday}:${r.start}:24:00`,...(r.end==='00:00'?[]:[`${(r.weekday+1)%7}:00:00:${r.end}`])]:[`${r.weekday}:${r.start}:${r.end}`]).sort());
-export function assertPersistedOperation(command:OnboardingOperation,receipt:{id:string}|{policyVersion:number}|{saved:number},w:OperationalWorkspace,locale:'en'|'el'){
+type PersistedOperation={ [A in OnboardingOperation['action']]:Pick<Extract<OnboardingOperation,{action:A}>,'action'|'id'|'definition'> }[OnboardingOperation['action']];
+export function assertPersistedOperation(command:PersistedOperation,receipt:{id:string}|{policyVersion:number}|{saved:number},w:OperationalWorkspace,locale:'en'|'el'){
  const fail=()=>{throw new OnboardingValidationError(command.action,locale==='el'?'Η αποθήκευση δεν επιβεβαιώθηκε από τον διακομιστή. Ανακτήστε την εκκρεμή αποθήκευση.':'The server did not confirm the saved values. Recover the pending save.');};
  const same=(a:string[],b:string[])=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
  if(command.action==='schedules'){
@@ -24,4 +25,11 @@ export function assertPersistedOperation(command:OnboardingOperation,receipt:{id
   const d=command.definition,s=[...w.closures,...w.timeOff].find(s=>s.id===(('id' in receipt?receipt.id:command.id)));
   if(!s||s.reason!==d.reason||Date.parse(s.starts_at)!==Date.parse(cyprusLocalToUtc(d.startsLocal,d.startOffset??undefined))||Date.parse(s.ends_at)!==Date.parse(cyprusLocalToUtc(d.endsLocal,d.endOffset??undefined))||('location_id' in s?d.kind!=='location'||s.location_id!==d.targetId:d.kind!=='staff'||s.staff_id!==d.targetId))fail();
  }
+}
+
+export function assertOperationalMutation(input:OperationalMutation,id:unknown,workspace:OperationalWorkspace,locale:'en'|'el'){
+ if(input.action==='removeException'){if([...workspace.closures,...workspace.timeOff].some(row=>row.id===input.id))throw Error('RECONCILIATION');return;}
+ if(input.action==='hours'){assertPersistedOperation({action:'schedules',id:null,definition:{targets:[{locationId:input.locationId,staffId:input.staffId,intervals:input.intervals}]}},{saved:1},workspace,locale);return;}
+ if(input.action==='settings'){assertPersistedOperation({action:'settings',id:null,definition:input.settings},{policyVersion:Number(id)},workspace,locale);return;}
+ if(typeof id!=='string')throw Error('RECONCILIATION');assertPersistedOperation(input,{id},workspace,locale);
 }

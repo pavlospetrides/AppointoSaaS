@@ -16,7 +16,7 @@ if (Platform.OS !== 'web' && !globalThis.crypto?.subtle) {
     } },
   } });
 }
-const config = publicAuthConfig(process.env.EXPO_PUBLIC_SUPABASE_URL,process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+const config = publicAuthConfig(process.env.EXPO_PUBLIC_SUPABASE_URL,process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY,process.env.EXPO_PUBLIC_APP_ENV??'development');
 const options = { keychainAccessible:SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY };
 const storage = Platform.OS === 'web' ? {
   getItem:async(key:string)=>typeof window === 'undefined' ? null:window.sessionStorage.getItem(key),

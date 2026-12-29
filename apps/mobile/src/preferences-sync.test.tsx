@@ -9,6 +9,7 @@ import {PreviewProvider,usePreview} from './lib/preview-context';
 import {PreferencesBridge} from './features/customer-account';
 import {NativeSettingsContent} from './features/native-settings';
 import {NativePreferences} from './lib/native-preferences';
+import {subscribeNotifications} from '@rantelio/api-client/feedback';
 import {enableExplainedPush} from './lib/native-push';
 const mockActor='10000000-0000-4000-8000-000000000003',mockStorage=new Map<string,string>(),mockAccount=jest.fn();
 jest.mock('./lib/booking-client',()=>({bookingStorage:{getItem:async(key:string)=>mockStorage.get(key)??null,setItem:async(key:string,value:string)=>{mockStorage.set(key,value);},removeItem:async(key:string)=>{mockStorage.delete(key);}}}));
@@ -47,4 +48,9 @@ it('ignores a previous account profile after binding another actor',async()=>{
 it('does not claim guest persistence when local storage silently drops a write, and retry verifies it',async()=>{
  const records=new Map<string,string>();let drop=true;const store=new NativePreferences({getItem:async key=>records.get(key)??null,setItem:async(key,value)=>{if(!drop)records.set(key,value);},removeItem:async()=>{}},{load:async()=>profile as AccountProfile,save:async()=>{}});
  store.bind(null);await waitFor(()=>expect(store.getSnapshot().status).toBe('offline'));store.change({appearance:'dark'});await waitFor(()=>expect(store.getSnapshot().status).toBe('offline'));expect(store.getSnapshot().appearance).toBe('dark');drop=false;await store.retry();expect(store.getSnapshot().status).toBe('saved');expect(records.get('rantelio.preferences.v1.guest')).toContain('dark');store.dispose();
+});
+it('refreshes preferences silently on foreground instead of reporting an unrelated save',async()=>{
+ const notices:string[]=[],unsubscribe=subscribeNotifications(e=>notices.push(e.code));const records=new Map<string,string>();
+ const store=new NativePreferences({getItem:async key=>records.get(key)??null,setItem:async(key,value)=>{records.set(key,value);},removeItem:async()=>{}},{load:async()=>profile as AccountProfile,save:async()=>{}});
+ try{store.bind(mockActor);await waitFor(()=>expect(store.getSnapshot().status).toBe('saved'));await store.refresh();expect(notices).not.toContain('preferencesSaved');}finally{store.dispose();unsubscribe();}
 });

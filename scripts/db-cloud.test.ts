@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { acceptGeneratedTypes, assertProject, cloudCommand, isManagedAuthFixture, rejectStaleMigrations, replaySql, requirePinnedTarget, validateDatabaseUrl } from './db-cloud';
+import { acceptGeneratedTypes, assertProject, cloudCommand, isRestAcceptanceFixture, isManagedAuthFixture, rejectStaleMigrations, replaySql, requirePinnedTarget, validateDatabaseUrl } from './db-cloud';
 import type { DevelopmentTarget } from './db-cloud';
 
 const ref = 'aaaaaaaaaaaaaaaaaaaa';
@@ -74,4 +74,12 @@ describe('hosted development target boundary', () => {
     expect(acceptGeneratedTypes(output,output,true)).toBe(output);
     expect(acceptGeneratedTypes(output.trimEnd()+'  \r\n',output,true)).toBe(output);
   });
+});
+
+it('recognizes retained synthetic REST accounts only with matching server nonce and reserved domain',()=>{
+ const run='0123456789abcdef',user={email:`rest-race-${run}-0@rantelio.invalid`,metadata:{rantelio_rest_race:run}};
+ expect(isRestAcceptanceFixture(user)).toBe(true);
+ expect(isRestAcceptanceFixture({...user,email:user.email.replace('rantelio.invalid','real.example')})).toBe(false);
+ expect(isRestAcceptanceFixture({...user,metadata:{}})).toBe(false);
+ expect(isRestAcceptanceFixture({...user,metadata:{rantelio_rest_race:'fedcba9876543210'}})).toBe(false);
 });

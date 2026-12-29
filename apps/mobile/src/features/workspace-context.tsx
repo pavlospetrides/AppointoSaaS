@@ -1,3 +1,4 @@
+import {notifySuccess,operationSuccess} from '@rantelio/api-client/feedback';
 import {createContext,use,useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import {AppState} from 'react-native';
@@ -21,14 +22,15 @@ export function BusinessWorkspaceProvider({children}:{children:ReactNode}){
  const actor=access?.profile.id??'',member=access?.memberships.find(m=>m.businessId===businessId),scope=`${actor}:${businessId}:${member?.role}`,current=useRef(scope);
  useProfessionalMode(member?actor:'',member?businessId:undefined);
  useLayoutEffect(()=>{current.current=scope;},[scope]);
+ const role=member?.role;
  const [record,setRecord]=useState<{scope:string;data:WorkspaceData}|null>(null),[error,setError]=useState(false);const generation=useRef(0);
  const refresh=useCallback(async()=>{
-  if(!authClient||!actor||!member)throw new BookingError('FORBIDDEN');const request=++generation.current;
-  const snapshot=member.role==='owner'?await loadOnboarding(authClient,businessId):null;
+  if(!authClient||!actor||!role)throw new BookingError('FORBIDDEN');const request=++generation.current;
+  const snapshot=role==='owner'?await loadOnboarding(authClient,businessId):null;
   const result=snapshot?null:await authClient.rpc('get_operational_workspace',{business:businessId});if(result?.error)throw new BookingError('FORBIDDEN');
   const data={snapshot,workspace:snapshot?.workspace??operationalWorkspaceSchema.parse(result?.data)};
   if(current.current!==scope)throw new BookingError('FORBIDDEN');if(request===generation.current){setRecord({scope,data});setError(false);}return data;
- },[actor,businessId,member,scope]);
+ },[actor,businessId,role,scope]);
  useEffect(()=>{let active=true;const generations=generation;void refresh().catch(()=>{if(active)setError(true);});const listener=AppState.addEventListener('change',value=>{if(value==='active'){void refreshAuth();void refresh().catch(()=>{if(active)setError(true);});}});return()=>{active=false;generations.current++;listener.remove();};},[refresh,refreshAuth]);
  const data=record?.scope===scope?record.data:null;
  async function save(action:OnboardingOperation['action'],id:string|null,definition:unknown){
@@ -44,7 +46,7 @@ export function BusinessWorkspaceProvider({children}:{children:ReactNode}){
    let receipt;
    try{receipt=await saveOnboardingOperation(authClient!,command);}catch(e){if(e instanceof Error&&'definitive' in e&&e.definitive)await bookingStorage.removeItem(storageKey);throw e;}
    const authoritative=await refresh();assertPersistedOperation(command,receipt,authoritative.workspace,locale);
-   if(current.current!==scope)throw new BookingError('FORBIDDEN');await bookingStorage.removeItem(storageKey);return authoritative;
+   if(current.current!==scope)throw new BookingError('FORBIDDEN');await bookingStorage.removeItem(storageKey);notifySuccess(operationSuccess(action,id),{actor,key:command.requestId});return authoritative;
   };
   return bookingStorage.withLock?bookingStorage.withLock(actor,execute):execute();
  }

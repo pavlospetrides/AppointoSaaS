@@ -49,7 +49,7 @@ export function AuthCallback() {
   useEffect(()=>{
     if(!url)return;if(!authClient){queueMicrotask(()=>setFailed(true));return;}let active=true;
     if(!verification.current){
-      const expectedCallbacks=[Linking.createURL('auth/callback'),'rantelio-dev://auth/callback'];const parsed=parseAuthCallback(url,expectedCallbacks);
+      const expectedCallbacks=[Linking.createURL('auth/callback')];const parsed=parseAuthCallback(url,expectedCallbacks);
       if(Platform.OS==='web')history.replaceState(null,'','/auth/callback');
       if(!parsed){
         let tokenless=false;try{const value=new URL(url);tokenless=!value.search&&!value.hash&&expectedCallbacks.some(base=>{const target=new URL(base);return target.protocol===value.protocol&&target.host===value.host&&target.pathname===value.pathname;});}catch{/* Invalid callbacks never resume. */}

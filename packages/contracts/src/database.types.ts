@@ -109,14 +109,14 @@ isOneToOne: true
                   ]
                 },"business_media": {
                   Row: {
-                    "approved": boolean,"business_id": string,"byte_size": number,"created_at": string,"id": string,"mime_type": string,"object_key": string,"sort_order": number,"type": string,"updated_at": string
+                    "approved": boolean,"business_id": string,"byte_size": number,"created_at": string,"id": string,"mime_type": string,"object_key": string,"staff_id": string | null,"sort_order": number,"type": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "approved"?: boolean,"business_id": string,"byte_size"?: number,"created_at"?: string,"id"?: string,"mime_type"?: string,"object_key": string,"sort_order"?: number,"type": string,"updated_at"?: string
+                    "approved"?: boolean,"business_id": string,"byte_size"?: number,"created_at"?: string,"id"?: string,"mime_type"?: string,"object_key": string,"staff_id"?: string | null,"sort_order"?: number,"type": string,"updated_at"?: string
                   }
                   Update: {
-                    "approved"?: boolean,"business_id"?: string,"byte_size"?: number,"created_at"?: string,"id"?: string,"mime_type"?: string,"object_key"?: string,"sort_order"?: number,"type"?: string,"updated_at"?: string
+                    "approved"?: boolean,"business_id"?: string,"byte_size"?: number,"created_at"?: string,"id"?: string,"mime_type"?: string,"object_key"?: string,"staff_id"?: string | null,"sort_order"?: number,"type"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {

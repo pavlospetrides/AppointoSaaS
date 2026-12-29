@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {offerBookingPrint,claimBookingPrint} from './booking-print';
+import {offerBookingPrint,claimBookingPrint,claimManagementBookingPrint} from './booking-print';
 import type {BookingConfirmation} from '@rantelio/contracts';
 const actor='10000000-0000-4000-8000-000000000001';
 const booking=(id:string)=>({id,businessId:actor,locationId:actor,serviceId:actor,staffId:actor,reference:id,status:'confirmed',source:'mobile',version:1,startsAt:'2026-12-23T10:00:00Z',endsAt:'2026-12-23T10:30:00Z',priceCents:1890,durationMinutes:30,bufferBeforeMinutes:0,bufferAfterMinutes:0,serviceName:'Actual service',policy:{leadMinutes:0,horizonDays:60,slotStepMinutes:15,cancellationCutoffMinutes:0,policyVersion:1}} as BookingConfirmation);
@@ -17,4 +17,12 @@ describe('persisted booking print eligibility',()=>{
   const b=booking('30000000-0000-4000-8000-000000000006');offerBookingPrint(actor,b);expect(await claimBookingPrint(storage(),b.businessId+'-other',b.id)).toBe(false);
   expect(await claimBookingPrint({...storage(),setItem:async()=>{throw Error('offline storage');}},actor,b.id)).toBe(false);
  });
+});
+
+it('claims manual confirmation once in its exact actor/business scope',async()=>{
+ const s=storage(),result={...booking('30000000-0000-4000-8000-000000000088'),source:'manual' as const};
+ expect(await claimManagementBookingPrint(s,actor,'other',result)).toBe(false);
+ expect(await claimManagementBookingPrint(s,actor,result.businessId,result)).toBe(true);
+ expect(await claimManagementBookingPrint(s,actor,result.businessId,result)).toBe(false);
+ expect(await claimManagementBookingPrint(s,actor,result.businessId,{...result,id:'30000000-0000-4000-8000-000000000087',version:2})).toBe(false);
 });

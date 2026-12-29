@@ -1,4 +1,5 @@
 'use client';
+import {notifySuccess} from '@rantelio/api-client/feedback';
 import {BusinessUpdateReview} from './business-update-review';
 import {PrivacyAdmin} from '../privacy/admin';
 import {useEffect,useRef,useState} from 'react';
@@ -52,6 +53,6 @@ function Console({actor}:{actor:string}){
 function Confirmation({query,close,done}:{query:Mutation;close:()=>void;done:()=>void}){
  const c=useCopy();const ref=useRef<HTMLDialogElement>(null);const [reason,setReason]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState<string|null>(null);
  useEffect(()=>{const dialog=ref.current;dialog?.showModal();return()=>dialog?.close();},[]);
- async function submit(){setBusy(true);setError(null);try{await requestData('/api/admin',{...query,reason});done();}catch(e){setError(e instanceof Error&&e.message==='RATE_LIMITED'?'RATE_LIMITED':'UNAVAILABLE');setBusy(false);}}
+ async function submit(){setBusy(true);setError(null);try{await requestData('/api/admin',{...query,reason});notifySuccess('changesSaved',{actor:query.expectedActorId});done();}catch(e){setError(e instanceof Error&&e.message==='RATE_LIMITED'?'RATE_LIMITED':'UNAVAILABLE');setBusy(false);}}
  return <dialog className="insight-dialog" ref={ref} aria-labelledby="admin-confirm" onCancel={e=>{e.preventDefault();if(!busy)close();}}><form onSubmit={e=>{e.preventDefault();void submit();}}><h2 id="admin-confirm">{c.confirm}</h2><p>{c.reviewHint}</p><p><strong>{query.operation==='businessAction'?c[query.action]:query.operation==='reviewAction'?c[query.status]:query.operation==='resolveReport'?c.resolveReport:c[query.status]}</strong> · {displayStatus(query.expectedState,c)}</p><label>{c.reason}<textarea required maxLength={500} value={reason} onChange={e=>setReason(e.target.value)}/></label>{error&&<p role="alert">{error==='RATE_LIMITED'?c.rateLimited:c.error}</p>}<div className="row wrap"><button className="button" disabled={busy||!reason.trim()}>{c.confirm}</button><button type="button" className="button secondary" disabled={busy} onClick={close}>{c.cancel}</button></div></form></dialog>;
 }

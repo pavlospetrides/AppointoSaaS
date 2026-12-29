@@ -1,4 +1,5 @@
 'use client';
+import {notifySuccess} from '@rantelio/api-client/feedback';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {managementRecoverySchema,managementResultSchema} from '@rantelio/contracts';
 import type {ManagementIntent,ManagementRecovery,BusinessCalendarRequest} from '@rantelio/contracts';
@@ -8,6 +9,8 @@ import type {CalendarCopy} from './copy';
 /** Payloads live only on the server. A contact-free opaque marker precedes prepare. */
 export function useManagement(businessId:string,userId:string|null,onCommit:()=>void){
  const [record,setRecord]=useState<{scope:string;raw:string|null;value:ManagementRecovery;corrupt:boolean}|null>(null),[busyScope,setBusyScope]=useState<string|null>(null),[error,setError]=useState(''),[confirmation,setConfirmation]=useState<unknown>(null);
+ const lock=useRef(false);
+ const notified=useRef(new Set<string>());
  const settled=useRef<{scope:string;raw:string;token:string|null}|null>(null);
  const scope=`${businessId}:${userId}`,busy=busyScope===scope,current=useRef(scope);useLayoutEffect(()=>{current.current=scope;},[scope]);
  const identity={businessId,expectedActorId:userId!};
@@ -18,12 +21,12 @@ export function useManagement(businessId:string,userId:string|null,onCommit:()=>
    const resolved=settled.current?.scope===scope&&settled.current.raw===raw&&settled.current.token===value.token;
    value={...value,state:!resolved?'unresolved':value.state==='empty'?'retired':value.state};
   }
-  if(current.current===scope&&!signal?.aborted){setRecord({scope,raw,value,corrupt:marker?.kind==='corrupt'});if(value.state==='recorded')onCommit();}
+  if(current.current===scope&&!signal?.aborted){setRecord({scope,raw,value,corrupt:marker?.kind==='corrupt'});if(value.state==='recorded'&&value.intent?.result&&'id' in value.intent.result){const key=`${scope}:${value.intent.id}:${value.intent.result.id}:${'version' in value.intent.result?value.intent.result.version:0}`;if(!notified.current.has(key)){notified.current.add(key);notifySuccess('bookingUpdated',{actor:userId,key});onCommit();}}}
   return value;
  },[businessId,userId,onCommit]);
  useEffect(()=>{const controller=new AbortController();void inspect(controller.signal).catch(()=>{if(!controller.signal.aborted)setError('TEMPORARY_FAILURE');});return()=>controller.abort();},[inspect]);
  async function exclusive(task:()=>Promise<void>){
-  if(busy||!userId)return;setBusyScope(scope);setError('');
+  if(lock.current||busy||!userId)return;lock.current=true;setBusyScope(scope);setError('');
   try{
    if(!navigator.locks)throw new BookingError('TEMPORARY_FAILURE');
    await navigator.locks.request(`rantelio.booking.${userId}`,async()=>{
@@ -33,7 +36,7 @@ export function useManagement(businessId:string,userId:string|null,onCommit:()=>
     if(current.current!==scope)return;await task();
    });
   }catch(e){if(current.current===scope){setError(e instanceof BookingError?e.code:'TEMPORARY_FAILURE');if(e instanceof BookingError&&(e.code==='UNAUTHENTICATED'||e.code==='FORBIDDEN')){setRecord(null);setConfirmation(null);}await inspect().catch(()=>{});}}
-  finally{if(current.current===scope)setBusyScope(null);}
+  finally{lock.current=false;if(current.current===scope)setBusyScope(null);}
  }
  async function run(id:string){
   const result=managementResultSchema.parse(await calendarRequest({operation:'run',...identity,id},AbortSignal.timeout(30000)));

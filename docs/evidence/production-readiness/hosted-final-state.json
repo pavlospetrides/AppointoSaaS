@@ -1,0 +1,44 @@
+{
+  "ai": {
+    "enabled": false,
+    "dailyBudgetMicroeur": 0
+  },
+  "media": [
+    {
+      "type": "cover",
+      "count": 1,
+      "approved": true
+    },
+    {
+      "type": "logo",
+      "count": 1,
+      "approved": true
+    },
+    {
+      "type": "professional",
+      "count": 2,
+      "approved": true
+    }
+  ],
+  "project": "pdraombytacqqseueuvf",
+  "retention": {
+    "enabled": false,
+    "singleton": true,
+    "approved_policy_revision": null
+  },
+  "cleanupQueue": 0,
+  "notifications": {
+    "singleton": true,
+    "push_enabled": false,
+    "email_enabled": false,
+    "worker_enabled": true,
+    "scheduler_enabled": true
+  },
+  "storageObjects": 4,
+  "unattachedObjects": 0,
+  "recordedMigrations": 55,
+  "cleanupFenceInstalled": false,
+  "overlapExclusionPresent": true,
+  "cleanupClaimRpcInstalled": false,
+  "checkedAt": "2026-12-29"
+}

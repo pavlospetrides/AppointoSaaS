@@ -1,3 +1,4 @@
+import {notifySuccess} from '@rantelio/api-client/feedback';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {businessCalendarRequest,BookingError,managementMarkerKey,managementMarkerSchema} from '@rantelio/api-client';
 import {managementRecoverySchema} from '@rantelio/contracts';
@@ -21,7 +22,7 @@ export function useWorkspaceManagement(){
   let recovery=managementRecoverySchema.parse(await call({operation:'inspect',businessId:ws.businessId,expectedActorId:ws.actor,...(marker?{id:marker.id,expectedToken:marker.token}:{})}));
   const corrupt=raw!==null&&!marker;if(corrupt&&settled.current!==`${raw}:${recovery.token}`)recovery={...recovery,state:'unresolved'};
   else if(corrupt&&recovery.state==='empty')recovery={...recovery,state:'retired'};
-  const value={scope,raw,recovery,corrupt};if(alive.current&&current.current===scope)setRecord(value);return value;
+  const value={scope,raw,recovery,corrupt};if(alive.current&&current.current===scope){setRecord(value);if(recovery.state==='recorded'&&recovery.intent?.result&&'id' in recovery.intent.result)notifySuccess('bookingUpdated',{actor:ws.actor,key:`${scope}:${recovery.intent.id}:${'version' in recovery.intent.result?recovery.intent.result.version:0}`});}return value;
  },[ws.actor,ws.businessId,scope,call]);
  useEffect(()=>{if(ws.role==='staff')return;void inspect().catch(()=>{if(alive.current)setError('TEMPORARY_FAILURE');});},[inspect,ws.role]);
  const exclusive=async(task:()=>Promise<void>)=>{

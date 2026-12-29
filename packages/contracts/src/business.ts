@@ -24,7 +24,7 @@ const businessShape={
   services:z.array(publicServiceSchema).default([]),staff:z.array(publicStaffSchema).default([]),
 };
 export const publicBusinessSchema=z.object({...businessShape,status:z.literal('published')}).strict();
-export const ownerBusinessSchema=z.object({...businessShape,status:z.enum(['draft','pending','published','suspended']),editingEnabled:z.boolean().optional(),pendingProfileRevision:z.uuid().optional()}).strict();
+export const ownerBusinessSchema=z.object({...businessShape,status:z.enum(['draft','pending','published','suspended']),editingEnabled:z.boolean().optional(),postApprovalEditsEnabled:z.boolean().optional(),pendingProfileRevision:z.uuid().optional()}).strict();
 export type PublicBusiness=z.infer<typeof publicBusinessSchema>;
 export type OwnerBusiness=z.infer<typeof ownerBusinessSchema>;
 export const catalogueQuerySchema=z.object({search:z.string().trim().max(100).default(''),city:z.string().trim().max(100).default(''),category:z.string().max(80).default(''),limit:z.number().int().min(1).max(100).default(24),offset:z.number().int().min(0).max(10000).default(0)});

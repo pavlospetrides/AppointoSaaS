@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "startedAt": "2026-12-29T15:28:41.394Z",
+  "finishedAt": "2026-12-29T15:29:21.168Z",
+  "physicalDevice": false,
+  "mockedResponses": false,
+  "checks": [
+    "The shared API rejects unauthenticated writes",
+    "Foreign and tunnel browser Origins fail; spoofed forwarded headers cannot bypass CSRF",
+    "A native-shaped but forged bearer passes origin policy and is rejected at verified session",
+    "A stored pending professional photo remains hidden, including from owner cookies/bearer on the public avatar route",
+    "Approved JPEG traverses the actual public catalogue and private Storage proxy",
+    "An employee cannot be relabeled into another tenant",
+    "Verified-business PNG replacement is public immediately and retains published status without another review",
+    "Approved PNG replacement survives fresh clients and uncached HTTP readback",
+    "Deletion removes the public projection and avatar; no stale image URL remains",
+    "The development tunnel exposes no admin/application pages",
+    "Pre-existing protected data preserved after invocation-owned cleanup"
+  ],
+  "transport": "HTTPS development ingress"
+}
