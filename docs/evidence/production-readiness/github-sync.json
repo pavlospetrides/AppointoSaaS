@@ -1,0 +1,32 @@
+{
+  "verifiedAt": "2026-12-29T18:52:13.262Z",
+  "previousPublishedSha": "b8e0ed7ad0e6b2ab0298a2f58a0fd9a75302befa",
+  "finalImplementationSha": "b0e3fcdabe402e357856822b689e607eec7b71e8",
+  "implementationCi": [
+    {
+      "id": 52587484056,
+      "event": "pull_request",
+      "sha": "b0e3fcdabe402e357856822b689e607eec7b71e8",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/pavlospetrides/AppointoSaaS/actions/runs/52587484056"
+    },
+    {
+      "id": 52587477904,
+      "event": "push",
+      "sha": "b0e3fcdabe402e357856822b689e607eec7b71e8",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/pavlospetrides/AppointoSaaS/actions/runs/52587477904"
+    }
+  ],
+  "receiptRef": "refs/heads/fix/onboarding-saves-redesign",
+  "receiptShaResolution": "This file is part of the final documentation-only receipt. Its own SHA is resolved from Git history and reported in the handoff; embedding a commit's own hash is self-referential.",
+  "receiptCiRequirement": "Both push and PR runs for the final receipt HEAD must be completed successfully before handoff.",
+  "draft": true,
+  "mergePerformed": false,
+  "forcePush": false,
+  "sqlApplied": false,
+  "deployed": false,
+  "purchases": false
+}

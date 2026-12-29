@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "startedAt": "2026-12-29T18:40:00.306Z",
+  "finishedAt": "2026-12-29T18:40:33.722Z",
+  "physicalDevice": false,
+  "mockedResponses": false,
+  "checks": [
+    "The shared API rejects unauthenticated writes",
+    "Foreign and tunnel browser Origins fail; spoofed forwarded headers cannot bypass CSRF",
+    "A native-shaped but forged bearer passes origin policy and is rejected at verified session",
+    "Concurrent logo requests use one stable ID; HTTP 201/201",
+    "Ordinary owner uploads logo; association and private Storage bytes match",
+    "Replay of logo keeps exactly one attachment and Storage object",
+    "Persisted logo removed through authenticated API",
+    "Concurrent cover requests use one stable ID; HTTP 201/201",
+    "Ordinary owner uploads cover; association and private Storage bytes match",
+    "Replay of cover keeps exactly one attachment and Storage object",
+    "Persisted cover removed through authenticated API",
+    "The shared server still rejects invalid image content",
+    "The development tunnel exposes no admin/application pages",
+    "Pre-existing protected data preserved after invocation-owned cleanup"
+  ],
+  "transport": "HTTPS development ingress"
+}

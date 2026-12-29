@@ -68,5 +68,26 @@
     "Native signing identities/runners and signed physical-device acceptance",
     "Admin-MFA/revocation/provider/legal/retention activation decisions"
   ],
-  "remoteCi": "Must verify the pushed implementation and final receipt HEAD before handoff"
+  "remoteCi": [
+    {
+      "id": 52587484056,
+      "event": "pull_request",
+      "sha": "b0e3fcdabe402e357856822b689e607eec7b71e8",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/pavlospetrides/AppointoSaaS/actions/runs/52587484056"
+    },
+    {
+      "id": 52587477904,
+      "event": "push",
+      "sha": "b0e3fcdabe402e357856822b689e607eec7b71e8",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/pavlospetrides/AppointoSaaS/actions/runs/52587477904"
+    }
+  ],
+  "finalImplementationSha": "b0e3fcdabe402e357856822b689e607eec7b71e8",
+  "finalReceiptCi": "Live final branch HEAD must also pass before handoff",
+  "postPushAuthenticatedHttps": 14,
+  "postPushBundleAndPrivateValueScan": "passed, runtime details excluded"
 }
