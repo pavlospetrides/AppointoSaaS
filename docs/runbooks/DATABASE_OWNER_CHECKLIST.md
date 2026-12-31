@@ -1,0 +1,30 @@
+# Database owner-action checklist
+
+2026-12-31. Preparation is ready for review, **production remains NO-GO**. Commit/push to draft PR24 is authorized; existing-database changes, SQL rehearsal/installation, project creation, merge, deployment and purchases are not. [Exact commands, order, checksums and rollback boundaries](DATABASE_RELEASE.md). Historical hosted inspection is dated2026-12-30; repeat read-only comparison before any later installation.
+
+## Mandatory release capabilities and owner decisions
+
+- [ ] **Isolated staging:** approve a new hosted Supabase project/ref, EU region, PostgreSQL17-compatible platform baseline and budget. Keep credentials, Auth callbacks, private Storage and provider settings separate from development/production; keep outbound jobs/providers disabled. Use synthetic data for SQL rehearsal. A branch is not required. Approve a separate empty isolated target for the data-bearing restore drill, including privacy handling; never restore into the existing project or occupied staging.
+- [ ] **Access:** appoint the database operator/reviewer and recovery operator. Provide target-scoped DDL/DB access, separate server-only Auth/Storage credentials, verified TLS CA and secret storage. Source export credentials must not be used by restore jobs. A service-role API key cannot export/restore the full database. Metadata repair requires separately approved database write access; use scoped Management API permissions only where needed.
+- [ ] **SQL rehearsal, then installation:** explicitly authorize the target and exact reviewed file/checksum list. Empty target:56 migrations in filename order, then the seven proposal steps in the runbook. Restored baseline: skip already-installed SQL. Exercise media retirement/late-write/cleanup races, tenant/session denials, booking concurrency and rollback refusal after retirement. Choose **one** ordinary/concurrent eight-index variant after size/lock review. Fix drift through a newly reviewed proposal; never bypass guards. Authorize installation separately after acceptance; retain initial verification, RLS, private Storage and GiST exclusion.
+- [ ] **History reconciliation:** refresh read-only definitions/ACL/RLS/ledger comparison. Current evidence:55 recorded/56 local; extended hours is already installed. Approve only the exact ledger repair after definition/checksum and backup review; never replay the migration or use blanket repair/`db push` on the existing project. Require the expected55→56 ledger-only diff and unchanged application definitions.
+- [ ] **Encrypted backup and restore proof:** approve RPO/RTO, retention/deletion policy, secure runner, offsite encrypted storage and independently recoverable keys. Proposed—not achieved—targets:24h RPO,4h RTO,30-day retention. Approve source export and a privacy-controlled isolated restore. Include roles/schema/data/Auth/history/sequences/fences, Storage inventory **and actual bytes**, managed-schema customizations and configuration/key-recovery references. Implement/review the remaining target-aware acceptance and Storage export/import harnesses. Retrieve/decrypt every real artifact, verify checksums, restore, and record tenant/Auth/MFA/booking/media acceptance plus measured RPO/RTO. A manifest hash or SQL dump alone does not pass this gate.
+- [ ] **Operations:** approve an always-available production configuration, monitored backup/restore drills and fenced cleanup worker, bounded retries, alert owner and incident procedure. Activate only after explicit approval and successful acceptance. No specific paid monitoring vendor, PITR product or branch feature is mandatory; the capabilities and evidence are mandatory.
+
+## Required resources versus optional paid products
+
+Indicative USD rates checked2026-12-31 against [Supabase pricing](https://supabase.com/pricing). Taxes, usage overages, runner/offsite storage and egress are additional; exact organization quotes and authorization are required before provisioning.
+
+| Resource / choice | Requirement | Indicative recurring cost |
+|---|---|---|
+|Isolated hosted staging and temporary restore target|Mandatory isolation; specific paid tier optional for rehearsal if Free quotas suffice|Free$0 within quotas; additional paid Micro project from$10/month equivalent, usage billed by duration|
+|Reliable production database/backup operation|Mandatory capability; select an approved plan meeting uptime/RPO/RTO|Pro baseline from$25/month with$10 compute credit; two Micro projects total about$35/month; three about$45/month before extras|
+|Native PostgreSQL17 clients and age|Mandatory approved tools for prepared native workflow; no local database server|Tools$0; secure runner cost depends on existing infrastructure|
+|Offsite encrypted artifacts, recovery keys, restore drills|Mandatory; vendor optional|Provider/volume-dependent quote required; no assumed$0 allowance|
+|Supabase Branching|Optional alternative; not required alongside separate projects|$0.01344/branch-hour on eligible paid plans, plus applicable usage|
+|PITR7-day add-on|Optional if approved logical backup policy meets RPO; useful for tighter recovery targets|Additional$100/project-month; does not replace Storage-byte backup|
+|Team plan, paid log drains, dedicated IPv4, larger compute|Optional unless a measured access/network/capacity need requires them|Not included in baseline; obtain specific quote rather than activating by default|
+
+The two/three-project examples count **all Micro projects in the paid organization**, including existing development if retained there; the$10 credit applies once per organization, not per project. Free has no included automatic backups and pauses inactive projects; it is not evidence of production availability. Pro includes7-day daily DB backups, not Storage object bytes or this proposed30-day offsite policy. [Backup scope](https://supabase.com/docs/guides/platform/backups).
+
+No project, permission, schedule, service or paid plan was activated by writing this checklist. Complete each evidence gate before requesting production promotion.

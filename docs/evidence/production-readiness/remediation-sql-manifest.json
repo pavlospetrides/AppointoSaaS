@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-29T18:43:03.491Z",
+  "capturedAt": "2026-12-30T21:30:43.274Z",
   "readOnly": true,
   "migrations": [
     {
@@ -298,11 +298,11 @@
     },
     {
       "path": "supabase/proposals/production-fk-indexes.rollback.sql",
-      "sha256": "4ca5061d6f09787aeb193f2a88179c7c109960e7412fbcbd716e35f33a1191f4"
+      "sha256": "16ef61f0b355cebbdb3f3b59d39d3c5ceb246fd0f5419c42aadefea571fe658b"
     },
     {
       "path": "supabase/proposals/production-fk-indexes.sql",
-      "sha256": "0a109fdba55f36065c7a237007dd3afdc94c82c3487f2afc16443c68e40f7644"
+      "sha256": "dbc6a3f3cb0a942ac840242687183456ec93ef7a296a8ab81487f2fd5eebdc63"
     },
     {
       "path": "supabase/proposals/production-media-cleanup-fence.rollback.sql",

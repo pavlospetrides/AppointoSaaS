@@ -1,5 +1,7 @@
 # Backup and restore release gate
 
+Current preparation: [DATABASE_RELEASE.md](DATABASE_RELEASE.md) supplies native PostgreSQL17/age command templates, source/target isolation, restore review boundaries, costs and the exact SQL manifest. No real backup/restore is claimed. Recovery keys, a reviewed Storage export/import harness, provider-compatible Auth/Vault handling and an approved isolated hosted target remain required.
+
 Status: prepared, **not rehearsed**. No backup provider was purchased, scheduled or activated. No hosted restore, SQL application, local database, Docker or WSL was used. The current CLI dump implementation invokes a container, so its default recipe is incompatible with this repository?s no-Docker workstation rule; use an approved external secured runner or a separately reviewed native export, not an unannounced local stack. [CLI dump behavior](https://supabase.com/docs/reference/cli/supabase-config). Production remains NO-GO until an isolated restore succeeds with measured RPO/RTO and owner-approved retention.
 
 Assign an operator, incident contact, approved RPO/RTO, retention and deletion policy. Inventory the actual Supabase plan's backup/PITR entitlement rather than assuming Free-plan recovery. A database backup alone does not include Storage object bytes or all external provider settings. [Supabase backup scope](https://supabase.com/docs/guides/platform/backups). A version-controlled migration ledger is not a data backup.

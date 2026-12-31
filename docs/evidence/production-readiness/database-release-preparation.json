@@ -1,0 +1,182 @@
+{
+  "capturedAt": "2026-12-30T21:31:38.433Z",
+  "baseCommit": "c57b8689155a95ae6d79a84c6b063c13b71b5710",
+  "project": "pdraombytacqqseueuvf",
+  "readOnly": true,
+  "plan": "free",
+  "sqlApplied": false,
+  "rehearsalPerformed": false,
+  "backupPerformed": false,
+  "restorePerformed": false,
+  "inventory": {
+    "fkGaps": [
+      {
+        "conname": "business_profile_changes_actor_id_fkey",
+        "relation": "private.business_profile_changes",
+        "definition": "FOREIGN KEY (actor_id) REFERENCES profiles(id) ON DELETE CASCADE"
+      },
+      {
+        "conname": "management_intents_actor_id_fkey",
+        "relation": "private.management_intents",
+        "definition": "FOREIGN KEY (actor_id) REFERENCES profiles(id)"
+      },
+      {
+        "conname": "onboarding_operation_receipts_business_id_fkey",
+        "relation": "private.onboarding_operation_receipts",
+        "definition": "FOREIGN KEY (business_id) REFERENCES businesses(id) ON DELETE CASCADE"
+      },
+      {
+        "conname": "privacy_audit_actor_id_fkey",
+        "relation": "private.privacy_audit",
+        "definition": "FOREIGN KEY (actor_id) REFERENCES profiles(id)"
+      },
+      {
+        "conname": "privacy_deletions_executor_id_fkey",
+        "relation": "private.privacy_deletions",
+        "definition": "FOREIGN KEY (executor_id) REFERENCES profiles(id)"
+      },
+      {
+        "conname": "retention_runs_subject_fkey",
+        "relation": "private.retention_runs",
+        "definition": "FOREIGN KEY (subject) REFERENCES profiles(id)"
+      },
+      {
+        "conname": "staff_schedule_authorizations_authorized_by_fkey",
+        "relation": "private.staff_schedule_authorizations",
+        "definition": "FOREIGN KEY (authorized_by) REFERENCES profiles(id)"
+      },
+      {
+        "conname": "staff_schedule_authorizations_business_id_staff_id_fkey",
+        "relation": "private.staff_schedule_authorizations",
+        "definition": "FOREIGN KEY (business_id, staff_id) REFERENCES staff(business_id, id) ON DELETE CASCADE"
+      }
+    ],
+    "tableSizes": [
+      {
+        "relname": "business_profile_changes",
+        "total_bytes": 32768,
+        "estimated_rows": -1
+      },
+      {
+        "relname": "management_intents",
+        "total_bytes": 114688,
+        "estimated_rows": 0
+      },
+      {
+        "relname": "onboarding_operation_receipts",
+        "total_bytes": 73728,
+        "estimated_rows": 45
+      },
+      {
+        "relname": "privacy_audit",
+        "total_bytes": 81920,
+        "estimated_rows": 0
+      },
+      {
+        "relname": "privacy_deletions",
+        "total_bytes": 65536,
+        "estimated_rows": -1
+      },
+      {
+        "relname": "retention_runs",
+        "total_bytes": 32768,
+        "estimated_rows": -1
+      },
+      {
+        "relname": "staff_schedule_authorizations",
+        "total_bytes": 49152,
+        "estimated_rows": -1
+      }
+    ],
+    "mediaFunctions": [
+      {
+        "anon": false,
+        "args": "business uuid, actor uuid, actor_session uuid, media uuid, kind text, object_path text, mime_type text, byte_size integer",
+        "definer": true,
+        "proname": "commit_business_media",
+        "service": true,
+        "checksum": "7adae5db104f4624b6af9e836fc45c9f",
+        "settings": [
+          "search_path=\"\""
+        ],
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "args": "business uuid, actor uuid, actor_session uuid, media uuid, professional uuid, object_path text, mime_type text, byte_size integer",
+        "definer": true,
+        "proname": "commit_professional_photo",
+        "service": true,
+        "checksum": "b0d860b0e4c285fce51624c89e37f6c3",
+        "settings": [
+          "search_path=\"\""
+        ],
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "args": "business uuid, actor uuid, actor_session uuid, media uuid, kind text, object_path text, mime_type text, byte_size integer",
+        "definer": true,
+        "proname": "reserve_business_media_upload",
+        "service": true,
+        "checksum": "2f21688077ec020ac99d0887794e8e59",
+        "settings": [
+          "search_path=\"\""
+        ],
+        "authenticated": false
+      },
+      {
+        "anon": false,
+        "args": "business uuid, actor uuid, actor_session uuid, media uuid, professional uuid, object_path text, mime_type text, byte_size integer",
+        "definer": true,
+        "proname": "reserve_professional_photo_upload",
+        "service": true,
+        "checksum": "b165903c23ad55a74db3a2f3b70e9dba",
+        "settings": [
+          "search_path=\"\""
+        ],
+        "authenticated": false
+      }
+    ],
+    "postgresVersion": "17.12",
+    "readinessIndexes": [],
+    "overlapConstraint": "EXCLUDE USING gist (staff_id WITH =, tstzrange(occupied_from, occupied_until, '[)'::text) WITH &&) WHERE ((status = ANY (ARRAY['confirmed'::text, 'completed'::text])))",
+    "recordedMigrations": 55,
+    "businessMediaBucket": {
+      "private": true,
+      "byteLimit": 5242880,
+      "mimeTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ]
+    },
+    "tombstonesInstalled": false
+  },
+  "releaseArtifacts": [
+    {
+      "path": "supabase/release/fk-indexes.concurrent.rollback.sql",
+      "sha256": "16a120424b5b7f4692f9d4d1eca7d938ec01350c8ab6c595c881704f31b3de5c"
+    },
+    {
+      "path": "supabase/release/fk-indexes.concurrent.sql",
+      "sha256": "ba9d511a25f662783525207fbdff0ef89c83074bb80b5219b9a3a2937d10878f"
+    },
+    {
+      "path": "supabase/release/inspect.sql",
+      "sha256": "ec83d750b308b4ebf8d75be029c5528fbd38354d51002e763b683915afb0db51"
+    }
+  ],
+  "verification": {
+    "hostedSchema": "Read-only comparison passed; no database mutations",
+    "sharedTests": 570,
+    "targetedTests": 9,
+    "toolsTypecheck": "passed",
+    "lint": "passed",
+    "runtimeSqlRehearsal": "not performed",
+    "realBackupRestore": "not performed",
+    "sqlArtifactHashes": 68,
+    "whitespace": "passed",
+    "nativeBrowserBuildRerun": false
+  }
+}

@@ -24,6 +24,8 @@ jobs:
       - run: npm ci
       - name: Dependency advisory gate (no suppressions)
         run: npm audit --audit-level=moderate
+      - name: Verify prepared SQL inventory (offline; no database access)
+        run: node scripts/verify-sql-release.ts
       - name: Check Deno Edge Function (no network API calls)
         run: npm exec --yes --package=deno@2.9.6 -- deno check --frozen --config supabase/functions/ai-search/deno.json supabase/functions/ai-search/index.ts
       - run: npm run verify
