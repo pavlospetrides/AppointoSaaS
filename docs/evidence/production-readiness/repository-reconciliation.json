@@ -1,0 +1,252 @@
+{
+  "previousPr24": "b8e0ed7ad0e6b2ab0298a2f58a0fd9a75302befa",
+  "main": "00b6a042471dca69ab4d0e1311d6631ddbe44c4e",
+  "pr19": "83b46af4c8b6cee1d2781ba11d6b1308a49205d7",
+  "mainIsAncestor": true,
+  "mergePerformed": false,
+  "pr19Files": [
+    {
+      "path": ".easignore",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": ".gitignore",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": ".vercelignore",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "AGENTS.md",
+      "disposition": "Retained on PR19; historical stage/shared-preview or SQL-execution preparation superseded by current isolated release gates; not deleted"
+    },
+    {
+      "path": "README.md",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/mobile/.easignore",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/mobile/.env.example",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/mobile/app.config.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/mobile/eas.json",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/mobile/package.json",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/mobile/src/features/auth.tsx",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/mobile/src/lib/auth-client.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/.env.example",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/.vercelignore",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/app/api/health/route.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/instrumentation.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/next.config.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/proxy.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/src/auth/client.tsx",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/src/auth/server.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/src/business/media-server.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/src/operations/health.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/src/privacy/server.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/src/security/environment.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/src/security/headers.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "apps/web/vercel.json",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/STAGING.md",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/deployment/android-local.env.example",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/deployment/ios-simulator-local.env.example",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/deployment/staging-gate.yml.example",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/deployment/staging-mobile.env.example",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/deployment/staging-web.env.example",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/runbooks/BACKUP_RESTORE.md",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/runbooks/DEPLOYMENT.md",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/runbooks/DISTRIBUTION.md",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/runbooks/MONITORING.md",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/runbooks/ROLLBACK.md",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-10-staging-distribution.md",
+      "disposition": "Retained on PR19; historical stage/shared-preview or SQL-execution preparation superseded by current isolated release gates; not deleted"
+    },
+    {
+      "path": "packages/api-client/src/auth.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "packages/api-client/src/deployment.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "packages/api-client/src/index.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "prompts/PROMPTS.md",
+      "disposition": "Retained on PR19; historical stage/shared-preview or SQL-execution preparation superseded by current isolated release gates; not deleted"
+    },
+    {
+      "path": "scripts/database-environment.ts",
+      "disposition": "Retained on PR19; historical stage/shared-preview or SQL-execution preparation superseded by current isolated release gates; not deleted"
+    },
+    {
+      "path": "scripts/deployment.test.ts",
+      "disposition": "Covered by current production-readiness/native-distribution tests; PR19 original retained"
+    },
+    {
+      "path": "scripts/native-distribution.test.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "scripts/staging-plan.ts",
+      "disposition": "Retained on PR19; historical stage/shared-preview or SQL-execution preparation superseded by current isolated release gates; not deleted"
+    },
+    {
+      "path": "scripts/verify-environment.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "supabase/functions/_shared/ai-handler.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "supabase/functions/_shared/environment.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "supabase/functions/ai-search/index.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "supabase/functions/notification-worker/handler.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "supabase/functions/notification-worker/index.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    },
+    {
+      "path": "supabase/staging/config.jsonc",
+      "disposition": "Retained on PR19; historical stage/shared-preview or SQL-execution preparation superseded by current isolated release gates; not deleted"
+    },
+    {
+      "path": "supabase/staging/seed.json",
+      "disposition": "Retained on PR19; historical stage/shared-preview or SQL-execution preparation superseded by current isolated release gates; not deleted"
+    },
+    {
+      "path": "tests/e2e/web.spec.ts",
+      "disposition": "Adopted or reconciled equivalent in PR24; current product behavior and isolated configuration take precedence"
+    }
+  ],
+  "excludedLocalMaterial": [
+    ".agents and skills-lock",
+    "local environment/credentials/signing/backup files",
+    "build outputs/caches/logs",
+    "generated screenshots and runtime/device traces"
+  ],
+  "modifiedGeneratedScreenshotsPreservedLocally": 23
+}

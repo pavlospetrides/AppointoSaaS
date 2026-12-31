@@ -1,0 +1,27 @@
+{
+  "project": "pdraombytacqqseueuvf",
+  "inspectionReadOnly": true,
+  "proposalApplied": false,
+  "functions": [
+    {
+      "signature": "public.save_business_profile(uuid,jsonb)",
+      "md5": "0901335f21dd2da34cb259feeb560d8f",
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+    },
+    {
+      "signature": "public.commit_business_media(uuid,uuid,uuid,uuid,text,text,text,integer)",
+      "md5": "b9c5d631274549ef4af008631f4f2440",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "signature": "public.commit_professional_photo(uuid,uuid,uuid,uuid,uuid,text,text,integer)",
+      "md5": "90c8cf5509bf906f01626fd53fe808ee",
+      "acl": "{postgres=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "signature": "public.get_owner_business(uuid)",
+      "md5": "02ace02f6623c33f24ae4b7192a3a1c9",
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+    }
+  ]
+}

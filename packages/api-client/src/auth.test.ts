@@ -4,6 +4,15 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { authNextPath,parseAuthCallback,registrationMetadata,resolvePostAuthDestination,getPostAuthDestination } from './auth';
 import { createSecureSessionStorage } from './secure-session-storage';
 describe('authentication boundaries',()=>{
+  it('preserves bounded native workspace deep links and rejects injected or unsupported routes',()=>{
+    const root='/workspace/30000000-0000-4000-8000-000000000099';
+    for(const path of [root,`${root}/calendar`,`${root}/edit/profile`,`${root}/appointment/70000000-0000-4000-8000-000000000099`])expect(authNextPath(path)).toBe(path);
+    for(const bad of [`${root}\n`,`${root}/unknown`,`${root}?next=//evil.invalid`,`${root}/../account`])expect(authNextPath(bad)).toBe('/account');
+  });
+  it('reports a temporary identity failure as recoverable rather than expired authentication',async()=>{
+    const client={auth:{getUser:async()=>({data:{user:null},error:{status:503}})}} as unknown as SupabaseClient<Database>;
+    await expect(getPostAuthDestination(client)).rejects.toThrow('authNetwork');
+  });
   it('retains the assistant login destination without accepting conversation or external redirects',()=>{
     expect(authNextPath('/assistant')).toBe('/assistant');
     expect(authNextPath('/assistant?message=private')).toBe('/account');
@@ -61,7 +70,7 @@ describe('professional signup and post-authentication destination',()=>{
   });
   it('sends a verified professional without membership to setup, retaining customer behavior',()=>{
     expect(resolvePostAuthDestination({access:customer,expectedActorId:actor,professionalIntent:true})).toBe('/onboarding');
-    expect(resolvePostAuthDestination({access:customer,expectedActorId:actor,professionalIntent:false})).toBe('/account');
+    expect(resolvePostAuthDestination({access:customer,expectedActorId:actor,professionalIntent:false})).toBe('/');
   });
   it('resumes only the authorized owner draft and sends completed owners to the business hub',()=>{
     expect(resolvePostAuthDestination({access:owner,expectedActorId:actor,ownerBusinesses:[{id:business,status:'draft'}]})).toBe(`/onboarding?businessId=${business}`);
@@ -96,4 +105,19 @@ describe('professional signup and post-authentication destination',()=>{
     await expect(getPostAuthDestination(client({failAccess:true}),{expectedActorId:actor})).rejects.toThrow('authNetwork');
     await expect(getPostAuthDestination(client({changeActor:true}),{expectedActorId:actor})).rejects.toThrow('authSessionExpired');
   });
+});
+
+
+describe('saved authenticated mode',()=>{
+ it('opens Home for customers even with owner memberships',()=>{
+  expect(resolvePostAuthDestination({access:owner,expectedActorId:actor,mode:'customer'})).toBe('/');
+  expect(resolvePostAuthDestination({access:customer,expectedActorId:actor})).toBe('/');
+ });
+ it('preserves explicit setup, booking, invitation and recovery intent over customer mode',()=>{
+  for(const next of ['/onboarding','/book/fictional','/invitations/accept?token=abc'])expect(resolvePostAuthDestination({access:owner,expectedActorId:actor,mode:'customer',next})).toBe(next);
+  expect(resolvePostAuthDestination({access:owner,expectedActorId:actor,mode:'customer',recovery:true})).toBe('/auth/update-password');
+ });
+ it('business mode opens the selector when no memberships remain',()=>{
+  expect(resolvePostAuthDestination({access:customer,expectedActorId:actor,mode:'business'})).toBe('/business-hub');
+ });
 });

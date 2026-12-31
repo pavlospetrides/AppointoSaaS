@@ -24,12 +24,18 @@ export function developmentCredentials():Credentials {
   if (supplied.SUPABASE_URL !== `https://${target.projectRef}.supabase.co`) throw new Error('Supplied environment does not match the pinned development endpoint.');
   return { SUPABASE_DEV_PRESERVED_AUTH_IDS:supplied.SUPABASE_DEV_PRESERVED_AUTH_IDS, SUPABASE_DEV_URL:supplied.SUPABASE_URL,SUPABASE_DEV_DATABASE_URL:supplied.DATABASE_URL,SUPABASE_DEV_SECRET_KEY:supplied.SUPABASE_SECRET_KEY,SUPABASE_DEV_PUBLISHABLE_KEY:supplied.SUPABASE_PUBLISHABLE_KEY };
 }
+/** Server-marked retained REST acceptance history only; never matches ordinary accounts. */
+export function isRestAcceptanceFixture(user:{email:string;metadata:Record<string,unknown>}){
+ const run=user.metadata.rantelio_rest_race;
+ return typeof run==='string'&&/^[a-f0-9]{16}$/.test(run)&&new RegExp(`^rest-race-${run}-[0-9]+@rantelio\\.invalid$`).test(user.email);
+}
 export function isManagedAuthFixture(user:{ id:string; email:string; metadata:Record<string,unknown> }):boolean {
   return (fixtureIds.includes(user.id) && user.email === `fictional-${fixtureIds.indexOf(user.id)+1}@rantelio.invalid` && user.metadata.rantelio_stage_0_2_synthetic === true)
     || (/^stage03-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_3_synthetic === true)
     || (/^stage04-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_4_synthetic === true)
     || (/^stage05-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_5_synthetic === true)
     || (/^stage07-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_7_synthetic === true)
+    || isRestAcceptanceFixture(user)
     || (/^stage08-[a-z0-9-]+@rantelio\.invalid$/.test(user.email) && user.metadata.rantelio_stage_0_8_synthetic === true);
 }
 
@@ -124,12 +130,13 @@ export async function assertSyntheticDatabase(client:pg.Client):Promise<number> 
   if (users.rows.some(row => !isManagedAuthFixture(row)&&!preserved.includes(row.id))) throw new Error('Project contains non-fixture Auth users; no mutation permitted.');
   if (tables.rows.length) {
     if (baseline.some(name => !tables.rows.some(row => row.tablename === name))) throw new Error('Partially populated schema requires review; never reset it.');
-    const businesses = await client.query<{ id:string; slug:string; name:string; status:string; created_by:string }>('select id,slug,name,status,created_by from public.businesses');
+    const businesses = await client.query<{ id:string; slug:string; name:string; status:string; active:boolean; created_by:string }>('select id,slug,name,status,active,created_by from public.businesses');
     if (businesses.rows.some(row => !(['fictional-cedar-studio','fictional-orbit-coaching'].includes(row.slug) && ['30000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000002'].includes(row.id))
       && !(row.slug === `pending-${row.id}` && row.status === 'draft' && row.name.startsWith('Fictional ') && users.rows.some(user => user.id === row.created_by && (user.metadata.rantelio_stage_0_3_synthetic === true || user.metadata.rantelio_stage_0_4_synthetic === true || user.metadata.rantelio_stage_0_5_synthetic === true || user.metadata.rantelio_stage_0_7_synthetic === true)))
       && !(/^stage04-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage04') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_4_synthetic===true))
       && !(/^stage05-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage05') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_5_synthetic===true))
       && !(/^stage07-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage07') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_7_synthetic===true))
+      && !(row.status==='draft'&&row.active===false&&users.rows.some(user=>user.id===row.created_by&&isRestAcceptanceFixture(user)&&row.slug===`rest-race-${user.metadata.rantelio_rest_race}`&&row.name===`Synthetic REST race ${user.metadata.rantelio_rest_race}`))
       && !(/^stage08-[a-z0-9-]+$/.test(row.slug) && row.name.startsWith('Fictional Stage08') && users.rows.some(user=>user.id===row.created_by && user.metadata.rantelio_stage_0_8_synthetic===true)))) throw new Error('Non-fixture business data found; no mutation permitted.');
   } else if (users.rows.length) throw new Error('Fresh baseline requires an empty development project.');
   const media = await client.query<{ count:string }>('select count(*) from storage.objects');

@@ -1,0 +1,30 @@
+# Include in an approved TLS ingress. Hostname/certificate paths must be provisioned first.
+# http context:
+limit_req_zone $binary_remote_addr zone=media_write:10m rate=20r/m;
+# server context:
+server {
+ listen 443 ssl;
+ server_name REPLACE_WITH_APPROVED_HOST;
+ ssl_certificate /run/secrets/tls.crt;
+ ssl_certificate_key /run/secrets/tls.key;
+ ssl_protocols TLSv1.2 TLSv1.3;
+ client_max_body_size 6m; # 5 MiB file + multipart overhead; application keeps its stricter limit.
+ client_body_timeout 30s;
+ add_header Strict-Transport-Security "max-age=31536000" always;
+ location = /api/business-media {
+  limit_req zone=media_write burst=10 nodelay;
+  limit_req_status 429;
+  proxy_pass http://rantelio-web:3000;
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-Proto https;
+  proxy_set_header X-Forwarded-Host $host;
+  proxy_read_timeout 100s;
+  proxy_send_timeout 30s;
+ }
+ location / {
+  proxy_pass http://rantelio-web:3000;
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-Proto https;
+  proxy_set_header X-Forwarded-Host $host;
+ }
+}

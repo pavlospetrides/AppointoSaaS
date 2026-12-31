@@ -1,0 +1,769 @@
+{
+  "capturedAt": "2026-12-29",
+  "scope": "final",
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 22,
+      "high": 6,
+      "critical": 0,
+      "total": 28
+    },
+    "dependencies": {
+      "prod": 1077,
+      "dev": 461,
+      "optional": 137,
+      "peer": 35,
+      "peerOptional": 0,
+      "total": 1643
+    }
+  },
+  "findings": [
+    {
+      "name": "@expo/fingerprint",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=0.11.12-canary-20250303-4dba60e",
+      "fixAvailable": {
+        "name": "expo",
+        "version": "52.0.49",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/@expo/fingerprint"
+      ],
+      "via": [
+        "minimatch"
+      ]
+    },
+    {
+      "name": "@jest/core",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/@jest/core"
+      ],
+      "via": [
+        "@jest/reporters",
+        "@jest/transform",
+        "jest-config",
+        "jest-resolve-dependencies",
+        "jest-runner",
+        "jest-runtime",
+        "jest-snapshot"
+      ]
+    },
+    {
+      "name": "@jest/expect",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/@jest/expect"
+      ],
+      "via": [
+        "jest-snapshot"
+      ]
+    },
+    {
+      "name": "@jest/globals",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/@jest/globals"
+      ],
+      "via": [
+        "@jest/expect"
+      ]
+    },
+    {
+      "name": "@jest/reporters",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/@jest/reporters"
+      ],
+      "via": [
+        "@jest/transform",
+        "glob"
+      ]
+    },
+    {
+      "name": "@jest/transform",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/@jest/core/node_modules/@jest/transform",
+        "node_modules/@jest/reporters/node_modules/@jest/transform",
+        "node_modules/jest-config/node_modules/@jest/transform",
+        "node_modules/jest-expo/node_modules/@jest/transform",
+        "node_modules/jest-runner/node_modules/@jest/transform",
+        "node_modules/jest-runtime/node_modules/@jest/transform",
+        "node_modules/jest-snapshot/node_modules/@jest/transform"
+      ],
+      "via": [
+        "babel-plugin-istanbul"
+      ]
+    },
+    {
+      "name": "@types/jsdom",
+      "severity": "high",
+      "isDirect": false,
+      "range": "20.0.0 - 28.0.1",
+      "fixAvailable": true,
+      "nodes": [
+        "node_modules/@types/jsdom"
+      ],
+      "via": [
+        "parse5"
+      ]
+    },
+    {
+      "name": "babel-jest",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/jest-config/node_modules/babel-jest",
+        "node_modules/jest-expo/node_modules/babel-jest"
+      ],
+      "via": [
+        "@jest/transform",
+        "babel-plugin-istanbul"
+      ]
+    },
+    {
+      "name": "babel-plugin-istanbul",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=8.0.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/@jest/core/node_modules/babel-plugin-istanbul",
+        "node_modules/@jest/reporters/node_modules/babel-plugin-istanbul",
+        "node_modules/jest-config/node_modules/babel-plugin-istanbul",
+        "node_modules/jest-expo/node_modules/babel-plugin-istanbul",
+        "node_modules/jest-runner/node_modules/babel-plugin-istanbul",
+        "node_modules/jest-runtime/node_modules/babel-plugin-istanbul",
+        "node_modules/jest-snapshot/node_modules/babel-plugin-istanbul"
+      ],
+      "via": [
+        "test-exclude"
+      ]
+    },
+    {
+      "name": "css-select",
+      "severity": "high",
+      "isDirect": false,
+      "range": "<=6.0.0",
+      "fixAvailable": {
+        "name": "react-native-svg",
+        "version": "10.0.0",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/css-select"
+      ],
+      "via": [
+        "css-what",
+        "domutils"
+      ]
+    },
+    {
+      "name": "css-what",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "2.0.0 - 8.0.0",
+      "fixAvailable": {
+        "name": "react-native-svg",
+        "version": "10.0.0",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/css-what"
+      ],
+      "via": [
+        {
+          "source": 1252497,
+          "name": "css-what",
+          "dependency": "css-what",
+          "title": "css-what accepts and re-emits raw CSS structural delimiters in selectors (scope-escape / CSS injection in consumers)",
+          "url": "https://github.com/advisories/GHSA-4x64-245j-54h4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+          },
+          "range": ">=3.0.0 <8.1.0"
+        },
+        {
+          "source": 1252498,
+          "name": "css-what",
+          "dependency": "css-what",
+          "title": "css-what: Deeply nested selectors overflow the parser call stack",
+          "url": "https://github.com/advisories/GHSA-2xp8-p559-r942",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=2.0.0 <8.1.0"
+        },
+        {
+          "source": 1252499,
+          "name": "css-what",
+          "dependency": "css-what",
+          "title": "css-what: Serializing deeply nested selector ASTs exhausts the call stack",
+          "url": "https://github.com/advisories/GHSA-9j36-46c5-8qff",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=3.0.0 <8.1.0"
+        }
+      ]
+    },
+    {
+      "name": "domutils",
+      "severity": "high",
+      "isDirect": false,
+      "range": "<=4.0.2",
+      "fixAvailable": {
+        "name": "react-native-svg",
+        "version": "10.0.0",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/domutils"
+      ],
+      "via": [
+        {
+          "source": 1254456,
+          "name": "domutils",
+          "dependency": "domutils",
+          "title": "domutils: Many nodes from deeply nested or wide documents cause excessive CPU use in removeSubsets()",
+          "url": "https://github.com/advisories/GHSA-42h4-gpjh-8xhf",
+          "severity": "high",
+          "cwe": [
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=1.3.0 <=4.0.2"
+        },
+        {
+          "source": 1254457,
+          "name": "domutils",
+          "dependency": "domutils",
+          "title": "domutils: Deeply nested documents make find() and findAll() take quadratic time",
+          "url": "https://github.com/advisories/GHSA-qx47-vpjg-465w",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=3.1.0 <=4.0.2"
+        },
+        {
+          "source": 1254458,
+          "name": "domutils",
+          "dependency": "domutils",
+          "title": "domutils: Deeply nested documents overflow the call stack during text extraction",
+          "url": "https://github.com/advisories/GHSA-f3vc-4w2g-4762",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=1.1.0 <=4.0.2"
+        },
+        {
+          "source": 1254459,
+          "name": "domutils",
+          "dependency": "domutils",
+          "title": "domutils: Deeply nested documents overflow the call stack in findOne(), existsOne() and getElementById()",
+          "url": "https://github.com/advisories/GHSA-5pwf-qwq7-cwxj",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-674"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=1.0.0 <=4.0.2"
+        },
+        {
+          "source": 1254460,
+          "name": "domutils",
+          "dependency": "domutils",
+          "title": "domutils: Comparing the positions of deeply nested nodes takes quadratic time",
+          "url": "https://github.com/advisories/GHSA-pvqx-4ghw-x6gp",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-407"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": ">=1.5.0 <=4.0.2"
+        },
+        {
+          "source": 1254538,
+          "name": "domutils",
+          "dependency": "domutils",
+          "title": "domutils: Nested feed items multiply media objects in getFeed()",
+          "url": "https://github.com/advisories/GHSA-67qx-9g9r-35qr",
+          "severity": "high",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=2.8.0 <=4.0.2"
+        }
+      ]
+    },
+    {
+      "name": "expo",
+      "severity": "moderate",
+      "isDirect": true,
+      "range": ">=53.0.0-canary-20241211-61c49bd",
+      "fixAvailable": {
+        "name": "expo",
+        "version": "52.0.49",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/expo"
+      ],
+      "via": [
+        "@expo/fingerprint"
+      ]
+    },
+    {
+      "name": "glob",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "9.0.0 - 14.0.5",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/@jest/core/node_modules/glob",
+        "node_modules/@jest/reporters/node_modules/test-exclude/node_modules/glob",
+        "node_modules/glob",
+        "node_modules/jest-config/node_modules/test-exclude/node_modules/glob",
+        "node_modules/jest-expo/node_modules/glob",
+        "node_modules/jest-runner/node_modules/glob",
+        "node_modules/jest-runtime/node_modules/test-exclude/node_modules/glob",
+        "node_modules/jest-snapshot/node_modules/glob"
+      ],
+      "via": [
+        {
+          "source": 1250742,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=9.0.0 <13.0.7"
+        },
+        {
+          "source": 1250818,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern`",
+          "url": "https://github.com/advisories/GHSA-qxr8-q827-836c",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400",
+            "CWE-405",
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=13.0.5 <=14.0.5"
+        },
+        "minimatch"
+      ]
+    },
+    {
+      "name": "jest",
+      "severity": "moderate",
+      "isDirect": true,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/jest"
+      ],
+      "via": [
+        "@jest/core",
+        "jest-cli"
+      ]
+    },
+    {
+      "name": "jest-circus",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/jest-circus"
+      ],
+      "via": [
+        "@jest/expect",
+        "jest-runtime",
+        "jest-snapshot"
+      ]
+    },
+    {
+      "name": "jest-cli",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/jest-cli"
+      ],
+      "via": [
+        "@jest/core",
+        "jest-config"
+      ]
+    },
+    {
+      "name": "jest-config",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/jest-config"
+      ],
+      "via": [
+        "babel-jest",
+        "glob",
+        "jest-circus",
+        "jest-runner"
+      ]
+    },
+    {
+      "name": "jest-environment-jsdom",
+      "severity": "high",
+      "isDirect": false,
+      "range": ">=29.0.0-alpha.0",
+      "fixAvailable": true,
+      "nodes": [
+        "node_modules/jest-environment-jsdom"
+      ],
+      "via": [
+        "@types/jsdom",
+        "jsdom"
+      ]
+    },
+    {
+      "name": "jest-resolve-dependencies",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/jest-resolve-dependencies"
+      ],
+      "via": [
+        "jest-snapshot"
+      ]
+    },
+    {
+      "name": "jest-runner",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/jest-runner"
+      ],
+      "via": [
+        "@jest/transform",
+        "jest-runtime"
+      ]
+    },
+    {
+      "name": "jest-runtime",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/jest-runtime"
+      ],
+      "via": [
+        "@jest/globals",
+        "@jest/transform",
+        "glob",
+        "jest-snapshot"
+      ]
+    },
+    {
+      "name": "jest-snapshot",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/jest-snapshot"
+      ],
+      "via": [
+        "@jest/transform"
+      ]
+    },
+    {
+      "name": "jsdom",
+      "severity": "high",
+      "isDirect": false,
+      "range": "20.0.0 - 27.0.0",
+      "fixAvailable": true,
+      "nodes": [
+        "node_modules/jsdom"
+      ],
+      "via": [
+        "parse5"
+      ]
+    },
+    {
+      "name": "minimatch",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "7.0.0 - 11.0.7",
+      "fixAvailable": {
+        "name": "expo",
+        "version": "52.0.49",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/@expo/fingerprint/node_modules/minimatch",
+        "node_modules/@jest/core/node_modules/glob/node_modules/minimatch",
+        "node_modules/@jest/core/node_modules/minimatch",
+        "node_modules/@jest/reporters/node_modules/minimatch",
+        "node_modules/@jest/reporters/node_modules/test-exclude/node_modules/glob/node_modules/minimatch",
+        "node_modules/glob/node_modules/minimatch",
+        "node_modules/jest-config/node_modules/minimatch",
+        "node_modules/jest-config/node_modules/test-exclude/node_modules/glob/node_modules/minimatch",
+        "node_modules/jest-expo/node_modules/glob/node_modules/minimatch",
+        "node_modules/jest-expo/node_modules/minimatch",
+        "node_modules/jest-runner/node_modules/glob/node_modules/minimatch",
+        "node_modules/jest-runner/node_modules/minimatch",
+        "node_modules/jest-runtime/node_modules/minimatch",
+        "node_modules/jest-runtime/node_modules/test-exclude/node_modules/glob/node_modules/minimatch",
+        "node_modules/jest-snapshot/node_modules/glob/node_modules/minimatch",
+        "node_modules/jest-snapshot/node_modules/minimatch"
+      ],
+      "via": [
+        {
+          "source": 1244623,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <11.0.1"
+        },
+        {
+          "source": 1251034,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "range": ">=7.4.0 <=11.0.7"
+        }
+      ]
+    },
+    {
+      "name": "parse5",
+      "severity": "high",
+      "isDirect": false,
+      "range": "7.0.0 - 8.1.0",
+      "fixAvailable": true,
+      "nodes": [
+        "node_modules/parse5"
+      ],
+      "via": [
+        {
+          "source": 1253787,
+          "name": "parse5",
+          "dependency": "parse5",
+          "title": "parse5: denial of service through incorrect low-surrogate pairing",
+          "url": "https://github.com/advisories/GHSA-wp8c-jm64-5g84",
+          "severity": "high",
+          "cwe": [
+            "CWE-248"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": ">=7.0.0 <8.1.1"
+        }
+      ]
+    },
+    {
+      "name": "react-native-svg",
+      "severity": "moderate",
+      "isDirect": true,
+      "range": ">=10.1.0",
+      "fixAvailable": {
+        "name": "react-native-svg",
+        "version": "10.0.0",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/react-native-svg"
+      ],
+      "via": [
+        "css-select"
+      ]
+    },
+    {
+      "name": "test-exclude",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=7.0.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      },
+      "nodes": [
+        "node_modules/@jest/core/node_modules/test-exclude",
+        "node_modules/@jest/reporters/node_modules/test-exclude",
+        "node_modules/jest-config/node_modules/test-exclude",
+        "node_modules/jest-expo/node_modules/test-exclude",
+        "node_modules/jest-runner/node_modules/test-exclude",
+        "node_modules/jest-runtime/node_modules/test-exclude",
+        "node_modules/jest-snapshot/node_modules/test-exclude"
+      ],
+      "via": [
+        "glob",
+        "minimatch"
+      ]
+    }
+  ]
+}

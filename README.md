@@ -1,5 +1,7 @@
 # Rantelio — Cyprus appointment marketplace & business SaaS
 
+[Production readiness audit](docs/PRODUCTION_READINESS_AUDIT.md): **NO-GO** until its security, independent hosting/schema, signed-device and operational gates pass. Development success is not a production release.
+
 **Rantelio connects customer booking on Expo/public web with a responsive business calendar and daily operational management on its synthetic development project.** Both clients and the business dashboard use the same authoritative availability and atomic booking engine. See [business calendar](docs/BUSINESS_CALENDAR.md), [customer booking](docs/CUSTOMER_BOOKING.md) and [verification status](docs/STATUS.md).
 
 Stage 1.7 is **COMPLETE**, progress **18/21**, on `feat/stage-1.7-qa-performance`. Canonical technical QA passed: clean installation, full verification, 95/95 browser tests, hosted acceptance, preservation and green branch CI. AI remains disabled with database budget zero; real email/push and destructive retention remain disabled. Offline AI quality **22/25 (88%)** is a separate unmet activation gate. Physical-device, staging, provider and legal/pilot gates remain open. Next incomplete stage: **1.8 — Staging & distribution setup**, NOT_STARTED and not authorized by this completion. See [QA](docs/QA.md), [PERFORMANCE](docs/PERFORMANCE.md), [AI](docs/AI.md) and [SECURITY_AUDIT](docs/SECURITY_AUDIT.md).

@@ -1,6 +1,10 @@
 import { it,expect } from 'vitest';
 import sharp from 'sharp';
 import { validateBusinessImage } from '../apps/web/src/business/image-validation.ts';
+it.each(['image/png','image/jpeg','image/webp'])('rejects SVG/CSS parser input disguised as %s',async mime=>{
+  const svg=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><style>path { fill: red }</style><path d="M0 0h1v1z"/></svg>');
+  await expect(validateBusinessImage(svg,mime)).rejects.toThrow('INVALID_IMAGE');
+});
 it('fully decodes allowed images and removes metadata',async()=>{
   const input=await sharp({create:{width:8,height:8,channels:3,background:'#345678'}}).png().toBuffer();
   const result=await validateBusinessImage(input,'image/png');

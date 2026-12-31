@@ -34,7 +34,7 @@ test('real directory filters use bounded requests and link canonical profiles wi
   await expect(page.locator('.provider-card')).toContainText('Book an appointment');
   await expect(page.locator('.provider-card')).toContainText('€15');
   await page.getByRole('searchbox',{name:'Search'}).fill('Fictional');
-  await page.getByRole('textbox',{name:'City',exact:true}).fill('Limassol');
+  await page.getByRole('textbox',{name:'Municipality (exact)',exact:true}).fill('Limassol');
   await page.getByRole('combobox',{name:'What are you looking for?',exact:true}).selectOption('hair');
   await page.getByRole('button',{name:'Search',exact:true}).click();
   await expect.poll(()=>requests.some(value=>{const q=JSON.parse(new URL(value).searchParams.get('filters')!);return q.search==='Fictional'&&q.city==='Limassol'&&q.category==='hair'&&q.limit===24;})).toBe(true);

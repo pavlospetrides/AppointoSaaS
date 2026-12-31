@@ -1,0 +1,22 @@
+{
+  "project": "pdraombytacqqseueuvf",
+  "rollbackOnly": true,
+  "checks": [
+    "Both SQL proposals compile in rollback; no migration history entry or commit",
+    "Empty optional description passes profile readiness with required contact/location",
+    "Incomplete inventory still cannot request publication",
+    "Owner reload sees revision; approved public content and publication remain intact",
+    "Second tenant cannot read or save another owner profile",
+    "Manager can save services, professional assignments and ordinary schedules with receipts",
+    "Manager cannot change owner booking settings or authorize extended booking hours",
+    "AAL1 admin cannot inspect pending changes",
+    "Independent AAL2 review applies exact revision once and records one audit",
+    "Stale revision cannot approve newer owner input",
+    "Pending photo replacement preserves the approved public attachment and remains private",
+    "Photo approval atomically swaps attachments and queues only the retired object",
+    "Explicit withdrawal preserves both photo slots without uniqueness conflicts",
+    "Republication approves the pending replacement without duplicate approved slots",
+    "Admin tenant conflict cannot inspect or approve its own business",
+    "Rollback preserved every protected table, function/ACL and migration row"
+  ]
+}

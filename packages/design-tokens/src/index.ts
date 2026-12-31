@@ -22,6 +22,11 @@ export const homeTokens = {
 
 export const profileTokens = {inset:20,gap:12,section:28,radius:20,smallRadius:12,heroSize:30,titleSize:22,bodySize:16,captionSize:13,maxWidth:720,photoRatio:1.55,avatar:64,scrim:"rgba(0,0,0,0.28)"} as const;
 export const exploreTokens={inset:20,gap:12,section:24,radius:18,controlRadius:14,titleSize:24,nameSize:18,captionSize:13,maxWidth:640,photoRatio:1.65,categoryRatio:1.55} as const;
+// Professional setup uses the founder's ivory / ink / cobalt mockups.
+export const onboardingTokens={inset:20,gap:12,radius:18,controlRadius:12,titleSize:28,maxWidth:640,
+ light:{...palettes.light,background:'#faf7f3',surface:'#fffdfb',soft:'#f0ece8',text:'#19182f',muted:'#6d6a7b',accent:'#343bea',border:'#e0dad5',controlBorder:'#e0dad5',successSurface:'#e1f3db',warningSurface:'#fff0d6'},
+ dark:{...palettes.dark,successSurface:'#253e32',warningSurface:'#493a24'},
+} as const;
 export const iconPaths = {
   star:'m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z',
   share:'M12 16V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2',

@@ -1,3 +1,4 @@
+import {AppState} from 'react-native';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {marketplaceQuerySchema} from '@rantelio/contracts';
 import type {MarketplacePage,MarketplaceQuery,MarketplaceResult} from '@rantelio/contracts';
@@ -41,6 +42,7 @@ export function useHomeFeed(load:Loader,query:MarketplaceQuery,enabled:boolean){
     void request('refresh');
     return()=>{active.current?.abort();active.current=null;};
   },[request]);
+  useEffect(()=>{const listener=AppState.addEventListener('change',state=>{if(state==='active')void request('refresh');});return()=>listener.remove();},[request]);
   const visible=state.key===key?state:empty(key);
   return {...visible,loading:enabled&&visible.busy==='initial',refreshing:visible.busy==='refresh',loadingMore:visible.busy==='more',hasMore:!!visible.cursor,
     more:()=>void request('more'),refresh:()=>void request('refresh'),retry:()=>void request(failed.current,true)};

@@ -1,0 +1,15 @@
+# PR24 review handoff
+
+Suggested title: **Stabilize native auth and Settings; complete business workspace and booking confirmation**
+
+Native authentication now retains same-actor access/drafts during transient validation failures while enforcing genuine session/membership revocation and preserving recovery security. Mode transitions are serialized; immediate actor-scoped light/dark/system preferences resist stale responses and persist offline/restart. Native Settings autosaves supported preferences; shared keyboard forms cover standard screens and filter sheets. [Root causes/input audit](PR24_NATIVE_STABILITY.md), [exact SQL/device commands](PR24_TESTING_COMMANDS.md).
+
+Owners can manage existing business appointments, team, services, hours, profile, photos and other existing operational surfaces through native Dashboard/Calendar/Team/More routes. Ordinary management, preview and business-notification links stay inside the app. Web onboarding now confirms exact persisted values, preserves uncertain saves, normalizes profile input and repairs exit/multiple-business navigation. Existing admin MFA work is preserved.
+
+New customer bookings display the adapted receipt printer only after confirmed persistence and an authoritative appointment read. Saved details remain available statically. Finite printing/tear/haptics respect reduced motion and stop on backgrounding/navigation; animation never creates a booking. Cash/no-payment and nonfiscal wording replace the supplied restaurant content.
+
+Three **uninstalled** SQL proposals support optional descriptions and safe published updates: approved public content/bookings remain intact while profile/media replacements await independent live-AAL2 moderation. Manager operation receipts preserve owner-only restrictions. The third proposal removes public execute grants from the RLS event-trigger helper without disabling it. Install order/checksums, root causes, evidence and remaining security gates: [audit](PR24_PRODUCT_AUDIT.md). Native scope and complete unchecked [iPhone acceptance](PR24_NATIVE_RECEIPT_ACCEPTANCE.md).
+
+Validation: full `npm run verify` (466 shared/247 native tests, builds, Doctor20/20), credential exposure246 artifacts, installed authenticated API/Storage15/15, proposed SQL rollback16/16 plus4 security ACL checks and real admin MFA. Complete browser suite:108/108 PASS; the final web teardown correction also passed focused lint/types/build and7 booking browser cases. Current-working-tree remote CI and physical-device acceptance remain pending; this is not a production-readiness claim.
+
+Keep PR24 **draft**. No merge/deployment or SQL application is authorized. Commit/push was explicitly authorized on2026-12-24. Root [AGENTS.md](../AGENTS.md) requires: “Do not auto-push; founder reviews and commits/pushes or explicitly authorizes it.” Current-head GitHub CI results will be linked on PR24 after the authorized push. Manual SQL installation confirmation is a separate gate; no proposal should be applied automatically. Roadmap18/21 and Stage1.8 blocked are unchanged.

@@ -70,7 +70,7 @@ test('mobile live profile uses canonical slugs and offers no fabricated booking 
   await expect(booking).toBeVisible();await expect(booking).toHaveCount(1);
   const canonical=new URL((await booking.getAttribute('href'))!,'https://rantelio.invalid');
   expect(canonical.pathname).toBe(`/booking/${fictional.slug}/service`);
-  expect(JSON.parse(canonical.searchParams.get('discovery')!)).toMatchObject({city:'Limassol'});
+  expect(JSON.parse(canonical.searchParams.get('discovery')!)).toMatchObject({city:'',district:'Limassol'});
   await booking.click();
   await expect(page).toHaveURL(new RegExp(`/booking/${fictional.slug}/service(?:\\?|$)`));
 });

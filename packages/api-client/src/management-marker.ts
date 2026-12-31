@@ -5,6 +5,8 @@ export type ManagementMarker=z.infer<typeof schema>;
 export type ManagementMarkerRecord={kind:'pending';raw:string;marker:ManagementMarker}|{kind:'corrupt';raw:string};
 type Storage={getItem:(key:string)=>string|null;setItem:(key:string,value:string)=>void;removeItem:(key:string)=>void};
 const key=(actor:string)=>`rantelio.management.v1.${z.uuid().parse(actor)}`;
+export const managementMarkerKey=key;
+export const managementMarkerSchema=schema;
 export function readManagementMarker(storage:Storage,actor:string):ManagementMarkerRecord|null{
  const raw=storage.getItem(key(actor));if(raw===null)return null;
  try{const parsed=schema.safeParse(JSON.parse(raw));if(parsed.success&&parsed.data.actorId===actor)return {kind:'pending',raw,marker:parsed.data};}catch{/* Raw bytes remain local and opaque. */}

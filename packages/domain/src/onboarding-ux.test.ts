@@ -10,6 +10,12 @@ import {onboardingStep} from './onboarding';
 const location='10000000-0000-4000-8000-000000000001',category='20000000-0000-4000-8000-000000000001',service='30000000-0000-4000-8000-000000000001',staff='40000000-0000-4000-8000-000000000001',actor='50000000-0000-4000-8000-000000000001';
 const business={categoryId:category,location:{id:location}} as OwnerBusiness;
 const workspace={services:[{id:service,active:true,category_id:category}],staff:[{id:staff,active:true,user_id:actor}],locations:[{id:location,active:true}],serviceLocations:[],staffLocations:[],staffServices:[]} as unknown as OperationalWorkspace;
+it('prevents duplicate owner creation and disallows managers linking themselves as owner',()=>{
+ expect(()=>staffDefinition({...workspace,role:'owner'},{name:'Owner',owner:true},null,actor)).toThrow('OWNER_EXISTS');
+ expect(()=>staffDefinition({...workspace,role:'manager',staff:[]},{name:'Manager',owner:true},null,actor)).toThrow('OWNER_EXISTS');
+ expect(staffDefinition({...workspace,role:'owner',staff:[]},{name:'Owner',owner:true},null,actor).userId).toBe(actor);
+ expect(staffDefinition({...workspace,role:'owner',staff:[{...workspace.staff[0]!,active:false}]},{name:'Owner',owner:true},staff,actor).userId).toBe(actor);
+});
 
 it('resumes Step5 when only one of two professionals has saved hours',()=>{
  const other='40000000-0000-4000-8000-000000000002',profile={...business,name:'Studio',slug:'studio',description:'Complete saved business description',publicContact:{phone:'22000000'}} as OwnerBusiness;

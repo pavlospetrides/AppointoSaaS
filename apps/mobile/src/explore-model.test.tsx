@@ -4,7 +4,7 @@ import {previewPlatformCategories} from '@rantelio/preview';
 
 it('fails closed for malformed, repeated, inconsistent and unregistered category parameters',()=>{
  for(const params of [{discovery:'{'},{query:['one','two']},{category:'made-up'},{categoryEntry:'nails',discovery:JSON.stringify({category:'hair'})},{category:'Hair'}])expect(()=>parseExploreEntry(params,'Limassol',previewPlatformCategories)).toThrow();
- expect(parseExploreEntry({category:'nutritionists'},'Limassol',previewPlatformCategories)).toMatchObject({category:'nutritionists',city:'Limassol',cursor:null});
+ expect(parseExploreEntry({category:'nutritionists'},'Limassol',previewPlatformCategories)).toMatchObject({category:'nutritionists',city:'',district:'Limassol',cursor:null});
 });
 it('preserves canonical incoming constraints and resets cursors when applying patches',()=>{
  const q=marketplaceQuerySchema.parse({search:'κούρεμα',city:'Nicosia',category:'hair',service:'Cut',cursor:'old'});
@@ -25,4 +25,10 @@ it('counts only nondefault applied filter groups and finds localized registered 
  expect(filterCount(marketplaceQuerySchema.parse({city:'Limassol',search:'hair'}))).toBe(0);
  expect(filterCount(marketplaceQuerySchema.parse({city:'Limassol',maxPriceCents:1500,dateFrom:'2026-12-13',dateTo:'2026-12-13',timeFrom:'09:00',timeTo:'12:00',availableOnly:true,sort:'price',district:'Mesa'}))).toBe(6);
  expect(categorySuggestions(previewPlatformCategories,'κομμω').map(c=>c.slug)).toEqual(['hair-salons']);
+});
+
+it('distinguishes region selection from an explicit municipality deep link',()=>{
+ expect(parseExploreEntry({},'Limassol',previewPlatformCategories)).toMatchObject({city:'',district:'Limassol'});
+ expect(parseExploreEntry({discovery:JSON.stringify({city:'Kato Polemidia',district:'Limassol'})},'Nicosia',previewPlatformCategories)).toMatchObject({city:'Kato Polemidia',district:'Limassol'});
+ expect(parseExploreEntry({discovery:JSON.stringify({city:'Limassol'})},'Nicosia',previewPlatformCategories)).toMatchObject({city:'Limassol',district:''});
 });

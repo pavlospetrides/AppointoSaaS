@@ -1,22 +1,26 @@
 'use client';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {loadAllSlots} from '@rantelio/api-client';
 import {availabilityPageSchema,bookingInventorySchema} from '@rantelio/contracts';
 import type {AvailabilityOffer,BookingInventory,BusinessAppointment} from '@rantelio/contracts';
+import type {CalendarDraft} from '@rantelio/domain';
 import {calendarRequest} from './transport';
 import {cyprusTime,todayCyprus} from './copy';
 import type {CalendarCopy} from './copy';
 import type {Management} from './management';
-export function ManagementBookingForm({businessId,userId,management:m,c,locale,appointment,onClose}:{businessId:string;userId:string;management:Management;c:CalendarCopy;locale:string;appointment?:BusinessAppointment;onClose:()=>void}){
- const [inventory,setInventory]=useState<BookingInventory|null>(null),[location,setLocation]=useState(appointment?.locationId??''),[service,setService]=useState(appointment?.serviceId??''),[staff,setStaff]=useState(''),[date,setDate]=useState(todayCyprus),[slots,setSlots]=useState<AvailabilityOffer[]>([]),[cursor,setCursor]=useState<string|null>(null),[selection,setSelection]=useState<{key:string;offer:AvailabilityOffer}|null>(null),[loading,setLoading]=useState(false),[error,setError]=useState(false),[searchVersion,setSearchVersion]=useState(0),[review,setReview]=useState(false);
+export function ManagementBookingForm({businessId,userId,management:m,c,locale,appointment,initial,onClose}:{businessId:string;userId:string;management:Management;c:CalendarCopy;locale:string;appointment?:BusinessAppointment;initial?:CalendarDraft;onClose:()=>void}){
+ const [inventory,setInventory]=useState<BookingInventory|null>(null),[location,setLocation]=useState(appointment?.locationId??''),[service,setService]=useState(appointment?.serviceId??''),[staff,setStaff]=useState(initial?.staffId??''),[date,setDate]=useState(initial?.date??todayCyprus()),[slots,setSlots]=useState<AvailabilityOffer[]>([]),[cursor,setCursor]=useState<string|null>(null),[selection,setSelection]=useState<{key:string;offer:AvailabilityOffer}|null>(null),[loading,setLoading]=useState(false),[error,setError]=useState(false),[searchVersion,setSearchVersion]=useState(initial?1:0),[review,setReview]=useState(false);
+ const requestedStart=initial?.startsAt;
  const identity={businessId,expectedActorId:userId};
  const searchKey=JSON.stringify([businessId,userId,date,location,service,staff,searchVersion,appointment?.id,appointment?.version]),currentSearch=useRef(searchKey),pagination=useRef<AbortController|null>(null);
  useLayoutEffect(()=>{currentSearch.current=searchKey;pagination.current?.abort();return()=>pagination.current?.abort();},[searchKey]);
  const selected=selection?.key===searchKey?selection.offer:null;
  useEffect(()=>{const controller=new AbortController();void calendarRequest({operation:'inventory',businessId,expectedActorId:userId},controller.signal).then(result=>{
-  const value=bookingInventorySchema.parse(result);if(controller.signal.aborted)return;setInventory(value);if(!appointment){setLocation(value.options[0]?.locationId??'');setService(value.options[0]?.serviceId??'');}
- }).catch(()=>{if(!controller.signal.aborted)setError(true);});return()=>controller.abort();},[businessId,userId,appointment]);
+  const value=bookingInventorySchema.parse(result);if(controller.signal.aborted)return;setInventory(value);if(!appointment){const option=value.options.find(o=>o.staffId===initial?.staffId)??value.options[0];setLocation(option?.locationId??'');setService(option?.serviceId??'');}
+ }).catch(()=>{if(!controller.signal.aborted)setError(true);});return()=>controller.abort();},[businessId,userId,appointment,initial?.staffId]);
  useEffect(()=>{const controller=new AbortController();queueMicrotask(()=>{if(controller.signal.aborted)return;setSlots([]);setSelection(null);setReview(false);setCursor(null);setLoading(false);if(!searchVersion||!location||!service)return;setLoading(true);setError(false);
- void calendarRequest({operation:'search',businessId,expectedActorId:userId,query:{businessId,dateFrom:date,dateTo:date,locationId:location,serviceId:service,staffId:staff||null,limit:50},id:appointment?.id??null,version:appointment?.version??null},controller.signal).then(result=>{const page=availabilityPageSchema.parse(result);if(!controller.signal.aborted){setSlots(page.offers);setCursor(page.nextCursor);}}).catch(()=>{if(!controller.signal.aborted)setError(true);}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});});return()=>controller.abort();},[businessId,userId,date,location,service,staff,searchVersion,appointment]);
+ const load=async(cursor:string|null)=>availabilityPageSchema.parse(await calendarRequest({operation:'search',businessId,expectedActorId:userId,query:{businessId,dateFrom:date,dateTo:date,locationId:location,serviceId:service,staffId:staff||null,limit:50,cursor},id:appointment?.id??null,version:appointment?.version??null},controller.signal));
+ void (requestedStart?loadAllSlots(load).then(offers=>({offers,nextCursor:null})):load(null)).then(page=>{if(!controller.signal.aborted){setSlots(page.offers);setCursor(page.nextCursor);const match=page.offers.find(o=>requestedStart!==undefined&&Date.parse(o.startsAt)===Date.parse(requestedStart)&&(!staff||o.staffId===staff));if(match)setSelection({key:searchKey,offer:match});}}).catch(()=>{if(!controller.signal.aborted)setError(true);}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});});return()=>controller.abort();},[businessId,userId,date,location,service,staff,searchVersion,appointment,requestedStart,searchKey]);
  async function more(){
   if(!cursor||loading)return;const key=searchKey,controller=new AbortController();pagination.current?.abort();pagination.current=controller;setLoading(true);
   try{
@@ -30,6 +34,7 @@ export function ManagementBookingForm({businessId,userId,management:m,c,locale,a
  const policy=appointment?.policy??inventory?.policy;
  const shown=staff?slots:[...new Map(slots.map(o=>[o.startsAt,o])).values()];
  return <section className="workspace-panel booking-form" aria-label={appointment?c.reschedule:c.newBooking}><div className="row spread"><h2>{appointment?c.reschedule:c.newBooking}</h2><button className="button secondary" onClick={onClose}>{c.close}</button></div>
+ {initial?.startsAt&&<p>{c.starts}: {cyprusTime(initial.startsAt,locale)}</p>}
  {appointment&&<p>{appointment.serviceName} · {cyprusTime(appointment.startsAt,locale)} · €{(appointment.priceCents/100).toFixed(2)}</p>}
  <form className="settings-form" onSubmit={event=>{event.preventDefault();if(!selected||!review||m.blocked)return;const data=new FormData(event.currentTarget);const idempotencyKey=crypto.randomUUID();
  if(appointment)void m.submit({operation:'reschedule',payload:{id:appointment.id,expectedVersion:appointment.version,startsAt:selected.startsAt,staffId:selected.staffId,expectedPriceCents:appointment.priceCents,idempotencyKey}});

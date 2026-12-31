@@ -1,0 +1,26 @@
+{
+  "project": "pdraombytacqqseueuvf",
+  "checks": [
+    "Generated registration confirmation establishes a real verified session (delivery not tested)",
+    "Profile and manual location persist through actual authorized RPC/reload",
+    "Second owner cannot read the first tenant",
+    "Services, exact cents/duration, professional assignments and seven saved schedules reload",
+    "Actual application API validates, uploads and attaches logo, cover and professional photo",
+    "Cross-tenant upload, proxy read and direct private Storage read are denied",
+    "Live owner can read uploaded bytes; anonymous draft reads remain hidden",
+    "Approved public media becomes readable through the normal projection",
+    "Actual successful and retried booking requests commit exactly one appointment",
+    "Conflicting request fails without a duplicate appointment",
+    "Confirmation presentation derives from authoritative customer detail, assignment, reference and EUR cents",
+    "Owner native-calendar detail and tenant-denial RPCs use the same persisted appointment",
+    "Native management intents reschedule and cancel with version/receipt checks",
+    "Actual recovery token establishes a session and updates the synthetic account password",
+    "Invocation-owned cleanup preserved original protected records (natural abuse counters excluded)"
+  ],
+  "limitations": [
+    "Installed schema only; proposal not installed",
+    "Generated links do not verify email delivery",
+    "No physical iPhone acceptance",
+    "Fixture publication setup is not admin-MFA acceptance"
+  ]
+}

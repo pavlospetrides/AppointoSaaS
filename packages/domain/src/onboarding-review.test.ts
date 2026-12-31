@@ -1,3 +1,4 @@
 import {it,expect} from 'vitest';
 import {reviewSchedule} from './onboarding-review';
+it('does not present a missing schedule as seven confirmed days off',()=>{expect(reviewSchedule([],'en')).toEqual(['Schedule not saved.']);expect(reviewSchedule([],'el')).toEqual(['Δεν έχει αποθηκευτεί ωράριο.']);});
 it('presents Monday first with readable breaks and days off in both locales',()=>{const rows=[{weekday:1,start:'09:00',end:'12:00'},{weekday:1,start:'13:00',end:'15:00'},{weekday:1,start:'16:00',end:'19:00'}];const english=reviewSchedule(rows,'en'),greek=reviewSchedule(rows,'el');expect(english[0]).toContain('Monday');expect(english[0]).toContain('12:00–13:00');expect(english[0]).toContain('15:00–16:00');expect(english.at(-1)).toContain('Day off');expect(greek[0]).toContain('Δευτέρα');expect(greek.at(-1)).toContain('Ρεπό');});

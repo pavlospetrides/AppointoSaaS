@@ -1,5 +1,5 @@
 import type {WeeklyInterval} from '@rantelio/contracts';
-import {Action,Label,Notice,Panel} from '../components/ui';
+import {Action,Label,Notice,Panel} from './onboarding-ui';
 import type {OnboardingCopy} from './business-onboarding-copy';
 export function ExtendedHoursApproval({name,extended,opening,approved,busy,c,locale,approve}:{name:string;extended:WeeklyInterval[];opening:WeeklyInterval[];approved?:'bookable'|'schedule-only'|'revoke';busy:boolean;c:OnboardingCopy;locale:'en'|'el';approve:(mode:'bookable'|'schedule-only'|'revoke')=>void}){
  const el=locale==='el';

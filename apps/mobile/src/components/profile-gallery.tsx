@@ -1,3 +1,4 @@
+import {mediaTunnelHeaders} from '../lib/media-origin';
 import {useState} from 'react';
 import {ScrollView,View,useWindowDimensions} from 'react-native';
 import {Image} from 'expo-image';
@@ -9,7 +10,7 @@ import {Icon,Label} from './ui';
 function Photo({source,width,synthetic,name}:{source:string|number;width:number;synthetic:boolean;name:string}){
   const {colors,locale,t}=usePreview();const [failed,setFailed]=useState(false);
   return <View style={{width,aspectRatio:p.photoRatio,backgroundColor:colors.soft,alignItems:'center',justifyContent:'center',gap:p.gap}}>
-    {failed?<><Icon name="services" size={32} color={colors.muted}/><Label kind="muted">{profileCopy[locale].photo}</Label></>:<Image source={typeof source==='string'?{uri:source}:source} contentFit="cover" cachePolicy={synthetic?'memory-disk':'none'} accessibilityLabel={synthetic?t.illustrative:name} style={{width:'100%',height:'100%'}} onError={()=>setFailed(true)}/>}
+    {failed?<><Icon name="services" size={32} color={colors.muted}/><Label kind="muted">{profileCopy[locale].photo}</Label></>:<Image source={typeof source==='string'?{uri:source,headers:mediaTunnelHeaders(source)}:source} contentFit="cover" cachePolicy={synthetic?'memory-disk':'none'} accessibilityLabel={synthetic?t.illustrative:name} style={{width:'100%',height:'100%'}} onError={()=>setFailed(true)}/>}
   </View>;
 }
 export function ProfileGallery({images,synthetic,name}:{images:(string|number)[];synthetic:boolean;name:string}){

@@ -1,3 +1,4 @@
+import {notifySuccess} from '@rantelio/api-client/feedback';
 import {useEffect,useRef,useState} from 'react';
 import {ActivityIndicator,Pressable,View} from 'react-native';
 import {Link} from 'expo-router';
@@ -29,7 +30,7 @@ function Favorite({actor,authLoading,businessId,name,returnTo}:{actor:string|nul
     if(state.error){state.retry();return;}
     if(!state.data)return;
     pending.current=true;setBusy(true);setError(false);
-    try{await accountTransport({operation:'favorite',expectedActorId:actor,businessId,saved:!state.data.saved});invalidateAccount();}
+    try{await accountTransport({operation:'favorite',expectedActorId:actor,businessId,saved:!state.data.saved});invalidateAccount();notifySuccess('favoriteSaved',{actor});}
     catch{if(mounted.current)setError(true);}
     finally{pending.current=false;if(mounted.current)setBusy(false);}
   };

@@ -1,0 +1,10 @@
+{
+  "project": "pdraombytacqqseueuvf",
+  "rollbackOnly": true,
+  "checks": [
+    "Installed helper is an event-trigger function, not an intended application RPC",
+    "Proposal denies anon/authenticated execution and retains existing service grant",
+    "Existing event trigger still automatically enables RLS after revoke",
+    "Rollback preserves installed helper body/ACL, event triggers and migration history"
+  ]
+}

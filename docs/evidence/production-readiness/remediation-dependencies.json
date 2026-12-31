@@ -1,0 +1,273 @@
+{
+  "capturedAt": "2026-12-29",
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 20,
+      "high": 0,
+      "critical": 0,
+      "total": 20
+    },
+    "dependencies": {
+      "prod": 1077,
+      "dev": 487,
+      "optional": 163,
+      "peer": 35,
+      "peerOptional": 0,
+      "total": 1669
+    }
+  },
+  "removedHighDependencyChains": [
+    "css-select",
+    "domutils",
+    "parse5",
+    "jsdom",
+    "@types/jsdom",
+    "jest-environment-jsdom"
+  ],
+  "compatibleScopedPins": {
+    "react-native-svg > css-select": "7.0.0",
+    "domutils": "4.1.2",
+    "jsdom / @types/jsdom > parse5": "8.1.1",
+    "esbuild (test-only module bridge)": "0.28.1"
+  },
+  "noForceUsed": true,
+  "nativeBindingVersionUnchanged": "react-native-svg15.16.0",
+  "reachability": {
+    "SVG": "Application renders static SVG components; upload validator rejects SVG. No imported hostile SVG/feed is a supported photo path. Conservative upgrade still required.",
+    "parse5": "Development JSDOM chain; no production HTML-ingestion endpoint identified."
+  },
+  "compatibilityChecks": [
+    "Actual react-native-svg inlineStyles custom adapter with class and child selectors",
+    "Actual JSDOM malformed HTML parsing/serialization and SVG namespace",
+    "Transitive declarations compiled with skipLibCheck:false",
+    "npm ls exits0 without invalid dependency tree"
+  ],
+  "remainingModerate": [
+    {
+      "name": "@expo/fingerprint",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=0.11.12-canary-20250303-4dba60e",
+      "fixAvailable": {
+        "name": "expo",
+        "version": "52.0.49",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "@jest/core",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "@jest/expect",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "@jest/globals",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "@jest/reporters",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "@jest/transform",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "babel-jest",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "babel-plugin-istanbul",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=8.0.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "expo",
+      "severity": "moderate",
+      "isDirect": true,
+      "range": ">=53.0.0-canary-20241211-61c49bd",
+      "fixAvailable": {
+        "name": "expo",
+        "version": "52.0.49",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "glob",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "9.0.0 - 14.0.5",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "jest",
+      "severity": "moderate",
+      "isDirect": true,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "jest-circus",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "jest-cli",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "jest-config",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "jest-resolve-dependencies",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "jest-runner",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "jest-runtime",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "jest-snapshot",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=30.5.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "minimatch",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": "7.0.0 - 11.0.7",
+      "fixAvailable": {
+        "name": "expo",
+        "version": "52.0.49",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "test-exclude",
+      "severity": "moderate",
+      "isDirect": false,
+      "range": ">=7.0.0",
+      "fixAvailable": {
+        "name": "jest",
+        "version": "30.4.2",
+        "isSemVerMajor": true
+      }
+    }
+  ],
+  "limitations": [
+    "No signed native binary acceptance",
+    "No blanket exploitability proof; remaining moderate advisories still require maintenance/triage"
+  ]
+}

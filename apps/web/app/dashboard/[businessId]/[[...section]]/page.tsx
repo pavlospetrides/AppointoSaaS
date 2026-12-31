@@ -10,7 +10,7 @@ import { TenantControls } from '../../../../src/auth/invitations';
 import { BusinessEditor } from '../../../../src/business/editor';
 import { OperationsEditor } from '../../../../src/operations/editor';
 import { BusinessCalendar,CalendarAccess } from '../../../../src/calendar/calendar';
-const views = ['notifications','reviews','calendar','services','staff','schedules','exceptions','customers','profile','analytics','settings'];
+const views = ['notifications','reviews','calendar','services','staff','schedules','exceptions','customers','profile','analytics','settings','photos'];
 export const metadata = { title: 'Business workspace',robots:{index:false,follow:false} };
 export const dynamic='force-dynamic';
 export default async function Page({ params }: { params: Promise<{ businessId: string; section?: string[] }> }) {
@@ -26,9 +26,9 @@ export default async function Page({ params }: { params: Promise<{ businessId: s
   if(section?.[0]==='reviews'){if(member?.role!=='owner'&&member?.role!=='manager')notFound();return <BusinessReviews businessId={businessId}/>;}
   if(!section||section[0]==='calendar'||section[0]==='customers')return <><CalendarAccess><TenantControls businessId={businessId} access={access}/></CalendarAccess><BusinessCalendar businessId={businessId} view={!section?'overview':section[0] as 'calendar'|'customers'} key={`${businessId}:${section?.[0]??'overview'}`}/></>;
   if(section&&['services','staff','schedules','exceptions','settings'].includes(section[0]!))return <><TenantControls businessId={businessId} access={access}/><OperationsEditor businessId={businessId} view={section[0]!} key={`${businessId}:${section[0]}`}/></>;
-  if(!section || section[0]==='profile'){
+  if(!section || section[0]==='profile'||section[0]==='photos'){
     if(member?.role!=='owner')return <><TenantControls businessId={businessId} access={access} /><UnavailableWorkspace businessId={businessId} canEdit={false} /></>;
-    return <><TenantControls businessId={businessId} access={access} /><BusinessEditor businessId={businessId} key={businessId} /></>;
+    return <><TenantControls businessId={businessId} access={access} /><BusinessEditor businessId={businessId} photosOnly={section?.[0]==='photos'} key={`${businessId}:${section?.[0]}`} /></>;
   }
   return <><TenantControls businessId={businessId} access={access} /><UnavailableWorkspace businessId={businessId} canEdit={member?.role==='owner'} /></>;
 }

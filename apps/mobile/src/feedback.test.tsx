@@ -1,0 +1,20 @@
+import {act,fireEvent,render,screen} from '@testing-library/react-native';
+import {AccessibilityInfo,Text} from 'react-native';
+import {NotificationProvider} from '@rantelio/api-client/feedback-react';
+import {notificationCopy,notifyFailure,notifySuccess} from '@rantelio/api-client/feedback';
+import {palettes} from '@rantelio/design-tokens';
+import {SuccessToast} from './components/notifications';
+let mockLocale:'en'|'el'='en';let mockTheme:'light'|'dark'='light';const mockPalettes=palettes;
+jest.mock('./lib/preview-context',()=>({usePreview:()=>({locale:mockLocale,colors:mockPalettes[mockTheme]})}));
+jest.mock('./lib/auth-context',()=>({useAuth:()=>({access:null})}));
+jest.mock('react-native-safe-area-context',()=>({useSafeAreaInsets:()=>({top:20,right:0,bottom:0,left:0})}));
+const tree=(actor='actor-a',route='/settings')=><NotificationProvider actor={actor} route={route} render={(item,dismiss)=><SuccessToast item={item} dismiss={dismiss}/>}><Text>Editor remains interactive</Text></NotificationProvider>;
+beforeEach(()=>{mockLocale='en';mockTheme='light';jest.clearAllMocks();jest.useFakeTimers();jest.spyOn(AccessibilityInfo,'isReduceMotionEnabled').mockResolvedValue(true);jest.spyOn(AccessibilityInfo,'announceForAccessibility').mockImplementation(()=>{});jest.spyOn(AccessibilityInfo,'announceForAccessibilityWithOptions').mockImplementation(()=>{});});
+afterEach(()=>jest.useRealTimers());
+it('keeps success across navigation and dismisses at three seconds',async()=>{const view=await render(tree());await act(async()=>notifySuccess('photoSaved',{actor:'actor-a'}));expect(screen.getByText('Photo saved')).toBeTruthy();await view.rerender(tree('actor-a','/business-hub'));expect(screen.getByText('Photo saved')).toBeTruthy();await act(async()=>jest.advanceTimersByTime(2999));expect(screen.getByText('Photo saved')).toBeTruthy();await act(async()=>jest.advanceTimersByTime(1));expect(screen.queryByText('Photo saved')).toBeNull();});
+it('announces localized feedback without moving focus',async()=>{mockLocale='el';await render(tree());await act(async()=>notifySuccess('hoursUpdated',{actor:'actor-a'}));expect(screen.getByText('Το ωράριο ενημερώθηκε')).toBeTruthy();expect(screen.getByText('Editor remains interactive')).toBeTruthy();expect(AccessibilityInfo.announceForAccessibilityWithOptions).toHaveBeenCalledWith(notificationCopy.el.hoursUpdated,{queue:true});});
+it('drops stale-account feedback and clears the previous account toast',async()=>{const view=await render(tree());await act(async()=>notifySuccess('photoSaved',{actor:'actor-a'}));await view.rerender(tree('actor-b'));expect(screen.queryByText('Photo saved')).toBeNull();await act(async()=>notifySuccess('hoursUpdated',{actor:'actor-a'}));expect(screen.queryByText('Opening hours updated')).toBeNull();});
+it('leaves retry errors actionable until the user invokes retry',async()=>{await render(tree());const retry=jest.fn();await act(async()=>notifyFailure({actor:'actor-a',onRetry:retry}));await act(async()=>jest.advanceTimersByTime(5000));await fireEvent.press(screen.getByRole('button',{name:'Retry'}));expect(retry).toHaveBeenCalledTimes(1);expect(screen.queryByText('Could not save. Your changes are kept. Retry.')).toBeNull();});
+it('does not repeat success when recovery observes the same immutable result',async()=>{await render(tree());await act(async()=>notifySuccess('photoSaved',{actor:'actor-a',key:'media'}));await act(async()=>jest.advanceTimersByTime(3000));await act(async()=>notifySuccess('photoSaved',{actor:'actor-a',key:'media'}));expect(screen.queryByText('Photo saved')).toBeNull();});
+
+it('uses the active dark theme without hiding accessible text',async()=>{mockTheme='dark';await render(tree());await act(async()=>notifySuccess('photoSaved',{actor:'actor-a'}));expect(screen.getByText('Photo saved').props.style.color).toBe(palettes.dark.text);expect(AccessibilityInfo.isReduceMotionEnabled).toHaveBeenCalled();});

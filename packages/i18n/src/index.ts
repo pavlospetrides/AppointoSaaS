@@ -177,3 +177,4 @@ export {notificationCopy} from './notifications.ts';
 export {privacyLabels,privacyMessage} from './privacy';
 
 export {calendarCopy} from './booking-calendar';
+export {businessEditCopy} from './business-edit-policy';

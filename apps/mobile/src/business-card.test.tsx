@@ -17,7 +17,7 @@ jest.mock('./lib/preview-context',()=>({usePreview:()=>({locale:'en',theme:mockT
 jest.mock('./components/ui',()=>{const RN=jest.requireActual('react-native');return {Page:({children}:{children:React.ReactNode})=><RN.View>{children}</RN.View>,Panel:({children}:{children:React.ReactNode})=><RN.View>{children}</RN.View>,Row:({children}:{children:React.ReactNode})=><RN.View>{children}</RN.View>,Label:({children}:{children:React.ReactNode})=><RN.Text>{children}</RN.Text>,Notice:({children}:{children:React.ReactNode})=><RN.Text>{children}</RN.Text>,Action:({title,onPress}:{title:string;onPress:()=>void})=><RN.Pressable accessibilityRole="button" accessibilityLabel={title} onPress={onPress}><RN.Text>{title}</RN.Text></RN.Pressable>};});
 jest.mock('./components/business-card-dom',()=>({__esModule:true,default:function MockCardDOM(props:{identity:{name:string};onStage:(stage:string)=>Promise<void>}){mockCardProps=props;const {onStage}=props;const React=jest.requireActual('react');React.useEffect(()=>{void onStage('first-frame');},[onStage]);const {identity}=props;const RN=jest.requireActual('react-native');return <RN.Text>{identity.name}</RN.Text>;}}));
 jest.mock('@rantelio/api-client',()=>({...jest.requireActual('@rantelio/api-client'),getBusinessSetupPreferences:jest.fn(),saveBusinessSetupPreferences:jest.fn()}));
-jest.mock('expo-image-picker',()=>({launchImageLibraryAsync:jest.fn()}));
+jest.mock('expo-image-picker',()=>({launchImageLibraryAsync:jest.fn(),UIImagePickerPreferredAssetRepresentationMode:{Compatible:'compatible'}}));
 function deferred<T>(){let resolve!:(value:T)=>void;const promise=new Promise<T>(done=>{resolve=done;});return {promise,resolve};}
 beforeEach(()=>{jest.spyOn(console,'info').mockImplementation(()=>{});clearBusinessCardCache();jest.clearAllMocks();process.env.EXPO_PUBLIC_SITE_URL='https://rantelio.invalid';mockBusiness=fixtureBusiness.id;mockUser=mockActor;mockTheme='light';jest.mocked(getBusinessSetupPreferences).mockResolvedValue({teamMode:'solo',cardStyle:defaultCardStyle});});
 afterEach(()=>jest.restoreAllMocks());
@@ -28,7 +28,7 @@ it('ignores a delayed card load from the previous business for the same owner',a
 });
 it('does not upload a previous actor image when the operating-system picker resolves after unmount',async()=>{
  const picker=deferred<ImagePicker.ImagePickerResult>();jest.mocked(ImagePicker.launchImageLibraryAsync).mockReturnValue(picker.promise);const request=jest.spyOn(globalThis,'fetch').mockResolvedValue(new Response('{}',{status:503}));
- const view=await render(<View><LogoFields business={{...fixtureBusiness,status:'draft'}} locale="en" actor={mockActor} refresh={async()=>{}}/></View>);await userEvent.setup().press(screen.getByRole('button',{name:'Choose logo'}));await view.unmount();mockUser=otherActor;
+ const view=await render(<View><LogoFields business={{...fixtureBusiness,status:'draft'}} locale="en" actor={mockActor} refresh={async()=>{}}/></View>);await userEvent.setup().press(screen.getByRole('button',{name:'Choose photo'}));expect(ImagePicker.launchImageLibraryAsync).toHaveBeenCalledTimes(1);await view.unmount();mockUser=otherActor;
  await act(async()=>picker.resolve({canceled:false,assets:[{uri:'file:///fictional-logo.png',width:1,height:1,mimeType:'image/png',fileSize:32}]}));expect(request).not.toHaveBeenCalled();request.mockRestore();
 });
 

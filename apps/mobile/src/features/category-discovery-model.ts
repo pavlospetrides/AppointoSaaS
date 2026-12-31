@@ -13,5 +13,5 @@ export function categoryDiscoveryHref(query:MarketplaceQuery,slug:string,synthet
 export function clearCategoryQuery(query:MarketplaceQuery){return marketplaceQuerySchema.parse({...query,category:'',cursor:null});}
 export function syntheticCategoryResults(query:MarketplaceQuery){
  if(!['hair','fitness','learning','pets'].includes(query.category??''))return [];
- return findProviderResults({category:query.category as Category,city:query.city?.toLowerCase(),query:query.search,...(query.maxPriceCents!=null?{maxPriceCents:query.maxPriceCents}:{})});
+ return findProviderResults({category:query.category as Category,city:(query.city||query.district)?.toLowerCase(),query:query.search,...(query.maxPriceCents!=null?{maxPriceCents:query.maxPriceCents}:{})});
 }

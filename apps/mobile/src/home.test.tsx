@@ -51,7 +51,7 @@ describe('redesigned live Home',()=>{
     await render();await screen.findAllByText(business.name);
     await userEvent.press(screen.getByRole('button',{name:'Choose your city: Limassol'}));
     await userEvent.press(screen.getByRole('button',{name:'Nicosia'}));
-    await waitFor(()=>expect(searchMarketplace).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({city:'Nicosia',cursor:null}),expect.anything()));
+    await waitFor(()=>expect(searchMarketplace).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({city:'',district:'Nicosia',cursor:null}),expect.anything()));
   });
   it.each([['Notifications','/notifications'],['Your AI assistant. AI search is not available yet','/assistant'],['View business: Fictional home fixture','/business/fictional-home-fixture'],['Save business: Fictional home fixture','/login']])('opens %s',async(name,path)=>{
     await render();await screen.findAllByText(business.name);

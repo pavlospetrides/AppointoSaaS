@@ -1,15 +1,16 @@
-import {useEffect,useState} from 'react';
+import {useEffect} from 'react';
+import {useEditorDraft} from './onboarding-drafts';
 import type {OperationalWorkspace} from '@rantelio/contracts';
 import {operationalExceptionSchema} from '@rantelio/contracts';
 import {cyprusLocalToUtc,shiftCalendarDate} from '@rantelio/domain';
-import {Action,Chip,Field,Label,Panel,Row} from '../components/ui';
+import {Action,Chip,Field,Label,Panel,Row} from './onboarding-ui';
 import {SetupPicker} from '../components/setup-picker';
 import type {OnboardingCopy} from './business-onboarding-copy';
 import type {Mutate,SaveRef} from './business-onboarding-fields';
 const local=(utc:string)=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Nicosia',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(utc)).replace(' ','T');
 const ambiguous=(value:string)=>{let matches=0;for(const offset of [180,120])try{cyprusLocalToUtc(value,offset);matches++;}catch{/* Invalid occurrence. */}return matches===2;};
 export function HolidayFields({data,c,locale,busy,saveRef,mutate,removeException,run}:{data:OperationalWorkspace;c:OnboardingCopy;locale:'en'|'el';busy:boolean;saveRef:SaveRef;mutate:Mutate;removeException:(id:string,kind:'location'|'staff')=>Promise<void>;run:(task:()=>Promise<void>)=>void}){
- const el=locale==='el',today=local(new Date().toISOString()).slice(0,10),[open,setOpen]=useState(false),[id,setId]=useState<string|null>(null),[kind,setKind]=useState<'location'|'staff'>('location'),[target,setTarget]=useState(data.locations.find(l=>l.active)?.id??''),[full,setFull]=useState(true),[startDate,setStartDate]=useState(today),[endDate,setEndDate]=useState(today),[startTime,setStartTime]=useState('09:00'),[endTime,setEndTime]=useState('18:00'),[reason,setReason]=useState(''),[startOffset,setStartOffset]=useState<120|180|null>(null),[endOffset,setEndOffset]=useState<120|180|null>(null);
+ const el=locale==='el',today=local(new Date().toISOString()).slice(0,10),[open,setOpen]=useEditorDraft('holidayOpen',false),[id,setId]=useEditorDraft<string|null>('holidayId',null),[kind,setKind]=useEditorDraft<'location'|'staff'>('holidayKind','location'),[target,setTarget]=useEditorDraft('holidayTarget',data.locations.find(l=>l.active)?.id??''),[full,setFull]=useEditorDraft('holidayFull',true),[startDate,setStartDate]=useEditorDraft('holidayStartdate',today),[endDate,setEndDate]=useEditorDraft('holidayEnddate',today),[startTime,setStartTime]=useEditorDraft('holidayStarttime','09:00'),[endTime,setEndTime]=useEditorDraft('holidayEndtime','18:00'),[reason,setReason]=useEditorDraft('holidayReason',''),[startOffset,setStartOffset]=useEditorDraft<120|180|null>('holidayStartoffset',null),[endOffset,setEndOffset]=useEditorDraft<120|180|null>('holidayEndoffset',null);
  const starts=`${startDate}T${full?'00:00':startTime}`,ends=`${full&&endDate?shiftCalendarDate(endDate,1):endDate}T${full?'00:00':endTime}`;
  const save=async()=>{if(!open)return;if(!startDate||!endDate||!full&&(!startTime||!endTime))throw Error('HOLIDAY_DATE_REQUIRED');if(Date.parse(cyprusLocalToUtc(ends,endOffset??undefined))<=Date.parse(cyprusLocalToUtc(starts,startOffset??undefined)))throw Error('HOLIDAY_ORDER');const definition=operationalExceptionSchema.parse({kind,targetId:target,startsLocal:starts,endsLocal:ends,startOffset,endOffset,reason});await mutate('exception',id,definition);setOpen(false);setId(null);setReason('');};
  useEffect(()=>{saveRef.current=async()=>{if(open)throw Error('HOLIDAY_UNSAVED');};});

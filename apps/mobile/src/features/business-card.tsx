@@ -1,3 +1,4 @@
+import {notifySuccess} from '@rantelio/api-client/feedback';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {AccessibilityInfo,AppState,View} from 'react-native';
 import {Redirect,useFocusEffect,useLocalSearchParams} from 'expo-router';
@@ -55,7 +56,7 @@ export function BusinessCardScreen(){
  },[actor,businessId,authorized,measure]);
  useFocusEffect(useCallback(()=>{focused.current=true;setActive(true);started.current=performance.now();measurements.current={};const warm=actor&&authorized?getCachedBusinessCard(actor,businessId):null;if(warm){setSaved(warm);void measure('warm-preview');}void load().catch(()=>{});return()=>{focused.current=false;generation.current++;logoRequest.current?.abort();imageCleanup.current();setActive(false);};},[load,actor,businessId,authorized,measure]));
  const onStage=useCallback(async(stage:string)=>{if(current.current!==scope)return;if(stage==='first-frame')setDomReady(scope);if(focused.current)await measure(stage);},[scope,measure]);
- const save=async(style:CardStyle)=>{if(!authClient||!actor||current.current!==scope||!focused.current||loading)return false;const preferences=await saveBusinessSetupPreferences(authClient,businessId,actor,{cardStyle:cardStyleSchema.parse(style)});if(current.current!==scope||!focused.current)return false;const prior=getCachedBusinessCard(actor,businessId);if(!prior)return false;const next={...prior,preferences,at:Date.now()};cacheBusinessCard(next);setSaved(next);return true;};
+ const save=async(style:CardStyle)=>{if(!authClient||!actor||current.current!==scope||!focused.current||loading)return false;const preferences=await saveBusinessSetupPreferences(authClient,businessId,actor,{cardStyle:cardStyleSchema.parse(style)});if(current.current!==scope||!focused.current)return false;const prior=getCachedBusinessCard(actor,businessId);if(!prior)return false;const next={...prior,preferences,at:Date.now()};cacheBusinessCard(next);setSaved(next);notifySuccess('changesSaved',{actor});return true;};
  if(loading&&!access)return <Page title="My Rantelio Card" synthetic={false}><Label>{locale==='el'?'Φόρτωση…':'Loading…'}</Label></Page>;
  if(!access)return <Redirect href="/login"/>;
  if(!authorized)return <Page title="My Rantelio Card" synthetic={false}><Notice>{locale==='el'?'Απαιτείται πρόσβαση ιδιοκτήτη.':'Owner access is required.'}</Notice></Page>;

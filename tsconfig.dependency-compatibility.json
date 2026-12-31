@@ -1,0 +1,5 @@
+{
+ "extends":"./tsconfig.base.json",
+ "compilerOptions":{"skipLibCheck":false,"lib":["ES2022","DOM"],"types":["node","jsdom"]},
+ "include":["scripts/dependency-compatibility.ts"]
+}
